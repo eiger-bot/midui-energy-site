@@ -1,11 +1,43 @@
 import type { APIRoute } from 'astro';
 import { getSiteConfig } from '@/lib/content';
+import { getBaseUrl } from '@/lib/geo';
 
 export const GET: APIRoute = () => {
   const site = getSiteConfig();
-  const baseUrl = site.siteUrl.replace(/\/$/, '');
-  const body = `User-agent: *
+  const baseUrl = getBaseUrl(site);
+
+  const aiCrawlers = [
+    'GPTBot',
+    'OAI-SearchBot',
+    'ChatGPT-User',
+    'ClaudeBot',
+    'Claude-SearchBot',
+    'Claude-User',
+    'anthropic-ai',
+    'PerplexityBot',
+    'Perplexity-User',
+    'Google-Extended',
+    'Googlebot',
+    'Bingbot',
+    'Applebot-Extended',
+    'Amazonbot',
+    'CCBot',
+    'Meta-ExternalAgent',
+  ];
+
+  const crawlerBlocks = aiCrawlers
+    .map((bot) => `User-agent: ${bot}\nAllow: /`)
+    .join('\n\n');
+
+  const body = `# Robots & AI Search Crawler Policy for ${site.brandName}
+# LLM-Friendly Documentation: ${baseUrl}/llms.txt
+# Full Technical Knowledge Base: ${baseUrl}/llms-full.txt
+# Structured JSON Catalog: ${baseUrl}/catalog.json
+
+User-agent: *
 Allow: /
+
+${crawlerBlocks}
 
 Sitemap: ${baseUrl}/sitemap-index.xml
 `;

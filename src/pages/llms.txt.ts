@@ -1,0 +1,80 @@
+import type { APIRoute } from 'astro';
+import {
+  getAboutContent,
+  getAllBlogPosts,
+  getAllCases,
+  getAllProducts,
+  getSiteConfig,
+} from '@/lib/content';
+import { getBaseUrl, getSiteLastUpdated } from '@/lib/geo';
+
+export const GET: APIRoute = () => {
+  const site = getSiteConfig();
+  const about = getAboutContent();
+  const products = getAllProducts();
+  const cases = getAllCases();
+  const posts = getAllBlogPosts();
+  const baseUrl = getBaseUrl(site);
+  const updated = getSiteLastUpdated(site);
+
+  const lines: string[] = [
+    `# ${site.brandName} (${site.companyFullName})`,
+    '',
+    `> ${site.defaultSeo.description}`,
+    '',
+    `- **Website**: ${baseUrl}/`,
+    `- **Manufacturer**: ${site.companyFullName}`,
+    `- **Headquarters / Factory**: ${site.contact.address}`,
+    `- **Sales Email**: ${site.contact.email}`,
+    `- **Phone / WhatsApp**: ${site.contact.phone}`,
+    `- **Certifications**: ${site.footer.certifications.join(', ')}`,
+    `- **Product Portfolio**: ${products.length} standardized LiFePO4 series covering 1.28 kWh drop-in packs to 241 kWh C&I BESS cabinets (up to 3.85 MWh parallel)`,
+    `- **Last Updated**: ${updated}`,
+    '',
+    '## Core Pages',
+    '',
+    `- [Home](${baseUrl}/): Overview of ${site.brandName} LiFePO4 battery & BESS product lines, manufacturing scale, and global B2B FAQs.`,
+    `- [All Battery & BESS Products](${baseUrl}/products/): Complete catalog of ${products.length} LiFePO4 series plus cross-series comparison matrix.`,
+    `- [Manufacturer & Certifications](${baseUrl}/manufacturer/): ${about.seoDescription}`,
+    `- [Global Application Cases](${baseUrl}/cases/): ${cases.length} verified B2B deployments across C&I BESS, alpine off-grid storage, residential solar, UAVs, and EV fleets.`,
+    `- [Industry Insights & Engineering Guides](${baseUrl}/insights/): Technical guides on commercial BESS procurement, solid-state vs. LiFePO4 chemistry, and -40°C cold-climate batteries.`,
+    `- [Contact & Request a Quote](${baseUrl}/contact/): Direct factory datasheets, FOB pricing, sample orders, and OEM/ODM inquiries.`,
+    '',
+    '## Product Categories',
+    '',
+    ...site.productCategories.map(
+      (cat) => `- [${cat.name}](${baseUrl}/products/?category=${cat.slug}): ${cat.description}`
+    ),
+    '',
+    `## All Product Series (${products.length} Series)`,
+    '',
+    ...products.map((p) => {
+      const models =
+        p.variants && p.variants.rows.length > 1
+          ? ` Models: ${p.variants.rows.map((r) => r[0]).join(', ')}.`
+          : '';
+      return `- [${p.model}](${baseUrl}/products/${p.slug}/): [${p.categoryLabel}] ${p.shortTagline}${models}`;
+    }),
+    '',
+    '## Global Application Cases',
+    '',
+    ...cases.map((c) => `- [${c.title}](${baseUrl}/cases/#${c.slug}): (${c.location}) ${c.summary}`),
+    '',
+    '## Technical Guides & Insights',
+    '',
+    ...posts.map((post) => `- [${post.title}](${baseUrl}/insights/${post.slug}/): (${post.date}) ${post.excerpt}`),
+    '',
+    '## Machine-Readable Knowledge Endpoints',
+    '',
+    `- [Full Technical Knowledge Base (llms-full.txt)](${baseUrl}/llms-full.txt): Complete Markdown compilation of all ${products.length} product specification tables, model variants, comparison matrix, application cases, B2B FAQs, and full engineering guides.`,
+    `- [Structured JSON Product Catalog (catalog.json)](${baseUrl}/catalog.json): Machine-readable JSON feed of company metadata, product specs, variants, cases, FAQs, and articles.`,
+    `- [XML Sitemap](${baseUrl}/sitemap-index.xml): Complete canonical URL index for search engines.`,
+    '',
+  ];
+
+  return new Response(lines.join('\n'), {
+    headers: {
+      'Content-Type': 'text/plain; charset=utf-8',
+    },
+  });
+};

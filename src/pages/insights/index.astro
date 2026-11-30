@@ -2,20 +2,37 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageBanner from '@/components/PageBanner.astro';
 import { getAllBlogPosts, getSiteConfig } from '@/lib/content';
+import { getBaseUrl } from '@/lib/geo';
 
 const site = getSiteConfig();
 const posts = getAllBlogPosts();
+const baseUrl = getBaseUrl(site);
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
   { name: 'Insights', url: '/insights/' },
 ];
+
+const blogListJsonLd = {
+  '@type': 'ItemList',
+  '@id': `${baseUrl}/insights/#itemlist`,
+  name: `${site.brandName} Energy Storage Engineering Guides`,
+  numberOfItems: posts.length,
+  itemListElement: posts.map((post, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: post.title,
+    url: `${baseUrl}/insights/${post.slug}/`,
+  })),
+};
 ---
 
 <BaseLayout
   title={`Energy Storage & Lithium Battery Insights | ${site.brandName}`}
   description="Engineering guides, commercial BESS procurement checklists, solid-state vs. LiFePO4 battery comparisons, and cold-climate energy storage insights."
+  pageType="CollectionPage"
   breadcrumbs={breadcrumbs}
+  jsonLd={blogListJsonLd}
 >
   <PageBanner
     title="Industry Insights"

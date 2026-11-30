@@ -1,5 +1,11 @@
 ---
-import { getSiteConfig } from '@/lib/content';
+import { getAboutContent, getSiteConfig } from '@/lib/content';
+import {
+  buildOrganizationNode,
+  buildWebSiteNode,
+  getBaseUrl,
+  getSiteLastUpdated,
+} from '@/lib/geo';
 
 export interface BreadcrumbItem {
   name: string;
@@ -12,53 +18,41 @@ export interface Props {
   keywords?: string;
   ogImage?: string;
   ogType?: 'website' | 'article' | 'product';
+  pageType?: 'WebPage' | 'AboutPage' | 'CollectionPage' | 'ContactPage' | 'ItemPage';
+  dateModified?: string;
+  speakableSelectors?: string[];
   canonicalPath?: string;
   breadcrumbs?: BreadcrumbItem[];
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
 const site = getSiteConfig();
+const about = getAboutContent();
 const {
   title = site.defaultSeo.title,
   description = site.defaultSeo.description,
   keywords = site.defaultSeo.keywords,
   ogImage = site.defaultSeo.ogImage,
   ogType = 'website',
+  pageType = 'WebPage',
+  dateModified = getSiteLastUpdated(site),
+  speakableSelectors,
   canonicalPath = Astro.url.pathname,
   breadcrumbs,
   jsonLd,
 } = Astro.props;
 
-const baseUrl = site.siteUrl.replace(/\/$/, '');
+const baseUrl = getBaseUrl(site);
 const canonicalUrl = `${baseUrl}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${baseUrl}${ogImage}`;
 
-const organizationSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: site.companyFullName,
-  alternateName: site.brandName,
-  url: baseUrl,
-  logo: `${baseUrl}${site.logoDark}`,
-  contactPoint: [
-    {
-      '@type': 'ContactPoint',
-      telephone: site.contact.phone,
-      contactType: 'sales',
-      email: site.contact.email,
-      availableLanguage: ['English'],
-    },
-  ],
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: site.contact.address,
-  },
-};
+const organizationNode = buildOrganizationNode(site, about);
+const webSiteNode = buildWebSiteNode(site);
 
-const breadcrumbSchema = breadcrumbs?.length
+const breadcrumbNode = breadcrumbs?.length
   ? {
-      '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
       itemListElement: breadcrumbs.map((item, idx) => ({
         '@type': 'ListItem',
         position: idx + 1,
@@ -68,8 +62,51 @@ const breadcrumbSchema = breadcrumbs?.length
     }
   : null;
 
-const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
-const allSchemas = [organizationSchema, ...(breadcrumbSchema ? [breadcrumbSchema] : []), ...extraSchemas];
+const webPageNode: Record<string, unknown> = {
+  '@type': pageType,
+  '@id': `${canonicalUrl}#webpage`,
+  url: canonicalUrl,
+  name: title,
+  description,
+  inLanguage: 'en',
+  dateModified,
+  isPartOf: {
+    '@id': `${baseUrl}/#website`,
+  },
+  about: {
+    '@id': `${baseUrl}/#organization`,
+  },
+  primaryImageOfPage: {
+    '@type': 'ImageObject',
+    url: ogImageUrl,
+  },
+  ...(breadcrumbNode ? { breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` } } : {}),
+  ...(speakableSelectors?.length
+    ? {
+        speakable: {
+          '@type': 'SpeakableSpecification',
+          cssSelector: speakableSelectors,
+        },
+      }
+    : {}),
+};
+
+const rawExtraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const extraNodes = rawExtraSchemas.map((schema) => {
+  const { ['@context']: _omit, ...rest } = schema;
+  return rest;
+});
+
+const knowledgeGraph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    organizationNode,
+    webSiteNode,
+    webPageNode,
+    ...(breadcrumbNode ? [breadcrumbNode] : []),
+    ...extraNodes,
+  ],
+};
 ---
 
 <meta charset="utf-8" />
@@ -77,9 +114,13 @@ const allSchemas = [organizationSchema, ...(breadcrumbSchema ? [breadcrumbSchema
 <title>{title}</title>
 <meta name="description" content={description} />
 <meta name="keywords" content={keywords} />
-<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 <link rel="canonical" href={canonicalUrl} />
 <link rel="icon" type="image/svg+xml" href={site.favicon} />
+
+<!-- AI / Generative Engine Discovery Links -->
+<link rel="alternate" type="text/plain" title="LLMs.txt Knowledge Index" href={`${baseUrl}/llms.txt`} />
+<link rel="alternate" type="application/json" title="Structured Product Catalog" href={`${baseUrl}/catalog.json`} />
 
 <!-- Open Graph / Social Sharing -->
 <meta property="og:site_name" content={site.brandName} />
@@ -103,7 +144,5 @@ const allSchemas = [organizationSchema, ...(breadcrumbSchema ? [breadcrumbSchema
   rel="stylesheet"
 />
 
-<!-- JSON-LD Structured Data for Google Rich Results -->
-{allSchemas.map((schema) => (
-  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-))}
+<!-- Unified JSON-LD Knowledge Graph for Search & Generative Engines -->
+<script type="application/ld+json" set:html={JSON.stringify(knowledgeGraph)} />

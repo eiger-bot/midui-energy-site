@@ -11,6 +11,9 @@ export interface Props {
   keywords?: string;
   ogImage?: string;
   ogType?: 'website' | 'article' | 'product';
+  pageType?: 'WebPage' | 'AboutPage' | 'CollectionPage' | 'ContactPage' | 'ItemPage';
+  dateModified?: string;
+  speakableSelectors?: string[];
   breadcrumbs?: BreadcrumbItem[];
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }

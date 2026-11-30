@@ -1,11 +1,15 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import FaqSection from '@/components/FaqSection.astro';
 import { getAllBlogPosts, getAllCases, getHomeContent, getSiteConfig } from '@/lib/content';
+import { buildFaqSchema, getBaseUrl } from '@/lib/geo';
 
 const site = getSiteConfig();
 const home = getHomeContent();
 const cases = getAllCases();
 const posts = getAllBlogPosts().slice(0, 3);
+const homeFaqs = site.geo?.faqs || [];
+const homeFaqJsonLd = homeFaqs.length > 0 ? buildFaqSchema(homeFaqs, `${getBaseUrl(site)}/`) : undefined;
 ---
 
 <BaseLayout
@@ -13,6 +17,8 @@ const posts = getAllBlogPosts().slice(0, 3);
   description={site.defaultSeo.description}
   keywords={site.defaultSeo.keywords}
   ogImage={site.defaultSeo.ogImage}
+  speakableSelectors={['h1', '[data-geo-summary]', '[data-geo-faq]']}
+  jsonLd={homeFaqJsonLd}
 >
   <!-- 1. Full-Bleed Hero Carousel -->
   <section class="relative h-[86vh] min-h-[580px] max-h-[820px] w-full overflow-hidden bg-[#101C14]">
@@ -183,7 +189,7 @@ const posts = getAllBlogPosts().slice(0, 3);
         <div class="w-16 h-1 bg-brand mx-auto mt-4 rounded-full"></div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 text-ink-muted leading-relaxed text-[15.5px]">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 text-ink-muted leading-relaxed text-[15.5px]" data-geo-summary>
         <p>{home.companyOverview.leftParagraph}</p>
         <p>{home.companyOverview.rightParagraph}</p>
       </div>
@@ -381,6 +387,15 @@ const posts = getAllBlogPosts().slice(0, 3);
       </div>
     </div>
   </section>
+
+  <!-- 8. B2B Procurement & Technical FAQ (GEO Citability Section) -->
+  <FaqSection
+    titlePrefix="B2B Procurement &"
+    titleHighlight="Technical FAQ"
+    subtitle="Key engineering answers for solar distributors, EPC contractors, and OEM battery partners."
+    faqs={homeFaqs}
+    bgClass="bg-white"
+  />
 </BaseLayout>
 
 <script>

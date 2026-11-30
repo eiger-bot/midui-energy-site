@@ -56,5 +56,53 @@
     "aboutText": "Global OEM/ODM manufacturer delivering certified LiFePO4 batteries, residential & high-voltage ESS, commercial BESS cabinets (128–241 kWh), and portable power systems.",
     "certifications": ["CE", "UN38.3", "IEC 62619", "IEC 61000", "IEC 62040", "RoHS"],
     "copyright": "Copyright © 2026 Verdant New Energy Technology Co., Ltd. All Rights Reserved."
+  },
+  "geo": {
+    "foundingLocation": "Tianjin, China",
+    "areaServed": [
+      "Europe",
+      "North America",
+      "Australia",
+      "Middle East",
+      "Asia-Pacific",
+      "Africa"
+    ],
+    "knowsAbout": [
+      "LiFePO4 Battery Manufacturing",
+      "Residential Solar Energy Storage Systems (48V / 51.2V ESS)",
+      "High-Voltage Stackable Energy Storage Systems",
+      "Commercial & Industrial (C&I) BESS Cabinets",
+      "Drop-In 12.8V & 25.6V Deep-Cycle Lithium Batteries",
+      "Portable Solar Power Stations",
+      "Smart BMS & Inverter Communication (CAN, RS485, RS232)",
+      "OEM & ODM Battery Pack Engineering"
+    ],
+    "sameAs": [],
+    "faqs": [
+      {
+        "question": "What LiFePO4 battery capacities and voltage platforms does Verdant Energy manufacture?",
+        "answer": "Verdant Energy manufactures 15 standardized LiFePO4 series covering 40+ configurations: 12.8V and 25.6V packs (1.28–8.03 kWh), 48V/51.2V residential rack, wall, floor, and IP66 stackable ESS (4.9–32.1 kWh, scalable up to 63 units in parallel), high-voltage stackable AIR 5220 H towers (102.4V–614.4V, 10.44–62.64 kWh, scalable to 1,002.24 kWh), commercial outdoor CIES 128K–241K BESS cabinets (409.6V–768V, scalable to 3.85 MWh), and the 4.9 kWh / 5 kW PPS 5000 portable solar power station."
+      },
+      {
+        "question": "What is the cycle life and operating temperature range of Verdant Energy LiFePO4 systems?",
+        "answer": "Standard residential, 12V/24V, and high-voltage stackable series deliver 6,000 to 8,000 cycles (80% DoD, 25°C, 0.5C, 60% EOL), with commercial CIES 128K–241K cabinets using 314 Ah cells rated for 8,000 cycles. All standard packs support -20°C to +55°C discharging and 0°C to +55°C charging, with custom low-temperature (-40°C discharge) engineering available for extreme cold-climate OEM projects."
+      },
+      {
+        "question": "Which international safety and transport certifications do your energy storage systems hold?",
+        "answer": "Depending on series and target market, our battery systems comply with CE, UN38.3 (global sea and air transport), IEC 62619 (industrial lithium battery safety), IEC 61000 (EMC), IEC 62040 (UPS/power systems), and RoHS, with UL 9540A and ISO 9001 factory quality systems supporting international EPC and distributor compliance."
+      },
+      {
+        "question": "Which solar inverters and BMS communication protocols are supported?",
+        "answer": "Our 48V/51.2V residential ESS, high-voltage stackable AIR 5220 H, and CIES commercial BESS series integrate smart BMS controllers with CAN, RS485, and RS232 interfaces (model-dependent), enabling seamless closed-loop communication with mainstream hybrid solar inverters, PCS units, and third-party EMS/SCADA platforms."
+      },
+      {
+        "question": "How large can your residential and commercial BESS systems scale in parallel?",
+        "answer": "Low-voltage 51.2V wall and floor series scale from 15 units up to 63 units in parallel; the IP66 stackable AIR 5220 S scales up to 15 modules (78.3 kWh); the high-voltage AIR 5220 H scales up to 16 stacks (1,002.24 kWh) via a Level 3 Parallel Box; and CIES 128K–241K commercial cabinets scale up to 16 cabinets in parallel (up to 3.85 MWh)."
+      },
+      {
+        "question": "Do you support OEM/ODM private labeling, custom BMS protocols, and sample orders?",
+        "answer": "Yes. Verdant New Energy Technology Co., Ltd. partners directly with solar distributors, EPC contractors, and OEM brands worldwide, providing private-label branding, custom enclosure colors and IP54–IP66 mechanical designs, tailored CAN/RS485 inverter protocol mapping, datasheets, and sample unit delivery."
+      }
+    ]
   }
 }

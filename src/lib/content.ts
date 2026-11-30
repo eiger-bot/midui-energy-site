@@ -4,6 +4,20 @@ import { marked } from 'marked';
 
 const CONTENT_ROOT = path.resolve('./site-content');
 
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface SiteGeoConfig {
+  foundingLocation?: string;
+  areaServed?: string[];
+  knowsAbout?: string[];
+  sameAs?: string[];
+  lastUpdated?: string;
+  faqs?: FaqItem[];
+}
+
 export interface SiteConfig {
   siteUrl: string;
   brandName: string;
@@ -43,6 +57,7 @@ export interface SiteConfig {
     certifications: string[];
     copyright: string;
   };
+  geo?: SiteGeoConfig;
 }
 
 export interface HomeContent {
@@ -142,6 +157,7 @@ export interface ProductItem {
   };
   parameters: Array<{ label: string; value: string }>;
   notes?: string;
+  faqs?: FaqItem[];
 }
 
 export interface CaseItem {
@@ -163,11 +179,14 @@ export interface BlogPost {
   slug: string;
   title: string;
   date: string;
+  updatedDate: string;
   category: string;
   author: string;
   image: string;
   imageAlt: string;
   excerpt: string;
+  keyTakeaways: string[];
+  rawMarkdown: string;
   html: string;
 }
 
@@ -208,21 +227,50 @@ export function getAllCases(): CaseItem[] {
     .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 }
 
-function parseFrontmatter(raw: string): { data: Record<string, string>; body: string } {
-  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
-  if (!match) return { data: {}, body: raw };
-  const data: Record<string, string> = {};
-  for (const line of match[1].split(/\r?\n/)) {
-    const idx = line.indexOf(':');
-    if (idx === -1) continue;
-    const key = line.slice(0, idx).trim();
-    let val = line.slice(idx + 1).trim();
-    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
-      val = val.slice(1, -1);
-    }
-    data[key] = val;
+function stripQuotes(val: string): string {
+  const trimmed = val.trim();
+  if (
+    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+    (trimmed.startsWith("'") && trimmed.endsWith("'"))
+  ) {
+    return trimmed.slice(1, -1);
   }
-  return { data, body: match[2].trim() };
+  return trimmed;
+}
+
+function parseFrontmatter(raw: string): {
+  data: Record<string, string>;
+  lists: Record<string, string[]>;
+  body: string;
+} {
+  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
+  if (!match) return { data: {}, lists: {}, body: raw };
+  const data: Record<string, string> = {};
+  const lists: Record<string, string[]> = {};
+  let activeListKey: string | null = null;
+
+  for (const line of match[1].split(/\r?\n/)) {
+    const listMatch = line.match(/^\s*-\s+(.*)$/);
+    if (listMatch && activeListKey) {
+      lists[activeListKey].push(stripQuotes(listMatch[1]));
+      continue;
+    }
+    const idx = line.indexOf(':');
+    if (idx === -1) {
+      activeListKey = null;
+      continue;
+    }
+    const key = line.slice(0, idx).trim();
+    const rawVal = line.slice(idx + 1).trim();
+    if (rawVal === '') {
+      activeListKey = key;
+      lists[key] = [];
+    } else {
+      activeListKey = null;
+      data[key] = stripQuotes(rawVal);
+    }
+  }
+  return { data, lists, body: match[2].trim() };
 }
 
 export function getAllBlogPosts(): BlogPost[] {
@@ -233,18 +281,22 @@ export function getAllBlogPosts(): BlogPost[] {
     .filter((file) => file.endsWith('.md'))
     .map((file) => {
       const raw = fs.readFileSync(path.join(dir, file), 'utf-8');
-      const { data, body } = parseFrontmatter(raw);
+      const { data, lists, body } = parseFrontmatter(raw);
       const slug = data.slug || file.replace(/\.md$/, '');
       const html = marked.parse(body, { async: false }) as string;
+      const date = data.date || '2026-01-01';
       return {
         slug,
         title: data.title || slug,
-        date: data.date || '2026-01-01',
+        date,
+        updatedDate: data.updatedDate || date,
         category: data.category || 'Insights',
         author: data.author || 'Engineering Team',
         image: data.image || '/images/banners/banner-forest-cta.jpg',
         imageAlt: data.imageAlt || data.title || slug,
         excerpt: data.excerpt || '',
+        keyTakeaways: lists.takeaways || [],
+        rawMarkdown: body,
         html,
       };
     })

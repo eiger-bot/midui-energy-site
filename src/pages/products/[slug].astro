@@ -1,7 +1,13 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageBanner from '@/components/PageBanner.astro';
+import FaqSection from '@/components/FaqSection.astro';
 import { getAllProducts, getSiteConfig, type ProductItem } from '@/lib/content';
+import {
+  buildProductFaqs,
+  buildProductSchemas,
+  extractProductQuickFacts,
+} from '@/lib/geo';
 
 export function getStaticPaths() {
   const products = getAllProducts();
@@ -22,7 +28,6 @@ const sameCategory = allProducts.filter((p) => p.slug !== product.slug && p.cate
 const otherProducts = allProducts.filter((p) => p.slug !== product.slug && p.category !== product.category);
 const related = [...sameCategory, ...otherProducts].slice(0, 3);
 
-const baseUrl = site.siteUrl.replace(/\/$/, '');
 const waUrl = `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(
   `Hello, I would like the datasheet and quotation for ${product.model}.`
 )}`;
@@ -34,27 +39,9 @@ const breadcrumbs = [
   { name: product.model, url: `/products/${product.slug}/` },
 ];
 
-const productJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Product',
-  name: product.model,
-  description: product.seoDescription,
-  image: `${baseUrl}${product.image}`,
-  category: product.categoryLabel,
-  brand: {
-    '@type': 'Brand',
-    name: site.brandName,
-  },
-  manufacturer: {
-    '@type': 'Organization',
-    name: site.companyFullName,
-  },
-  additionalProperty: product.parameters.map((param) => ({
-    '@type': 'PropertyValue',
-    name: param.label,
-    value: param.value,
-  })),
-};
+const quickFacts = extractProductQuickFacts(product);
+const productFaqs = buildProductFaqs(product, site);
+const productJsonLd = buildProductSchemas(product, site);
 ---
 
 <BaseLayout
@@ -62,6 +49,8 @@ const productJsonLd = {
   description={product.seoDescription}
   ogImage={product.image}
   ogType="product"
+  pageType="ItemPage"
+  speakableSelectors={['h1', '[data-geo-summary]', '[data-geo-faq]']}
   breadcrumbs={breadcrumbs}
   jsonLd={productJsonLd}
 >
@@ -100,9 +89,20 @@ const productJsonLd = {
           <h2 class="mt-3 text-2xl sm:text-3xl font-extrabold text-ink">
             {product.model}
           </h2>
-          <p class="mt-3 text-ink-muted leading-relaxed">
+          <p class="mt-3 text-ink-muted leading-relaxed" data-geo-summary>
             {product.shortTagline}
           </p>
+
+          {quickFacts.length > 0 && (
+            <dl class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2.5" data-geo-summary>
+              {quickFacts.map((fact) => (
+                <div class="rounded-lg bg-surface-alt border border-slate-200/80 px-3 py-2.5">
+                  <dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">{fact.label}</dt>
+                  <dd class="mt-0.5 text-xs sm:text-sm font-extrabold text-ink leading-snug">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
 
           <div class="mt-6">
             <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3">Key Advantages</h3>
@@ -213,6 +213,16 @@ const productJsonLd = {
       </div>
     </div>
   </section>
+
+  <!-- Product Technical FAQ (GEO Structured Q&A) -->
+  <FaqSection
+    titlePrefix={`${product.model}`}
+    titleHighlight="Technical FAQ"
+    subtitle="Verified answers on voltage, capacity configurations, scalability, compliance, and OEM options."
+    faqs={productFaqs}
+    bgClass="bg-white"
+    compact={true}
+  />
 
   <!-- Related Products -->
   <section class="py-16 bg-surface-alt border-t border-slate-100">

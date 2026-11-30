@@ -16,6 +16,8 @@ const breadcrumbs = [
 <BaseLayout
   title={about.seoTitle}
   description={about.seoDescription}
+  pageType="AboutPage"
+  speakableSelectors={['h1', '#who-we-are p']}
   breadcrumbs={breadcrumbs}
 >
   <PageBanner

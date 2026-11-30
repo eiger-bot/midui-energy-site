@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageBanner from '@/components/PageBanner.astro';
 import { getAllBlogPosts, getSiteConfig, type BlogPost } from '@/lib/content';
+import { buildTechArticleSchema } from '@/lib/geo';
 
 export function getStaticPaths() {
   const posts = getAllBlogPosts();
@@ -17,7 +18,6 @@ interface Props {
 
 const { post } = Astro.props;
 const site = getSiteConfig();
-const baseUrl = site.siteUrl.replace(/\/$/, '');
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
@@ -25,26 +25,7 @@ const breadcrumbs = [
   { name: post.title, url: `/insights/${post.slug}/` },
 ];
 
-const articleJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: post.title,
-  description: post.excerpt,
-  image: `${baseUrl}${post.image}`,
-  datePublished: post.date,
-  author: {
-    '@type': 'Organization',
-    name: post.author,
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: site.companyFullName,
-    logo: {
-      '@type': 'ImageObject',
-      url: `${baseUrl}${site.logoDark}`,
-    },
-  },
-};
+const articleJsonLd = buildTechArticleSchema(post, site);
 ---
 
 <BaseLayout
@@ -52,16 +33,50 @@ const articleJsonLd = {
   description={post.excerpt}
   ogImage={post.image}
   ogType="article"
+  dateModified={post.updatedDate}
+  speakableSelectors={['h1', '.geo-tldr', '.prose-article h2']}
   breadcrumbs={breadcrumbs}
   jsonLd={articleJsonLd}
 >
-  <PageBanner title={post.title} subtitle={`${post.category} · ${post.date} · By ${post.author}`} breadcrumbs={breadcrumbs} />
+  <PageBanner title={post.title} subtitle={`${post.category} · Published ${post.date} · By ${post.author}`} breadcrumbs={breadcrumbs} />
 
   <article class="py-16 lg:py-20 bg-white">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="rounded-2xl overflow-hidden border border-slate-100 shadow-md mb-10 aspect-[16/9] bg-surface-alt">
+      <!-- Author & Freshness Bar (E-E-A-T & GEO Trust Signals) -->
+      <div class="mb-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-600 pb-4 border-b border-slate-100">
+        <span class="px-2.5 py-0.5 rounded bg-brand-light text-brand-dark font-bold">{post.category}</span>
+        <span>Author: <strong class="text-ink">{post.author}</strong></span>
+        <span>Published: <time datetime={post.date}>{post.date}</time></span>
+        {post.updatedDate && post.updatedDate !== post.date && (
+          <span>Updated: <time datetime={post.updatedDate} class="font-semibold text-ink">{post.updatedDate}</time></span>
+        )}
+      </div>
+
+      <div class="rounded-2xl overflow-hidden border border-slate-100 shadow-md mb-8 aspect-[16/9] bg-surface-alt">
         <img src={post.image} alt={post.imageAlt} class="w-full h-full object-cover" />
       </div>
+
+      <!-- Key Takeaways / TL;DR Box (High-Citability Summary for AI Search & Readers) -->
+      {post.keyTakeaways.length > 0 && (
+        <aside class="geo-tldr mb-10 rounded-2xl bg-brand-light/55 border border-brand/25 p-6 sm:p-7">
+          <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-brand-dark mb-3">
+            <svg class="w-4 h-4 text-brand" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            Key Engineering Takeaways (TL;DR)
+          </div>
+          <ul class="space-y-2.5 text-sm sm:text-[15px] text-slate-800 leading-relaxed">
+            {post.keyTakeaways.map((point) => (
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-brand shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
 
       <div class="prose-article" set:html={post.html} />
 

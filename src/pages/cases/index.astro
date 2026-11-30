@@ -2,9 +2,11 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageBanner from '@/components/PageBanner.astro';
 import { getAllCases, getSiteConfig } from '@/lib/content';
+import { buildCaseListSchema } from '@/lib/geo';
 
 const site = getSiteConfig();
 const cases = getAllCases();
+const caseListJsonLd = buildCaseListSchema(cases, site);
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
@@ -15,7 +17,9 @@ const breadcrumbs = [
 <BaseLayout
   title={`Application Cases & Global Projects | ${site.brandName}`}
   description="Real-world B2B deployments of commercial liquid-cooled BESS, alpine -40°C off-grid energy storage, heavy-lift solid-state UAV batteries, and electric commercial trucks."
+  pageType="CollectionPage"
   breadcrumbs={breadcrumbs}
+  jsonLd={caseListJsonLd}
 >
   <PageBanner
     title="Application Cases"
