@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="room" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#EBF2EE"/><stop offset="55%" stop-color="#F7FAF8"/><stop offset="100%" stop-color="#DCE6E1"/></linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#CBD7D2"/><stop offset="100%" stop-color="#B0C0B9"/></linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#room)"/>
+  <!-- Cleanroom Overhead LED Light Strips -->
+  <rect x="120" y="32" width="260" height="14" rx="7" fill="#FFFFFF"/>
+  <rect x="470" y="32" width="260" height="14" rx="7" fill="#FFFFFF"/>
+  <rect x="820" y="32" width="260" height="14" rx="7" fill="#FFFFFF"/>
+  <!-- Cleanroom Floor -->
+  <polygon points="0,475 1200,475 1200,675 0,675" fill="url(#floor)"/>
+  <line x1="0" y1="475" x2="1200" y2="475" stroke="#52B728" stroke-width="4"/>
+  <!-- Automated Cell Testing & Aging Racks (Background) -->
+  <g fill="#232B31" stroke="#3E4B54" stroke-width="2">
+    <rect x="80" y="135" width="200" height="310" rx="6"/>
+    <rect x="310" y="135" width="200" height="310" rx="6"/>
+    <rect x="690" y="135" width="200" height="310" rx="6"/>
+    <rect x="920" y="135" width="200" height="310" rx="6"/>
+  </g>
+  <!-- Green Status LEDs on Racks -->
+  <g fill="#52B728">
+    <rect x="102" y="165" width="156" height="12" rx="3"/><rect x="102" y="215" width="156" height="12" rx="3"/><rect x="102" y="265" width="156" height="12" rx="3"/>
+    <rect x="332" y="165" width="156" height="12" rx="3"/><rect x="332" y="215" width="156" height="12" rx="3"/><rect x="332" y="265" width="156" height="12" rx="3"/>
+    <rect x="712" y="165" width="156" height="12" rx="3"/><rect x="712" y="215" width="156" height="12" rx="3"/><rect x="712" y="265" width="156" height="12" rx="3"/>
+    <rect x="942" y="165" width="156" height="12" rx="3"/><rect x="942" y="215" width="156" height="12" rx="3"/><rect x="942" y="265" width="156" height="12" rx="3"/>
+  </g>
+  <!-- Center Automated Conveyor Line with Battery Modules -->
+  <polygon points="480,475 720,475 840,675 360,675" fill="#2A333B"/>
+  <rect x="520" y="492" width="160" height="44" rx="5" fill="#F4F8F6" stroke="#52B728" stroke-width="2.5"/>
+  <rect x="490" y="562" width="220" height="58" rx="6" fill="#FFFFFF" stroke="#52B728" stroke-width="3"/>
+  <!-- Robotic Assembly Arm Silhouette -->
+  <path d="M555 475 L555 340 L635 280 L635 375" stroke="#52B728" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="555" cy="340" r="18" fill="#1F272D"/>
+  <circle cx="635" cy="280" r="16" fill="#1F272D"/>
+</svg>

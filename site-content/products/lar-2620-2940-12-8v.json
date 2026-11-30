@@ -1,0 +1,44 @@
+{
+  "slug": "lar-2620-2940-12-8v",
+  "order": 2,
+  "category": "12v-24v-lifepo4",
+  "categoryLabel": "12V / 24V LiFePO4",
+  "model": "LAR 2620-12.8V & LAR 2940-12.8V",
+  "shortTagline": "High-Capacity 12.8V 205Ah / 230Ah (2.62–2.94 kWh) IP54 LiFePO₄ Batteries with 200A High-Current Discharge.",
+  "image": "/images/products/lar-2620-2940-12-8v.png",
+  "imageAlt": "LAR 2940-12.8V and LAR 2620-12.8V 12.8V LiFePO4 Batteries",
+  "imageCaption": "Top: LAR 2940-12.8V (230 Ah / 2.94 kWh) · Bottom: LAR 2620-12.8V (205 Ah / 2.62 kWh).",
+  "seoTitle": "LAR 2620-12.8V & LAR 2940-12.8V | 12.8V 205Ah–230Ah LiFePO4 Battery",
+  "seoDescription": "LAR 2620-12.8V (2.62 kWh) and LAR 2940-12.8V (2.94 kWh) 12.8Vdc LiFePO4 batteries with 100A charge / 200A discharge, IP54 housing, 6,000 cycles, and CE / UN38.3 compliance.",
+  "highlights": [
+    "Available in 205 Ah (2.62 kWh) and 230 Ah (2.94 kWh) 12.8 Vdc configurations at only 19.6 kg.",
+    "High-output 100 A charge and 200 A continuous discharge current for RVs, marine, and off-grid inverters.",
+    "6,000-cycle LiFePO₄ longevity (80% DoD, 25°C, 0.5C, 60% EOL).",
+    "Durable IP54 enclosure with dual carry straps and -20°C to 55°C discharge operating window.",
+    "Scalable up to 2 units in series and 4 units in parallel for 24V banks or higher capacity.",
+    "Fully compliant with CE and UN38.3 international safety and transport standards."
+  ],
+  "variants": {
+    "headers": ["Model", "Nominal Voltage", "Nominal Capacity", "Battery Energy"],
+    "rows": [
+      ["LAR 2620-12.8V", "12.8 Vdc", "205 Ah", "2.62 kWh"],
+      ["LAR 2940-12.8V", "12.8 Vdc", "230 Ah", "2.94 kWh"]
+    ]
+  },
+  "parameters": [
+    { "label": "Bulk / Float Voltage", "value": "14 V / 13.8 V" },
+    { "label": "Low Voltage / Cut-off Voltage", "value": "12.8 V / 11.6 V" },
+    { "label": "Charge / Discharge Current", "value": "100 A / 200 A" },
+    { "label": "Short-Circuit Current", "value": "Approx. 1,000 A" },
+    { "label": "Cell Chemistry", "value": "LiFePO₄ (Lithium Iron Phosphate)" },
+    { "label": "Dimensions (W × D × H)", "value": "502 × 186 × 241 mm" },
+    { "label": "Weight", "value": "19.6 kg" },
+    { "label": "Operating Temperature", "value": "Charge: 0–55 °C | Discharge: -20–55 °C" },
+    { "label": "Humidity & Altitude", "value": "≤ 95% RH, ≤ 2,000 m" },
+    { "label": "Ingress Protection", "value": "IP54" },
+    { "label": "Cycle Life", "value": "6,000 Cycles (80% DoD, 25 °C, 0.5C, 60% EOL)" },
+    { "label": "Scalability", "value": "Max. 2 in Series, 4 in Parallel" },
+    { "label": "Compliance", "value": "CE, UN38.3" },
+    { "label": "Ordering & Delivery", "value": "LAR 2620-12.8V Battery / LAR 2940-12.8V Battery" }
+  ]
+}

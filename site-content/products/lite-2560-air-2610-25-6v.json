@@ -1,0 +1,46 @@
+{
+  "slug": "lite-2560-air-2610-25-6v",
+  "order": 4,
+  "category": "12v-24v-lifepo4",
+  "categoryLabel": "12V / 24V LiFePO4",
+  "model": "lite 2560-25.6V & AIR 2610-25.6V",
+  "shortTagline": "Compact Wall-Mounted 25.6V (2.56–2.61 kWh) LiFePO₄ Home Batteries with Voltmeter or Smart Color Touchscreen.",
+  "image": "/images/products/lite-2560-air-2610-25-6v.png",
+  "imageAlt": "lite 2560-25.6V and AIR 2610-25.6V Wall-Mounted 25.6V LiFePO4 Batteries",
+  "imageCaption": "Left: lite 2560-25.6V (Voltmeter) · Right: AIR 2610-25.6V (Color Touchscreen).",
+  "seoTitle": "lite 2560-25.6V & AIR 2610-25.6V | Wall-Mounted 25.6V 2.6kWh LiFePO4 Battery",
+  "seoDescription": "Wall-mounted 25.6V LiFePO4 solar batteries: lite 2560-25.6V (100Ah, 2.56kWh) and AIR 2610-25.6V (102Ah, 2.61kWh) with RS485, 6,000 cycles, and CE / UN38.3 certification.",
+  "highlights": [
+    "Two display tiers: economical lite 2560-25.6V (digital voltmeter) and smart AIR 2610-25.6V (color touchscreen).",
+    "Space-saving 155 mm slim wall-mounted design weighing only 26 kg for easy residential installation.",
+    "Built-in RS485 communication for seamless inverter and monitoring integration.",
+    "50 A charge / 100 A discharge current with ~2,000 A short-circuit protection.",
+    "6,000 deep cycles (80% DoD, 25°C, 0.5C, 60% EOL) and expansion up to 2S4P.",
+    "CE and UN38.3 certified LiFePO₄ safety for indoor residential solar storage."
+  ],
+  "variants": {
+    "headers": ["Model", "Nominal Voltage", "Nominal Capacity", "Battery Energy", "Display"],
+    "rows": [
+      ["lite 2560-25.6V", "25.6 V", "100 Ah", "2.56 kWh", "Voltmeter"],
+      ["AIR 2610-25.6V", "25.6 V", "102 Ah", "2.61 kWh", "Color Touchscreen"]
+    ]
+  },
+  "parameters": [
+    { "label": "Bulk / Float Voltage", "value": "28 V / 27.6 V" },
+    { "label": "Low Voltage / Cut-off Voltage", "value": "25.6 V / 23.2 V" },
+    { "label": "Charge / Discharge Current", "value": "50 A / 100 A" },
+    { "label": "Short-Circuit Current", "value": "Approx. 2,000 A" },
+    { "label": "Cell Chemistry", "value": "LiFePO₄ (Lithium Iron Phosphate)" },
+    { "label": "Communication", "value": "RS485" },
+    { "label": "Mounting", "value": "Wall-Mounted" },
+    { "label": "Dimensions (W × D × H)", "value": "330 × 155 × 420 mm" },
+    { "label": "Weight", "value": "26 kg" },
+    { "label": "Operating Temperature", "value": "Charge: 0–55 °C | Discharge: -20–55 °C" },
+    { "label": "Humidity & Altitude", "value": "≤ 95% RH, ≤ 2,000 m" },
+    { "label": "Ingress Protection", "value": "IP20" },
+    { "label": "Cycle Life", "value": "6,000 Cycles (80% DoD, 25 °C, 0.5C, 60% EOL)" },
+    { "label": "Scalability", "value": "Max. 2 in Series, 4 in Parallel" },
+    { "label": "Compliance", "value": "CE, UN38.3" },
+    { "label": "Ordering & Delivery", "value": "lite 2560-25.6V Battery / AIR 2610-25.6V Battery" }
+  ]
+}

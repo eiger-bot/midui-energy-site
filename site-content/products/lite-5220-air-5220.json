@@ -1,0 +1,45 @@
+{
+  "slug": "lite-5220-air-5220",
+  "order": 8,
+  "category": "low-voltage-ess",
+  "categoryLabel": "48V / 51.2V Home ESS",
+  "model": "lite 5220 & AIR 5220",
+  "shortTagline": "Ultra-Slim 138mm Floor or Wall-Mounted 51.2V 5.22 kWh LiFePO₄ Home Batteries Certified to IEC 62619.",
+  "image": "/images/products/lite-5220-air-5220.png",
+  "imageAlt": "lite 5220 and AIR 5220 51.2V 5.22kWh Wall or Floor Solar Batteries",
+  "imageCaption": "Left: lite 5220 (LED Indicator) · Right: AIR 5220 (Color Touchscreen).",
+  "seoTitle": "lite 5220 & AIR 5220 | 51.2V 5.22kWh IEC 62619 Residential LiFePO4 Battery",
+  "seoDescription": "Slim 51.2Vdc 102Ah (5.22 kWh) LiFePO4 home solar batteries lite 5220 and AIR 5220 featuring CAN/RS485/RS232, 15-unit parallel scalability, and IEC 62619 / UN38.3 compliance.",
+  "highlights": [
+    "51.2 Vdc / 102 Ah (5.22 kWh) residential solar battery with dual floor-standing or wall-mounted flexibility.",
+    "Ultra-thin 138 mm profile (440 × 138 × 600 mm, 47.3 kg) blends cleanly into modern homes.",
+    "Available with minimalist circular LED ring (lite 5220) or full color touchscreen (AIR 5220).",
+    "50 A (2.56 kW) charging and 100 A (5.12 kW) continuous discharging with CAN / RS485 / RS232.",
+    "Expandable up to 15 units in parallel (78.3 kWh total capacity) with 6,000-cycle life.",
+    "Comprehensive IEC 62619, IEC 61000, IEC 62040, and UN38.3 certifications; includes cables and wall bracket."
+  ],
+  "variants": {
+    "headers": ["Model", "Nominal Voltage", "Nominal Capacity", "Battery Energy", "Display"],
+    "rows": [
+      ["lite 5220", "51.2 Vdc", "102 Ah", "5.22 kWh", "LED Indicator"],
+      ["AIR 5220", "51.2 Vdc", "102 Ah", "5.22 kWh", "Color Touchscreen"]
+    ]
+  },
+  "parameters": [
+    { "label": "Charge / Discharge Current", "value": "50 A / 100 A" },
+    { "label": "Charge / Discharge Power", "value": "2.56 kW / 5.12 kW" },
+    { "label": "Short-Circuit Current", "value": "350 A" },
+    { "label": "Cell Chemistry", "value": "LiFePO₄ (Lithium Iron Phosphate)" },
+    { "label": "Communication", "value": "CAN, RS485, RS232" },
+    { "label": "Mounting", "value": "Floor-Standing or Wall-Mounted" },
+    { "label": "Dimensions (W × D × H)", "value": "440 × 138 × 600 mm" },
+    { "label": "Weight", "value": "47.3 kg" },
+    { "label": "Operating Temperature", "value": "Charge: 0–55 °C | Discharge: -20–55 °C" },
+    { "label": "Humidity & Altitude", "value": "≤ 95% RH, ≤ 2,000 m" },
+    { "label": "Ingress Protection", "value": "IP20" },
+    { "label": "Cycle Life", "value": "6,000 Cycles (80% DoD, 25 °C, 0.5C, 60% EOL)" },
+    { "label": "Scalability", "value": "Max. 15 Units in Parallel" },
+    { "label": "Compliance", "value": "IEC 62619, IEC 61000, IEC 62040, UN38.3" },
+    { "label": "Ordering & Delivery", "value": "lite 5220 Battery / AIR 5220 Battery (incl. Cables & Wall Mount Bracket)" }
+  ]
+}

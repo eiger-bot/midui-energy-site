@@ -1,0 +1,48 @@
+{
+  "slug": "air-5220-h-series",
+  "order": 13,
+  "category": "high-voltage-ci-ess",
+  "categoryLabel": "High-Voltage & C&I BESS",
+  "model": "AIR 5220 H Series (H2–H12)",
+  "shortTagline": "IP65 High-Voltage Stackable LiFePO₄ System (102.4V–614.4V, 10.44–62.64 kWh per Stack, Scalable up to 1,002.24 kWh).",
+  "image": "/images/products/air-5220-h-series.png",
+  "imageAlt": "AIR 5220 H Series High-Voltage Stackable IP65 LiFePO4 Energy Storage System",
+  "imageCaption": "High-voltage stackable tower view (H2 through H12 configurations from 10.44 kWh to 62.64 kWh).",
+  "seoTitle": "AIR 5220 H Series | IP65 High-Voltage Stackable ESS (10.44–62.64 kWh, up to 1 MWh)",
+  "seoDescription": "High-voltage stackable LiFePO4 battery system AIR 5220-H2 to H12 (102.4V–614.4V, 10.44–62.64 kWh per stack, up to 16 parallel / 1002.24 kWh) with IP65 and 4.3-inch touchscreen.",
+  "highlights": [
+    "Six modular high-voltage stack configurations (H2 to H12) spanning 102.4V–614.4V and 10.44–62.64 kWh.",
+    "Scalable up to 16 stacks in parallel via Level 3 Parallel Box—reaching 1,002.24 kWh total energy.",
+    "High efficiency 50 A charge / 80 A discharge delivering up to 30.72 kW charge / 49.15 kW discharge per stack.",
+    "Weather-sealed IP65 floor-standing tower with integrated 4.3-inch (16:9) color touchscreen and CAN bus.",
+    "6,000-cycle LiFePO₄ reliability (80% DoD, 25°C, 0.5C, 60% EOL) with -20°C to 55°C discharge.",
+    "Certified to CE and UN38.3 for commercial, agricultural, and three-phase residential HV inverters."
+  ],
+  "variants": {
+    "headers": ["Model", "Nominal Vdc", "Operating Vdc", "Energy (kWh)", "Charge / Discharge (kW)", "Height (mm)", "Weight (kg)"],
+    "rows": [
+      ["AIR 5220-H2", "102.4 V", "83.2–113.6 V", "10.44 kWh", "5.12 / 8.19 kW", "492 mm", "110 kg"],
+      ["AIR 5220-H4", "204.8 V", "166.4–227.2 V", "20.88 kWh", "10.24 / 16.38 kW", "769 mm", "200 kg"],
+      ["AIR 5220-H6", "307.2 V", "249.6–340.8 V", "31.32 kWh", "15.36 / 24.58 kW", "1,046 mm", "290 kg"],
+      ["AIR 5220-H8", "409.6 V", "332.8–454.4 V", "41.76 kWh", "20.48 / 32.77 kW", "1,323 mm", "380 kg"],
+      ["AIR 5220-H10", "512 V", "416–568 V", "52.20 kWh", "25.6 / 40.96 kW", "1,600 mm", "470 kg"],
+      ["AIR 5220-H12", "614.4 V", "499.2–681.6 V", "62.64 kWh", "30.72 / 49.15 kW", "1,877 mm", "560 kg"]
+    ]
+  },
+  "parameters": [
+    { "label": "Nominal Capacity", "value": "102 Ah" },
+    { "label": "Charge / Discharge Current", "value": "50 A / 80 A" },
+    { "label": "Footprint (W × D)", "value": "620 × 380 mm (Height varies by H2–H12 stack)" },
+    { "label": "Cell Chemistry", "value": "LiFePO₄ (Lithium Iron Phosphate)" },
+    { "label": "Display", "value": "4.3-inch Color Touchscreen (16:9)" },
+    { "label": "Communication", "value": "CAN" },
+    { "label": "Mounting", "value": "Floor-Standing Stackable" },
+    { "label": "Operating Temperature", "value": "Charge: 0–55 °C | Discharge: -20–55 °C" },
+    { "label": "Humidity & Altitude", "value": "≤ 95% RH, ≤ 2,000 m" },
+    { "label": "Ingress Protection", "value": "IP65" },
+    { "label": "Cycle Life", "value": "6,000 Cycles (80% DoD, 25 °C, 0.5C, 60% EOL)" },
+    { "label": "Scalability", "value": "Max. 16 Stacks in Parallel (10.44–1,002.24 kWh, requires Level 3 Parallel Box)" },
+    { "label": "Compliance", "value": "CE, UN38.3" },
+    { "label": "Ordering & Delivery", "value": "AIR 5220-H Battery / AIR 5220-H Main Control / Level 3 Parallel Box" }
+  ]
+}

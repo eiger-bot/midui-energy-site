@@ -1,0 +1,95 @@
+{
+  "heroSlides": [
+    {
+      "eyebrow": "FULL-LINE LiFePO₄ ENERGY STORAGE",
+      "title": "RESIDENTIAL TO C&I BESS SOLUTIONS",
+      "subtitle": "Scalable LiFePO₄ Battery Systems from 1.28 kWh Drop-In Packs to 241 kWh Commercial Cabinets — Engineered for 6,000 to 8,000 Cycles",
+      "image": "/images/hero/hero-1.jpg",
+      "imageAlt": "Commercial battery energy storage facility surrounded by green pine forest",
+      "ctaText": "Explore All 15 Series",
+      "ctaLink": "/products/"
+    },
+    {
+      "eyebrow": "MODULAR & ALL-WEATHER RELIABILITY",
+      "title": "STACKABLE HV & IP66 SOLAR STORAGE",
+      "subtitle": "Reliable -20°C to +55°C Discharge Performance with Smart Color Touchscreen BMS, Parallel Expansion & Global CE / UN38.3 / IEC 62619 Compliance",
+      "image": "/images/hero/hero-2.jpg",
+      "imageAlt": "Outdoor alpine battery energy storage station in snowy mountains",
+      "ctaText": "View HV & C&I BESS",
+      "ctaLink": "/products/?category=high-voltage-ci-ess"
+    }
+  ],
+  "featuredSection": {
+    "titlePrefix": "Dependable",
+    "titleHighlight": "LiFePO₄ Storage",
+    "intro": "Covering 15 product series and 40+ standardized configurations—from 12.8V/25.6V LiFePO₄ batteries and 51.2V residential wall/rack/stackable ESS to 241 kWh commercial BESS cabinets and 5 kW portable power stations.",
+    "cards": [
+      {
+        "title": "12V / 24V LiFePO₄ Series",
+        "description": "IP54 drop-in LAR packs (1.28–2.94 kWh) and sleek wall-mounted 25.6V lite/AIR batteries (2.56–8 kWh) supporting series & parallel expansion.",
+        "image": "/images/products/lar-2620-2940-12-8v.png",
+        "imageAlt": "LAR 2620-12.8V and LAR 2940-12.8V LiFePO4 Batteries",
+        "link": "/products/?category=12v-24v-lifepo4"
+      },
+      {
+        "title": "48V / 51.2V Residential ESS",
+        "description": "3U rack-mount, wall/floor units (5.22–32.1 kWh), and IP66 stackable AIR 5220 S systems with up to 8,000 cycles and 63-unit parallel support.",
+        "image": "/images/products/air-5220-s-series.png",
+        "imageAlt": "AIR 5220 S Series Stackable 51.2V LiFePO4 Energy Storage System",
+        "link": "/products/?category=low-voltage-ess"
+      },
+      {
+        "title": "High-Voltage & C&I BESS",
+        "description": "AIR 5220 H high-voltage stackable towers (10.44–62.64 kWh) and CIES 128K–241K commercial outdoor BESS cabinets scalable up to 16 parallel units.",
+        "image": "/images/products/cies-128k-241k.png",
+        "imageAlt": "CIES 128K to 241K Commercial and Industrial BESS Cabinet",
+        "link": "/products/?category=high-voltage-ci-ess"
+      },
+      {
+        "title": "Portable Power Station",
+        "description": "PPS 5000 mobile 4.9 kWh LiFePO₄ solar generator featuring 5.5 kW MPPT PV input, 5 kW AC output, and EU / UK / AU plug configurations.",
+        "image": "/images/products/pps-5000.png",
+        "imageAlt": "PPS 5000 4.9kWh All-in-One Portable Solar Power Station",
+        "link": "/products/?category=portable-power"
+      }
+    ]
+  },
+  "companyOverview": {
+    "titlePrefix": "Reliable Battery Supplier and",
+    "titleHighlight": "Manufacturing Expert",
+    "leftParagraph": "We manufacture a complete portfolio of Grade-A LiFePO₄ battery systems spanning 12.8V to 768V platforms, engineered with smart BMS protection, CAN/RS485/RS232 inverter compatibility, and clear LED or color touchscreen monitoring across every product tier.",
+    "rightParagraph": "Partnering directly with solar distributors, EPC contractors, and OEM brands worldwide, our 15 standardized series deliver 6,000 to 8,000 cycle longevity, IP20 to IP66 protection ratings, and full CE, UN38.3, IEC 62619, IEC 61000, IEC 62040, and RoHS compliance.",
+    "stats": [
+      { "value": "15 Series", "label": "40+ Model Configurations" },
+      { "value": "8,000+", "label": "Max Deep Cycle Life" },
+      { "value": "1.28–241 kWh", "label": "Single-Unit Capacity Range" },
+      { "value": "IP66", "label": "Outdoor Stackable Protection" }
+    ]
+  },
+  "midCta": {
+    "title": "Power Your Home or Business with Green Energy",
+    "subtitle": "Request official datasheets, factory FOB pricing, or OEM/ODM customization across all 15 LiFePO₄ energy storage series within 24 hours.",
+    "buttonText": "Contact Us",
+    "buttonLink": "/contact/",
+    "image": "/images/banners/banner-forest-cta.jpg",
+    "imageAlt": "Sunlit emerald green pine forest representing clean renewable energy"
+  },
+  "applicationSection": {
+    "titlePrefix": "Application",
+    "titleHighlight": "Areas",
+    "subtitle": "Proven LiFePO₄ energy storage solutions for residential rooftops, commercial parks, off-grid sites, and mobile power."
+  },
+  "sustainability": {
+    "title": "Sustainability",
+    "description": "Every battery series is built with cobalt-free, thermally stable LiFePO₄ electrochemistry delivering up to 8,000 cycles—maximizing clean solar self-consumption, reducing grid carbon intensity, and complying with CE, UN38.3, IEC 62619, and RoHS environmental standards.",
+    "ctaText": "Learn About Our Manufacturing",
+    "ctaLink": "/manufacturer/",
+    "image": "/images/banners/banner-sustainability.jpg",
+    "imageAlt": "Aerial view of a clean road winding through a lush evergreen forest"
+  },
+  "insightsSection": {
+    "titlePrefix": "Industry",
+    "titleHighlight": "Insights",
+    "subtitle": "Technical guides, energy storage engineering notes, and B2B procurement resources."
+  }
+}

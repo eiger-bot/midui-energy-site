@@ -1,0 +1,51 @@
+{
+  "slug": "cies-128k-241k",
+  "order": 14,
+  "category": "high-voltage-ci-ess",
+  "categoryLabel": "High-Voltage & C&I BESS",
+  "model": "CIES 128K to 241K Series",
+  "shortTagline": "Outdoor IP54 Commercial & Industrial High-Voltage BESS Cabinets (128–241 kWh, 314Ah Cells, 8,000 Cycles, Up to 16 Cabinets Parallel).",
+  "image": "/images/products/cies-128k-241k.png",
+  "imageAlt": "CIES 128K to 241K Commercial and Industrial Outdoor Battery Energy Storage Cabinet",
+  "imageCaption": "Standardized outdoor C&I cabinet housing across all 8 capacity models (CIES-128K through CIES-241K).",
+  "seoTitle": "CIES 128K–241K | Commercial & Industrial Outdoor BESS Cabinet (8,000 Cycles)",
+  "seoDescription": "CIES 128K to 241K outdoor IP54 commercial & industrial battery energy storage cabinets featuring 314Ah LiFePO4 cells, 8,000 cycles, 7-inch touchscreen, and 16-cabinet parallel expansion.",
+  "highlights": [
+    "Eight standardized commercial capacity tiers from 128 kWh (409.6V) up to 241 kWh (768V) in a single cabinet.",
+    "Built with next-gen 314 Ah LiFePO₄ cells rated for 8,000 deep cycles (80% DoD, 25°C, 0.5C, 60% EOL).",
+    "Up to 122.88 kW power output per cabinet with 120 A charge / 160 A discharge current capability.",
+    "Scalable up to 16 cabinets in parallel (up to 3.85 MWh) via Level 3 Parallel Box for factories and solar parks.",
+    "Outdoor IP54 climate-controlled steel enclosure (1,260 × 1,160 × 2,325 mm) with 7-inch (16:9) touchscreen & CAN.",
+    "Certified to CE and UN38.3 for global commercial & industrial EPC projects."
+  ],
+  "variants": {
+    "headers": ["Model", "Nominal Vdc", "Operating Vdc", "Energy (kWh)", "Charge / Discharge Power (kW)", "Weight (kg)"],
+    "rows": [
+      ["CIES-128K", "409.6 V", "332.8–454.4 V", "128 kWh", "65.54 kW", "1,314 kg"],
+      ["CIES-144K", "460.8 V", "374.4–511.2 V", "144 kWh", "73.73 kW", "1,432 kg"],
+      ["CIES-160K", "512 V", "416–568 V", "160 kWh", "81.92 kW", "1,550 kg"],
+      ["CIES-176K", "563.2 V", "457.6–624.8 V", "176 kWh", "90.11 kW", "1,668 kg"],
+      ["CIES-192K", "614.4 V", "499.2–681.6 V", "192 kWh", "98.3 kW", "1,786 kg"],
+      ["CIES-208K", "665.6 V", "540.8–738.4 V", "208 kWh", "106.5 kW", "1,904 kg"],
+      ["CIES-225K", "716.8 V", "582.4–795.2 V", "225 kWh", "114.69 kW", "2,022 kg"],
+      ["CIES-241K", "768 V", "624–852 V", "241 kWh", "122.88 kW", "2,140 kg"]
+    ]
+  },
+  "parameters": [
+    { "label": "Nominal Cell Capacity", "value": "314 Ah" },
+    { "label": "Charge / Discharge Current", "value": "120 A / 160 A" },
+    { "label": "Power Specification Note", "value": "Rated charge and discharge power values shown per factory specification table" },
+    { "label": "Cell Chemistry", "value": "LiFePO₄ (Lithium Iron Phosphate)" },
+    { "label": "Display", "value": "7-inch Color Touchscreen (16:9)" },
+    { "label": "Communication", "value": "CAN" },
+    { "label": "Mounting", "value": "Floor-Standing Outdoor Cabinet" },
+    { "label": "Dimensions (W × D × H)", "value": "1,260 × 1,160 × 2,325 mm" },
+    { "label": "Operating Temperature", "value": "Charge: 0–55 °C | Discharge: -20–55 °C" },
+    { "label": "Humidity & Altitude", "value": "≤ 95% RH, ≤ 2,000 m" },
+    { "label": "Ingress Protection", "value": "IP54" },
+    { "label": "Cycle Life", "value": "8,000 Cycles (80% DoD, 25 °C, 0.5C, 60% EOL)" },
+    { "label": "Scalability", "value": "Max. 16 Cabinets in Parallel (requires Level 3 Parallel Box)" },
+    { "label": "Compliance", "value": "CE, UN38.3" },
+    { "label": "Ordering & Delivery", "value": "CIES-128K to CIES-241K Cabinets / Level 3 Parallel Box" }
+  ]
+}

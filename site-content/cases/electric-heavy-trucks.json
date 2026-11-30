@@ -1,0 +1,19 @@
+{
+  "slug": "electric-heavy-trucks",
+  "order": 4,
+  "title": "Electric Heavy Trucks & Cold-Chain",
+  "shortTitle": "Electric Heavy Trucks",
+  "location": "Scandinavia — Zero-Emission Logistics Fleet",
+  "image": "/images/cases/case-ev-truck.jpg",
+  "imageAlt": "Zero-emission electric heavy-duty commercial semi truck on scenic green highway",
+  "summary": "Cold-resilient auxiliary and traction lithium packs keeping electric commercial trucks and refrigerated trailers running reliably in Nordic winters.",
+  "challenge": "Sub-zero Nordic winter highways severely reduced auxiliary battery runtime for cabin HVAC, hydraulic lifts, and refrigerated cargo units on commercial logistics trucks.",
+  "solution": "Supplied ruggedized IP67 VL-24200T cold-weather lithium packs integrated with vehicle telematics and high-current vibration-proof busbars.",
+  "results": [
+    "Maintained 85%+ auxiliary runtime during -25°C overnight routes",
+    "Reduced vehicle curb weight by 180 kg vs. lead-acid banks",
+    "Direct depot charging without pre-heating delays",
+    "Zero moisture ingress despite heavy winter road salt exposure"
+  ],
+  "relatedProductSlug": "lar-2620-2940-12-8v"
+}

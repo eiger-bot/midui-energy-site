@@ -1,0 +1,45 @@
+{
+  "slug": "lite-14k3-air-16k",
+  "order": 11,
+  "category": "low-voltage-ess",
+  "categoryLabel": "48V / 51.2V Home ESS",
+  "model": "lite 14K3 & AIR 16K",
+  "shortTagline": "8,000-Cycle Floor-Standing 51.2V (14.3–16 kWh) LiFePO₄ Power Towers with Heavy-Duty Casters & 10.24 kW Output.",
+  "image": "/images/products/lite-14k3-air-16k.png",
+  "imageAlt": "AIR 16K and lite 14K3 51.2V 14.3-16kWh Floor-Standing Solar Batteries",
+  "imageCaption": "Left: AIR 16K (Color Touchscreen) · Right: lite 14K3 (LED Indicator).",
+  "seoTitle": "lite 14K3 & AIR 16K | 51.2V 14.3kWh–16kWh 8000-Cycle Floor Solar Battery",
+  "seoDescription": "Floor-standing 51.2V LiFePO4 batteries lite 14K3 (280Ah, 14.3kWh) and AIR 16K (314Ah, 16kWh) with 8,000 cycles, 150A/200A (7.68kW/10.24kW), and 63-unit parallel support.",
+  "highlights": [
+    "Built with high-longevity 280 Ah (14.3 kWh) and 314 Ah (16 kWh) LiFePO₄ cells rated for 8,000 cycles.",
+    "Powerful 150 A (7.68 kW) charging and 200 A (10.24 kW) discharging per floor-standing tower.",
+    "Integrated heavy-duty caster wheels simplify site positioning and rapid commissioning.",
+    "Massive expansion up to 63 units in parallel (over 1 MWh at 51.2V) with CAN, RS485, and RS232.",
+    "Available with circular LED ring (lite 14K3) or smart color touchscreen (AIR 16K).",
+    "CE and UN38.3 certified; delivered complete with power & communication cables."
+  ],
+  "variants": {
+    "headers": ["Model", "Nominal Voltage", "Nominal Capacity", "Battery Energy", "Display"],
+    "rows": [
+      ["lite 14K3", "51.2 Vdc", "280 Ah", "14.3 kWh", "LED Indicator"],
+      ["AIR 16K", "51.2 Vdc", "314 Ah", "16 kWh", "Color Touchscreen"]
+    ]
+  },
+  "parameters": [
+    { "label": "Charge / Discharge Current", "value": "150 A / 200 A" },
+    { "label": "Charge / Discharge Power", "value": "7.68 kW / 10.24 kW" },
+    { "label": "Short-Circuit Current", "value": "540 A" },
+    { "label": "Cell Chemistry", "value": "LiFePO₄ (Lithium Iron Phosphate)" },
+    { "label": "Communication", "value": "CAN, RS485, RS232" },
+    { "label": "Mounting", "value": "Floor-Standing (with Casters)" },
+    { "label": "Dimensions (W × D × H)", "value": "450 × 230 × 800 mm" },
+    { "label": "Weight", "value": "120 kg" },
+    { "label": "Operating Temperature", "value": "Charge: 0–55 °C | Discharge: -20–55 °C" },
+    { "label": "Humidity & Altitude", "value": "≤ 95% RH, ≤ 2,000 m" },
+    { "label": "Ingress Protection", "value": "IP20" },
+    { "label": "Cycle Life", "value": "8,000 Cycles (80% DoD, 25 °C, 0.5C, 60% EOL)" },
+    { "label": "Scalability", "value": "Max. 63 Units in Parallel" },
+    { "label": "Compliance", "value": "CE, UN38.3" },
+    { "label": "Ordering & Delivery", "value": "lite 14K3 Battery / AIR 16K Battery (incl. Cables)" }
+  ]
+}

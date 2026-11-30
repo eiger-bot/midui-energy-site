@@ -1,0 +1,48 @@
+{
+  "slug": "air-5220-s-series",
+  "order": 9,
+  "category": "low-voltage-ess",
+  "categoryLabel": "48V / 51.2V Home ESS",
+  "model": "AIR 5220 S Series (S1–S5)",
+  "shortTagline": "IP66 Weatherproof Modular Stackable 51.2V LiFePO₄ System Scalable from 5.22 kWh to 26.1 kWh per Stack (Up to 78.3 kWh).",
+  "image": "/images/products/air-5220-s-series.png",
+  "imageAlt": "AIR 5220 S Series IP66 Stackable 51.2V Residential Solar Battery System",
+  "imageCaption": "Modular stackable configuration view (S1 through S5 stacks from 5.22 kWh to 26.1 kWh).",
+  "seoTitle": "AIR 5220 S Series | IP66 Stackable 51.2V 5.22–26.1kWh Solar Battery",
+  "seoDescription": "AIR 5220-S1 to S5 IP66 outdoor-ready stackable 51.2V LiFePO4 battery system (5.22–26.1 kWh per stack, up to 15 units parallel) with IEC 62619, CE, UN38.3, and RoHS.",
+  "highlights": [
+    "Weatherproof IP66 enclosure ideal for both indoor utility rooms and exposed outdoor installations.",
+    "Modular 5.22 kWh stackable blocks (S1 to S5: 5.22 / 10.44 / 15.66 / 20.88 / 26.1 kWh per tower).",
+    "Supports up to 15 battery modules in parallel (total scalable capacity up to 78.3 kWh).",
+    "Up to 200 A / 10 kW symmetrical charge and discharge power on S4 and S5 configurations.",
+    "Full RS232, RS485, and CAN inverter communication with front SOC & LED indicators.",
+    "Certified to CE, IEC 61000, IEC 62619, IEC 62040, UN38.3, and RoHS with 6,000-cycle durability."
+  ],
+  "variants": {
+    "headers": ["Model", "Capacity (Ah)", "Energy (kWh)", "Charge / Discharge (A / kW)", "Dimensions W×D×H (mm)", "Weight (kg)"],
+    "rows": [
+      ["AIR 5220-S1", "102 Ah", "5.22 kWh", "50 A / 2.5 kW", "650 × 135 × 416", "47 kg"],
+      ["AIR 5220-S2", "204 Ah", "10.44 kWh", "100 A / 5 kW", "650 × 135 × 777", "91.3 kg"],
+      ["AIR 5220-S3", "306 Ah", "15.66 kWh", "150 A / 7.5 kW", "650 × 135 × 1138", "135.6 kg"],
+      ["AIR 5220-S4", "408 Ah", "20.88 kWh", "200 A / 10 kW", "650 × 135 × 1499", "180 kg"],
+      ["AIR 5220-S5", "510 Ah", "26.1 kWh", "200 A / 10 kW", "650 × 135 × 1860", "224.2 kg"]
+    ]
+  },
+  "parameters": [
+    { "label": "Nominal Voltage", "value": "51.2 Vdc" },
+    { "label": "Short-Circuit Current", "value": "350 A" },
+    { "label": "Charge / Discharge Rating", "value": "Current and power ratings in table apply symmetrically to both charge and discharge" },
+    { "label": "Cell Chemistry", "value": "LiFePO₄ (Lithium Iron Phosphate)" },
+    { "label": "Display", "value": "SOC Status Indicator, LED Indicator" },
+    { "label": "Communication", "value": "RS232, RS485, CAN" },
+    { "label": "Mounting", "value": "Floor-Standing or Wall-Mounted" },
+    { "label": "Operating Temperature", "value": "Charge: 0–55 °C | Discharge: -20–55 °C" },
+    { "label": "Humidity & Altitude", "value": "≤ 95% RH, ≤ 2,000 m" },
+    { "label": "Ingress Protection", "value": "IP66" },
+    { "label": "Cycle Life", "value": "6,000 Cycles (80% DoD, 25 °C, 0.5C, 60% EOL)" },
+    { "label": "Scalability", "value": "Max. 15 Units in Parallel (5.22–26.1 kWh single stack; up to 78.3 kWh parallel)" },
+    { "label": "Compliance", "value": "CE, IEC 61000, IEC 62619, IEC 62040, UN38.3, RoHS" },
+    { "label": "Ordering & Delivery", "value": "AIR 5220-S Battery + Parallel Cable / AIR 5220-S Base + Power Cable" }
+  ],
+  "notes": "Single stack covers S1–S5 (5.22–26.1 kWh); system expands up to 78.3 kWh with up to 15 parallel modules."
+}

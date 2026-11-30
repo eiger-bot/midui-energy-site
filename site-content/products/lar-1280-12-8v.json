@@ -1,0 +1,43 @@
+{
+  "slug": "lar-1280-12-8v",
+  "order": 1,
+  "category": "12v-24v-lifepo4",
+  "categoryLabel": "12V / 24V LiFePO4",
+  "model": "LAR 1280-12.8V",
+  "shortTagline": "Compact 12.8V 100Ah (1.28 kWh) IP54 LiFePO₄ Deep-Cycle Battery with 6,000 Cycles and Series/Parallel Expansion.",
+  "image": "/images/products/lar-1280-12-8v.png",
+  "imageAlt": "LAR 1280-12.8V 12.8V 100Ah 1.28kWh LiFePO4 Battery",
+  "imageCaption": "Single-model frontal view of LAR 1280-12.8V.",
+  "seoTitle": "LAR 1280-12.8V | 12.8V 100Ah 1.28kWh IP54 LiFePO4 Battery",
+  "seoDescription": "LAR 1280-12.8V compact 12.8Vdc 100Ah (1.28 kWh) LiFePO4 battery with IP54 protection, 6,000 cycles, 100A discharge, up to 2S4P expansion, and CE / UN38.3 compliance.",
+  "highlights": [
+    "12.8 Vdc nominal voltage, 100 Ah capacity, and 1.28 kWh usable LiFePO₄ energy in a lightweight 10 kg housing.",
+    "Long 6,000-cycle lifespan (80% DoD, 25°C, 0.5C, 60% EOL) for reliable daily deep cycling.",
+    "50 A charge / 100 A continuous discharge current with ~1,000 A short-circuit rating.",
+    "Wide -20°C to 55°C discharge temperature range and IP54 dust & splash-resistant enclosure.",
+    "Flexible system expansion supporting up to 2 units in series and 4 units in parallel.",
+    "Certified to CE and UN38.3 for safe global export and drop-in lead-acid replacement."
+  ],
+  "variants": {
+    "headers": ["Model", "Nominal Voltage", "Nominal Capacity", "Battery Energy"],
+    "rows": [
+      ["LAR 1280-12.8V", "12.8 Vdc", "100 Ah", "1.28 kWh"]
+    ]
+  },
+  "parameters": [
+    { "label": "Bulk / Float Voltage", "value": "14 V / 13.8 V" },
+    { "label": "Low Voltage / Cut-off Voltage", "value": "12.8 V / 11.6 V" },
+    { "label": "Charge / Discharge Current", "value": "50 A / 100 A" },
+    { "label": "Short-Circuit Current", "value": "Approx. 1,000 A" },
+    { "label": "Cell Chemistry", "value": "LiFePO₄ (Lithium Iron Phosphate)" },
+    { "label": "Dimensions (W × D × H)", "value": "260 × 170 × 213 mm" },
+    { "label": "Weight", "value": "10 kg" },
+    { "label": "Operating Temperature", "value": "Charge: 0–55 °C | Discharge: -20–55 °C" },
+    { "label": "Humidity & Altitude", "value": "≤ 95% RH, ≤ 2,000 m" },
+    { "label": "Ingress Protection", "value": "IP54" },
+    { "label": "Cycle Life", "value": "6,000 Cycles (80% DoD, 25 °C, 0.5C, 60% EOL)" },
+    { "label": "Scalability", "value": "Max. 2 in Series, 4 in Parallel" },
+    { "label": "Compliance", "value": "CE, UN38.3" },
+    { "label": "Ordering & Delivery", "value": "LAR 1280-12.8V Battery" }
+  ]
+}

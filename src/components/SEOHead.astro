@@ -1,0 +1,109 @@
+---
+import { getSiteConfig } from '@/lib/content';
+
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+export interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article' | 'product';
+  canonicalPath?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const site = getSiteConfig();
+const {
+  title = site.defaultSeo.title,
+  description = site.defaultSeo.description,
+  keywords = site.defaultSeo.keywords,
+  ogImage = site.defaultSeo.ogImage,
+  ogType = 'website',
+  canonicalPath = Astro.url.pathname,
+  breadcrumbs,
+  jsonLd,
+} = Astro.props;
+
+const baseUrl = site.siteUrl.replace(/\/$/, '');
+const canonicalUrl = `${baseUrl}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
+const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${baseUrl}${ogImage}`;
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.companyFullName,
+  alternateName: site.brandName,
+  url: baseUrl,
+  logo: `${baseUrl}${site.logoDark}`,
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      telephone: site.contact.phone,
+      contactType: 'sales',
+      email: site.contact.email,
+      availableLanguage: ['English'],
+    },
+  ],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.contact.address,
+  },
+};
+
+const breadcrumbSchema = breadcrumbs?.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumbs.map((item, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: item.name,
+        item: item.url.startsWith('http') ? item.url : `${baseUrl}${item.url}`,
+      })),
+    }
+  : null;
+
+const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const allSchemas = [organizationSchema, ...(breadcrumbSchema ? [breadcrumbSchema] : []), ...extraSchemas];
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="keywords" content={keywords} />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href={canonicalUrl} />
+<link rel="icon" type="image/svg+xml" href={site.favicon} />
+
+<!-- Open Graph / Social Sharing -->
+<meta property="og:site_name" content={site.brandName} />
+<meta property="og:type" content={ogType === 'product' ? 'website' : ogType} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={ogImageUrl} />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+
+<!-- Typography -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+  rel="stylesheet"
+/>
+
+<!-- JSON-LD Structured Data for Google Rich Results -->
+{allSchemas.map((schema) => (
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+))}

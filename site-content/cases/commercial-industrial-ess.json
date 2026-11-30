@@ -1,0 +1,19 @@
+{
+  "slug": "commercial-industrial-ess",
+  "order": 1,
+  "title": "Commercial & Industrial BESS",
+  "shortTitle": "C&I Energy Storage",
+  "location": "Bavaria, Germany — 1.07 MWh Factory Park",
+  "image": "/images/cases/case-commercial-storage.jpg",
+  "imageAlt": "Commercial and industrial liquid-cooled battery energy storage cabinets installed at a solar factory park",
+  "summary": "Parallel CIES-241K outdoor BESS cabinets (241 kWh each, 8,000 cycles) paired with rooftop solar cut peak electricity demand charges by 38% and ensured zero-downtime backup for precision manufacturing.",
+  "challenge": "Rising peak-tariff utility costs and intermittent grid voltage dips were disrupting CNC production lines and inflating monthly energy bills at a mid-sized European manufacturing campus.",
+  "solution": "Deployed 5 × CIES-241K (768V / 241 kWh) outdoor IP54 BESS cabinets via Level 3 Parallel Box coupled with an existing 600 kWp PV rooftop array.",
+  "results": [
+    "38% reduction in monthly peak demand electricity charges",
+    "1.2 MWh total storage capacity with 314Ah 8,000-cycle LiFePO₄ cells",
+    "Seamless backup switching protecting sensitive factory machinery",
+    "Reliable IP54 outdoor operation from -20°C to 55°C"
+  ],
+  "relatedProductSlug": "cies-128k-241k"
+}

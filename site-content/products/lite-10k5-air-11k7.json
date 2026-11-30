@@ -1,0 +1,46 @@
+{
+  "slug": "lite-10k5-air-11k7",
+  "order": 10,
+  "category": "low-voltage-ess",
+  "categoryLabel": "48V / 51.2V Home ESS",
+  "model": "lite 10K5 & AIR 11K7",
+  "shortTagline": "Whole-Home 51.2V (10.5–11.7 kWh) Wall or Floor LiFePO₄ Batteries Supporting Massive 63-Unit Parallel Expansion.",
+  "image": "/images/products/lite-10k5-air-11k7.png",
+  "imageAlt": "lite 10K5 and AIR 11K7 51.2V 10.5-11.7kWh Home Solar Batteries",
+  "imageCaption": "Top-Left: lite 10K5 (Circular LED Indicator) · Bottom-Right: AIR 11K7 (Color Touchscreen).",
+  "seoTitle": "lite 10K5 & AIR 11K7 | 51.2V 10.5kWh–11.7kWh Whole-Home LiFePO4 Battery",
+  "seoDescription": "High-capacity 51.2V home solar batteries lite 10K5 (205Ah, 10.5kWh) and AIR 11K7 (230Ah, 11.7kWh) with 170A / 8.7kW discharge, up to 63 units parallel, and CE / UN38.3.",
+  "highlights": [
+    "Single-unit whole-home capacities of 10.5 kWh (205 Ah) and 11.7 kWh (230 Ah) at 51.2 Vdc.",
+    "High 100 A charge / 170 A discharge (8.7 kW discharge power) handles air conditioners and pumps effortlessly.",
+    "Massive scalability supporting up to 63 units in parallel for microgrids and commercial backup.",
+    "Flexible floor-standing or wall-mounted installation (465 × 230 × 695 mm, 93 kg) with cables & wall mount included.",
+    "Choice of clean circular LED status ring (lite 10K5) or color touchscreen (AIR 11K7) with CAN/RS485/RS232.",
+    "6,000-cycle LiFePO₄ longevity with CE and UN38.3 compliance."
+  ],
+  "variants": {
+    "headers": ["Model", "Nominal Voltage", "Nominal Capacity", "Battery Energy", "Display"],
+    "rows": [
+      ["lite 10K5", "51.2 Vdc", "205 Ah", "10.5 kWh", "LED Indicator"],
+      ["AIR 11K7", "51.2 Vdc", "230 Ah", "11.7 kWh", "Color Touchscreen"]
+    ]
+  },
+  "parameters": [
+    { "label": "Charge / Discharge Current", "value": "100 A / 170 A" },
+    { "label": "Charge / Discharge Power", "value": "6.14 kW* / 8.7 kW" },
+    { "label": "Short-Circuit Current", "value": "540 A" },
+    { "label": "Cell Chemistry", "value": "LiFePO₄ (Lithium Iron Phosphate)" },
+    { "label": "Communication", "value": "CAN, RS485, RS232" },
+    { "label": "Mounting", "value": "Floor-Standing or Wall-Mounted" },
+    { "label": "Dimensions (W × D × H)", "value": "465 × 230 × 695 mm" },
+    { "label": "Weight", "value": "93 kg" },
+    { "label": "Operating Temperature", "value": "Charge: 0–55 °C | Discharge: -20–55 °C" },
+    { "label": "Humidity & Altitude", "value": "≤ 95% RH, ≤ 2,000 m" },
+    { "label": "Ingress Protection", "value": "IP20" },
+    { "label": "Cycle Life", "value": "6,000 Cycles (80% DoD, 25 °C, 0.5C, 60% EOL)" },
+    { "label": "Scalability", "value": "Max. 63 Units in Parallel" },
+    { "label": "Compliance", "value": "CE, UN38.3" },
+    { "label": "Ordering & Delivery", "value": "lite 10K5 Battery / AIR 11K7 Battery (incl. Cables & Wall Mount Bracket)" }
+  ],
+  "notes": "*Factory brochure lists Charge Power as 6.14 kWh (nominal unit subject to final factory datasheet confirmation)."
+}

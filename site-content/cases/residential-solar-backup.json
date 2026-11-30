@@ -1,0 +1,19 @@
+{
+  "slug": "residential-solar-backup",
+  "order": 5,
+  "title": "Residential Solar & Backup Storage",
+  "shortTitle": "Home Solar Storage",
+  "location": "California, USA — Whole-Home Backup Rollout",
+  "image": "/images/products/air-5220-s-series.png",
+  "imageAlt": "AIR 5220 S Series modular IP66 stackable residential solar battery system",
+  "summary": "Modular AIR 5220-S3 (15.66 kWh) IP66 stackable home batteries delivering automatic whole-home outage protection and 82% solar self-consumption.",
+  "challenge": "Homeowners facing Time-of-Use utility rate hikes and seasonal grid outages needed a clean, weatherproof solar storage system that installers could scale rapidly.",
+  "solution": "Partnered with regional solar distributors to deliver modular AIR 5220 S Series stackable LiFePO₄ towers (5.22–26.1 kWh per stack) paired with hybrid inverters via CAN/RS485.",
+  "results": [
+    "Cut average installer labor time by 40% via modular stackable design",
+    "82% average household solar self-consumption achieved",
+    "IP66 weatherproof rating suitable for indoor or outdoor walls",
+    "Expandable up to 15 parallel modules (78.3 kWh) as household loads grow"
+  ],
+  "relatedProductSlug": "air-5220-s-series"
+}

@@ -1,0 +1,280 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageBanner from '@/components/PageBanner.astro';
+import { getAllProducts, getSiteConfig } from '@/lib/content';
+
+const site = getSiteConfig();
+const products = getAllProducts();
+const waUrl = `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(site.contact.whatsappMessage)}`;
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Contact Us', url: '/contact/' },
+];
+---
+
+<BaseLayout
+  title={`Contact Us & Request a Quote | ${site.brandName}`}
+  description={`Contact ${site.companyFullName} for commercial BESS quotations, solid-state & low-temperature battery samples, and OEM/ODM partnerships.`}
+  breadcrumbs={breadcrumbs}
+>
+  <PageBanner
+    title="Contact Us"
+    subtitle="Request Factory Pricing, Technical Datasheets, or OEM/ODM Customization"
+    breadcrumbs={breadcrumbs}
+  />
+
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- Left: B2B Inquiry Form -->
+        <div class="lg:col-span-7 bg-white rounded-2xl p-7 sm:p-10 border border-slate-200 shadow-sm">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink">
+            Send an <span class="text-brand">Inquiry</span>
+          </h2>
+          <p class="mt-2 text-sm text-ink-muted">
+            Fill out your requirements below and our export sales engineers will reply within 24 business hours.
+          </p>
+
+          <form
+            id="inquiry-form"
+            class="mt-8 space-y-5"
+            data-endpoint={site.contact.formEndpoint}
+            data-access-key={site.contact.web3formsAccessKey}
+            data-fallback-email={site.contact.email}
+          >
+            <!-- Honeypot Anti-Spam Field -->
+            <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="f-email" class="block text-sm font-semibold text-ink mb-1.5">
+                  Business Email <span class="text-red-500">*</span>
+                </label>
+                <input
+                  id="f-email"
+                  name="email"
+                  type="email"
+                  required
+                  placeholder="name@company.com"
+                  class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none text-sm"
+                />
+              </div>
+
+              <div>
+                <label for="f-phone" class="block text-sm font-semibold text-ink mb-1.5">
+                  Phone / WhatsApp
+                </label>
+                <input
+                  id="f-phone"
+                  name="phone"
+                  type="tel"
+                  placeholder="+1 / +49 / +86 ..."
+                  class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none text-sm"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="f-company" class="block text-sm font-semibold text-ink mb-1.5">
+                  Company / Name
+                </label>
+                <input
+                  id="f-company"
+                  name="company"
+                  type="text"
+                  placeholder="Your company name"
+                  class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none text-sm"
+                />
+              </div>
+
+              <div>
+                <label for="f-country" class="block text-sm font-semibold text-ink mb-1.5">
+                  Country / Region
+                </label>
+                <input
+                  id="f-country"
+                  name="country"
+                  type="text"
+                  placeholder="e.g. Germany, USA, Australia"
+                  class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none text-sm"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="f-product" class="block text-sm font-semibold text-ink mb-1.5">
+                Interested Product / Series
+              </label>
+              <input
+                id="f-product"
+                name="product"
+                type="text"
+                list="product-options"
+                placeholder="Select or type product model / custom requirement"
+                class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none text-sm"
+              />
+              <datalist id="product-options">
+                {products.map((p) => (
+                  <option value={p.model} />
+                ))}
+                <option value="Custom OEM / ODM Battery Pack" />
+              </datalist>
+            </div>
+
+            <div>
+              <label for="f-message" class="block text-sm font-semibold text-ink mb-1.5">
+                Project Requirements / Message <span class="text-red-500">*</span>
+              </label>
+              <textarea
+                id="f-message"
+                name="message"
+                rows="5"
+                required
+                placeholder="Please share target voltage, capacity (kWh/Ah), estimated order quantity, and destination country..."
+                class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none text-sm resize-y"
+              ></textarea>
+            </div>
+
+            <button
+              id="inquiry-submit-btn"
+              type="submit"
+              class="w-full sm:w-auto px-8 py-3.5 rounded-md bg-brand hover:bg-brand-dark text-white font-bold text-sm sm:text-base transition-colors shadow-md cursor-pointer"
+            >
+              Submit Inquiry
+            </button>
+
+            <div id="inquiry-status" class="hidden rounded-lg p-4 text-sm font-medium"></div>
+          </form>
+        </div>
+
+        <!-- Right: Signature Eco-Green Direct Contact Card -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="rounded-2xl bg-[#18381E] text-white p-8 shadow-lg">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#9AF075]">Direct Factory Contact</span>
+            <h3 class="mt-2 text-2xl font-extrabold">{site.companyFullName}</h3>
+
+            <dl class="mt-6 space-y-4 text-sm">
+              <div>
+                <dt class="text-slate-300 text-xs uppercase tracking-wider">Sales Email</dt>
+                <dd class="mt-1 font-semibold">
+                  <a href={`mailto:${site.contact.email}`} class="hover:text-[#9AF075]">{site.contact.email}</a>
+                  {site.contact.secondaryEmail && (
+                    <span class="block text-slate-300 font-normal mt-0.5">{site.contact.secondaryEmail}</span>
+                  )}
+                </dd>
+              </div>
+              <div>
+                <dt class="text-slate-300 text-xs uppercase tracking-wider">Phone / WhatsApp</dt>
+                <dd class="mt-1 font-semibold">
+                  <a href={`tel:${site.contact.phone.replace(/\s+/g, '')}`} class="hover:text-[#9AF075]">{site.contact.phone}</a>
+                </dd>
+              </div>
+              <div>
+                <dt class="text-slate-300 text-xs uppercase tracking-wider">Working Hours</dt>
+                <dd class="mt-1 text-slate-100">{site.contact.workingHours}</dd>
+              </div>
+              <div>
+                <dt class="text-slate-300 text-xs uppercase tracking-wider">Factory Address</dt>
+                <dd class="mt-1 text-slate-100 leading-relaxed">{site.contact.address}</dd>
+              </div>
+            </dl>
+
+            <div class="mt-7 pt-6 border-t border-white/15 flex items-center gap-4">
+              <img
+                src={site.contact.wechatQrImage}
+                alt="WeChat QR Code"
+                class="w-20 h-20 rounded-lg bg-white p-1 shrink-0"
+              />
+              <div class="space-y-2">
+                <p class="text-xs text-slate-200">WeChat ID: <strong class="text-white">{site.contact.wechatId}</strong></p>
+                <a
+                  href={waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-brand hover:bg-brand-dark text-white text-xs font-bold transition-colors"
+                >
+                  Chat Directly on WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Embedded Google Map -->
+      <div class="mt-14 rounded-2xl overflow-hidden border border-slate-200 shadow-sm h-[360px] bg-slate-100">
+        <iframe
+          title="Factory Location Map"
+          src={site.contact.googleMapsEmbedUrl}
+          class="w-full h-full border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('inquiry-form') as HTMLFormElement | null;
+  const productInput = document.getElementById('f-product') as HTMLInputElement | null;
+  const statusBox = document.getElementById('inquiry-status');
+  const submitBtn = document.getElementById('inquiry-submit-btn') as HTMLButtonElement | null;
+
+  // Pre-fill product model when clicking "Inquire Now" from a product page
+  const prefillProduct = new URLSearchParams(window.location.search).get('product');
+  if (prefillProduct && productInput) {
+    productInput.value = prefillProduct;
+  }
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!statusBox || !submitBtn) return;
+
+    const accessKey = form.dataset.accessKey?.trim() || '';
+    const endpoint = form.dataset.endpoint || 'https://api.web3forms.com/submit';
+    const fallbackEmail = form.dataset.fallbackEmail || '';
+    const formData = new FormData(form);
+
+    // If Web3Forms key is not configured yet, open pre-filled email client and notify cleanly
+    if (!accessKey) {
+      const subject = encodeURIComponent(
+        `[Website Inquiry] ${formData.get('product') || 'Battery / Energy Storage'}`
+      );
+      const body = encodeURIComponent(
+        `Email: ${formData.get('email')}\nPhone/WhatsApp: ${formData.get('phone')}\nCompany: ${formData.get('company')}\nCountry: ${formData.get('country')}\nProduct: ${formData.get('product')}\n\nMessage:\n${formData.get('message')}`
+      );
+      statusBox.className = 'rounded-lg p-4 text-sm font-medium bg-brand-light text-brand-dark border border-brand/30';
+      statusBox.innerHTML = `Your inquiry is ready! <a href="mailto:${fallbackEmail}?subject=${subject}&body=${body}" class="underline font-bold">Click here to send via email</a> (or add your free Web3Forms key in <code>site-content/site.json</code> for direct 1-click web submission).`;
+      statusBox.classList.remove('hidden');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+    formData.append('access_key', accessKey);
+    formData.append('subject', `New B2B Inquiry: ${formData.get('product') || 'Website Contact'}`);
+
+    try {
+      const res = await fetch(endpoint, { method: 'POST', body: formData });
+      const data = await res.json();
+      if (data.success) {
+        statusBox.className = 'rounded-lg p-4 text-sm font-medium bg-brand-light text-brand-dark border border-brand/30';
+        statusBox.textContent = 'Thank you! Your inquiry has been received. Our engineering sales team will respond within 24 hours.';
+        statusBox.classList.remove('hidden');
+        form.reset();
+      } else {
+        throw new Error(data.message || 'Submission failed');
+      }
+    } catch {
+      statusBox.className = 'rounded-lg p-4 text-sm font-medium bg-red-50 text-red-700 border border-red-200';
+      statusBox.innerHTML = `Could not submit automatically. Please email us directly at <a href="mailto:${fallbackEmail}" class="underline font-bold">${fallbackEmail}</a>.`;
+      statusBox.classList.remove('hidden');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit Inquiry';
+    }
+  });
+</script>

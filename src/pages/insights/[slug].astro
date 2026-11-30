@@ -1,0 +1,82 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageBanner from '@/components/PageBanner.astro';
+import { getAllBlogPosts, getSiteConfig, type BlogPost } from '@/lib/content';
+
+export function getStaticPaths() {
+  const posts = getAllBlogPosts();
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const site = getSiteConfig();
+const baseUrl = site.siteUrl.replace(/\/$/, '');
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Insights', url: '/insights/' },
+  { name: post.title, url: `/insights/${post.slug}/` },
+];
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.title,
+  description: post.excerpt,
+  image: `${baseUrl}${post.image}`,
+  datePublished: post.date,
+  author: {
+    '@type': 'Organization',
+    name: post.author,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: site.companyFullName,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${baseUrl}${site.logoDark}`,
+    },
+  },
+};
+---
+
+<BaseLayout
+  title={`${post.title} | ${site.brandName}`}
+  description={post.excerpt}
+  ogImage={post.image}
+  ogType="article"
+  breadcrumbs={breadcrumbs}
+  jsonLd={articleJsonLd}
+>
+  <PageBanner title={post.title} subtitle={`${post.category} · ${post.date} · By ${post.author}`} breadcrumbs={breadcrumbs} />
+
+  <article class="py-16 lg:py-20 bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-2xl overflow-hidden border border-slate-100 shadow-md mb-10 aspect-[16/9] bg-surface-alt">
+        <img src={post.image} alt={post.imageAlt} class="w-full h-full object-cover" />
+      </div>
+
+      <div class="prose-article" set:html={post.html} />
+
+      <div class="mt-14 p-8 rounded-2xl bg-surface-alt border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div>
+          <h3 class="text-xl font-bold text-ink">Need Technical Support for Your Battery Project?</h3>
+          <p class="mt-1 text-sm text-ink-muted">Get datasheets, factory pricing, and OEM/ODM consultation within 24 hours.</p>
+        </div>
+        <a
+          href="/contact/"
+          class="shrink-0 px-6 py-3 rounded-md bg-brand hover:bg-brand-dark text-white font-bold text-sm transition-colors"
+        >
+          Contact Engineers
+        </a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

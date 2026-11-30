@@ -1,0 +1,46 @@
+{
+  "slug": "lite-7160-air-8030-25-6v",
+  "order": 6,
+  "category": "12v-24v-lifepo4",
+  "categoryLabel": "12V / 24V LiFePO4",
+  "model": "lite 7160-25.6V & AIR 8030-25.6V",
+  "shortTagline": "Ultra-Long-Life 8,000-Cycle Wall-Mounted 25.6V (7.16–8.0 kWh) LiFePO₄ Batteries Built with 280Ah / 314Ah Cells.",
+  "image": "/images/products/lite-7160-air-8030-25-6v.png",
+  "imageAlt": "lite 7160-25.6V and AIR 8030-25.6V 25.6V 8000-Cycle LiFePO4 Batteries",
+  "imageCaption": "Left: lite 7160-25.6V (Voltmeter) · Right: AIR 8030-25.6V (Color Touchscreen).",
+  "seoTitle": "lite 7160-25.6V & AIR 8030-25.6V | 25.6V 7.16–8kWh 8000-Cycle Solar Battery",
+  "seoDescription": "High-capacity 25.6V wall-mounted LiFePO4 batteries: lite 7160-25.6V (280Ah, 7.16kWh) and AIR 8030-25.6V (314Ah, 8kWh) with 8,000 cycles, 200A discharge, and CE / UN38.3.",
+  "highlights": [
+    "Next-generation 280 Ah (7.16 kWh) and 314 Ah (8 kWh) Grade-A LiFePO₄ cells rated for 8,000 cycles.",
+    "High 100 A charge / 200 A discharge current supporting heavy 24V home and off-grid loads.",
+    "Clean wall-mount footprint (580 × 430 × 230 mm, 62 kg) with RS485 inverter communication.",
+    "Choose between digital voltmeter (lite 7160) or smart color touchscreen (AIR 8030).",
+    "Expandable up to 2 units in series and 4 units in parallel (up to 32 kWh in 4P).",
+    "Certified to CE and UN38.3 for safe residential and commercial deployment."
+  ],
+  "variants": {
+    "headers": ["Model", "Nominal Voltage", "Nominal Capacity", "Battery Energy", "Display"],
+    "rows": [
+      ["lite 7160-25.6V", "25.6 V", "280 Ah", "7.16 kWh", "Voltmeter"],
+      ["AIR 8030-25.6V", "25.6 V", "314 Ah", "8 kWh", "Color Touchscreen"]
+    ]
+  },
+  "parameters": [
+    { "label": "Bulk / Float Voltage", "value": "28 V / 27.6 V" },
+    { "label": "Low Voltage / Cut-off Voltage", "value": "25.6 V / 23.2 V" },
+    { "label": "Charge / Discharge Current", "value": "100 A / 200 A" },
+    { "label": "Short-Circuit Current", "value": "Approx. 2,000 A" },
+    { "label": "Cell Chemistry", "value": "LiFePO₄ (Lithium Iron Phosphate)" },
+    { "label": "Communication", "value": "RS485" },
+    { "label": "Mounting", "value": "Wall-Mounted" },
+    { "label": "Dimensions (W × D × H)", "value": "580 × 430 × 230 mm" },
+    { "label": "Weight", "value": "62 kg" },
+    { "label": "Operating Temperature", "value": "Charge: 0–55 °C | Discharge: -20–55 °C" },
+    { "label": "Humidity & Altitude", "value": "≤ 95% RH, ≤ 2,000 m" },
+    { "label": "Ingress Protection", "value": "IP20" },
+    { "label": "Cycle Life", "value": "8,000 Cycles (80% DoD, 25 °C, 0.5C, 60% EOL)" },
+    { "label": "Scalability", "value": "Max. 2 in Series, 4 in Parallel" },
+    { "label": "Compliance", "value": "CE, UN38.3" },
+    { "label": "Ordering & Delivery", "value": "lite 7160-25.6V Battery / AIR 8030-25.6V Battery" }
+  ]
+}

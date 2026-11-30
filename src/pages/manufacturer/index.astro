@@ -1,0 +1,121 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageBanner from '@/components/PageBanner.astro';
+import { getAboutContent, getHomeContent, getSiteConfig } from '@/lib/content';
+
+const site = getSiteConfig();
+const about = getAboutContent();
+const home = getHomeContent();
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Manufacturer', url: '/manufacturer/' },
+];
+---
+
+<BaseLayout
+  title={about.seoTitle}
+  description={about.seoDescription}
+  breadcrumbs={breadcrumbs}
+>
+  <PageBanner
+    title={about.bannerTitle}
+    subtitle={about.bannerSubtitle}
+    image={about.bannerImage}
+    breadcrumbs={breadcrumbs}
+  />
+
+  <!-- Who We Are -->
+  <section id="who-we-are" class="scroll-mt-24 py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div class="lg:col-span-6 space-y-5">
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-ink">
+            {about.whoWeAre.titlePrefix}{' '}
+            <span class="text-brand">{about.whoWeAre.titleHighlight}</span>
+          </h2>
+          <div class="w-16 h-1 bg-brand rounded-full"></div>
+          {about.whoWeAre.paragraphs.map((p) => (
+            <p class="text-ink-muted leading-relaxed text-base">{p}</p>
+          ))}
+        </div>
+        <div class="lg:col-span-6">
+          <div class="rounded-2xl overflow-hidden shadow-xl border border-slate-100">
+            <img
+              src={about.whoWeAre.factoryImage}
+              alt={about.whoWeAre.factoryImageAlt}
+              class="w-full h-auto object-cover"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Manufacturing Stats -->
+      <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-6">
+        {home.companyOverview.stats.map((stat) => (
+          <div class="bg-surface-alt rounded-xl p-6 text-center border border-slate-100">
+            <div class="text-3xl sm:text-4xl font-extrabold text-brand">{stat.value}</div>
+            <div class="mt-2 text-xs sm:text-sm font-semibold text-ink-muted uppercase tracking-wide">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- What We Do -->
+  <section id="what-we-do" class="scroll-mt-24 py-20 bg-surface-alt border-y border-slate-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-ink">
+          {about.whatWeDo.titlePrefix}{' '}
+          <span class="text-brand">{about.whatWeDo.titleHighlight}</span>
+        </h2>
+        <div class="w-16 h-1 bg-brand mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {about.whatWeDo.pillars.map((pillar, i) => (
+          <div class="bg-white rounded-xl p-8 border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-11 h-11 rounded-lg bg-brand-light text-brand-dark font-extrabold text-lg flex items-center justify-center mb-5">
+              0{i + 1}
+            </div>
+            <h3 class="text-xl font-bold text-ink">{pillar.title}</h3>
+            <p class="mt-3 text-sm sm:text-base text-ink-muted leading-relaxed">{pillar.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Global Certifications -->
+  <section id="certifications" class="scroll-mt-24 py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-ink">
+          Global <span class="text-brand">Certifications</span>
+        </h2>
+        <p class="mt-3 text-ink-muted">
+          Engineered and tested to meet rigorous international electrical, thermal, and dangerous-goods transport standards.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+        {about.certifications.map((cert) => (
+          <div class="p-6 rounded-xl border border-slate-200 bg-surface-alt text-center hover:border-brand transition-colors">
+            <div class="text-xl font-extrabold text-brand-dark">{cert.code}</div>
+            <p class="mt-2 text-sm text-ink-muted">{cert.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-14 text-center">
+        <a
+          href="/contact/"
+          class="inline-flex items-center gap-2 px-8 py-4 rounded-md bg-brand hover:bg-brand-dark text-white font-bold text-base transition-colors shadow-md"
+        >
+          Schedule a Virtual Factory Tour →
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

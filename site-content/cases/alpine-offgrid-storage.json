@@ -1,0 +1,19 @@
+{
+  "slug": "alpine-offgrid-storage",
+  "order": 2,
+  "title": "Alpine Off-Grid Energy Storage",
+  "shortTitle": "Alpine Energy Storage",
+  "location": "Northern Rockies — 3,800m Altitude Station",
+  "image": "/images/cases/case-alpine-storage.jpg",
+  "imageAlt": "Off-grid alpine solar and cold-weather battery energy storage station in snowy mountains",
+  "summary": "Ultra-low-temperature LiFePO4 battery banks powering remote alpine weather monitoring and telecom repeaters continuously through -38°C winter storms.",
+  "challenge": "Conventional lead-acid and standard LiFePO4 batteries failed to accept solar charge below 0°C, leaving unattended high-altitude stations offline during critical winter months.",
+  "solution": "Installed 12 × VL-48100A IP67 ultra-low-temperature battery packs (61.4 kWh total) directly coupled to vertical snow-shedding bifacial solar arrays.",
+  "results": [
+    "100% uptime across two consecutive winter seasons down to -38°C",
+    "Direct solar recharging at -18°C without parasitic heater drain",
+    "Eliminated quarterly helicopter maintenance battery swaps",
+    "4× longer projected service life compared to AGM lead-acid"
+  ],
+  "relatedProductSlug": "air-5220-h-series"
+}

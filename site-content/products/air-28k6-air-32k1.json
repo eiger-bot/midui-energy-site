@@ -1,0 +1,46 @@
+{
+  "slug": "air-28k6-air-32k1",
+  "order": 12,
+  "category": "low-voltage-ess",
+  "categoryLabel": "48V / 51.2V Home ESS",
+  "model": "AIR 28K6 & AIR 32K1",
+  "shortTagline": "High-Capacity 51.2V (28.6–32.1 kWh) Single-Cabinet Floor-Standing LiFePO₄ Storage with 8,000 Cycles & Color Touchscreen.",
+  "image": "/images/products/air-28k6-air-32k1.png",
+  "imageAlt": "AIR 28K6 and AIR 32K1 51.2V 28.6-32.1kWh Floor-Standing Energy Storage Battery",
+  "imageCaption": "Shared frontal illustration for AIR 28K6 (28.6 kWh) and AIR 32K1 (32.1 kWh).",
+  "seoTitle": "AIR 28K6 & AIR 32K1 | 51.2V 28.6kWh–32.1kWh 8000-Cycle LiFePO4 ESS",
+  "seoDescription": "Ultra-high-capacity 51.2V floor-standing LiFePO4 energy storage cabinets AIR 28K6 (560Ah, 28.6kWh) and AIR 32K1 (628Ah, 32.1kWh) with 8,000 cycles and 63-unit parallel support.",
+  "highlights": [
+    "Massive 28.6 kWh (560 Ah) and 32.1 kWh (628 Ah) energy capacity inside one compact rolling cabinet.",
+    "8,000-cycle LiFePO₄ service life designed for large villas, farms, workshops, and small commercial sites.",
+    "150 A (7.68 kW) charge and 200 A (10.24 kW) continuous discharge with 540 A short-circuit rating.",
+    "Smart color touchscreen monitoring plus CAN, RS485, and RS232 communication protocols.",
+    "Supports up to 63 cabinets in parallel for multi-megawatt low-voltage deployments.",
+    "CE and UN38.3 compliant; supplied complete with power and communication cables."
+  ],
+  "variants": {
+    "headers": ["Model", "Nominal Voltage", "Nominal Capacity", "Battery Energy"],
+    "rows": [
+      ["AIR 28K6", "51.2 Vdc", "560 Ah", "28.6 kWh"],
+      ["AIR 32K1", "51.2 Vdc", "628 Ah", "32.1 kWh"]
+    ]
+  },
+  "parameters": [
+    { "label": "Charge Current & Power", "value": "150 A / 7.68 kW" },
+    { "label": "Discharge Current & Power", "value": "200 A / 10.24 kW" },
+    { "label": "Short-Circuit Current", "value": "540 A" },
+    { "label": "Cell Chemistry", "value": "LiFePO₄ (Lithium Iron Phosphate)" },
+    { "label": "Display", "value": "Color Touchscreen" },
+    { "label": "Communication", "value": "CAN, RS485, RS232" },
+    { "label": "Mounting", "value": "Floor-Standing (with Casters)" },
+    { "label": "Dimensions (W × D × H)", "value": "800 × 325 × 900 mm" },
+    { "label": "Weight", "value": "240 kg" },
+    { "label": "Operating Temperature", "value": "Charge: 0–55 °C | Discharge: -20–55 °C" },
+    { "label": "Humidity & Altitude", "value": "≤ 95% RH, ≤ 2,000 m" },
+    { "label": "Ingress Protection", "value": "IP20" },
+    { "label": "Cycle Life", "value": "8,000 Cycles (80% DoD, 25 °C, 0.5C, 60% EOL)" },
+    { "label": "Scalability", "value": "Max. 63 Units in Parallel" },
+    { "label": "Compliance", "value": "CE, UN38.3" },
+    { "label": "Ordering & Delivery", "value": "AIR 28K6 Battery / AIR 32K1 Battery (incl. Cables)" }
+  ]
+}

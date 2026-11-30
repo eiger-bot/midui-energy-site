@@ -1,0 +1,19 @@
+{
+  "slug": "industrial-uav-drones",
+  "order": 3,
+  "title": "Industrial UAV & Mapping Drones",
+  "shortTitle": "UAV & Mapping Drones",
+  "location": "Queensland, Australia — Powerline Inspection Fleet",
+  "image": "/images/cases/case-uav-drone.jpg",
+  "imageAlt": "Heavy-lift industrial inspection UAV drone flying over green hills",
+  "summary": "320 Wh/kg solid-state battery packs extended autonomous powerline mapping flight time from 42 minutes to 61 minutes per sortie.",
+  "challenge": "Conventional LiPo drone batteries limited heavy-payload LiDAR inspection aircraft to short flight windows, suffered puffing in hot climates, and posed air-cargo transport hazards.",
+  "solution": "Custom-engineered 14S VS-320X solid-state smart battery packs featuring carbon-reinforced casings and real-time CAN bus flight controller telemetry.",
+  "results": [
+    "45% increase in single-flight mapping coverage per charge",
+    "Zero swelling or thermal incidents across 400+ field sorties",
+    "1.5C rapid field turnaround charging from mobile solar trailers",
+    "Passed strict client aviation safety and nail-penetration audits"
+  ],
+  "relatedProductSlug": "pps-5000"
+}

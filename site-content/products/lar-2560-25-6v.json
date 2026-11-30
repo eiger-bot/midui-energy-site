@@ -1,0 +1,43 @@
+{
+  "slug": "lar-2560-25-6v",
+  "order": 3,
+  "category": "12v-24v-lifepo4",
+  "categoryLabel": "12V / 24V LiFePO4",
+  "model": "LAR 2560-25.6V",
+  "shortTagline": "Native 25.6V 100Ah (2.56 kWh) IP54 LiFePO₄ Battery Engineered for 24V Off-Grid Solar, Marine & Industrial Backup.",
+  "image": "/images/products/lar-2560-25-6v.png",
+  "imageAlt": "LAR 2560-25.6V 25.6V 100Ah 2.56kWh LiFePO4 Battery",
+  "imageCaption": "Single-model frontal view of LAR 2560-25.6V.",
+  "seoTitle": "LAR 2560-25.6V | 25.6V 100Ah 2.56kWh IP54 LiFePO4 Battery",
+  "seoDescription": "LAR 2560-25.6V native 25.6Vdc 100Ah (2.56 kWh) LiFePO4 battery with 50A charge, 100A discharge, IP54 protection, 6,000 cycles, and CE / UN38.3 compliance.",
+  "highlights": [
+    "Native 25.6 Vdc / 100 Ah (2.56 kWh) LiFePO₄ pack eliminates cell balancing issues of series-wired 12V banks.",
+    "50 A charge and 100 A continuous discharge current with 28 V bulk / 27.6 V float charging.",
+    "6,000 cycles (80% DoD, 25°C, 0.5C, 60% EOL) in a compact 19.6 kg IP54 enclosure.",
+    "Supports -20°C to 55°C discharging and altitudes up to 2,000 m.",
+    "Expandable up to 2 units in series (48V/51.2V) and 4 units in parallel.",
+    "Certified to CE and UN38.3 for reliable international shipment."
+  ],
+  "variants": {
+    "headers": ["Model", "Nominal Voltage", "Nominal Capacity", "Battery Energy"],
+    "rows": [
+      ["LAR 2560-25.6V", "25.6 Vdc", "100 Ah", "2.56 kWh"]
+    ]
+  },
+  "parameters": [
+    { "label": "Bulk / Float Voltage", "value": "28 V / 27.6 V" },
+    { "label": "Low Voltage / Cut-off Voltage", "value": "25.6 V / 23.2 V" },
+    { "label": "Charge / Discharge Current", "value": "50 A / 100 A" },
+    { "label": "Short-Circuit Current", "value": "Approx. 1,000 A" },
+    { "label": "Cell Chemistry", "value": "LiFePO₄ (Lithium Iron Phosphate)" },
+    { "label": "Dimensions (W × D × H)", "value": "502 × 186 × 241 mm" },
+    { "label": "Weight", "value": "19.6 kg" },
+    { "label": "Operating Temperature", "value": "Charge: 0–55 °C | Discharge: -20–55 °C" },
+    { "label": "Humidity & Altitude", "value": "≤ 95% RH, ≤ 2,000 m" },
+    { "label": "Ingress Protection", "value": "IP54" },
+    { "label": "Cycle Life", "value": "6,000 Cycles (80% DoD, 25 °C, 0.5C, 60% EOL)" },
+    { "label": "Scalability", "value": "Max. 2 in Series, 4 in Parallel" },
+    { "label": "Compliance", "value": "CE, UN38.3" },
+    { "label": "Ordering & Delivery", "value": "LAR 2560-25.6V Battery" }
+  ]
+}

@@ -1,0 +1,98 @@
+---
+import { getAllCases, getSiteConfig } from '@/lib/content';
+
+const site = getSiteConfig();
+const cases = getAllCases();
+---
+
+<footer class="bg-footer text-slate-300 pt-16 pb-24 lg:pb-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+      <!-- Brand Column -->
+      <div class="lg:col-span-4 space-y-5">
+        <a href="/" class="inline-block">
+          <img src={site.logoLight} alt={site.brandName} class="h-10 w-auto" width="184" height="40" />
+        </a>
+        <p class="text-sm leading-relaxed text-slate-400">
+          {site.footer.aboutText}
+        </p>
+        <div class="space-y-1.5 text-sm">
+          <p>
+            <span class="text-slate-500">Email:</span>{' '}
+            <a href={`mailto:${site.contact.email}`} class="text-white hover:text-brand transition-colors">
+              {site.contact.email}
+            </a>
+          </p>
+          <p>
+            <span class="text-slate-500">Tel / WhatsApp:</span>{' '}
+            <a href={`tel:${site.contact.phone.replace(/\s+/g, '')}`} class="text-white hover:text-brand transition-colors">
+              {site.contact.phone}
+            </a>
+          </p>
+        </div>
+        <a
+          href="/contact/"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-brand hover:text-white transition-colors"
+        >
+          Get in Touch
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Battery & BESS Links -->
+      <div class="lg:col-span-3">
+        <h3 class="text-white font-bold text-base mb-4">Battery &amp; BESS</h3>
+        <ul class="space-y-2.5 text-sm">
+          <li>
+            <a href="/products/" class="hover:text-brand transition-colors">All Battery Solutions</a>
+          </li>
+          {site.productCategories.map((cat) => (
+            <li>
+              <a href={`/products/?category=${cat.slug}`} class="hover:text-brand transition-colors">
+                {cat.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Application Cases -->
+      <div class="lg:col-span-3">
+        <h3 class="text-white font-bold text-base mb-4">Application Cases</h3>
+        <ul class="space-y-2.5 text-sm">
+          {cases.map((c) => (
+            <li>
+              <a href={`/cases/#${c.slug}`} class="hover:text-brand transition-colors">
+                {c.shortTitle}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Manufacturer & Resources -->
+      <div class="lg:col-span-2">
+        <h3 class="text-white font-bold text-base mb-4">Manufacturer</h3>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="/manufacturer/#who-we-are" class="hover:text-brand transition-colors">Who We Are</a></li>
+          <li><a href="/manufacturer/#what-we-do" class="hover:text-brand transition-colors">What We Do</a></li>
+          <li><a href="/manufacturer/#certifications" class="hover:text-brand transition-colors">Certifications</a></li>
+          <li><a href="/insights/" class="hover:text-brand transition-colors">Industry Insights</a></li>
+          <li><a href="/contact/" class="hover:text-brand transition-colors">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Certifications & Copyright -->
+    <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+        {site.footer.certifications.map((cert) => (
+          <span class="px-2.5 py-1 rounded border border-white/10 text-slate-400 font-medium">{cert}</span>
+        ))}
+      </div>
+      <p class="text-center sm:text-right">{site.footer.copyright}</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,46 @@
+{
+  "slug": "lite-5240-air-5888-25-6v",
+  "order": 5,
+  "category": "12v-24v-lifepo4",
+  "categoryLabel": "12V / 24V LiFePO4",
+  "model": "lite 5240-25.6V & AIR 5888-25.6V",
+  "shortTagline": "Mid-Capacity Wall-Mounted 25.6V (5.24–5.88 kWh) LiFePO₄ Batteries Delivering 200A Continuous Discharge.",
+  "image": "/images/products/lite-5240-air-5888-25-6v.png",
+  "imageAlt": "AIR 5888-25.6V and lite 5240-25.6V Wall-Mounted 25.6V LiFePO4 Batteries",
+  "imageCaption": "Left: AIR 5888-25.6V (Color Touchscreen) · Right: lite 5240-25.6V (Voltmeter).",
+  "seoTitle": "lite 5240-25.6V & AIR 5888-25.6V | 25.6V 5.24–5.88kWh Wall Solar Battery",
+  "seoDescription": "Wall-mounted 25.6V LiFePO4 energy storage batteries: lite 5240-25.6V (205Ah, 5.24kWh) and AIR 5888-25.6V (230Ah, 5.88kWh) with 100A/200A charge-discharge and 6,000 cycles.",
+  "highlights": [
+    "High-capacity 205 Ah (5.24 kWh) and 230 Ah (5.88 kWh) 25.6V wall-mounted solar storage.",
+    "Robust 100 A charging and 200 A continuous discharging for demanding 24V hybrid inverters.",
+    "Choice of clear digital voltmeter (lite 5240) or interactive color touchscreen (AIR 5888).",
+    "RS485 communication interface with 6,000-cycle LiFePO₄ durability.",
+    "Scalable up to 2 units in series and 4 units in parallel for expanding household backup.",
+    "CE and UN38.3 compliant with 49 kg compact wall-mount enclosure."
+  ],
+  "variants": {
+    "headers": ["Model", "Nominal Voltage", "Nominal Capacity", "Battery Energy", "Display"],
+    "rows": [
+      ["lite 5240-25.6V", "25.6 V", "205 Ah", "5.24 kWh", "Voltmeter"],
+      ["AIR 5888-25.6V", "25.6 V", "230 Ah", "5.88 kWh", "Color Touchscreen"]
+    ]
+  },
+  "parameters": [
+    { "label": "Bulk / Float Voltage", "value": "28 V / 27.6 V" },
+    { "label": "Low Voltage / Cut-off Voltage", "value": "25.6 V / 23.2 V" },
+    { "label": "Charge / Discharge Current", "value": "100 A / 200 A" },
+    { "label": "Short-Circuit Current", "value": "Approx. 2,000 A" },
+    { "label": "Cell Chemistry", "value": "LiFePO₄ (Lithium Iron Phosphate)" },
+    { "label": "Communication", "value": "RS485" },
+    { "label": "Mounting", "value": "Wall-Mounted" },
+    { "label": "Dimensions (W × D × H)", "value": "580 × 360 × 230 mm" },
+    { "label": "Weight", "value": "49 kg" },
+    { "label": "Operating Temperature", "value": "Charge: 0–55 °C | Discharge: -20–55 °C" },
+    { "label": "Humidity & Altitude", "value": "≤ 95% RH, ≤ 2,000 m" },
+    { "label": "Ingress Protection", "value": "IP20" },
+    { "label": "Cycle Life", "value": "6,000 Cycles (80% DoD, 25 °C, 0.5C, 60% EOL)" },
+    { "label": "Scalability", "value": "Max. 2 in Series, 4 in Parallel" },
+    { "label": "Compliance", "value": "CE, UN38.3" },
+    { "label": "Ordering & Delivery", "value": "lite 5240-25.6V Battery / AIR 5888-25.6V Battery" }
+  ]
+}

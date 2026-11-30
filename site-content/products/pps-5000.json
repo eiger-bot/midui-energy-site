@@ -1,0 +1,39 @@
+{
+  "slug": "pps-5000",
+  "order": 15,
+  "category": "portable-power",
+  "categoryLabel": "Portable Power Station",
+  "model": "PPS 5000",
+  "shortTagline": "Heavy-Duty 4.9 kWh All-in-One Portable LiFePO₄ Solar Power Station with 5.5 kW MPPT PV Input & 5 kW Rated AC Output.",
+  "image": "/images/products/pps-5000.png",
+  "imageAlt": "PPS 5000 4.9kWh All-in-One Portable Solar Power Station",
+  "imageCaption": "Frontal view of PPS 5000 control panel (shared across EU, UK, and AU socket editions).",
+  "seoTitle": "PPS 5000 | 4.9kWh 5kW Heavy-Duty Portable LiFePO4 Solar Power Station",
+  "seoDescription": "PPS 5000 all-in-one 4.9 kWh LiFePO4 portable power station featuring 5.5 kW MPPT solar input (120–450 Vdc), 5 kW AC output, EU/UK/AU outlets, and CE / UN38.3 compliance.",
+  "highlights": [
+    "High-capacity 4.9 kWh LiFePO₄ mobile power station rated for 3,000 deep cycles (80% DoD, 25°C, 0.5C, 60% EOL).",
+    "Built-in high-voltage solar MPPT charger accepting up to 5.5 kW PV array (22 A, 500 Vdc max, MPPT 120–450 Vdc).",
+    "Delivers up to 5 kW AC rated output (PV + Battery) or 4 kW pure battery-only output.",
+    "Fast 2.2 kW AC grid recharging (10 A, 180–280 Vac, 50 Hz) and up to 2.4 kW max battery charging.",
+    "Ruggedized portable hard-case enclosure (652 × 450 × 235 mm, 52.5 kg) for field work, emergency rescue, and off-grid sites.",
+    "Available in EU, UK, and AU AC socket versions (220 V, 50 Hz) with CE and UN38.3 certification."
+  ],
+  "variants": {
+    "headers": ["Model", "Battery Energy", "Max Charge Power", "Max Discharge Power", "Regional Versions"],
+    "rows": [
+      ["PPS 5000", "4.9 kWh", "2.4 kW", "4.8 kW", "PPS 5000(EU) / PPS 5000(UK) / PPS 5000(AU)"]
+    ]
+  },
+  "parameters": [
+    { "label": "Cell Chemistry & Cycle Life", "value": "LiFePO₄; 3,000 Cycles (80% DoD, 25 °C, 0.5C, 60% EOL)" },
+    { "label": "PV Solar Input", "value": "Max. 5.5 kW Array, 22 A, 500 Vdc Max, MPPT 120–450 Vdc" },
+    { "label": "AC Grid Input", "value": "2.2 kW, 10 A, 180–280 Vac, 50 Hz" },
+    { "label": "Rated AC Output", "value": "5 kW (PV + Battery) | 4 kW (Battery Only)" },
+    { "label": "AC Outlet Options", "value": "EU, UK, AU — 220 V, 50 Hz" },
+    { "label": "Dimensions (W × D × H)", "value": "652 × 450 × 235 mm" },
+    { "label": "Weight", "value": "52.5 kg" },
+    { "label": "Operating Temperature", "value": "Charge: 0–55 °C | Discharge: -20–55 °C" },
+    { "label": "Compliance", "value": "CE, UN38.3" },
+    { "label": "Ordering & Delivery", "value": "PPS 5000(EU) / PPS 5000(UK) / PPS 5000(AU)" }
+  ]
+}

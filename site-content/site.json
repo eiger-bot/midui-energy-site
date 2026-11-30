@@ -1,0 +1,60 @@
+{
+  "siteUrl": "https://www.yourdomain.com",
+  "brandName": "VERDANT ENERGY",
+  "companyFullName": "Verdant New Energy Technology Co., Ltd.",
+  "tagline": "Reliable LiFePO4 Energy Storage Systems & Commercial BESS Manufacturer",
+  "logoLight": "/images/brand/logo-light.svg",
+  "logoDark": "/images/brand/logo-dark.svg",
+  "favicon": "/images/brand/favicon.svg",
+  "defaultSeo": {
+    "title": "VERDANT ENERGY | Residential ESS, High-Voltage Stackable & Commercial C&I BESS Manufacturer",
+    "description": "Global B2B LiFePO4 battery manufacturer offering 12.8V/25.6V lithium packs, 48V/51.2V wall & rack-mount home ESS, high-voltage stackable systems up to 1 MWh, 128–241 kWh C&I BESS cabinets, and 4.9 kWh portable power stations.",
+    "keywords": "LiFePO4 battery manufacturer, 51.2V wall mounted solar battery, high voltage stackable ESS, commercial BESS 241kWh, 3U rack lithium battery, portable solar power station 5kW, CE UN38.3 IEC62619 battery factory",
+    "ogImage": "/images/hero/hero-1.jpg"
+  },
+  "contact": {
+    "email": "sales@yourdomain.com",
+    "secondaryEmail": "support@yourdomain.com",
+    "phone": "+86 138 0000 0000",
+    "whatsapp": "8613800000000",
+    "whatsappMessage": "Hello, I am interested in your LiFePO4 energy storage systems and battery solutions.",
+    "wechatId": "VerdantEnergy_B2B",
+    "wechatQrImage": "/images/brand/wechat-qr.svg",
+    "address": "Building A8, Green Energy Industrial Park, Binhai New Area, Tianjin, China",
+    "workingHours": "Monday – Friday: 8:30 AM – 6:00 PM (GMT+8)",
+    "googleMapsEmbedUrl": "https://www.google.com/maps?q=Tianjin+China&output=embed",
+    "formEndpoint": "https://api.web3forms.com/submit",
+    "web3formsAccessKey": ""
+  },
+  "productCategories": [
+    {
+      "slug": "12v-24v-lifepo4",
+      "name": "12V / 24V LiFePO4",
+      "shortName": "12V / 24V Series",
+      "description": "Drop-in IP54 LAR series (12.8V/25.6V) and wall-mounted 25.6V lite/AIR series lithium batteries from 1.28 kWh to 8 kWh with up to 8,000 cycles."
+    },
+    {
+      "slug": "low-voltage-ess",
+      "name": "48V / 51.2V Home ESS",
+      "shortName": "48V / 51.2V ESS",
+      "description": "3U rack-mount, wall-mounted, IP66 stackable (AIR 5220 S), and floor-standing 51.2V LiFePO4 storage systems from 4.9 kWh to 32.1 kWh, expandable up to 63 units in parallel."
+    },
+    {
+      "slug": "high-voltage-ci-ess",
+      "name": "High-Voltage & C&I BESS",
+      "shortName": "HV & C&I BESS",
+      "description": "High-voltage stackable AIR 5220 H systems (10.44–62.64 kWh, scalable to 1,002.24 kWh) and CIES 128K–241K commercial & industrial BESS cabinets with 8,000 cycles."
+    },
+    {
+      "slug": "portable-power",
+      "name": "Portable Power Station",
+      "shortName": "Portable Power",
+      "description": "PPS 5000 all-in-one 4.9 kWh mobile solar power station featuring 5.5 kW MPPT solar input, 5 kW AC rated output, and EU/UK/AU socket versions."
+    }
+  ],
+  "footer": {
+    "aboutText": "Global OEM/ODM manufacturer delivering certified LiFePO4 batteries, residential & high-voltage ESS, commercial BESS cabinets (128–241 kWh), and portable power systems.",
+    "certifications": ["CE", "UN38.3", "IEC 62619", "IEC 61000", "IEC 62040", "RoHS"],
+    "copyright": "Copyright © 2026 Verdant New Energy Technology Co., Ltd. All Rights Reserved."
+  }
+}

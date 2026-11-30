@@ -1,0 +1,51 @@
+---
+import type { BreadcrumbItem } from '@/components/SEOHead.astro';
+
+export interface Props {
+  title: string;
+  subtitle?: string;
+  image?: string;
+  breadcrumbs: BreadcrumbItem[];
+}
+
+const {
+  title,
+  subtitle,
+  image = '/images/banners/banner-forest-cta.jpg',
+  breadcrumbs,
+} = Astro.props;
+---
+
+<section class="relative pt-32 pb-20 md:pt-36 md:pb-24 overflow-hidden bg-[#132217]">
+  <img
+    src={image}
+    alt={title}
+    class="absolute inset-0 w-full h-full object-cover opacity-55"
+  />
+  <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black/65"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+    <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight">
+      {title}
+    </h1>
+    {subtitle && (
+      <p class="mt-4 max-w-2xl mx-auto text-sm sm:text-base text-slate-200 leading-relaxed">
+        {subtitle}
+      </p>
+    )}
+    <nav aria-label="Breadcrumb" class="mt-6 flex items-center justify-center flex-wrap gap-2 text-xs sm:text-sm text-slate-200">
+      {breadcrumbs.map((crumb, idx) => (
+        <span class="inline-flex items-center gap-2">
+          {idx > 0 && <span class="text-brand font-bold">/</span>}
+          {idx < breadcrumbs.length - 1 ? (
+            <a href={crumb.url} class="hover:text-brand transition-colors">
+              {crumb.name}
+            </a>
+          ) : (
+            <span class="text-white font-semibold">{crumb.name}</span>
+          )}
+        </span>
+      ))}
+    </nav>
+  </div>
+</section>

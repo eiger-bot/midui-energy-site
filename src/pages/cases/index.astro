@@ -1,0 +1,92 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageBanner from '@/components/PageBanner.astro';
+import { getAllCases, getSiteConfig } from '@/lib/content';
+
+const site = getSiteConfig();
+const cases = getAllCases();
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Application Cases', url: '/cases/' },
+];
+---
+
+<BaseLayout
+  title={`Application Cases & Global Projects | ${site.brandName}`}
+  description="Real-world B2B deployments of commercial liquid-cooled BESS, alpine -40°C off-grid energy storage, heavy-lift solid-state UAV batteries, and electric commercial trucks."
+  breadcrumbs={breadcrumbs}
+>
+  <PageBanner
+    title="Application Cases"
+    subtitle="Proven Lithium Battery & Energy Storage Performance Across Global Industries"
+    breadcrumbs={breadcrumbs}
+  />
+
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      {cases.map((c, idx) => (
+        <article
+          id={c.slug}
+          class="scroll-mt-28 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center p-6 sm:p-8 rounded-2xl border border-slate-100 shadow-[0_8px_30px_rgba(15,23,42,0.05)] bg-white"
+        >
+          <div class:list={['lg:col-span-5', idx % 2 === 1 ? 'lg:order-2' : 'lg:order-1']}>
+            <div class="aspect-[4/3] rounded-xl overflow-hidden bg-surface-alt border border-slate-100">
+              <img src={c.image} alt={c.imageAlt} class="w-full h-full object-cover" loading="lazy" />
+            </div>
+          </div>
+
+          <div class:list={['lg:col-span-7 space-y-4', idx % 2 === 1 ? 'lg:order-1' : 'lg:order-2']}>
+            <span class="inline-block px-3 py-1 rounded-full bg-brand-light text-brand-dark text-xs font-bold">
+              {c.location}
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink">{c.title}</h2>
+            <p class="text-ink-muted leading-relaxed">{c.summary}</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div class="p-4 rounded-lg bg-surface-alt border border-slate-100">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Challenge</h3>
+                <p class="mt-1.5 text-sm text-slate-700 leading-relaxed">{c.challenge}</p>
+              </div>
+              <div class="p-4 rounded-lg bg-surface-alt border border-slate-100">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-brand-dark">Solution</h3>
+                <p class="mt-1.5 text-sm text-slate-700 leading-relaxed">{c.solution}</p>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Measured Results</h3>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {c.results.map((r) => (
+                  <li class="flex items-start gap-2 text-sm text-ink">
+                    <svg class="w-4 h-4 text-brand shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>{r}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="pt-4 flex flex-wrap gap-3">
+              {c.relatedProductSlug && (
+                <a
+                  href={`/products/${c.relatedProductSlug}/`}
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-brand hover:bg-brand-dark text-white text-sm font-bold transition-colors"
+                >
+                  View Featured Product →
+                </a>
+              )}
+              <a
+                href={`/contact/?product=${encodeURIComponent(c.title + ' Solution')}`}
+                class="inline-flex items-center px-5 py-2.5 rounded-md border border-slate-300 hover:border-brand hover:text-brand text-ink text-sm font-semibold transition-colors"
+              >
+                Discuss Similar Project
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
