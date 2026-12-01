@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none">
+
+  <!-- Left Glacier Peak: Top Jagged Ice Crown (separated by crisp diagonal crevasse) -->
+  <polygon points="40,86 64,38 83,76 66,69" fill="#F8FAFC" />
+  <polygon points="64,38 83,76 66,69" fill="#E2E8F0" />
+
+  <!-- Left Glacier Peak: Upper Stepped Ice Sheet -->
+  <polygon points="28,124 38,94 65,78 81,85 72,108 54,101" fill="#CBD5E1" />
+  <polygon points="38,94 65,78 54,101 28,124" fill="#E2E8F0" />
+
+  <!-- Left Glacier Peak: Grounded Glacial Base (Clean crevasse gap above) -->
+  <polygon points="14,162 25,133 52,112 68,119 54,162" fill="#FFFFFF" />
+  <polygon points="25,133 52,112 38,162 14,162" fill="#CBD5E1" />
+
+  
+  <!-- Unchanged Center Energy Lightning Bolt -->
+  <polygon points="128,40 78,112 106,112 74,162 132,94 104,94" fill="#A6E388" />
+  <polygon points="128,40 104,94 132,94" fill="#52B728" opacity="0" />
+
+  <!-- Right Glacier Peak: Sharp Ice Summit (Separated by crisp crevasse) -->
+  <polygon points="139,44 162,82 147,76 138,84" fill="#F8FAFC" />
+  <polygon points="139,44 162,82 147,76" fill="#E2E8F0" />
+
+  <!-- Right Glacier Peak: Mid Cascading Ice Cliff -->
+  <polygon points="138,93 148,85 166,92 175,122 153,114 140,121" fill="#CBD5E1" />
+  <polygon points="148,85 166,92 175,122 153,114" fill="#FFFFFF" />
+
+  <!-- Right Glacier Peak: Grounded Glacial Base -->
+  <polygon points="142,130 155,123 178,131 188,162 152,162" fill="#FFFFFF" />
+  <polygon points="142,130 155,123 164,162 152,162" fill="#E2E8F0" />
+
+</svg>

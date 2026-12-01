@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none">
+
+  <!-- Left Sweeping Glacier Peak Arch -->
+  <path d="M 34 138 C 44 94, 62 54, 80 44 C 88 40, 94 43, 99 52"
+        stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Right Interlocking Glacier Peak Arch -->
+  <path d="M 80 138 C 92 102, 110 68, 127 57 C 136 51, 143 55, 149 67 C 156 84, 162 110, 166 138"
+        stroke="#52B728" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Clean Zero-Carbon Energy Flow Arc & Pulse Node -->
+  <path d="M 30 164 Q 98 144 156 159"
+        stroke="#A6E388" stroke-width="11" stroke-linecap="round" />
+  <circle cx="172" cy="164" r="6.5" fill="#52B728" />
+
+</svg>

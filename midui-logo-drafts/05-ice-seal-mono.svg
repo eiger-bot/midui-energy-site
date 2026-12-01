@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none">
+
+  <!-- Top Ice Sky / Crystal Crown Facet inside Hexagon -->
+  <polygon points="100,20 166,58 166,94 128,64 100,88 72,64 34,94 34,58" fill="#0B1220" />
+
+  <!-- Left Glacier Peak Facet (Clean flat y=141 baseline) -->
+  <polygon points="34,108 72,78 96,99 69,141 34,141" fill="#0B1220" />
+
+  <!-- Right Illuminated Glacier Peak / Ridge Facet (Clean flat y=141 baseline) -->
+  <polygon points="81,141 102,107 128,78 166,108 166,141 138,141 125,105 103,141" fill="#0B1220" />
+
+  <!-- Bottom Glacial Horizon Base completing Hexagon (Uniform 9px white gap) -->
+  <polygon points="38,150 162,150 100,184" fill="#0B1220" />
+
+</svg>

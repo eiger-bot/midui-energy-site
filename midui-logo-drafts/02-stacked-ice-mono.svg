@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none">
+
+  <!-- Layer 1: Grounded Glacier Base Slab -->
+  <polygon points="24,158 40,134 166,134 176,158" fill="#0B1220" />
+  <polygon points="40,134 92,134 80,158 24,158" fill="#0B1220" opacity="1" />
+
+  <!-- Layer 2: Offset Mid-Lower Glacier Stratum -->
+  <polygon points="42,124 58,100 158,100 144,124" fill="#0B1220" />
+  <polygon points="104,100 158,100 144,124 94,124" fill="#0B1220" />
+
+  <!-- Layer 3: Upper Glacial Ridge Block -->
+  <polygon points="56,90 74,66 140,66 125,90" fill="#0B1220" />
+  <polygon points="74,66 108,66 95,90 56,90" fill="#0B1220" />
+
+  <!-- Layer 4: Floating Smart Crystal Apex (AI Core / Peak) -->
+  <polygon points="100,26 124,56 100,56" fill="#0B1220" />
+  <polygon points="100,26 76,56 100,56" fill="#0B1220" />
+
+</svg>

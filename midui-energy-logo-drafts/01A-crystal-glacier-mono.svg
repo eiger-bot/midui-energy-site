@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none">
+
+  <!-- Left Majestic Glacier Massif (Broad sweeping snow peak + shoulder ridge) -->
+  <!-- Far-left secondary snow shoulder -->
+  <polygon points="10,162 34,104 42,120 26,162" fill="#1B2024" />
+  <polygon points="34,104 45,114 42,120" fill="#1B2024" />
+
+  <!-- Main Left Glacier Peak: Crisp Jagged Snow Cap (separated by subtle snowline ridge) -->
+  <polygon points="39,94 64,40 67,82 54,76" fill="#1B2024" />
+  <polygon points="64,40 86,86 73,78 67,82" fill="#1B2024" />
+  <!-- Main Left Glacier Body (Deep ice-shadow & sunlit glacial facet) -->
+  <polygon points="24,162 39,94 54,76 67,82 48,162" fill="#1B2024" />
+  <polygon points="48,162 67,82 73,78 84,88 60,162" fill="#1B2024" />
+  <!-- Diagonal Glacial Ice Highlight Strip -->
+  <polygon points="34,162 55,96 63,96 44,162" fill="#1B2024" opacity="0" />
+
+  
+  <!-- Unchanged Center Energy Lightning Bolt -->
+  <polygon points="128,40 78,112 106,112 74,162 132,94 104,94" fill="#1B2024" />
+  <polygon points="128,40 104,94 132,94" fill="#1B2024" opacity="0" />
+
+  <!-- Right Majestic Glacier Massif (Twin-faceted ice cliff + outer snow slope) -->
+  <!-- Right Peak Snow Cap -->
+  <polygon points="139,46 158,79 147,75 137,83" fill="#1B2024" />
+  <polygon points="139,46 147,75 137,83" fill="#1B2024" />
+  <!-- Right Glacier Main Slope -->
+  <polygon points="137,88 147,80 158,84 176,162 150,162 135,112" fill="#1B2024" />
+  <polygon points="147,80 158,84 166,118 142,102" fill="#1B2024" />
+  <!-- Far-right glacial ice apron -->
+  <polygon points="164,102 190,162 178,162 161,116" fill="#1B2024" />
+
+</svg>

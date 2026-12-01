@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none">
+
+  <!-- Left Glacier Peak (M Left Pillar & Faceted Ice Ridge, crisp gap from bolt) -->
+  <polygon points="43,82 62,40 66,86" fill="#C5D5DC" />
+  <polygon points="62,40 83,84 66,86" fill="#3A4A52" />
+  <polygon points="20,162 43,82 66,86 45,162" fill="#1B2024" />
+  <polygon points="45,162 66,86 83,84 78,96 58,162" fill="#3A4A52" />
+
+  <!-- Center Dynamic Clean-Energy Glacial Bolt (Website Brand Green, clean negative space) -->
+  <polygon points="128,40 78,112 106,112 74,162 132,94 104,94" fill="#52B728" />
+  <polygon points="128,40 104,94 132,94" fill="#41961E" opacity="0.26" />
+
+  <!-- Right Glacier Peak (M Right Pillar & Faceted Ice Ridge, crisp gap from bolt) -->
+  <polygon points="139,46 160,78 139,78" fill="#3A4A52" />
+  <polygon points="139,78 160,78 147,98" fill="#C5D5DC" />
+  <polygon points="147,98 160,78 180,162 152,162 137,114" fill="#1B2024" />
+
+</svg>

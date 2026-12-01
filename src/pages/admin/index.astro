@@ -1,0 +1,691 @@
+---
+import '@/styles/global.css';
+import { getSiteConfig } from '@/lib/content';
+
+const site = getSiteConfig();
+const analytics = site.analytics ?? {};
+const gaId = (analytics.gaMeasurementId || '').trim();
+const statsEndpoint = analytics.statsEndpoint || '/api/analytics/stats';
+const sqlSnippet = `CREATE TABLE IF NOT EXISTS page_views (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  ts INTEGER NOT NULL,
+  day TEXT NOT NULL,
+  event_type TEXT NOT NULL DEFAULT 'pageview',
+  path TEXT NOT NULL,
+  title TEXT DEFAULT '',
+  source TEXT NOT NULL DEFAULT 'Direct',
+  referrer TEXT DEFAULT '',
+  device TEXT NOT NULL DEFAULT 'desktop',
+  visitor_hash TEXT NOT NULL,
+  country TEXT NOT NULL DEFAULT 'XX',
+  region TEXT DEFAULT '',
+  city TEXT DEFAULT '',
+  lat REAL,
+  lng REAL
+);
+CREATE INDEX IF NOT EXISTS idx_page_views_ts ON page_views(ts);
+CREATE INDEX IF NOT EXISTS idx_page_views_day ON page_views(day);
+CREATE INDEX IF NOT EXISTS idx_page_views_country_ts ON page_views(country, ts);`;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>浏览量统计后台 | {site.brandName}</title>
+    <link rel="icon" type="image/svg+xml" href={site.favicon} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline src="/vendor/echarts.min.js"></script>
+  </head>
+  <body class="bg-[#F8FAFC] text-slate-900 min-h-screen antialiased">
+    <!-- Login Gate -->
+    <div id="admin-login-gate" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-50 via-blue-50/40 to-emerald-50/40">
+      <div class="w-full max-w-md bg-white rounded-2xl shadow-xl shadow-slate-200/70 border border-slate-200/80 p-7 sm:p-8">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-md shadow-blue-600/25">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16v-5m5 5V7m5 9v-3" />
+            </svg>
+          </div>
+          <div>
+            <div class="text-xs font-semibold tracking-wider text-blue-600 uppercase">Analytics Console</div>
+            <h1 class="text-xl font-extrabold text-slate-900">{site.brandName} 流量统计后台</h1>
+          </div>
+        </div>
+
+        <p class="text-sm text-slate-500 leading-relaxed mb-6">
+          实时查看官网每天、一周、一月与半年的浏览量趋势，以及全球访客国家/地区分布地图。
+        </p>
+
+        <form id="admin-login-form" class="space-y-4">
+          <div>
+            <label for="admin-password-input" class="block text-xs font-semibold text-slate-700 mb-1.5">
+              管理员密码
+            </label>
+            <input
+              id="admin-password-input"
+              type="password"
+              autocomplete="current-password"
+              placeholder="本地预览默认密码：admin123"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-600 transition-all"
+            />
+          </div>
+
+          <div id="admin-login-error" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></div>
+
+          <button
+            type="submit"
+            class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-sm shadow-blue-600/20 transition-colors cursor-pointer"
+          >
+            登录统计台
+          </button>
+        </form>
+
+        <div class="relative my-5">
+          <div class="absolute inset-0 flex items-center">
+            <div class="w-full border-t border-slate-200"></div>
+          </div>
+          <div class="relative flex justify-center text-xs">
+            <span class="bg-white px-2.5 text-slate-400">本地体验</span>
+          </div>
+        </div>
+
+        <button
+          id="admin-quick-preview-btn"
+          type="button"
+          class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-semibold text-sm transition-colors cursor-pointer"
+        >
+          一键进入本地预览体验（免输密码）
+        </button>
+
+        <div class="mt-6 flex items-center justify-between text-xs text-slate-400">
+          <a href="/" class="hover:text-slate-700 transition-colors">← 返回官网首页</a>
+          <span>禁止搜索引擎收录 (noindex)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Dashboard Shell -->
+    <div id="admin-dashboard-shell" class="hidden min-h-screen flex flex-col">
+      <!-- Top Bar (Google Analytics style) -->
+      <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+        <div class="px-4 lg:px-6 h-16 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center shrink-0 shadow-xs">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="4" y="13" width="3.5" height="7" rx="1.5" opacity="0.7" />
+                <rect x="10.25" y="9" width="3.5" height="11" rx="1.5" opacity="0.88" />
+                <rect x="16.5" y="4" width="3.5" height="16" rx="1.5" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-extrabold text-slate-900 text-sm sm:text-base truncate">
+                  {site.brandName} 官网统计台
+                </span>
+                <span id="data-mode-badge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+                  加载中...
+                </span>
+              </div>
+              <div class="text-[11px] text-slate-400 flex items-center gap-2">
+                <span id="last-updated-label">正在获取统计数据...</span>
+                {gaId ? (
+                  <span class="text-emerald-600 font-medium">· GA4 已接入 ({gaId})</span>
+                ) : (
+                  <span class="hidden md:inline">· GA4 未配置（可在 site.json 随时开启）</span>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Actions -->
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              id="manual-refresh-btn"
+              type="button"
+              title="刷新数据"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
+            >
+              <svg id="refresh-icon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.6 9A7 7 0 0 1 18.4 7M18.4 15A7 7 0 0 1 5.6 17" />
+              </svg>
+              <span class="hidden sm:inline">刷新</span>
+            </button>
+
+            <button
+              id="export-csv-btn"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4-4m4 4 4-4M4 19h16" />
+              </svg>
+              <span class="hidden sm:inline">导出报表</span>
+            </button>
+
+            <a
+              href="/"
+              target="_blank"
+              class="hidden md:inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors"
+            >
+              打开官网 ↗
+            </a>
+
+            <button
+              id="admin-logout-btn"
+              type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+            >
+              退出
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="flex-1 flex">
+        <!-- Left Sidebar (GA4 style) -->
+        <aside class="hidden lg:flex lg:flex-col w-56 shrink-0 bg-white border-r border-slate-200 pt-4 pb-6 pr-3 sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto">
+          <div class="px-4 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+            报告导航
+          </div>
+          <nav class="space-y-1">
+            <a
+              href="#section-overview"
+              data-nav-target="section-overview"
+              class="flex items-center gap-3 px-3.5 py-2.5 rounded-r-full text-sm font-semibold bg-blue-50 text-blue-700 transition-colors"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 0 0 18M12 3a14 14 0 0 1 0 18" />
+              </svg>
+              <span>实时概览与地图</span>
+            </a>
+
+            <a
+              href="#section-trend"
+              data-nav-target="section-trend"
+              class="flex items-center gap-3 px-3.5 py-2.5 rounded-r-full text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M14 7h7v7" />
+              </svg>
+              <span>日/周/月/半年趋势</span>
+            </a>
+
+            <a
+              href="#section-pages"
+              data-nav-target="section-pages"
+              class="flex items-center gap-3 px-3.5 py-2.5 rounded-r-full text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-6m4 6V7m4 10v-3M5 20h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z" />
+              </svg>
+              <span>热门产品与来源</span>
+            </a>
+
+            <a
+              href="#section-stream"
+              data-nav-target="section-stream"
+              class="flex items-center gap-3 px-3.5 py-2.5 rounded-r-full text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 2m6-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" />
+              </svg>
+              <span>实时访客明细</span>
+            </a>
+
+            <a
+              href="#section-setup"
+              data-nav-target="section-setup"
+              class="flex items-center gap-3 px-3.5 py-2.5 rounded-r-full text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.3 4.3c.4-1.7 2.9-1.7 3.4 0a1.7 1.7 0 0 0 2.6 1.1c1.5-.9 3.3.8 2.4 2.4a1.7 1.7 0 0 0 1.1 2.6c1.7.4 1.7 2.9 0 3.4a1.7 1.7 0 0 0-1.1 2.6c.9 1.5-.8 3.3-2.4 2.4a1.7 1.7 0 0 0-2.6 1.1c-.4 1.7-2.9 1.7-3.4 0a1.7 1.7 0 0 0-2.6-1.1c-1.5.9-3.3-.8-2.4-2.4a1.7 1.7 0 0 0-1.1-2.6c-1.7-.4-1.7-2.9 0-3.4a1.7 1.7 0 0 0 1.1-2.6c-.9-1.5.8-3.3 2.4-2.4.9.6 2.2.1 2.6-1.1z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              <span>GA4 与上线配置</span>
+            </a>
+          </nav>
+
+          <div class="mt-auto px-4 pt-6">
+            <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 text-xs text-slate-600 space-y-1.5">
+              <div class="font-bold text-slate-800">双轨统计已就绪</div>
+              <p class="leading-relaxed text-slate-500">
+                既支持本站直连查看，也支持在 <code class="text-slate-700">site.json</code> 填入 GA4 ID 同步上报。
+              </p>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 min-w-0 p-4 sm:p-6 space-y-6 max-w-[1600px] mx-auto w-full">
+          <!-- Preview Mode Smart Control Bar -->
+          <div id="preview-mode-banner" class="hidden rounded-xl bg-amber-50/90 border border-amber-200/90 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="text-xs sm:text-sm text-amber-900">
+              <strong class="font-bold">本地预览模式：</strong>
+              已自动采集本机浏览记录 <strong id="local-captured-count" class="font-extrabold text-blue-700">0</strong> 条（打开官网产品页后此处立即 +1）。上线 Cloudflare Pages 并绑定 D1 数据库后将自动切换为真实全球数据。
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 text-xs">
+              <label class="inline-flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-lg border border-amber-200 font-medium text-slate-700 cursor-pointer select-none">
+                <input id="include-demo-toggle" type="checkbox" checked class="accent-blue-600 rounded" />
+                <span>展示外贸示例数据</span>
+              </label>
+              <button
+                id="simulate-visit-btn"
+                type="button"
+                class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold transition-colors cursor-pointer"
+              >
+                + 模拟一条海外访问
+              </button>
+              <button
+                id="clear-local-visits-btn"
+                type="button"
+                class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-200 font-medium transition-colors cursor-pointer"
+              >
+                清空本地记录
+              </button>
+            </div>
+          </div>
+
+          <!-- Top Time Period Selector + Header -->
+          <section id="section-overview" class="scroll-mt-20 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+                  流量实时概览与全球访客分布
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                  切换下方时间范围，查看每天、近一周、近一月与近半年的官网浏览量与来源国家/地区
+                </p>
+              </div>
+
+              <!-- Period Switcher (Today / 7d / 30d / 180d) -->
+              <div class="inline-flex items-center bg-white border border-slate-200 rounded-xl p-1 shadow-xs self-start sm:self-auto">
+                <button
+                  type="button"
+                  data-range-btn="today"
+                  class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all cursor-pointer"
+                >
+                  今天
+                </button>
+                <button
+                  type="button"
+                  data-range-btn="7d"
+                  class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all cursor-pointer"
+                >
+                  近一周
+                </button>
+                <button
+                  type="button"
+                  data-range-btn="30d"
+                  class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow-sm transition-all cursor-pointer"
+                >
+                  近一月
+                </button>
+                <button
+                  type="button"
+                  data-range-btn="180d"
+                  class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all cursor-pointer"
+                >
+                  近半年
+                </button>
+              </div>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+              <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs">
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+                  <span>周期浏览量 (PV)</span>
+                  <span class="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </span>
+                </div>
+                <div id="kpi-views" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2 tracking-tight">—</div>
+                <div class="mt-2.5">
+                  <span id="kpi-views-delta" class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-500">
+                    —
+                  </span>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs">
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+                  <span>独立访客 (UV)</span>
+                  <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                      <circle cx="9" cy="7" r="4" />
+                      <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                    </svg>
+                  </span>
+                </div>
+                <div id="kpi-visitors" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2 tracking-tight">—</div>
+                <div class="mt-2.5">
+                  <span id="kpi-visitors-delta" class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-500">
+                    —
+                  </span>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs">
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+                  <span>覆盖国家 / 地区</span>
+                  <span class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 0 0 18M12 3a14 14 0 0 1 0 18" />
+                    </svg>
+                  </span>
+                </div>
+                <div id="kpi-countries" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2 tracking-tight">—</div>
+                <div class="mt-2.5 text-xs text-slate-500">
+                  人均浏览深度：<strong id="kpi-avg-pages" class="text-slate-700">—</strong>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs">
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+                  <span>询盘意向互动</span>
+                  <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                  </span>
+                </div>
+                <div id="kpi-inquiries" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2 tracking-tight">—</div>
+                <div class="mt-2.5 text-xs text-slate-500">
+                  WhatsApp / 邮箱联系点击
+                </div>
+              </div>
+            </div>
+
+            <!-- Hero World Map + GA4 Floating Realtime Card + Country Ranking -->
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+              <!-- Interactive World Map Container -->
+              <div class="xl:col-span-8 bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden relative">
+                <!-- Top-left GA4-style floating pills -->
+                <div class="absolute top-3.5 left-3.5 z-10 flex flex-wrap items-center gap-2 pointer-events-none">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur border border-slate-200/90 shadow-xs text-xs font-semibold text-slate-800">
+                    <span class="w-5 h-5 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">全</span>
+                    所有访客
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur border border-slate-200/90 shadow-xs text-xs font-semibold text-slate-800">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    全球访客实时地图
+                  </span>
+                  <div
+                    id="map-focus-badge"
+                    class="hidden pointer-events-auto inline-flex items-center px-3 py-1 rounded-full bg-blue-50/95 border border-blue-200 shadow-xs text-xs font-semibold text-blue-800"
+                  ></div>
+                </div>
+
+                <!-- Map Legend (Top-right) -->
+                <div class="absolute top-3.5 right-3.5 z-10 hidden sm:flex items-center gap-3 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur border border-slate-200/80 shadow-xs text-[11px] font-medium text-slate-600">
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#1A73E8] ring-2 ring-blue-200"></span>
+                    实时活跃
+                  </span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#4285F4]/70"></span>
+                    累计浏览气泡
+                  </span>
+                </div>
+
+                <!-- ECharts World Map Canvas -->
+                <div id="world-map-chart" class="w-full h-[430px] sm:h-[510px]"></div>
+
+                <!-- GA4 Signature Floating Realtime Overlay Card (Bottom-left) -->
+                <div class="sm:absolute sm:bottom-4 sm:left-4 z-10 sm:w-[370px] bg-white/95 backdrop-blur sm:rounded-xl border-t sm:border border-slate-200/90 sm:shadow-lg sm:shadow-slate-900/10 p-4">
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <div class="flex items-center gap-1.5 text-xs font-bold text-slate-700">
+                      <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
+                      <span>实时活跃概况</span>
+                    </div>
+                    <button
+                      id="toggle-rt-overlay-btn"
+                      type="button"
+                      class="text-[11px] font-semibold text-slate-400 hover:text-slate-700 cursor-pointer"
+                    >
+                      收起
+                    </button>
+                  </div>
+
+                  <div id="rt-overlay-body">
+                    <div class="grid grid-cols-2 gap-3 mb-2">
+                      <div>
+                        <div class="text-[11px] text-slate-500">过去 30 分钟的活跃访客数</div>
+                        <div id="rt-active-30m" class="text-2xl font-extrabold text-slate-900 leading-tight mt-0.5">—</div>
+                      </div>
+                      <div>
+                        <div class="text-[11px] text-slate-500">过去 5 分钟的活跃访客数</div>
+                        <div id="rt-active-5m" class="text-2xl font-extrabold text-blue-600 leading-tight mt-0.5">—</div>
+                      </div>
+                    </div>
+                    <div class="text-[11px] font-medium text-slate-500 mb-1">每分钟活跃访客数</div>
+                    <div id="realtime-bar-chart" class="w-full h-[92px]"></div>
+                  </div>
+                </div>
+
+                <!-- Bottom-right Map Zoom Controls (just like Google Maps / GA4) -->
+                <div class="absolute bottom-4 right-4 z-10 hidden sm:flex flex-col bg-white rounded-lg border border-slate-200 shadow-md overflow-hidden">
+                  <button
+                    id="map-zoom-in"
+                    type="button"
+                    title="放大地图"
+                    class="w-8 h-8 flex items-center justify-center text-slate-700 hover:bg-slate-100 font-bold text-base border-b border-slate-200 cursor-pointer"
+                  >
+                    +
+                  </button>
+                  <button
+                    id="map-zoom-out"
+                    type="button"
+                    title="缩小地图"
+                    class="w-8 h-8 flex items-center justify-center text-slate-700 hover:bg-slate-100 font-bold text-base border-b border-slate-200 cursor-pointer"
+                  >
+                    −
+                  </button>
+                  <button
+                    id="map-zoom-reset"
+                    type="button"
+                    title="重置全球视野"
+                    class="w-8 h-8 flex items-center justify-center text-slate-600 hover:bg-slate-100 text-xs font-bold cursor-pointer"
+                  >
+                    ↺
+                  </button>
+                </div>
+              </div>
+
+              <!-- Country / Region Ranking Sidebar -->
+              <div class="xl:col-span-4 bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 flex flex-col">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <h2 class="text-base font-bold text-slate-900">国家 / 地区访客排行</h2>
+                  <span class="text-[11px] text-slate-400">点击可在地图定位</span>
+                </div>
+                <p class="text-xs text-slate-500 mb-3">按当前统计周期浏览量 (PV) 降序排列</p>
+                <div id="countries-ranking-list" class="space-y-1 flex-1 overflow-y-auto max-h-[430px] pr-1"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Trend Report + Devices -->
+          <section id="section-trend" class="scroll-mt-20 grid grid-cols-1 xl:grid-cols-12 gap-5">
+            <div class="xl:col-span-8 bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div>
+                  <h2 id="trend-period-title" class="text-base font-bold text-slate-900">浏览量趋势</h2>
+                  <p id="trend-period-subtitle" class="text-xs text-slate-500 mt-0.5">按时间周期展示 PV 与 UV 变化</p>
+                </div>
+                <div class="inline-flex items-center bg-slate-100 rounded-lg p-0.5">
+                  <button
+                    type="button"
+                    data-chart-type="line"
+                    class="px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-xs cursor-pointer"
+                  >
+                    折线面积
+                  </button>
+                  <button
+                    type="button"
+                    data-chart-type="bar"
+                    class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-500 hover:text-slate-800 cursor-pointer"
+                  >
+                    柱状图
+                  </button>
+                </div>
+              </div>
+              <div id="trend-chart" class="w-full h-[300px] sm:h-[330px]"></div>
+            </div>
+
+            <div class="xl:col-span-4 bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 flex flex-col">
+              <h2 class="text-base font-bold text-slate-900">访客设备终端</h2>
+              <p class="text-xs text-slate-500 mt-0.5 mb-2">桌面端 / 手机端 / 平板端访问占比</p>
+              <div id="device-chart" class="w-full h-[290px] my-auto"></div>
+            </div>
+          </section>
+
+          <!-- Top Pages & Traffic Sources -->
+          <section id="section-pages" class="scroll-mt-20 grid grid-cols-1 xl:grid-cols-12 gap-5">
+            <div class="xl:col-span-7 bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h2 class="text-base font-bold text-slate-900">热门产品与受访页面</h2>
+                  <p class="text-xs text-slate-500 mt-0.5">快速掌握海外买家最关注的储能产品型号</p>
+                </div>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-slate-200 text-[11px] font-bold uppercase text-slate-400">
+                      <th class="pb-2.5 pr-3">页面路径 / 标题</th>
+                      <th class="pb-2.5 px-2 text-right">浏览量</th>
+                      <th class="pb-2.5 px-2 text-right">访客</th>
+                      <th class="pb-2.5 pl-2 text-right">占比</th>
+                    </tr>
+                  </thead>
+                  <tbody id="top-pages-table" class="text-sm"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="xl:col-span-5 bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5">
+              <h2 class="text-base font-bold text-slate-900">流量来源渠道</h2>
+              <p class="text-xs text-slate-500 mt-0.5 mb-3">
+                涵盖 Google 自然搜索、直接访问、AI 搜索引擎（ChatGPT / Perplexity）及社媒渠道
+              </p>
+              <div id="traffic-sources-list" class="divide-y divide-slate-100"></div>
+            </div>
+          </section>
+
+          <!-- Recent Visit Stream -->
+          <section id="section-stream" class="scroll-mt-20 bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h2 class="text-base font-bold text-slate-900">最新访客实时流水</h2>
+                <p class="text-xs text-slate-500 mt-0.5">每 30 秒自动刷新，实时记录访客国家/城市、受访页面与询盘点击</p>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 text-[11px] font-bold uppercase text-slate-400">
+                    <th class="pb-2.5 pr-2">时间</th>
+                    <th class="pb-2.5 px-2">国家 / 城市</th>
+                    <th class="pb-2.5 px-2">访问页面</th>
+                    <th class="pb-2.5 px-2 hidden md:table-cell">来源 / 设备</th>
+                    <th class="pb-2.5 pl-2 text-right">行为</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-events-list"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- GA4 & Cloudflare Deployment Guide Card -->
+          <section id="section-setup" class="scroll-mt-20 grid grid-cols-1 lg:grid-cols-2 gap-5 pb-10">
+            <!-- GA4 Integration Status -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-base font-bold text-slate-900">Google Analytics 4 (GA4) 接入状态</h2>
+                {gaId ? (
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    已开启 ({gaId})
+                  </span>
+                ) : (
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">
+                    预留待填
+                  </span>
+                )}
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                全站已预埋官方 GA4 代码与 WhatsApp / 邮箱询盘转化事件。如需同时在 Google 官方后台查看数据，只需 2 步：
+              </p>
+              <ol class="list-decimal pl-5 text-xs sm:text-sm text-slate-600 space-y-1.5">
+                <li>
+                  登录 <a href="https://analytics.google.com/" target="_blank" class="text-blue-600 font-semibold hover:underline">analytics.google.com</a> 新建网站数据流，复制衡测 ID（格式如 <code class="px-1.5 py-0.5 bg-slate-100 rounded text-slate-800">G-XXXXXXXXXX</code>）。
+                </li>
+                <li>
+                  打开项目中的 <code class="px-1.5 py-0.5 bg-slate-100 rounded text-slate-800">site-content/site.json</code>，填入 <code class="px-1.5 py-0.5 bg-slate-100 rounded text-slate-800">"gaMeasurementId": "G-XXXXXXXXXX"</code> 后重新发布即可自动生效。
+                </li>
+              </ol>
+            </div>
+
+            <!-- Cloudflare D1 Setup Card -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-base font-bold text-slate-900">上线开启真实全球数据（Cloudflare Pages 免费方案）</h2>
+                <button
+                  id="copy-sql-btn"
+                  type="button"
+                  class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
+                >
+                  复制建表 SQL
+                </button>
+              </div>
+              <ol class="list-decimal pl-5 text-xs sm:text-sm text-slate-600 space-y-1.5">
+                <li>
+                  在 Cloudflare 控制台新建一个免费 <strong>D1 SQLite 数据库</strong>，并在 Console 中执行下方 SQL（项目内也保存在 <code class="px-1 bg-slate-100 rounded">db/analytics-schema.sql</code>）。
+                </li>
+                <li>
+                  在 Pages 项目的 <strong>Settings → Bindings</strong> 绑定该数据库，变量名填 <code class="px-1 bg-slate-100 rounded font-semibold">ANALYTICS_DB</code>。
+                </li>
+                <li>
+                  在 <strong>Settings → Variables and Secrets</strong> 新增环境变量 <code class="px-1 bg-slate-100 rounded font-semibold">ADMIN_PASSWORD</code>（设置你的后台密码）并重新部署即可。
+                </li>
+              </ol>
+              <pre id="d1-sql-snippet" class="text-[11px] bg-slate-900 text-slate-100 rounded-xl p-3 overflow-x-auto max-h-36 leading-relaxed">{sqlSnippet}</pre>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div
+      id="analytics-boot-config"
+      data-brand={site.brandName}
+      data-stats-endpoint={statsEndpoint}
+      data-ga-id={gaId}
+      class="hidden"
+    ></div>
+
+    <script>
+      import { initAnalyticsDashboard } from '@/lib/analytics/dashboard';
+
+      const bootEl = document.getElementById('analytics-boot-config');
+      initAnalyticsDashboard({
+        brandName: bootEl?.dataset.brand || 'VERDANT ENERGY',
+        statsEndpoint: bootEl?.dataset.statsEndpoint || '/api/analytics/stats',
+        gaMeasurementId: bootEl?.dataset.gaId || '',
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none">
+
+  <!-- Vertical Axis Ice Blades (米 vertical spine) -->
+  <polygon points="100,22 112,66 100,78 88,66" fill="#FFFFFF" />
+  <polygon points="100,22 100,78 88,66" fill="#CBD5E1" />
+
+  <polygon points="100,178 112,134 100,122 88,134" fill="#FFFFFF" />
+  <polygon points="100,178 100,122 112,134" fill="#CBD5E1" />
+
+  <!-- Horizontal Axis Ice Blades (米 horizontal bar) -->
+  <polygon points="24,100 66,88 78,100 66,112" fill="#FFFFFF" />
+  <polygon points="24,100 78,100 66,88" fill="#CBD5E1" />
+
+  <polygon points="176,100 134,88 122,100 134,112" fill="#FFFFFF" />
+  <polygon points="176,100 122,100 134,112" fill="#CBD5E1" />
+
+  <!-- Four Diagonal Crystal Grains (米 four diagonal strokes) -->
+  <polygon points="44,44 76,60 76,76 60,76" fill="#E2E8F0" />
+  <polygon points="44,156 60,124 76,124 76,140" fill="#52B728" />
+  <polygon points="156,156 124,140 124,124 140,124" fill="#E2E8F0" />
+  <!-- Top-Right Signature Clean-Energy Rising Shard -->
+  <polygon points="164,36 142,76 126,76 126,60" fill="#A6E388" />
+
+  <!-- Central Clean Energy Diamond Core -->
+  <polygon points="100,88 112,100 100,112 88,100" fill="#A6E388" />
+
+</svg>

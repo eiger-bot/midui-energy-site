@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>VERDANT ENERGY 2026 储能产品画册（中文版）</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --brand: #38B86D;
+      --brand-bright: #52B728;
+      --brand-dark: #1E9456;
+      --brand-light: #E9F8F1;
+      --brand-mint: #7CF0B0;
+      --ink: #162636;
+      --ink-muted: #4E6173;
+      --surface-alt: #F4F9FB;
+      --border: #DCE8EE;
+      --alpine-slate: #163148;
+      --alpine-mid: #21496B;
+    }
+
+    html, body {
+      width: 210mm;
+      background: #ffffff;
+      color: var(--ink);
+      font-family: "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", "Segoe UI", sans-serif;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      font-size: 9pt;
+      line-height: 1.4;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+      page-break-after: always;
+      break-after: page;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* ================= PAGE 1: COVER ================= */
+    .cover-hero {
+      position: relative;
+      height: 168mm;
+      background: var(--alpine-slate);
+      overflow: hidden;
+      color: #ffffff;
+      padding: 12mm 14mm 10mm 14mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cover-hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+    }
+
+    .cover-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(104deg, rgba(16, 39, 60, 0.82) 0%, rgba(22, 52, 78, 0.50) 52%, rgba(26, 62, 92, 0.10) 100%);
+    }
+
+    .cover-top, .cover-mid, .cover-strip {
+      position: relative;
+      z-index: 2;
+    }
+
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cover-logo {
+      height: 11mm;
+    }
+
+    .edition-pill {
+      padding: 1.8mm 4.2mm;
+      border-radius: 999px;
+      background: rgba(16, 42, 64, 0.52);
+      border: 1px solid rgba(124, 240, 176, 0.75);
+      color: var(--brand-mint);
+      font-size: 7.5pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .cover-mid {
+      max-width: 145mm;
+      margin-top: 2mm;
+    }
+
+    .eyebrow-pill {
+      display: inline-block;
+      padding: 1.4mm 3.5mm;
+      border-radius: 999px;
+      background: rgba(56, 184, 109, 0.28);
+      border: 1px solid rgba(124, 240, 176, 0.65);
+      color: #C7FCE0;
+      font-size: 7.5pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 4mm;
+    }
+
+    .cover-title {
+      font-size: 29pt;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      text-shadow: 0 2px 14px rgba(10, 26, 42, 0.35);
+    }
+
+    .cover-accent-line {
+      width: 22mm;
+      height: 1.3mm;
+      border-radius: 2mm;
+      background: linear-gradient(90deg, var(--brand) 0%, var(--brand-mint) 100%);
+      margin: 4.5mm 0;
+    }
+
+    .cover-sub {
+      font-size: 9.5pt;
+      line-height: 1.6;
+      color: #ECF5FA;
+      max-width: 136mm;
+      text-shadow: 0 1px 8px rgba(10, 26, 42, 0.3);
+    }
+
+    .cover-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3.5mm;
+      margin-top: 4mm;
+    }
+
+    .mini-cat {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 2.5mm;
+      padding: 2.5mm;
+      display: flex;
+      align-items: center;
+      gap: 2.5mm;
+      border-top: 2px solid var(--brand);
+      box-shadow: 0 6px 18px rgba(12, 32, 52, 0.22);
+    }
+
+    .mini-cat img {
+      width: 14mm;
+      height: 12mm;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .mini-cat-title {
+      font-size: 7.2pt;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .mini-cat-sub {
+      font-size: 6.8pt;
+      font-weight: 700;
+      color: var(--brand-dark);
+      margin-top: 0.6mm;
+    }
+
+    .cover-body {
+      flex: 1;
+      padding: 9mm 14mm 8mm 14mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(180deg, #ffffff 0%, #F4F9FB 100%);
+    }
+
+    .sec-heading {
+      font-size: 15.5pt;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .sec-heading span {
+      color: var(--brand);
+    }
+
+    .green-bar {
+      width: 14mm;
+      height: 1mm;
+      border-radius: 1mm;
+      background: var(--brand);
+      margin-top: 2mm;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7mm;
+      margin-top: 4mm;
+      font-size: 8.5pt;
+      line-height: 1.62;
+      color: var(--ink-muted);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4mm;
+      margin-top: 5mm;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 2.5px solid var(--brand);
+      border-radius: 2.5mm;
+      padding: 4mm 3mm;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .stat-val {
+      font-size: 14pt;
+      font-weight: 800;
+      color: var(--brand);
+      line-height: 1.15;
+    }
+
+    .stat-lbl {
+      font-size: 7.2pt;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 1.5mm;
+    }
+
+    .cert-bar {
+      margin-top: 5mm;
+      padding-top: 4mm;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4mm;
+    }
+
+    .cert-label {
+      font-size: 7.2pt;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .cert-pills {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 1.6mm;
+    }
+
+    .cert-pill {
+      padding: 0.9mm 2.3mm;
+      border-radius: 1.2mm;
+      background: var(--brand-light);
+      color: var(--brand-dark);
+      font-size: 6.8pt;
+      font-weight: 700;
+      border: 1px solid #C6EBD9;
+      white-space: nowrap;
+    }
+
+    /* ================= INNER PAGE CHROME ================= */
+    .page-header {
+      padding: 6mm 12mm 3.5mm 12mm;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .header-logo {
+      height: 7.2mm;
+    }
+
+    .header-meta {
+      text-align: right;
+    }
+
+    .header-tag {
+      font-size: 6.8pt;
+      font-weight: 800;
+      color: var(--brand-dark);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .header-page-num {
+      font-size: 8pt;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 0.5mm;
+    }
+
+    .page-inner {
+      flex: 1;
+      min-height: 0;
+      padding: 4.5mm 12mm 3.5mm 12mm;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .intro-banner {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--brand);
+      border-radius: 2mm;
+      padding: 3mm 4mm;
+      margin-bottom: 3.5mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4.5mm;
+      flex-shrink: 0;
+    }
+
+    .intro-banner-title {
+      font-size: 12.2pt;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .intro-banner-title span {
+      color: var(--brand);
+    }
+
+    .intro-banner-desc {
+      font-size: 7.4pt;
+      color: var(--ink-muted);
+      line-height: 1.44;
+    }
+
+    /* ================= 2x3 PRODUCT GRID (PAGES 2 & 3) ================= */
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 3mm 3.8mm;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .prod-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 2.4mm;
+      padding: 2.3mm 3.2mm;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      min-height: 0;
+    }
+
+    .prod-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1mm;
+    }
+
+    .prod-group {
+      font-size: 7pt;
+      font-weight: 800;
+      color: #8A96A0;
+    }
+
+    .prod-badge {
+      padding: 0.6mm 2mm;
+      border-radius: 999px;
+      background: var(--brand-light);
+      color: var(--brand-dark);
+      font-size: 6.4pt;
+      font-weight: 700;
+    }
+
+    .prod-img-wrap {
+      height: 25.5mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      margin-bottom: 1.4mm;
+      padding: 0.5mm;
+    }
+
+    .prod-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .prod-title {
+      font-size: 9pt;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 1.3mm;
+      padding-bottom: 1mm;
+      border-bottom: 1.5px solid var(--brand-light);
+    }
+
+    .spec-mini {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 6.75pt;
+      line-height: 1.32;
+    }
+
+    .spec-mini tr + tr td,
+    .spec-mini tr + tr th {
+      border-top: 1px solid #F0F4F0;
+    }
+
+    .spec-mini th {
+      text-align: left;
+      color: var(--ink-muted);
+      font-weight: 600;
+      padding: 0.8mm 1.4mm 0.8mm 0;
+      width: 32%;
+      vertical-align: top;
+      white-space: nowrap;
+    }
+
+    .spec-mini td {
+      color: var(--ink);
+      font-weight: 600;
+      padding: 0.8mm 0;
+      vertical-align: top;
+    }
+
+    .bottom-note {
+      margin-top: 3mm;
+      padding: 2.2mm 3.5mm;
+      background: var(--surface-alt);
+      border-radius: 1.8mm;
+      border: 1px solid var(--border);
+      font-size: 6.9pt;
+      color: var(--ink-muted);
+      line-height: 1.38;
+      flex-shrink: 0;
+    }
+
+    .s-strip {
+      margin-top: 3mm;
+      background: linear-gradient(95deg, #EEF6FA 0%, #EAF7F2 100%);
+      color: var(--ink);
+      border: 1px solid #D4E6EE;
+      border-top: 2.5px solid var(--brand);
+      border-radius: 2mm;
+      padding: 2.2mm 3.2mm;
+      flex-shrink: 0;
+    }
+
+    .s-strip-title {
+      font-size: 7pt;
+      font-weight: 800;
+      color: var(--alpine-slate);
+      margin-bottom: 1.4mm;
+    }
+
+    .s-strip-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2mm;
+    }
+
+    .s-pill {
+      background: #ffffff;
+      border: 1px solid #D8E7EE;
+      border-radius: 1.4mm;
+      padding: 1.1mm 1.8mm;
+      font-size: 6.4pt;
+      line-height: 1.28;
+      color: var(--ink-muted);
+    }
+
+    .s-pill strong {
+      color: var(--brand-dark);
+      font-size: 6.9pt;
+    }
+
+    /* ================= PAGE 4: FLAGSHIP HORIZONTAL SECTIONS ================= */
+    .flagship-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4mm;
+      flex: 1;
+    }
+
+    .flagship-card {
+      border: 1px solid var(--border);
+      border-radius: 2.8mm;
+      background: #ffffff;
+      padding: 3.3mm 4mm;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .flagship-head {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7mm;
+      margin-bottom: 2.4mm;
+      padding-bottom: 1.8mm;
+      border-bottom: 1.5px solid var(--brand-light);
+    }
+
+    .flagship-title {
+      font-size: 10.5pt;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .flagship-sub {
+      font-size: 7pt;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .flagship-body {
+      display: grid;
+      grid-template-columns: 44mm 1fr;
+      gap: 4mm;
+      align-items: center;
+    }
+
+    .flagship-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2mm;
+    }
+
+    .flagship-img {
+      width: 42mm;
+      height: 36mm;
+      object-fit: contain;
+    }
+
+    .flagship-img.tall {
+      height: 44mm;
+    }
+
+    .flagship-img.compact {
+      height: 28mm;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.3mm;
+      justify-content: center;
+    }
+
+    .mini-pill {
+      padding: 0.6mm 1.8mm;
+      border-radius: 1mm;
+      background: var(--brand-light);
+      color: var(--brand-dark);
+      font-size: 6.2pt;
+      font-weight: 700;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 6.9pt;
+    }
+
+    .data-table th {
+      background: #ECF7F3;
+      color: var(--ink);
+      font-weight: 800;
+      text-align: left;
+      padding: 1.4mm 1.8mm;
+      border-bottom: 1.5px solid var(--brand);
+      white-space: nowrap;
+    }
+
+    .data-table td {
+      padding: 1.2mm 1.8mm;
+      border-bottom: 1px solid #E9F1F4;
+      color: var(--ink);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .data-table tr:nth-child(even) td {
+      background: #F8FBFC;
+    }
+
+    .data-table td:first-child {
+      color: var(--brand-dark);
+      font-weight: 800;
+    }
+
+    .pps-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.2mm 4mm;
+    }
+
+    .pps-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 1.6mm;
+      padding: 2mm 2.6mm;
+    }
+
+    .pps-k {
+      font-size: 6.6pt;
+      font-weight: 700;
+      color: var(--brand-dark);
+    }
+
+    .pps-v {
+      font-size: 7.3pt;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 0.5mm;
+    }
+
+    /* ================= PAGE 5: APPS + MFG + BACK COVER ================= */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3.5mm;
+      margin-top: 3mm;
+    }
+
+    .app-card {
+      border-radius: 2.2mm;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-card img {
+      width: 100%;
+      height: 27mm;
+      object-fit: cover;
+    }
+
+    .app-card-body {
+      padding: 2.5mm;
+      flex: 1;
+    }
+
+    .app-card-title {
+      font-size: 8pt;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 1mm;
+    }
+
+    .app-card-desc {
+      font-size: 6.8pt;
+      color: var(--ink-muted);
+      line-height: 1.42;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3.5mm;
+      margin-top: 3mm;
+    }
+
+    .pillar-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 2.2mm;
+      padding: 3.2mm 4mm;
+      display: flex;
+      gap: 3mm;
+      align-items: flex-start;
+    }
+
+    .pillar-num {
+      width: 7.5mm;
+      height: 7.5mm;
+      border-radius: 1.8mm;
+      background: var(--brand);
+      color: #ffffff;
+      font-size: 8pt;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .pillar-title {
+      font-size: 8.5pt;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 0.8mm;
+    }
+
+    .pillar-desc {
+      font-size: 7.2pt;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .back-cta {
+      margin-top: auto;
+      position: relative;
+      border-radius: 3.2mm;
+      overflow: hidden;
+      background: var(--alpine-slate);
+      color: #ffffff;
+      padding: 7mm 7.5mm 5.5mm 7.5mm;
+      border-top: 3px solid var(--brand);
+    }
+
+    .back-cta-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      opacity: 0.45;
+    }
+
+    .back-cta-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, rgba(16, 40, 62, 0.88) 0%, rgba(24, 58, 86, 0.74) 60%, rgba(28, 70, 102, 0.58) 100%);
+    }
+
+    .back-cta-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .back-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6mm;
+      padding-bottom: 4.5mm;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .back-title {
+      font-size: 14.5pt;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 2.5mm;
+      line-height: 1.25;
+    }
+
+    .back-sub {
+      font-size: 7.8pt;
+      color: #D7E6DA;
+      margin-top: 1.5mm;
+      max-width: 120mm;
+      line-height: 1.45;
+    }
+
+    .qr-box {
+      background: #ffffff;
+      border-radius: 2.2mm;
+      padding: 2.2mm;
+      text-align: center;
+      width: 26mm;
+      flex-shrink: 0;
+    }
+
+    .qr-box img {
+      width: 21mm;
+      height: 21mm;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .qr-caption {
+      font-size: 6.2pt;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 1mm;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5mm 6mm;
+      margin-top: 4mm;
+      font-size: 7.5pt;
+    }
+
+    .contact-item-k {
+      color: var(--brand-mint);
+      font-size: 6.6pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .contact-item-v {
+      color: #ffffff;
+      font-weight: 600;
+      margin-top: 0.4mm;
+    }
+
+    .back-disclaimer {
+      margin-top: 4.5mm;
+      padding-top: 3mm;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 6.5pt;
+      color: #A7BAB0;
+      line-height: 1.4;
+    }
+
+    .cert-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 2.8mm;
+      margin-top: 2.8mm;
+    }
+
+    .cert-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--brand);
+      border-radius: 2mm;
+      padding: 2.6mm 2mm;
+      text-align: center;
+    }
+
+    .cert-card-code {
+      font-size: 8pt;
+      font-weight: 800;
+      color: var(--brand-dark);
+    }
+
+    .cert-card-desc {
+      font-size: 6.3pt;
+      color: var(--ink-muted);
+      margin-top: 0.8mm;
+      line-height: 1.3;
+    }
+
+    /* Running Footer for pages 2–4 */
+    .page-footer {
+      padding: 2.6mm 12mm 4.5mm 12mm;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 6.8pt;
+      color: #7A8690;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .page-footer strong {
+      color: var(--brand-dark);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PAGE 1: COVER & OVERVIEW ==================== -->
+  <section class="page">
+    <div class="cover-hero">
+      <img class="cover-hero-bg" src="../public/images/hero/hero-2.jpg" alt="Alpine Snow BESS Hero" />
+      <div class="cover-hero-overlay"></div>
+
+      <div class="cover-top">
+        <img class="cover-logo" src="../public/images/brand/logo-light.svg" alt="VERDANT ENERGY" />
+        <span class="edition-pill">2026 产品画册 · 中文版</span>
+      </div>
+
+      <div class="cover-mid">
+        <div class="eyebrow-pill">全系列 LiFePO₄ 磷酸铁锂储能系统</div>
+        <h1 class="cover-title">从户用到工商业的<br/>全场景储能解决方案</h1>
+        <div class="cover-accent-line"></div>
+        <p class="cover-sub">覆盖 1.28 kWh 便携替换包至 241 kWh 工商业户外储能柜，15 大标准产品系列、40+ 规格型号，6,000–8,000 次长循环寿命，全面满足全球家庭、商业与离网储能需求。</p>
+      </div>
+
+      <div class="cover-strip">
+        
+          <div class="mini-cat">
+            <img src="../public/images/products/lar-2620-2940-12-8v.png" alt="12V / 24V 系列" />
+            <div>
+              <div class="mini-cat-title">12V / 24V 系列</div>
+              <div class="mini-cat-sub">1.28–8.0 kWh</div>
+            </div>
+          </div>
+          <div class="mini-cat">
+            <img src="../public/images/products/air-5220-s-series.png" alt="51.2V 户用储能" />
+            <div>
+              <div class="mini-cat-title">51.2V 户用储能</div>
+              <div class="mini-cat-sub">4.9–32.1 kWh</div>
+            </div>
+          </div>
+          <div class="mini-cat">
+            <img src="../public/images/products/cies-128k-241k.png" alt="高压与工商业" />
+            <div>
+              <div class="mini-cat-title">高压与工商业</div>
+              <div class="mini-cat-sub">10.4–241 kWh</div>
+            </div>
+          </div>
+          <div class="mini-cat">
+            <img src="../public/images/products/pps-5000.png" alt="便携太阳能电源" />
+            <div>
+              <div class="mini-cat-title">便携太阳能电源</div>
+              <div class="mini-cat-sub">4.9 kWh / 5 kW</div>
+            </div>
+          </div>
+      </div>
+    </div>
+
+    <div class="cover-body">
+      <div>
+        <h2 class="sec-heading">值得信赖的储能供应商与 <span>锂电制造专家</span></h2>
+        <div class="green-bar"></div>
+        <div class="about-grid">
+          <p>我们自主研发并规模化制造 12.8V 至 768V 全电压平台 A 品磷酸铁锂（LiFePO₄）储能系统，全系集成智能 BMS 保护、主流逆变器 CAN / RS485 / RS232 闭环通信，并提供清晰的 LED 或彩色触屏实时监控。</p>
+          <p>面向全球光伏分销商、EPC 工程商与 OEM/ODM 品牌伙伴，15 大标准系列覆盖 IP20 至 IP66 防护等级与 −20°C 至 +55°C 宽温放电能力，通过 CE、UN38.3、IEC 62619、IEC 61000、IEC 62040 及 RoHS 国际合规认证。</p>
+        </div>
+
+        <div class="stats-grid">
+          
+            <div class="stat-card">
+              <div class="stat-val">15 大系列</div>
+              <div class="stat-lbl">40+ 标准化型号配置</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val">8,000+</div>
+              <div class="stat-lbl">最高深循环寿命（次）</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val">1.28–241 kWh</div>
+              <div class="stat-lbl">单机能量覆盖范围</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val">IP66</div>
+              <div class="stat-lbl">户外堆叠最高防护等级</div>
+            </div>
+        </div>
+      </div>
+
+      <div class="cert-bar">
+        <div class="cert-label">全球安全与出口合规认证</div>
+        <div class="cert-pills">
+          <span class="cert-pill">CE</span><span class="cert-pill">UN38.3</span><span class="cert-pill">IEC 62619</span><span class="cert-pill">IEC 61000</span><span class="cert-pill">IEC 62040</span><span class="cert-pill">RoHS</span><span class="cert-pill">ISO 9001</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 2: 12V / 24V SERIES ==================== -->
+  <section class="page">
+    <header class="page-header">
+      <img class="header-logo" src="../public/images/brand/logo-dark.svg" alt="VERDANT ENERGY" />
+      <div class="header-meta">
+        <div class="header-tag">SERIES 01–06 · 12V / 24V LiFePO₄</div>
+        <div class="header-page-num">02 / 05</div>
+      </div>
+    </header>
+
+    <div class="page-inner">
+      <div class="intro-banner">
+        <div class="intro-banner-title">12V / 24V 磷酸铁锂与 <span>壁挂储能系列</span></div>
+        <div class="intro-banner-desc">包含 IP54 户外/车载替换型 LAR 系列（12.8V / 25.6V）与时尚超薄壁挂式 25.6V lite / AIR 系列（电压表或彩色触屏可选）。全系支持最多 2 串 4 并扩展，放电工作温度 −20°C 至 +55°C，通过 CE 与 UN38.3 认证。</div>
+      </div>
+
+      <div class="prod-grid">
+        
+    <article class="prod-card">
+      <div class="prod-top">
+        <span class="prod-group">#01</span>
+        <span class="prod-badge">IP54 · 12.8V 替换型</span>
+      </div>
+      <div class="prod-img-wrap">
+        <img src="../public/images/products/lar-1280-12-8v.png" alt="LAR 1280-12.8V" />
+      </div>
+      <h3 class="prod-title">LAR 1280-12.8V</h3>
+      <table class="spec-mini">
+        
+          <tr>
+            <th>标称电压 / 容量</th>
+            <td>12.8 Vdc · 100 Ah · 1.28 kWh</td>
+          </tr>
+          <tr>
+            <th>充放电电流</th>
+            <td>50 A 充 / 100 A 放（短路约 1,000 A）</td>
+          </tr>
+          <tr>
+            <th>尺寸 / 重量</th>
+            <td>260 × 170 × 213 mm · 10 kg</td>
+          </tr>
+          <tr>
+            <th>寿命 / 扩展 / 合规</th>
+            <td>6,000 次 · 2S4P · IP54 · CE / UN38.3</td>
+          </tr>
+      </table>
+    </article>
+    <article class="prod-card">
+      <div class="prod-top">
+        <span class="prod-group">#02</span>
+        <span class="prod-badge">IP54 · 双容量可选</span>
+      </div>
+      <div class="prod-img-wrap">
+        <img src="../public/images/products/lar-2620-2940-12-8v.png" alt="LAR 2620 / 2940-12.8V" />
+      </div>
+      <h3 class="prod-title">LAR 2620 / 2940-12.8V</h3>
+      <table class="spec-mini">
+        
+          <tr>
+            <th>标称电压 / 容量</th>
+            <td>12.8 Vdc · 205/230 Ah · 2.62/2.94 kWh</td>
+          </tr>
+          <tr>
+            <th>充放电电流</th>
+            <td>100 A 充 / 200 A 放（短路约 1,000 A）</td>
+          </tr>
+          <tr>
+            <th>尺寸 / 重量</th>
+            <td>502 × 186 × 241 mm · 19.6 kg</td>
+          </tr>
+          <tr>
+            <th>寿命 / 扩展 / 合规</th>
+            <td>6,000 次 · 2S4P · IP54 · CE / UN38.3</td>
+          </tr>
+      </table>
+    </article>
+    <article class="prod-card">
+      <div class="prod-top">
+        <span class="prod-group">#03</span>
+        <span class="prod-badge">IP54 · 25.6V 替换型</span>
+      </div>
+      <div class="prod-img-wrap">
+        <img src="../public/images/products/lar-2560-25-6v.png" alt="LAR 2560-25.6V" />
+      </div>
+      <h3 class="prod-title">LAR 2560-25.6V</h3>
+      <table class="spec-mini">
+        
+          <tr>
+            <th>标称电压 / 容量</th>
+            <td>25.6 Vdc · 100 Ah · 2.56 kWh</td>
+          </tr>
+          <tr>
+            <th>充放电电流</th>
+            <td>50 A 充 / 100 A 放（主充 28V / 截止 23.2V）</td>
+          </tr>
+          <tr>
+            <th>尺寸 / 重量</th>
+            <td>502 × 186 × 241 mm · 19.6 kg</td>
+          </tr>
+          <tr>
+            <th>寿命 / 扩展 / 合规</th>
+            <td>6,000 次 · 2S4P · IP54 · CE / UN38.3</td>
+          </tr>
+      </table>
+    </article>
+    <article class="prod-card">
+      <div class="prod-top">
+        <span class="prod-group">#04</span>
+        <span class="prod-badge">壁挂 · 电压表 / 彩屏</span>
+      </div>
+      <div class="prod-img-wrap">
+        <img src="../public/images/products/lite-2560-air-2610-25-6v.png" alt="lite 2560 / AIR 2610-25.6V" />
+      </div>
+      <h3 class="prod-title">lite 2560 / AIR 2610-25.6V</h3>
+      <table class="spec-mini">
+        
+          <tr>
+            <th>标称电压 / 容量</th>
+            <td>25.6 V · 100/102 Ah · 2.56/2.61 kWh</td>
+          </tr>
+          <tr>
+            <th>充放电 / 通信</th>
+            <td>50 A / 100 A · RS485 · 短路约 2,000 A</td>
+          </tr>
+          <tr>
+            <th>尺寸 / 重量</th>
+            <td>330 × 155 × 420 mm · 26 kg · IP20</td>
+          </tr>
+          <tr>
+            <th>寿命 / 扩展 / 显示</th>
+            <td>6,000 次 · 2S4P · lite 电压表 / AIR 彩屏</td>
+          </tr>
+      </table>
+    </article>
+    <article class="prod-card">
+      <div class="prod-top">
+        <span class="prod-group">#05</span>
+        <span class="prod-badge">壁挂 · 200A 放电</span>
+      </div>
+      <div class="prod-img-wrap">
+        <img src="../public/images/products/lite-5240-air-5888-25-6v.png" alt="lite 5240 / AIR 5888-25.6V" />
+      </div>
+      <h3 class="prod-title">lite 5240 / AIR 5888-25.6V</h3>
+      <table class="spec-mini">
+        
+          <tr>
+            <th>标称电压 / 容量</th>
+            <td>25.6 V · 205/230 Ah · 5.24/5.88 kWh</td>
+          </tr>
+          <tr>
+            <th>充放电 / 通信</th>
+            <td>100 A / 200 A · RS485 · 短路约 2,000 A</td>
+          </tr>
+          <tr>
+            <th>尺寸 / 重量</th>
+            <td>580 × 360 × 230 mm · 49 kg · IP20</td>
+          </tr>
+          <tr>
+            <th>寿命 / 扩展 / 显示</th>
+            <td>6,000 次 · 2S4P · lite 电压表 / AIR 彩屏</td>
+          </tr>
+      </table>
+    </article>
+    <article class="prod-card">
+      <div class="prod-top">
+        <span class="prod-group">#06</span>
+        <span class="prod-badge">8,000 次循环 · 314Ah</span>
+      </div>
+      <div class="prod-img-wrap">
+        <img src="../public/images/products/lite-7160-air-8030-25-6v.png" alt="lite 7160 / AIR 8030-25.6V" />
+      </div>
+      <h3 class="prod-title">lite 7160 / AIR 8030-25.6V</h3>
+      <table class="spec-mini">
+        
+          <tr>
+            <th>标称电压 / 容量</th>
+            <td>25.6 V · 280/314 Ah · 7.16/8.0 kWh</td>
+          </tr>
+          <tr>
+            <th>充放电 / 通信</th>
+            <td>100 A / 200 A · RS485 · 短路约 2,000 A</td>
+          </tr>
+          <tr>
+            <th>尺寸 / 重量</th>
+            <td>580 × 430 × 230 mm · 62 kg · IP20</td>
+          </tr>
+          <tr>
+            <th>寿命 / 扩展 / 显示</th>
+            <td>8,000 次 · 2S4P · lite 电压表 / AIR 彩屏</td>
+          </tr>
+      </table>
+    </article>
+      </div>
+
+      <div class="bottom-note">通用条件：磷酸铁锂（LiFePO₄）电芯 · 循环寿命测试条件 80% DoD / 25°C / 0.5C / 60% EOL · 充电温度 0–55°C，放电温度 −20–55°C · 湿度 ≤95% RH，海拔 ≤2,000 m。</div>
+    </div>
+
+    <footer class="page-footer">
+      <span>VERDANT ENERGY · 2026 储能产品册</span>
+      <span><strong>www.yourdomain.com</strong> · sales@yourdomain.com</span>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 3: 48V / 51.2V RESIDENTIAL ESS ==================== -->
+  <section class="page">
+    <header class="page-header">
+      <img class="header-logo" src="../public/images/brand/logo-dark.svg" alt="VERDANT ENERGY" />
+      <div class="header-meta">
+        <div class="header-tag">SERIES 07–12 · 48V / 51.2V RESIDENTIAL ESS</div>
+        <div class="header-page-num">03 / 05</div>
+      </div>
+    </header>
+
+    <div class="page-inner">
+      <div class="intro-banner">
+        <div class="intro-banner-title">48V / 51.2V 户用储能 <span>机架 / 壁挂 / 堆叠 / 落地系列</span></div>
+        <div class="intro-banner-desc">专为全球户用光储与中小型备电打造，涵盖 3U 机架、壁挂、IP66 户外堆叠及 32.1 kWh 大容量落地机型。全系支持 CAN / RS485 / RS232 多协议逆变器通信，最高支持 63 台并联扩容。</div>
+      </div>
+
+      <div class="prod-grid">
+        
+    <article class="prod-card">
+      <div class="prod-top">
+        <span class="prod-group">#07</span>
+        <span class="prod-badge">3U 标准机架 · 15 并</span>
+      </div>
+      <div class="prod-img-wrap">
+        <img src="../public/images/products/lite-4900-5220-3u.png" alt="lite 4900-3U / 5220-3U" />
+      </div>
+      <h3 class="prod-title">lite 4900-3U / 5220-3U</h3>
+      <table class="spec-mini">
+        
+          <tr>
+            <th>电压 / 能量</th>
+            <td>48V (4.9 kWh) / 51.2V (5.2 kWh) · 102 Ah</td>
+          </tr>
+          <tr>
+            <th>充放电功率</th>
+            <td>充 2.4/2.56 kW · 放 4.8/5.12 kW (50A/100A)</td>
+          </tr>
+          <tr>
+            <th>尺寸 / 重量</th>
+            <td>440 × 500 × 132 mm · 41 / 43 kg · IP20</td>
+          </tr>
+          <tr>
+            <th>扩展 / 通信 / 合规</th>
+            <td>最多 15 并 · CAN/RS485/RS232 · CE/UN38.3</td>
+          </tr>
+      </table>
+    </article>
+    <article class="prod-card">
+      <div class="prod-top">
+        <span class="prod-group">#08</span>
+        <span class="prod-badge">IEC 62619 · 壁挂/落地</span>
+      </div>
+      <div class="prod-img-wrap">
+        <img src="../public/images/products/lite-5220-air-5220.png" alt="lite 5220 / AIR 5220" />
+      </div>
+      <h3 class="prod-title">lite 5220 / AIR 5220</h3>
+      <table class="spec-mini">
+        
+          <tr>
+            <th>电压 / 能量</th>
+            <td>51.2 Vdc · 102 Ah · 5.22 kWh</td>
+          </tr>
+          <tr>
+            <th>充放电功率</th>
+            <td>2.56 kW (50A) 充 / 5.12 kW (100A) 放</td>
+          </tr>
+          <tr>
+            <th>尺寸 / 重量</th>
+            <td>440 × 138 × 600 mm · 47.3 kg · IP20</td>
+          </tr>
+          <tr>
+            <th>合规 / 扩展 / 显示</th>
+            <td>IEC 62619/61000/62040 · 15 并 · LED/彩屏</td>
+          </tr>
+      </table>
+    </article>
+    <article class="prod-card">
+      <div class="prod-top">
+        <span class="prod-group">#09</span>
+        <span class="prod-badge">IP66 户外堆叠 · S1–S5</span>
+      </div>
+      <div class="prod-img-wrap">
+        <img src="../public/images/products/air-5220-s-series.png" alt="AIR 5220 S 堆叠系列" />
+      </div>
+      <h3 class="prod-title">AIR 5220 S 堆叠系列</h3>
+      <table class="spec-mini">
+        
+          <tr>
+            <th>单组能量范围</th>
+            <td>51.2 Vdc · 5.22–26.1 kWh（S1 至 S5 模块）</td>
+          </tr>
+          <tr>
+            <th>充放电功率</th>
+            <td>2.5–10 kW（50–200 A，随堆叠层数递增）</td>
+          </tr>
+          <tr>
+            <th>防护 / 安装</th>
+            <td>IP66 防尘防水 · 落地或壁挂 · 650×135 mm</td>
+          </tr>
+          <tr>
+            <th>扩展 / 合规</th>
+            <td>最多 15 并（最高 78.3 kWh）· IEC 62619/RoHS</td>
+          </tr>
+      </table>
+    </article>
+    <article class="prod-card">
+      <div class="prod-top">
+        <span class="prod-group">#10</span>
+        <span class="prod-badge">63 台并联 · 10–11.7 kWh</span>
+      </div>
+      <div class="prod-img-wrap">
+        <img src="../public/images/products/lite-10k5-air-11k7.png" alt="lite 10K5 / AIR 11K7" />
+      </div>
+      <h3 class="prod-title">lite 10K5 / AIR 11K7</h3>
+      <table class="spec-mini">
+        
+          <tr>
+            <th>电压 / 能量</th>
+            <td>51.2 Vdc · 205/230 Ah · 10.5 / 11.7 kWh</td>
+          </tr>
+          <tr>
+            <th>充放电能力</th>
+            <td>100 A 充 / 170 A (8.7 kW) 放 · 短路 540 A</td>
+          </tr>
+          <tr>
+            <th>尺寸 / 重量</th>
+            <td>465 × 230 × 695 mm · 93 kg · 壁挂/落地</td>
+          </tr>
+          <tr>
+            <th>寿命 / 扩展 / 显示</th>
+            <td>6,000 次 · 最多 63 并 · lite LED / AIR 彩屏</td>
+          </tr>
+      </table>
+    </article>
+    <article class="prod-card">
+      <div class="prod-top">
+        <span class="prod-group">#11</span>
+        <span class="prod-badge">8,000 次循环 · 63 并</span>
+      </div>
+      <div class="prod-img-wrap">
+        <img src="../public/images/products/lite-14k3-air-16k.png" alt="lite 14K3 / AIR 16K" />
+      </div>
+      <h3 class="prod-title">lite 14K3 / AIR 16K</h3>
+      <table class="spec-mini">
+        
+          <tr>
+            <th>电压 / 能量</th>
+            <td>51.2 Vdc · 280/314 Ah · 14.3 / 16.0 kWh</td>
+          </tr>
+          <tr>
+            <th>充放电功率</th>
+            <td>7.68 kW (150A) 充 / 10.24 kW (200A) 放</td>
+          </tr>
+          <tr>
+            <th>尺寸 / 重量</th>
+            <td>450 × 230 × 800 mm · 120 kg · 落地式</td>
+          </tr>
+          <tr>
+            <th>寿命 / 扩展 / 合规</th>
+            <td>8,000 次 · 最多 63 并 · CE / UN38.3</td>
+          </tr>
+      </table>
+    </article>
+    <article class="prod-card">
+      <div class="prod-top">
+        <span class="prod-group">#12</span>
+        <span class="prod-badge">8,000 次循环 · 大容量</span>
+      </div>
+      <div class="prod-img-wrap">
+        <img src="../public/images/products/air-28k6-air-32k1.png" alt="AIR 28K6 / AIR 32K1" />
+      </div>
+      <h3 class="prod-title">AIR 28K6 / AIR 32K1</h3>
+      <table class="spec-mini">
+        
+          <tr>
+            <th>电压 / 能量</th>
+            <td>51.2 Vdc · 560/628 Ah · 28.6 / 32.1 kWh</td>
+          </tr>
+          <tr>
+            <th>充放电功率</th>
+            <td>7.68 kW (150A) 充 / 10.24 kW (200A) 放</td>
+          </tr>
+          <tr>
+            <th>尺寸 / 重量</th>
+            <td>800 × 325 × 900 mm · 240 kg · 彩色触屏</td>
+          </tr>
+          <tr>
+            <th>寿命 / 扩展 / 合规</th>
+            <td>8,000 次 · 最多 63 并 · CE / UN38.3</td>
+          </tr>
+      </table>
+    </article>
+      </div>
+
+      <div class="s-strip">
+        <div class="s-strip-title">AIR 5220 S 堆叠配置速览（51.2 Vdc · 宽 650 × 深 135 mm · IP66）</div>
+        <div class="s-strip-grid">
+          
+            <div class="s-pill">
+              <strong>AIR 5220-S1</strong><br/>
+              5.22 kWh · 2.5 kW<br/>
+              H 416 mm · 47 kg
+            </div>
+            <div class="s-pill">
+              <strong>AIR 5220-S2</strong><br/>
+              10.44 kWh · 5.0 kW<br/>
+              H 777 mm · 91.3 kg
+            </div>
+            <div class="s-pill">
+              <strong>AIR 5220-S3</strong><br/>
+              15.66 kWh · 7.5 kW<br/>
+              H 1138 mm · 135.6 kg
+            </div>
+            <div class="s-pill">
+              <strong>AIR 5220-S4</strong><br/>
+              20.88 kWh · 10.0 kW<br/>
+              H 1499 mm · 180 kg
+            </div>
+            <div class="s-pill">
+              <strong>AIR 5220-S5</strong><br/>
+              26.10 kWh · 10.0 kW<br/>
+              H 1860 mm · 224.2 kg
+            </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer">
+      <span>VERDANT ENERGY · 2026 储能产品册</span>
+      <span><strong>www.yourdomain.com</strong> · sales@yourdomain.com</span>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 4: HV STACKABLE, C&I BESS & PORTABLE ==================== -->
+  <section class="page">
+    <header class="page-header">
+      <img class="header-logo" src="../public/images/brand/logo-dark.svg" alt="VERDANT ENERGY" />
+      <div class="header-meta">
+        <div class="header-tag">SERIES 13–15 · HIGH-VOLTAGE, C&I BESS & PORTABLE</div>
+        <div class="header-page-num">04 / 05</div>
+      </div>
+    </header>
+
+    <div class="page-inner">
+      <div class="flagship-stack">
+        <!-- Series 13: AIR 5220 H -->
+        <div class="flagship-card">
+          <div class="flagship-head">
+            <div class="flagship-title">组 13 · AIR 5220 H 高压堆叠储能系列</div>
+            <div class="flagship-sub">IP65 户外防护 · 4.3" 彩屏 · 102 Ah · 充/放 50A/80A · 宽×深 620×380 mm · 最多 16 组并联（最高 1,002.24 kWh）</div>
+          </div>
+          <div class="flagship-body">
+            <div class="flagship-visual">
+              <img class="flagship-img" src="../public/images/products/air-5220-h-series.png" alt="AIR 5220 H" />
+              <div class="pill-row">
+                <span class="mini-pill">6,000 次循环</span><span class="mini-pill">IP65 防护</span><span class="mini-pill">CAN 通信</span><span class="mini-pill">CE / UN38.3</span><span class="mini-pill">配 Level 3 并机箱</span>
+              </div>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr><th>型号</th><th>标称电压</th><th>工作电压</th><th>能量</th><th>充/放功率</th><th>高度</th><th>重量</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>AIR 5220-H2</td><td>102.4 V</td><td>83.2–113.6 V</td><td>10.44 kWh</td><td>5.12 / 8.19 kW</td><td>492 mm</td><td>110 kg</td></tr><tr><td>AIR 5220-H4</td><td>204.8 V</td><td>166.4–227.2 V</td><td>20.88 kWh</td><td>10.24 / 16.38 kW</td><td>769 mm</td><td>200 kg</td></tr><tr><td>AIR 5220-H6</td><td>307.2 V</td><td>249.6–340.8 V</td><td>31.32 kWh</td><td>15.36 / 24.58 kW</td><td>1046 mm</td><td>290 kg</td></tr><tr><td>AIR 5220-H8</td><td>409.6 V</td><td>332.8–454.4 V</td><td>41.76 kWh</td><td>20.48 / 32.77 kW</td><td>1323 mm</td><td>380 kg</td></tr><tr><td>AIR 5220-H10</td><td>512.0 V</td><td>416.0–568.0 V</td><td>52.20 kWh</td><td>25.60 / 40.96 kW</td><td>1600 mm</td><td>470 kg</td></tr><tr><td>AIR 5220-H12</td><td>614.4 V</td><td>499.2–681.6 V</td><td>62.64 kWh</td><td>30.72 / 49.15 kW</td><td>1877 mm</td><td>560 kg</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Series 14: CIES 128K–241K -->
+        <div class="flagship-card">
+          <div class="flagship-head">
+            <div class="flagship-title">组 14 · CIES 128K–241K 工商业户外储能柜</div>
+            <div class="flagship-sub">314 Ah 磷酸铁锂 · 8,000 次循环 · 7" 彩屏 · IP54 · 1260×1160×2325 mm · 最多 16 柜并联（最高 3.85 MWh）</div>
+          </div>
+          <div class="flagship-body">
+            <div class="flagship-visual">
+              <img class="flagship-img tall" src="../public/images/products/cies-128k-241k.png" alt="CIES 128K-241K" />
+              <div class="pill-row">
+                <span class="mini-pill">8,000 次循环</span><span class="mini-pill">120A 充 / 160A 放</span><span class="mini-pill">IP54 户外柜</span><span class="mini-pill">CAN 通信</span><span class="mini-pill">CE / UN38.3</span>
+              </div>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr><th>型号</th><th>标称电压</th><th>工作电压</th><th>电池能量</th><th>额定充/放功率</th><th>整柜重量</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>CIES-128K</td><td>409.6 V</td><td>332.8–454.4 V</td><td>128 kWh</td><td>65.54 kW</td><td>1,314 kg</td></tr><tr><td>CIES-144K</td><td>460.8 V</td><td>374.4–511.2 V</td><td>144 kWh</td><td>73.73 kW</td><td>1,432 kg</td></tr><tr><td>CIES-160K</td><td>512.0 V</td><td>416.0–568.0 V</td><td>160 kWh</td><td>81.92 kW</td><td>1,550 kg</td></tr><tr><td>CIES-176K</td><td>563.2 V</td><td>457.6–624.8 V</td><td>176 kWh</td><td>90.11 kW</td><td>1,668 kg</td></tr><tr><td>CIES-192K</td><td>614.4 V</td><td>499.2–681.6 V</td><td>192 kWh</td><td>98.30 kW</td><td>1,786 kg</td></tr><tr><td>CIES-208K</td><td>665.6 V</td><td>540.8–738.4 V</td><td>208 kWh</td><td>106.50 kW</td><td>1,904 kg</td></tr><tr><td>CIES-225K</td><td>716.8 V</td><td>582.4–795.2 V</td><td>225 kWh</td><td>114.69 kW</td><td>2,022 kg</td></tr><tr><td>CIES-241K</td><td>768.0 V</td><td>624.0–852.0 V</td><td>241 kWh</td><td>122.88 kW</td><td>2,140 kg</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Series 15: PPS 5000 -->
+        <div class="flagship-card">
+          <div class="flagship-head">
+            <div class="flagship-title">组 15 · PPS 5000 一体式便携太阳能电站</div>
+            <div class="flagship-sub">即插即用移动备电 · 欧规 / 英规 / 澳规插座版本可选</div>
+          </div>
+          <div class="flagship-body">
+            <div class="flagship-visual">
+              <img class="flagship-img compact" src="../public/images/products/pps-5000.png" alt="PPS 5000" />
+            </div>
+            <div class="pps-grid">
+              
+                <div class="pps-item">
+                  <div class="pps-k">电池能量 / 寿命</div>
+                  <div class="pps-v">4.9 kWh LiFePO₄ · 3,000 次循环</div>
+                </div>
+                <div class="pps-item">
+                  <div class="pps-k">充放电功率</div>
+                  <div class="pps-v">最大充 2.4 kW / 最大放 4.8 kW</div>
+                </div>
+                <div class="pps-item">
+                  <div class="pps-k">光伏 MPPT 输入</div>
+                  <div class="pps-v">最高 5.5 kW · 22 A · 120–450 Vdc（最大 500V）</div>
+                </div>
+                <div class="pps-item">
+                  <div class="pps-k">交流输入 / 输出</div>
+                  <div class="pps-v">AC 输 2.2 kW · 输出 5 kW（光储）/ 4 kW（纯电池）</div>
+                </div>
+                <div class="pps-item">
+                  <div class="pps-k">插座与规格</div>
+                  <div class="pps-v">EU / UK / AU · 220 V 50 Hz · CE / UN38.3</div>
+                </div>
+                <div class="pps-item">
+                  <div class="pps-k">尺寸 / 重量</div>
+                  <div class="pps-v">652 × 450 × 235 mm · 52.5 kg · 放电 −20~55°C</div>
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer">
+      <span>VERDANT ENERGY · 2026 储能产品册</span>
+      <span><strong>www.yourdomain.com</strong> · sales@yourdomain.com</span>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 5: APPLICATIONS, MFG & BACK COVER ==================== -->
+  <section class="page">
+    <header class="page-header">
+      <img class="header-logo" src="../public/images/brand/logo-dark.svg" alt="VERDANT ENERGY" />
+      <div class="header-meta">
+        <div class="header-tag">APPLICATIONS, MANUFACTURING & CONTACT</div>
+        <div class="header-page-num">05 / 05</div>
+      </div>
+    </header>
+
+    <div class="page-inner" style="gap: 5.5mm;">
+      <div>
+        <h2 class="sec-heading" style="font-size: 13pt;">全球 <span>应用场景</span></h2>
+        <div class="green-bar"></div>
+        <div class="apps-grid">
+          
+            <div class="app-card">
+              <img src="../public/images/cases/case-alpine-storage.jpg" alt="户用光储与高寒离网" />
+              <div class="app-card-body">
+                <div class="app-card-title">户用光储与高寒离网</div>
+                <div class="app-card-desc">−20°C 低温稳定放电，支持壁挂与 IP66 堆叠部署，显著提升光伏自发自用率。</div>
+              </div>
+            </div>
+            <div class="app-card">
+              <img src="../public/images/cases/case-commercial-storage.jpg" alt="工商业削峰填谷与微电网" />
+              <div class="app-card-body">
+                <div class="app-card-title">工商业削峰填谷与微电网</div>
+                <div class="app-card-desc">CIES 128–241 kWh 户外柜最高 16 柜并联至 3.85 MWh，助力园区降本增效。</div>
+              </div>
+            </div>
+            <div class="app-card">
+              <img src="../public/images/hero/hero-1.jpg" alt="大型林区与电网级储能" />
+              <div class="app-card-body">
+                <div class="app-card-title">大型林区与电网级储能</div>
+                <div class="app-card-desc">AIR 5220 H 高压堆叠系统 IP65 全天候运行，单组高达 62.64 kWh，最高扩展至 1 MWh。</div>
+              </div>
+            </div>
+            <div class="app-card">
+              <img src="../public/images/cases/case-ev-truck.jpg" alt="移动供电与应急作业" />
+              <div class="app-card-body">
+                <div class="app-card-title">移动供电与应急作业</div>
+                <div class="app-card-desc">PPS 5000 5 kW 大功率移动太阳能电站与 LAR 12V/24V 替换电池，灵活应对离网作业。</div>
+              </div>
+            </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="sec-heading" style="font-size: 13pt;">智能制造与 <span>OEM / ODM 合作能力</span></h2>
+        <div class="green-bar"></div>
+        <div class="pillars-grid">
+          
+            <div class="pillar-card">
+              <div class="pillar-num">01</div>
+              <div>
+                <div class="pillar-title">全栈 OEM / ODM 定制</div>
+                <div class="pillar-desc">覆盖 12V–1500V 平台、IP54–IP67 结构件定制、CAN/RS485/Modbus 逆变器协议对接及品牌贴牌。</div>
+              </div>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-num">02</div>
+              <div>
+                <div class="pillar-title">45,000 m² 自动化智造基地</div>
+                <div class="pillar-desc">集成电芯自动分选、激光焊接、智能 BMS 标定与满载老化测试，年产能 3.5 GWh，一致性严控。</div>
+              </div>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-num">03</div>
+              <div>
+                <div class="pillar-title">严苛安全测试实验室</div>
+                <div class="pillar-desc">自有针刺、−40°C~+65°C 高低温箱、振动、盐雾及短路测试室，全批次出厂 100% 检测放行。</div>
+              </div>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-num">04</div>
+              <div>
+                <div class="pillar-title">一站式全球出口合规交付</div>
+                <div class="pillar-desc">完备 UN38.3、MSDS、海空运危包资质及 CE、IEC 62619、UL 9540A、RoHS、ISO 9001 认证支持。</div>
+              </div>
+            </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="sec-heading" style="font-size: 12.5pt;">国际安全与 <span>品质体系认证</span></h2>
+        <div class="green-bar"></div>
+        <div class="cert-cards-grid">
+          
+            <div class="cert-card">
+              <div class="cert-card-code">IEC 62619</div>
+              <div class="cert-card-desc">工业锂电池安全标准</div>
+            </div>
+            <div class="cert-card">
+              <div class="cert-card-code">UL 9540A</div>
+              <div class="cert-card-desc">热失控蔓延安全测试</div>
+            </div>
+            <div class="cert-card">
+              <div class="cert-card-code">UN 38.3</div>
+              <div class="cert-card-desc">全球海空运危包认证</div>
+            </div>
+            <div class="cert-card">
+              <div class="cert-card-code">CE / EMC</div>
+              <div class="cert-card-desc">欧盟安全与电磁兼容</div>
+            </div>
+            <div class="cert-card">
+              <div class="cert-card-code">ISO 9001</div>
+              <div class="cert-card-desc">国际质量管理体系</div>
+            </div>
+            <div class="cert-card">
+              <div class="cert-card-code">RoHS / REACH</div>
+              <div class="cert-card-desc">绿色环保合规认证</div>
+            </div>
+        </div>
+      </div>
+
+      <div class="back-cta">
+        <img class="back-cta-bg" src="../public/images/cases/case-alpine-storage.jpg" alt="Alpine Snow CTA" />
+        <div class="back-cta-overlay"></div>
+        <div class="back-cta-content">
+          <div class="back-top">
+            <div>
+              <img style="height: 8.5mm;" src="../public/images/brand/logo-light.svg" alt="VERDANT ENERGY" />
+              <h3 class="back-title">以绿色储能赋能全球家庭与工商业</h3>
+              <p class="back-sub">24 小时内获取全系 15 组产品官方规格书、工厂 FOB 报价单及 OEM / ODM 定制方案。</p>
+            </div>
+            <div class="qr-box">
+              <img src="../public/images/brand/wechat-qr.svg" alt="WeChat QR" />
+              <div class="qr-caption">扫码添加微信顾问</div>
+            </div>
+          </div>
+
+          <div class="contact-grid">
+            <div>
+              <div class="contact-item-k">商务邮箱</div>
+              <div class="contact-item-v">sales@yourdomain.com  |  support@yourdomain.com</div>
+            </div>
+            <div>
+              <div class="contact-item-k">联系电话 / WhatsApp</div>
+              <div class="contact-item-v">+86 138 0000 0000  (WhatsApp: +86 13800000000)</div>
+            </div>
+            <div>
+              <div class="contact-item-k">制造基地</div>
+              <div class="contact-item-v">中国天津滨海新区绿色能源产业园 A8 栋</div>
+            </div>
+            <div>
+              <div class="contact-item-k">官方微信 · 服务时间</div>
+              <div class="contact-item-v">VerdantEnergy_B2B  |  周一至周五 08:30 – 18:00 (GMT+8)</div>
+            </div>
+          </div>
+
+          <div class="back-disclaimer">© 2026 维丹新能源科技有限公司（Verdant New Energy Technology Co., Ltd.）版权所有。外观、接口与技术参数以正式出厂技术规格书及订单确认为准。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

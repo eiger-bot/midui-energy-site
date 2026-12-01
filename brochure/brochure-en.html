@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>VERDANT ENERGY 2026 Product Catalog (English Edition)</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --brand: #38B86D;
+      --brand-bright: #52B728;
+      --brand-dark: #1E9456;
+      --brand-light: #E9F8F1;
+      --brand-mint: #7CF0B0;
+      --ink: #162636;
+      --ink-muted: #4E6173;
+      --surface-alt: #F4F9FB;
+      --border: #DCE8EE;
+      --alpine-slate: #163148;
+      --alpine-mid: #21496B;
+    }
+
+    html, body {
+      width: 210mm;
+      background: #ffffff;
+      color: var(--ink);
+      font-family: "Segoe UI", "Inter", "Plus Jakarta Sans", -apple-system, Arial, sans-serif;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      font-size: 9pt;
+      line-height: 1.4;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+      page-break-after: always;
+      break-after: page;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* ================= PAGE 1: COVER ================= */
+    .cover-hero {
+      position: relative;
+      height: 168mm;
+      background: var(--alpine-slate);
+      overflow: hidden;
+      color: #ffffff;
+      padding: 12mm 14mm 10mm 14mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cover-hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+    }
+
+    .cover-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(104deg, rgba(16, 39, 60, 0.82) 0%, rgba(22, 52, 78, 0.50) 52%, rgba(26, 62, 92, 0.10) 100%);
+    }
+
+    .cover-top, .cover-mid, .cover-strip {
+      position: relative;
+      z-index: 2;
+    }
+
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cover-logo {
+      height: 11mm;
+    }
+
+    .edition-pill {
+      padding: 1.8mm 4.2mm;
+      border-radius: 999px;
+      background: rgba(16, 42, 64, 0.52);
+      border: 1px solid rgba(124, 240, 176, 0.75);
+      color: var(--brand-mint);
+      font-size: 7.5pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .cover-mid {
+      max-width: 145mm;
+      margin-top: 2mm;
+    }
+
+    .eyebrow-pill {
+      display: inline-block;
+      padding: 1.4mm 3.5mm;
+      border-radius: 999px;
+      background: rgba(56, 184, 109, 0.28);
+      border: 1px solid rgba(124, 240, 176, 0.65);
+      color: #C7FCE0;
+      font-size: 7.5pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 4mm;
+    }
+
+    .cover-title {
+      font-size: 28pt;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      text-shadow: 0 2px 14px rgba(10, 26, 42, 0.35);
+    }
+
+    .cover-accent-line {
+      width: 22mm;
+      height: 1.3mm;
+      border-radius: 2mm;
+      background: linear-gradient(90deg, var(--brand) 0%, var(--brand-mint) 100%);
+      margin: 4.5mm 0;
+    }
+
+    .cover-sub {
+      font-size: 9.6pt;
+      line-height: 1.6;
+      color: #ECF5FA;
+      max-width: 136mm;
+      text-shadow: 0 1px 8px rgba(10, 26, 42, 0.3);
+    }
+
+    .cover-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3.5mm;
+      margin-top: 4mm;
+    }
+
+    .mini-cat {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 2.5mm;
+      padding: 2.5mm;
+      display: flex;
+      align-items: center;
+      gap: 2.5mm;
+      border-top: 2px solid var(--brand);
+      box-shadow: 0 6px 18px rgba(12, 32, 52, 0.22);
+    }
+
+    .mini-cat img {
+      width: 14mm;
+      height: 12mm;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .mini-cat-title {
+      font-size: 7.2pt;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .mini-cat-sub {
+      font-size: 6.8pt;
+      font-weight: 700;
+      color: var(--brand-dark);
+      margin-top: 0.6mm;
+    }
+
+    .cover-body {
+      flex: 1;
+      padding: 9mm 14mm 8mm 14mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(180deg, #ffffff 0%, #F4F9FB 100%);
+    }
+
+    .sec-heading {
+      font-size: 15pt;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .sec-heading span {
+      color: var(--brand);
+    }
+
+    .green-bar {
+      width: 14mm;
+      height: 1mm;
+      border-radius: 1mm;
+      background: var(--brand);
+      margin-top: 2mm;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7mm;
+      margin-top: 4mm;
+      font-size: 8.4pt;
+      line-height: 1.62;
+      color: var(--ink-muted);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4mm;
+      margin-top: 5mm;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 2.5px solid var(--brand);
+      border-radius: 2.5mm;
+      padding: 4mm 3mm;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .stat-val {
+      font-size: 13.5pt;
+      font-weight: 800;
+      color: var(--brand);
+      line-height: 1.15;
+    }
+
+    .stat-lbl {
+      font-size: 7.2pt;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 1.5mm;
+    }
+
+    .cert-bar {
+      margin-top: 5mm;
+      padding-top: 4mm;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4mm;
+    }
+
+    .cert-label {
+      font-size: 7.2pt;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .cert-pills {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 1.6mm;
+    }
+
+    .cert-pill {
+      padding: 0.9mm 2.3mm;
+      border-radius: 1.2mm;
+      background: var(--brand-light);
+      color: var(--brand-dark);
+      font-size: 6.8pt;
+      font-weight: 700;
+      border: 1px solid #C6EBD9;
+      white-space: nowrap;
+    }
+
+    /* ================= INNER PAGE CHROME ================= */
+    .page-header {
+      padding: 6mm 12mm 3.5mm 12mm;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .header-logo {
+      height: 7.2mm;
+    }
+
+    .header-meta {
+      text-align: right;
+    }
+
+    .header-tag {
+      font-size: 6.8pt;
+      font-weight: 800;
+      color: var(--brand-dark);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .header-page-num {
+      font-size: 8pt;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 0.5mm;
+    }
+
+    .page-inner {
+      flex: 1;
+      min-height: 0;
+      padding: 4.5mm 12mm 3.5mm 12mm;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .intro-banner {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--brand);
+      border-radius: 2mm;
+      padding: 3mm 4mm;
+      margin-bottom: 3.5mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4.5mm;
+      flex-shrink: 0;
+    }
+
+    .intro-banner-title {
+      font-size: 11.6pt;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .intro-banner-title span {
+      color: var(--brand);
+    }
+
+    .intro-banner-desc {
+      font-size: 7.2pt;
+      color: var(--ink-muted);
+      line-height: 1.44;
+    }
+
+    /* ================= 2x3 PRODUCT GRID (PAGES 2 & 3) ================= */
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 3mm 3.8mm;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .prod-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 2.4mm;
+      padding: 2.3mm 3.2mm;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      min-height: 0;
+    }
+
+    .prod-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1mm;
+    }
+
+    .prod-group {
+      font-size: 7pt;
+      font-weight: 800;
+      color: #8A96A0;
+    }
+
+    .prod-badge {
+      padding: 0.6mm 2mm;
+      border-radius: 999px;
+      background: var(--brand-light);
+      color: var(--brand-dark);
+      font-size: 6.4pt;
+      font-weight: 700;
+    }
+
+    .prod-img-wrap {
+      height: 25.5mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      margin-bottom: 1.4mm;
+      padding: 0.5mm;
+    }
+
+    .prod-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .prod-title {
+      font-size: 9pt;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 1.3mm;
+      padding-bottom: 1mm;
+      border-bottom: 1.5px solid var(--brand-light);
+    }
+
+    .spec-mini {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 6.6pt;
+      line-height: 1.32;
+    }
+
+    .spec-mini tr + tr td,
+    .spec-mini tr + tr th {
+      border-top: 1px solid #F0F4F0;
+    }
+
+    .spec-mini th {
+      text-align: left;
+      color: var(--ink-muted);
+      font-weight: 600;
+      padding: 0.8mm 1.4mm 0.8mm 0;
+      width: 32%;
+      vertical-align: top;
+      white-space: nowrap;
+    }
+
+    .spec-mini td {
+      color: var(--ink);
+      font-weight: 600;
+      padding: 0.8mm 0;
+      vertical-align: top;
+    }
+
+    .bottom-note {
+      margin-top: 3mm;
+      padding: 2.2mm 3.5mm;
+      background: var(--surface-alt);
+      border-radius: 1.8mm;
+      border: 1px solid var(--border);
+      font-size: 6.9pt;
+      color: var(--ink-muted);
+      line-height: 1.38;
+      flex-shrink: 0;
+    }
+
+    .s-strip {
+      margin-top: 3mm;
+      background: linear-gradient(95deg, #EEF6FA 0%, #EAF7F2 100%);
+      color: var(--ink);
+      border: 1px solid #D4E6EE;
+      border-top: 2.5px solid var(--brand);
+      border-radius: 2mm;
+      padding: 2.2mm 3.2mm;
+      flex-shrink: 0;
+    }
+
+    .s-strip-title {
+      font-size: 7pt;
+      font-weight: 800;
+      color: var(--alpine-slate);
+      margin-bottom: 1.4mm;
+    }
+
+    .s-strip-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2mm;
+    }
+
+    .s-pill {
+      background: #ffffff;
+      border: 1px solid #D8E7EE;
+      border-radius: 1.4mm;
+      padding: 1.1mm 1.8mm;
+      font-size: 6.4pt;
+      line-height: 1.28;
+      color: var(--ink-muted);
+    }
+
+    .s-pill strong {
+      color: var(--brand-dark);
+      font-size: 6.9pt;
+    }
+
+    /* ================= PAGE 4: FLAGSHIP HORIZONTAL SECTIONS ================= */
+    .flagship-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4mm;
+      flex: 1;
+    }
+
+    .flagship-card {
+      border: 1px solid var(--border);
+      border-radius: 2.8mm;
+      background: #ffffff;
+      padding: 3.3mm 4mm;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .flagship-head {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7mm;
+      margin-bottom: 2.4mm;
+      padding-bottom: 1.8mm;
+      border-bottom: 1.5px solid var(--brand-light);
+    }
+
+    .flagship-title {
+      font-size: 10.5pt;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .flagship-sub {
+      font-size: 7pt;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .flagship-body {
+      display: grid;
+      grid-template-columns: 44mm 1fr;
+      gap: 4mm;
+      align-items: center;
+    }
+
+    .flagship-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2mm;
+    }
+
+    .flagship-img {
+      width: 42mm;
+      height: 36mm;
+      object-fit: contain;
+    }
+
+    .flagship-img.tall {
+      height: 44mm;
+    }
+
+    .flagship-img.compact {
+      height: 28mm;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.3mm;
+      justify-content: center;
+    }
+
+    .mini-pill {
+      padding: 0.6mm 1.8mm;
+      border-radius: 1mm;
+      background: var(--brand-light);
+      color: var(--brand-dark);
+      font-size: 6.2pt;
+      font-weight: 700;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 6.9pt;
+    }
+
+    .data-table th {
+      background: #ECF7F3;
+      color: var(--ink);
+      font-weight: 800;
+      text-align: left;
+      padding: 1.4mm 1.8mm;
+      border-bottom: 1.5px solid var(--brand);
+      white-space: nowrap;
+    }
+
+    .data-table td {
+      padding: 1.2mm 1.8mm;
+      border-bottom: 1px solid #E9F1F4;
+      color: var(--ink);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .data-table tr:nth-child(even) td {
+      background: #F8FBFC;
+    }
+
+    .data-table td:first-child {
+      color: var(--brand-dark);
+      font-weight: 800;
+    }
+
+    .pps-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.2mm 4mm;
+    }
+
+    .pps-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 1.6mm;
+      padding: 2mm 2.6mm;
+    }
+
+    .pps-k {
+      font-size: 6.6pt;
+      font-weight: 700;
+      color: var(--brand-dark);
+    }
+
+    .pps-v {
+      font-size: 7.3pt;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 0.5mm;
+    }
+
+    /* ================= PAGE 5: APPS + MFG + BACK COVER ================= */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3.5mm;
+      margin-top: 3mm;
+    }
+
+    .app-card {
+      border-radius: 2.2mm;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-card img {
+      width: 100%;
+      height: 27mm;
+      object-fit: cover;
+    }
+
+    .app-card-body {
+      padding: 2.5mm;
+      flex: 1;
+    }
+
+    .app-card-title {
+      font-size: 8pt;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 1mm;
+    }
+
+    .app-card-desc {
+      font-size: 6.8pt;
+      color: var(--ink-muted);
+      line-height: 1.42;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3.5mm;
+      margin-top: 3mm;
+    }
+
+    .pillar-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 2.2mm;
+      padding: 3.2mm 4mm;
+      display: flex;
+      gap: 3mm;
+      align-items: flex-start;
+    }
+
+    .pillar-num {
+      width: 7.5mm;
+      height: 7.5mm;
+      border-radius: 1.8mm;
+      background: var(--brand);
+      color: #ffffff;
+      font-size: 8pt;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .pillar-title {
+      font-size: 8.5pt;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 0.8mm;
+    }
+
+    .pillar-desc {
+      font-size: 7.2pt;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .back-cta {
+      margin-top: auto;
+      position: relative;
+      border-radius: 3.2mm;
+      overflow: hidden;
+      background: var(--alpine-slate);
+      color: #ffffff;
+      padding: 7mm 7.5mm 5.5mm 7.5mm;
+      border-top: 3px solid var(--brand);
+    }
+
+    .back-cta-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      opacity: 0.45;
+    }
+
+    .back-cta-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, rgba(16, 40, 62, 0.88) 0%, rgba(24, 58, 86, 0.74) 60%, rgba(28, 70, 102, 0.58) 100%);
+    }
+
+    .back-cta-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .back-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6mm;
+      padding-bottom: 4.5mm;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .back-title {
+      font-size: 13.5pt;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 2.5mm;
+      line-height: 1.25;
+    }
+
+    .back-sub {
+      font-size: 7.8pt;
+      color: #D7E6DA;
+      margin-top: 1.5mm;
+      max-width: 120mm;
+      line-height: 1.45;
+    }
+
+    .qr-box {
+      background: #ffffff;
+      border-radius: 2.2mm;
+      padding: 2.2mm;
+      text-align: center;
+      width: 26mm;
+      flex-shrink: 0;
+    }
+
+    .qr-box img {
+      width: 21mm;
+      height: 21mm;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .qr-caption {
+      font-size: 6.2pt;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 1mm;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5mm 6mm;
+      margin-top: 4mm;
+      font-size: 7.5pt;
+    }
+
+    .contact-item-k {
+      color: var(--brand-mint);
+      font-size: 6.6pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .contact-item-v {
+      color: #ffffff;
+      font-weight: 600;
+      margin-top: 0.4mm;
+    }
+
+    .back-disclaimer {
+      margin-top: 4.5mm;
+      padding-top: 3mm;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 6.5pt;
+      color: #A7BAB0;
+      line-height: 1.4;
+    }
+
+    .cert-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 2.8mm;
+      margin-top: 2.8mm;
+    }
+
+    .cert-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--brand);
+      border-radius: 2mm;
+      padding: 2.6mm 2mm;
+      text-align: center;
+    }
+
+    .cert-card-code {
+      font-size: 8pt;
+      font-weight: 800;
+      color: var(--brand-dark);
+    }
+
+    .cert-card-desc {
+      font-size: 6.3pt;
+      color: var(--ink-muted);
+      margin-top: 0.8mm;
+      line-height: 1.3;
+    }
+
+    /* Running Footer for pages 2–4 */
+    .page-footer {
+      padding: 2.6mm 12mm 4.5mm 12mm;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 6.8pt;
+      color: #7A8690;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .page-footer strong {
+      color: var(--brand-dark);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PAGE 1: COVER & OVERVIEW ==================== -->
+  <section class="page">
+    <div class="cover-hero">
+      <img class="cover-hero-bg" src="../public/images/hero/hero-2.jpg" alt="Alpine Snow BESS Hero" />
+      <div class="cover-hero-overlay"></div>
+
+      <div class="cover-top">
+        <img class="cover-logo" src="../public/images/brand/logo-light.svg" alt="VERDANT ENERGY" />
+        <span class="edition-pill">2026 PRODUCT CATALOG · EN</span>
+      </div>
+
+      <div class="cover-mid">
+        <div class="eyebrow-pill">FULL-LINE LiFePO₄ ENERGY STORAGE</div>
+        <h1 class="cover-title">RESIDENTIAL TO C&I<br/>BESS SOLUTIONS</h1>
+        <div class="cover-accent-line"></div>
+        <p class="cover-sub">Scalable Grade-A LiFePO₄ battery systems from 1.28 kWh drop-in packs to 241 kWh commercial BESS cabinets — 15 standardized series, 40+ configurations, engineered for 6,000 to 8,000 deep cycles.</p>
+      </div>
+
+      <div class="cover-strip">
+        
+          <div class="mini-cat">
+            <img src="../public/images/products/lar-2620-2940-12-8v.png" alt="12V / 24V Series" />
+            <div>
+              <div class="mini-cat-title">12V / 24V Series</div>
+              <div class="mini-cat-sub">1.28–8.0 kWh</div>
+            </div>
+          </div>
+          <div class="mini-cat">
+            <img src="../public/images/products/air-5220-s-series.png" alt="48V / 51.2V ESS" />
+            <div>
+              <div class="mini-cat-title">48V / 51.2V ESS</div>
+              <div class="mini-cat-sub">4.9–32.1 kWh</div>
+            </div>
+          </div>
+          <div class="mini-cat">
+            <img src="../public/images/products/cies-128k-241k.png" alt="HV & C&I BESS" />
+            <div>
+              <div class="mini-cat-title">HV & C&I BESS</div>
+              <div class="mini-cat-sub">10.4–241 kWh</div>
+            </div>
+          </div>
+          <div class="mini-cat">
+            <img src="../public/images/products/pps-5000.png" alt="Portable Power" />
+            <div>
+              <div class="mini-cat-title">Portable Power</div>
+              <div class="mini-cat-sub">4.9 kWh / 5 kW</div>
+            </div>
+          </div>
+      </div>
+    </div>
+
+    <div class="cover-body">
+      <div>
+        <h2 class="sec-heading">Reliable Battery Supplier & <span>Manufacturing Expert</span></h2>
+        <div class="green-bar"></div>
+        <div class="about-grid">
+          <p>We manufacture a complete portfolio of Grade-A LiFePO₄ battery systems spanning 12.8V to 768V platforms, engineered with smart BMS protection, CAN / RS485 / RS232 inverter compatibility, and intuitive LED or color touchscreen monitoring across every product tier.</p>
+          <p>Partnering directly with solar distributors, EPC contractors, and OEM/ODM brands worldwide, our 15 standardized series deliver 6,000–8,000 cycle longevity, IP20 to IP66 protection ratings, -20°C to +55°C discharge performance, and full CE, UN38.3, IEC 62619, IEC 61000, IEC 62040, and RoHS compliance.</p>
+        </div>
+
+        <div class="stats-grid">
+          
+            <div class="stat-card">
+              <div class="stat-val">15 Series</div>
+              <div class="stat-lbl">40+ Model Configurations</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val">8,000+</div>
+              <div class="stat-lbl">Max Deep Cycle Life</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val">1.28–241 kWh</div>
+              <div class="stat-lbl">Single-Unit Capacity</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val">IP66</div>
+              <div class="stat-lbl">Outdoor Stackable Rating</div>
+            </div>
+        </div>
+      </div>
+
+      <div class="cert-bar">
+        <div class="cert-label">GLOBAL SAFETY & TRANSPORT COMPLIANCE</div>
+        <div class="cert-pills">
+          <span class="cert-pill">CE</span><span class="cert-pill">UN38.3</span><span class="cert-pill">IEC 62619</span><span class="cert-pill">IEC 61000</span><span class="cert-pill">IEC 62040</span><span class="cert-pill">RoHS</span><span class="cert-pill">ISO 9001</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 2: 12V / 24V SERIES ==================== -->
+  <section class="page">
+    <header class="page-header">
+      <img class="header-logo" src="../public/images/brand/logo-dark.svg" alt="VERDANT ENERGY" />
+      <div class="header-meta">
+        <div class="header-tag">SERIES 01–06 · 12V / 24V LiFePO₄</div>
+        <div class="header-page-num">02 / 05</div>
+      </div>
+    </header>
+
+    <div class="page-inner">
+      <div class="intro-banner">
+        <div class="intro-banner-title">12V / 24V Drop-In & <span>Wall-Mount Series</span></div>
+        <div class="intro-banner-desc">IP54 drop-in LAR lithium packs (12.8V / 25.6V) and sleek wall-mounted 25.6V lite / AIR batteries (voltmeter or color touchscreen). All models support up to 2S4P expansion, -20°C to +55°C discharging, and CE / UN38.3 certification.</div>
+      </div>
+
+      <div class="prod-grid">
+        
+    <article class="prod-card">
+      <div class="prod-top">
+        <span class="prod-group">#01</span>
+        <span class="prod-badge">IP54 · 12.8V Drop-In</span>
+      </div>
+      <div class="prod-img-wrap">
+        <img src="../public/images/products/lar-1280-12-8v.png" alt="LAR 1280-12.8V" />
+      </div>
+      <h3 class="prod-title">LAR 1280-12.8V</h3>
+      <table class="spec-mini">
+        
+          <tr>
+            <th>Nominal / Energy</th>
+            <td>12.8 Vdc · 100 Ah · 1.28 kWh</td>
+          </tr>
+          <tr>
+            <th>Charge / Discharge</th>
+            <td>50 A / 100 A (Short-circuit ~1,000 A)</td>
+          </tr>
+          <tr>
+            <th>Dim (W×D×H) / Wt</th>
+            <td>260 × 170 × 213 mm · 10 kg</td>
+          </tr>
+          <tr>
+            <th>Life / Scale / Cert</th>
+            <td>6,000 cyc · 2S4P · IP54 · CE / UN38.3</td>
+          </tr>
+      </table>
+    </article>
+    <article class="prod-card">
+      <div class="prod-top">
+        <span class="prod-group">#02</span>
+        <span class="prod-badge">IP54 · Dual Capacity</span>
+      </div>
+      <div class="prod-img-wrap">
+        <img src="../public/images/products/lar-2620-2940-12-8v.png" alt="LAR 2620 / 2940-12.8V" />
+      </div>
+      <h3 class="prod-title">LAR 2620 / 2940-12.8V</h3>
+      <table class="spec-mini">
+        
+          <tr>
+            <th>Nominal / Energy</th>
+            <td>12.8 Vdc · 205/230 Ah · 2.62/2.94 kWh</td>
+          </tr>
+          <tr>
+            <th>Charge / Discharge</th>
+            <td>100 A / 200 A (Short-circuit ~1,000 A)</td>
+          </tr>
+          <tr>
+            <th>Dim (W×D×H) / Wt</th>
+            <td>502 × 186 × 241 mm · 19.6 kg</td>
+          </tr>
+          <tr>
+            <th>Life / Scale / Cert</th>
+            <td>6,000 cyc · 2S4P · IP54 · CE / UN38.3</td>
+          </tr>
+      </table>
+    </article>
+    <article class="prod-card">
+      <div class="prod-top">
+        <span class="prod-group">#03</span>
+        <span class="prod-badge">IP54 · 25.6V Drop-In</span>
+      </div>
+      <div class="prod-img-wrap">
+        <img src="../public/images/products/lar-2560-25-6v.png" alt="LAR 2560-25.6V" />
+      </div>
+      <h3 class="prod-title">LAR 2560-25.6V</h3>
+      <table class="spec-mini">
+        
+          <tr>
+            <th>Nominal / Energy</th>
+            <td>25.6 Vdc · 100 Ah · 2.56 kWh</td>
+          </tr>
+          <tr>
+            <th>Charge / Discharge</th>
+            <td>50 A / 100 A (Bulk 28V / Cut-off 23.2V)</td>
+          </tr>
+          <tr>
+            <th>Dim (W×D×H) / Wt</th>
+            <td>502 × 186 × 241 mm · 19.6 kg</td>
+          </tr>
+          <tr>
+            <th>Life / Scale / Cert</th>
+            <td>6,000 cyc · 2S4P · IP54 · CE / UN38.3</td>
+          </tr>
+      </table>
+    </article>
+    <article class="prod-card">
+      <div class="prod-top">
+        <span class="prod-group">#04</span>
+        <span class="prod-badge">Wall · Meter / Screen</span>
+      </div>
+      <div class="prod-img-wrap">
+        <img src="../public/images/products/lite-2560-air-2610-25-6v.png" alt="lite 2560 / AIR 2610-25.6V" />
+      </div>
+      <h3 class="prod-title">lite 2560 / AIR 2610-25.6V</h3>
+      <table class="spec-mini">
+        
+          <tr>
+            <th>Nominal / Energy</th>
+            <td>25.6 V · 100/102 Ah · 2.56/2.61 kWh</td>
+          </tr>
+          <tr>
+            <th>Current / Comm</th>
+            <td>50 A / 100 A · RS485 · SC ~2,000 A</td>
+          </tr>
+          <tr>
+            <th>Dim (W×D×H) / Wt</th>
+            <td>330 × 155 × 420 mm · 26 kg · IP20</td>
+          </tr>
+          <tr>
+            <th>Life / Scale / HMI</th>
+            <td>6,000 cyc · 2S4P · Voltmeter / Color Screen</td>
+          </tr>
+      </table>
+    </article>
+    <article class="prod-card">
+      <div class="prod-top">
+        <span class="prod-group">#05</span>
+        <span class="prod-badge">Wall · 200A Output</span>
+      </div>
+      <div class="prod-img-wrap">
+        <img src="../public/images/products/lite-5240-air-5888-25-6v.png" alt="lite 5240 / AIR 5888-25.6V" />
+      </div>
+      <h3 class="prod-title">lite 5240 / AIR 5888-25.6V</h3>
+      <table class="spec-mini">
+        
+          <tr>
+            <th>Nominal / Energy</th>
+            <td>25.6 V · 205/230 Ah · 5.24/5.88 kWh</td>
+          </tr>
+          <tr>
+            <th>Current / Comm</th>
+            <td>100 A / 200 A · RS485 · SC ~2,000 A</td>
+          </tr>
+          <tr>
+            <th>Dim (W×D×H) / Wt</th>
+            <td>580 × 360 × 230 mm · 49 kg · IP20</td>
+          </tr>
+          <tr>
+            <th>Life / Scale / HMI</th>
+            <td>6,000 cyc · 2S4P · Voltmeter / Color Screen</td>
+          </tr>
+      </table>
+    </article>
+    <article class="prod-card">
+      <div class="prod-top">
+        <span class="prod-group">#06</span>
+        <span class="prod-badge">8,000 Cycles · 314Ah</span>
+      </div>
+      <div class="prod-img-wrap">
+        <img src="../public/images/products/lite-7160-air-8030-25-6v.png" alt="lite 7160 / AIR 8030-25.6V" />
+      </div>
+      <h3 class="prod-title">lite 7160 / AIR 8030-25.6V</h3>
+      <table class="spec-mini">
+        
+          <tr>
+            <th>Nominal / Energy</th>
+            <td>25.6 V · 280/314 Ah · 7.16/8.0 kWh</td>
+          </tr>
+          <tr>
+            <th>Current / Comm</th>
+            <td>100 A / 200 A · RS485 · SC ~2,000 A</td>
+          </tr>
+          <tr>
+            <th>Dim (W×D×H) / Wt</th>
+            <td>580 × 430 × 230 mm · 62 kg · IP20</td>
+          </tr>
+          <tr>
+            <th>Life / Scale / HMI</th>
+            <td>8,000 cyc · 2S4P · Voltmeter / Color Screen</td>
+          </tr>
+      </table>
+    </article>
+      </div>
+
+      <div class="bottom-note">Common Conditions: LiFePO₄ chemistry · Cycle life rated at 80% DoD, 25°C, 0.5C, 60% EOL · Operating Temp: Charge 0–55°C, Discharge −20–55°C · Humidity ≤95% RH, Altitude ≤2,000 m.</div>
+    </div>
+
+    <footer class="page-footer">
+      <span>VERDANT ENERGY · 2026 PRODUCT CATALOG</span>
+      <span><strong>www.yourdomain.com</strong> · sales@yourdomain.com</span>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 3: 48V / 51.2V RESIDENTIAL ESS ==================== -->
+  <section class="page">
+    <header class="page-header">
+      <img class="header-logo" src="../public/images/brand/logo-dark.svg" alt="VERDANT ENERGY" />
+      <div class="header-meta">
+        <div class="header-tag">SERIES 07–12 · 48V / 51.2V RESIDENTIAL ESS</div>
+        <div class="header-page-num">03 / 05</div>
+      </div>
+    </header>
+
+    <div class="page-inner">
+      <div class="intro-banner">
+        <div class="intro-banner-title">48V / 51.2V Residential <span>Rack, Wall, Stackable & Floor ESS</span></div>
+        <div class="intro-banner-desc">Engineered for residential solar self-consumption and backup power—spanning 3U rack modules, sleek wall/floor units, IP66 outdoor stackable towers, and 32.1 kWh high-capacity cabinets with CAN/RS485/RS232 and up to 63 parallel units.</div>
+      </div>
+
+      <div class="prod-grid">
+        
+    <article class="prod-card">
+      <div class="prod-top">
+        <span class="prod-group">#07</span>
+        <span class="prod-badge">3U Rack · Max 15P</span>
+      </div>
+      <div class="prod-img-wrap">
+        <img src="../public/images/products/lite-4900-5220-3u.png" alt="lite 4900-3U / 5220-3U" />
+      </div>
+      <h3 class="prod-title">lite 4900-3U / 5220-3U</h3>
+      <table class="spec-mini">
+        
+          <tr>
+            <th>Voltage / Energy</th>
+            <td>48V (4.9 kWh) / 51.2V (5.2 kWh) · 102 Ah</td>
+          </tr>
+          <tr>
+            <th>Chg / Dischg Power</th>
+            <td>2.4/2.56 kW Chg · 4.8/5.12 kW Dischg</td>
+          </tr>
+          <tr>
+            <th>Dim (W×D×H) / Wt</th>
+            <td>440 × 500 × 132 mm · 41 / 43 kg · IP20</td>
+          </tr>
+          <tr>
+            <th>Scale / Comm / Cert</th>
+            <td>Max 15P · CAN/RS485/RS232 · CE/UN38.3</td>
+          </tr>
+      </table>
+    </article>
+    <article class="prod-card">
+      <div class="prod-top">
+        <span class="prod-group">#08</span>
+        <span class="prod-badge">IEC 62619 · Wall/Floor</span>
+      </div>
+      <div class="prod-img-wrap">
+        <img src="../public/images/products/lite-5220-air-5220.png" alt="lite 5220 / AIR 5220" />
+      </div>
+      <h3 class="prod-title">lite 5220 / AIR 5220</h3>
+      <table class="spec-mini">
+        
+          <tr>
+            <th>Voltage / Energy</th>
+            <td>51.2 Vdc · 102 Ah · 5.22 kWh</td>
+          </tr>
+          <tr>
+            <th>Chg / Dischg Power</th>
+            <td>2.56 kW (50A) Chg / 5.12 kW (100A) Dischg</td>
+          </tr>
+          <tr>
+            <th>Dim (W×D×H) / Wt</th>
+            <td>440 × 138 × 600 mm · 47.3 kg · IP20</td>
+          </tr>
+          <tr>
+            <th>Cert / Scale / HMI</th>
+            <td>IEC 62619/61000/62040 · 15P · LED/Screen</td>
+          </tr>
+      </table>
+    </article>
+    <article class="prod-card">
+      <div class="prod-top">
+        <span class="prod-group">#09</span>
+        <span class="prod-badge">IP66 Stackable · S1–S5</span>
+      </div>
+      <div class="prod-img-wrap">
+        <img src="../public/images/products/air-5220-s-series.png" alt="AIR 5220 S Series" />
+      </div>
+      <h3 class="prod-title">AIR 5220 S Series</h3>
+      <table class="spec-mini">
+        
+          <tr>
+            <th>Stack Energy Range</th>
+            <td>51.2 Vdc · 5.22–26.1 kWh (S1 to S5)</td>
+          </tr>
+          <tr>
+            <th>Chg / Dischg Power</th>
+            <td>2.5–10 kW (50–200 A by stack tier)</td>
+          </tr>
+          <tr>
+            <th>Protection / Mount</th>
+            <td>IP66 Outdoor · Floor/Wall · 650×135 mm</td>
+          </tr>
+          <tr>
+            <th>Scale / Compliance</th>
+            <td>Max 15P (up to 78.3 kWh) · IEC 62619/RoHS</td>
+          </tr>
+      </table>
+    </article>
+    <article class="prod-card">
+      <div class="prod-top">
+        <span class="prod-group">#10</span>
+        <span class="prod-badge">Max 63P · 10–11.7 kWh</span>
+      </div>
+      <div class="prod-img-wrap">
+        <img src="../public/images/products/lite-10k5-air-11k7.png" alt="lite 10K5 / AIR 11K7" />
+      </div>
+      <h3 class="prod-title">lite 10K5 / AIR 11K7</h3>
+      <table class="spec-mini">
+        
+          <tr>
+            <th>Voltage / Energy</th>
+            <td>51.2 Vdc · 205/230 Ah · 10.5 / 11.7 kWh</td>
+          </tr>
+          <tr>
+            <th>Current / Output</th>
+            <td>100 A Chg / 170 A (8.7 kW) Dischg · SC 540A</td>
+          </tr>
+          <tr>
+            <th>Dim (W×D×H) / Wt</th>
+            <td>465 × 230 × 695 mm · 93 kg · Wall/Floor</td>
+          </tr>
+          <tr>
+            <th>Life / Scale / HMI</th>
+            <td>6,000 cyc · Max 63P · LED / Color Screen</td>
+          </tr>
+      </table>
+    </article>
+    <article class="prod-card">
+      <div class="prod-top">
+        <span class="prod-group">#11</span>
+        <span class="prod-badge">8,000 Cycles · Max 63P</span>
+      </div>
+      <div class="prod-img-wrap">
+        <img src="../public/images/products/lite-14k3-air-16k.png" alt="lite 14K3 / AIR 16K" />
+      </div>
+      <h3 class="prod-title">lite 14K3 / AIR 16K</h3>
+      <table class="spec-mini">
+        
+          <tr>
+            <th>Voltage / Energy</th>
+            <td>51.2 Vdc · 280/314 Ah · 14.3 / 16.0 kWh</td>
+          </tr>
+          <tr>
+            <th>Chg / Dischg Power</th>
+            <td>7.68 kW (150A) Chg / 10.24 kW (200A) Dischg</td>
+          </tr>
+          <tr>
+            <th>Dim (W×D×H) / Wt</th>
+            <td>450 × 230 × 800 mm · 120 kg · Floor-Stand</td>
+          </tr>
+          <tr>
+            <th>Life / Scale / Cert</th>
+            <td>8,000 cyc · Max 63P · CE / UN38.3</td>
+          </tr>
+      </table>
+    </article>
+    <article class="prod-card">
+      <div class="prod-top">
+        <span class="prod-group">#12</span>
+        <span class="prod-badge">8,000 Cycles · High Cap</span>
+      </div>
+      <div class="prod-img-wrap">
+        <img src="../public/images/products/air-28k6-air-32k1.png" alt="AIR 28K6 / AIR 32K1" />
+      </div>
+      <h3 class="prod-title">AIR 28K6 / AIR 32K1</h3>
+      <table class="spec-mini">
+        
+          <tr>
+            <th>Voltage / Energy</th>
+            <td>51.2 Vdc · 560/628 Ah · 28.6 / 32.1 kWh</td>
+          </tr>
+          <tr>
+            <th>Chg / Dischg Power</th>
+            <td>7.68 kW (150A) Chg / 10.24 kW (200A) Dischg</td>
+          </tr>
+          <tr>
+            <th>Dim (W×D×H) / Wt</th>
+            <td>800 × 325 × 900 mm · 240 kg · Color Screen</td>
+          </tr>
+          <tr>
+            <th>Life / Scale / Cert</th>
+            <td>8,000 cyc · Max 63P · CE / UN38.3</td>
+          </tr>
+      </table>
+    </article>
+      </div>
+
+      <div class="s-strip">
+        <div class="s-strip-title">AIR 5220 S Stackable Configurations (51.2 Vdc · W 650 × D 135 mm · IP66)</div>
+        <div class="s-strip-grid">
+          
+            <div class="s-pill">
+              <strong>AIR 5220-S1</strong><br/>
+              5.22 kWh · 2.5 kW<br/>
+              H 416 mm · 47 kg
+            </div>
+            <div class="s-pill">
+              <strong>AIR 5220-S2</strong><br/>
+              10.44 kWh · 5.0 kW<br/>
+              H 777 mm · 91.3 kg
+            </div>
+            <div class="s-pill">
+              <strong>AIR 5220-S3</strong><br/>
+              15.66 kWh · 7.5 kW<br/>
+              H 1138 mm · 135.6 kg
+            </div>
+            <div class="s-pill">
+              <strong>AIR 5220-S4</strong><br/>
+              20.88 kWh · 10.0 kW<br/>
+              H 1499 mm · 180 kg
+            </div>
+            <div class="s-pill">
+              <strong>AIR 5220-S5</strong><br/>
+              26.10 kWh · 10.0 kW<br/>
+              H 1860 mm · 224.2 kg
+            </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer">
+      <span>VERDANT ENERGY · 2026 PRODUCT CATALOG</span>
+      <span><strong>www.yourdomain.com</strong> · sales@yourdomain.com</span>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 4: HV STACKABLE, C&I BESS & PORTABLE ==================== -->
+  <section class="page">
+    <header class="page-header">
+      <img class="header-logo" src="../public/images/brand/logo-dark.svg" alt="VERDANT ENERGY" />
+      <div class="header-meta">
+        <div class="header-tag">SERIES 13–15 · HIGH-VOLTAGE, C&I BESS & PORTABLE</div>
+        <div class="header-page-num">04 / 05</div>
+      </div>
+    </header>
+
+    <div class="page-inner">
+      <div class="flagship-stack">
+        <!-- Series 13: AIR 5220 H -->
+        <div class="flagship-card">
+          <div class="flagship-head">
+            <div class="flagship-title">Series 13 · AIR 5220 H High-Voltage Stackable ESS</div>
+            <div class="flagship-sub">IP65 Outdoor · 4.3" Touchscreen · 102 Ah · 50A/80A · 620×380 mm Footprint · Up to 16 Parallel Stacks (1,002.24 kWh)</div>
+          </div>
+          <div class="flagship-body">
+            <div class="flagship-visual">
+              <img class="flagship-img" src="../public/images/products/air-5220-h-series.png" alt="AIR 5220 H" />
+              <div class="pill-row">
+                <span class="mini-pill">6,000 Cycles</span><span class="mini-pill">IP65 Outdoor</span><span class="mini-pill">CAN BMS</span><span class="mini-pill">CE / UN38.3</span><span class="mini-pill">Level 3 Parallel Box</span>
+              </div>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr><th>Model</th><th>Nominal V</th><th>Operating V</th><th>Energy</th><th>Chg / Dischg</th><th>Height</th><th>Weight</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>AIR 5220-H2</td><td>102.4 V</td><td>83.2–113.6 V</td><td>10.44 kWh</td><td>5.12 / 8.19 kW</td><td>492 mm</td><td>110 kg</td></tr><tr><td>AIR 5220-H4</td><td>204.8 V</td><td>166.4–227.2 V</td><td>20.88 kWh</td><td>10.24 / 16.38 kW</td><td>769 mm</td><td>200 kg</td></tr><tr><td>AIR 5220-H6</td><td>307.2 V</td><td>249.6–340.8 V</td><td>31.32 kWh</td><td>15.36 / 24.58 kW</td><td>1046 mm</td><td>290 kg</td></tr><tr><td>AIR 5220-H8</td><td>409.6 V</td><td>332.8–454.4 V</td><td>41.76 kWh</td><td>20.48 / 32.77 kW</td><td>1323 mm</td><td>380 kg</td></tr><tr><td>AIR 5220-H10</td><td>512.0 V</td><td>416.0–568.0 V</td><td>52.20 kWh</td><td>25.60 / 40.96 kW</td><td>1600 mm</td><td>470 kg</td></tr><tr><td>AIR 5220-H12</td><td>614.4 V</td><td>499.2–681.6 V</td><td>62.64 kWh</td><td>30.72 / 49.15 kW</td><td>1877 mm</td><td>560 kg</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Series 14: CIES 128K–241K -->
+        <div class="flagship-card">
+          <div class="flagship-head">
+            <div class="flagship-title">Series 14 · CIES 128K–241K Commercial & Industrial BESS</div>
+            <div class="flagship-sub">314 Ah LiFePO₄ · 8,000 Cycles · 7" Touchscreen · IP54 · 1260×1160×2325 mm · Up to 16 Cabinets (3.85 MWh)</div>
+          </div>
+          <div class="flagship-body">
+            <div class="flagship-visual">
+              <img class="flagship-img tall" src="../public/images/products/cies-128k-241k.png" alt="CIES 128K-241K" />
+              <div class="pill-row">
+                <span class="mini-pill">8,000 Cycles</span><span class="mini-pill">120A Chg / 160A Dischg</span><span class="mini-pill">IP54 Cabinet</span><span class="mini-pill">CAN BMS</span><span class="mini-pill">CE / UN38.3</span>
+              </div>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr><th>Model</th><th>Nominal V</th><th>Operating V</th><th>Energy</th><th>Rated Power</th><th>Weight</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>CIES-128K</td><td>409.6 V</td><td>332.8–454.4 V</td><td>128 kWh</td><td>65.54 kW</td><td>1,314 kg</td></tr><tr><td>CIES-144K</td><td>460.8 V</td><td>374.4–511.2 V</td><td>144 kWh</td><td>73.73 kW</td><td>1,432 kg</td></tr><tr><td>CIES-160K</td><td>512.0 V</td><td>416.0–568.0 V</td><td>160 kWh</td><td>81.92 kW</td><td>1,550 kg</td></tr><tr><td>CIES-176K</td><td>563.2 V</td><td>457.6–624.8 V</td><td>176 kWh</td><td>90.11 kW</td><td>1,668 kg</td></tr><tr><td>CIES-192K</td><td>614.4 V</td><td>499.2–681.6 V</td><td>192 kWh</td><td>98.30 kW</td><td>1,786 kg</td></tr><tr><td>CIES-208K</td><td>665.6 V</td><td>540.8–738.4 V</td><td>208 kWh</td><td>106.50 kW</td><td>1,904 kg</td></tr><tr><td>CIES-225K</td><td>716.8 V</td><td>582.4–795.2 V</td><td>225 kWh</td><td>114.69 kW</td><td>2,022 kg</td></tr><tr><td>CIES-241K</td><td>768.0 V</td><td>624.0–852.0 V</td><td>241 kWh</td><td>122.88 kW</td><td>2,140 kg</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Series 15: PPS 5000 -->
+        <div class="flagship-card">
+          <div class="flagship-head">
+            <div class="flagship-title">Series 15 · PPS 5000 All-in-One Portable Solar Power Station</div>
+            <div class="flagship-sub">Plug-and-Play Mobile Solar Generator · EU / UK / AU Socket Options</div>
+          </div>
+          <div class="flagship-body">
+            <div class="flagship-visual">
+              <img class="flagship-img compact" src="../public/images/products/pps-5000.png" alt="PPS 5000" />
+            </div>
+            <div class="pps-grid">
+              
+                <div class="pps-item">
+                  <div class="pps-k">Energy / Cycle Life</div>
+                  <div class="pps-v">4.9 kWh LiFePO₄ · 3,000 Cycles (80% DoD)</div>
+                </div>
+                <div class="pps-item">
+                  <div class="pps-k">Max Chg / Dischg</div>
+                  <div class="pps-v">2.4 kW Charge / 4.8 kW Discharge</div>
+                </div>
+                <div class="pps-item">
+                  <div class="pps-k">Solar MPPT Input</div>
+                  <div class="pps-v">Max 5.5 kW · 22 A · 120–450 Vdc (500V Max)</div>
+                </div>
+                <div class="pps-item">
+                  <div class="pps-k">AC Input / Output</div>
+                  <div class="pps-v">2.2 kW In · 5 kW Out (PV+Batt) / 4 kW (Batt)</div>
+                </div>
+                <div class="pps-item">
+                  <div class="pps-k">Outlets & Compliance</div>
+                  <div class="pps-v">EU / UK / AU · 220 V 50 Hz · CE / UN38.3</div>
+                </div>
+                <div class="pps-item">
+                  <div class="pps-k">Dim / Weight / Temp</div>
+                  <div class="pps-v">652 × 450 × 235 mm · 52.5 kg · −20~55°C</div>
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer">
+      <span>VERDANT ENERGY · 2026 PRODUCT CATALOG</span>
+      <span><strong>www.yourdomain.com</strong> · sales@yourdomain.com</span>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 5: APPLICATIONS, MFG & BACK COVER ==================== -->
+  <section class="page">
+    <header class="page-header">
+      <img class="header-logo" src="../public/images/brand/logo-dark.svg" alt="VERDANT ENERGY" />
+      <div class="header-meta">
+        <div class="header-tag">APPLICATIONS, MANUFACTURING & CONTACT</div>
+        <div class="header-page-num">05 / 05</div>
+      </div>
+    </header>
+
+    <div class="page-inner" style="gap: 5.5mm;">
+      <div>
+        <h2 class="sec-heading" style="font-size: 13pt;">Global <span>Application Areas</span></h2>
+        <div class="green-bar"></div>
+        <div class="apps-grid">
+          
+            <div class="app-card">
+              <img src="../public/images/cases/case-alpine-storage.jpg" alt="Residential & Alpine Off-Grid" />
+              <div class="app-card-body">
+                <div class="app-card-title">Residential & Alpine Off-Grid</div>
+                <div class="app-card-desc">Reliable -20°C discharge performance with sleek wall-mount and IP66 stackable solar storage.</div>
+              </div>
+            </div>
+            <div class="app-card">
+              <img src="../public/images/cases/case-commercial-storage.jpg" alt="C&I Peak Shaving & Microgrids" />
+              <div class="app-card-body">
+                <div class="app-card-title">C&I Peak Shaving & Microgrids</div>
+                <div class="app-card-desc">CIES 128–241 kWh outdoor cabinets scale up to 16 parallel units (3.85 MWh) for industrial parks.</div>
+              </div>
+            </div>
+            <div class="app-card">
+              <img src="../public/images/hero/hero-1.jpg" alt="Utility & Grid-Scale Microgrids" />
+              <div class="app-card-body">
+                <div class="app-card-title">Utility & Grid-Scale Microgrids</div>
+                <div class="app-card-desc">IP65 high-voltage AIR 5220 H towers deliver up to 62.64 kWh per stack and scale to 1 MWh.</div>
+              </div>
+            </div>
+            <div class="app-card">
+              <img src="../public/images/cases/case-ev-truck.jpg" alt="Mobile & Emergency Power" />
+              <div class="app-card-body">
+                <div class="app-card-title">Mobile & Emergency Power</div>
+                <div class="app-card-desc">PPS 5000 5 kW solar generator and IP54 LAR 12V/24V drop-in packs for off-grid fleets and sites.</div>
+              </div>
+            </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="sec-heading" style="font-size: 13pt;">Intelligent Manufacturing & <span>OEM / ODM Capabilities</span></h2>
+        <div class="green-bar"></div>
+        <div class="pillars-grid">
+          
+            <div class="pillar-card">
+              <div class="pillar-num">01</div>
+              <div>
+                <div class="pillar-title">Custom OEM & ODM Engineering</div>
+                <div class="pillar-desc">Tailored 12V–1500V DC platforms, IP54–IP67 enclosures, CAN/RS485/Modbus mapping & private labeling.</div>
+              </div>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-num">02</div>
+              <div>
+                <div class="pillar-title">45,000 m² Automated Plant</div>
+                <div class="pillar-desc">3.5 GWh annual capacity with automated cell grading, laser welding, smart BMS calibration & full aging tests.</div>
+              </div>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-num">03</div>
+              <div>
+                <div class="pillar-title">In-House Safety Testing Lab</div>
+                <div class="pillar-desc">Nail penetration, -40°C to +65°C thermal chambers, vibration, salt-spray & short-circuit verification.</div>
+              </div>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-num">04</div>
+              <div>
+                <div class="pillar-title">Global Export & Certifications</div>
+                <div class="pillar-desc">Complete UN38.3, MSDS, dangerous-goods sea/air packing plus CE, IEC 62619, UL 9540A, RoHS & ISO 9001.</div>
+              </div>
+            </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="sec-heading" style="font-size: 12.5pt;">International Safety & <span>Quality Certifications</span></h2>
+        <div class="green-bar"></div>
+        <div class="cert-cards-grid">
+          
+            <div class="cert-card">
+              <div class="cert-card-code">IEC 62619</div>
+              <div class="cert-card-desc">Industrial Battery Safety</div>
+            </div>
+            <div class="cert-card">
+              <div class="cert-card-code">UL 9540A</div>
+              <div class="cert-card-desc">Thermal Runaway Test</div>
+            </div>
+            <div class="cert-card">
+              <div class="cert-card-code">UN 38.3</div>
+              <div class="cert-card-desc">Global Transport Certified</div>
+            </div>
+            <div class="cert-card">
+              <div class="cert-card-code">CE / EMC</div>
+              <div class="cert-card-desc">EU Safety & Compliance</div>
+            </div>
+            <div class="cert-card">
+              <div class="cert-card-code">ISO 9001</div>
+              <div class="cert-card-desc">Quality Management</div>
+            </div>
+            <div class="cert-card">
+              <div class="cert-card-code">RoHS / REACH</div>
+              <div class="cert-card-desc">Environmental Compliance</div>
+            </div>
+        </div>
+      </div>
+
+      <div class="back-cta">
+        <img class="back-cta-bg" src="../public/images/cases/case-alpine-storage.jpg" alt="Alpine Snow CTA" />
+        <div class="back-cta-overlay"></div>
+        <div class="back-cta-content">
+          <div class="back-top">
+            <div>
+              <img style="height: 8.5mm;" src="../public/images/brand/logo-light.svg" alt="VERDANT ENERGY" />
+              <h3 class="back-title">Power Your Home or Business with Green Energy</h3>
+              <p class="back-sub">Request official datasheets, factory FOB pricing, or OEM/ODM customization across all 15 LiFePO₄ series within 24 hours.</p>
+            </div>
+            <div class="qr-box">
+              <img src="../public/images/brand/wechat-qr.svg" alt="WeChat QR" />
+              <div class="qr-caption">Scan WeChat QR</div>
+            </div>
+          </div>
+
+          <div class="contact-grid">
+            <div>
+              <div class="contact-item-k">Sales & Support Email</div>
+              <div class="contact-item-v">sales@yourdomain.com  |  support@yourdomain.com</div>
+            </div>
+            <div>
+              <div class="contact-item-k">Phone / WhatsApp</div>
+              <div class="contact-item-v">+86 138 0000 0000  (WhatsApp: +86 13800000000)</div>
+            </div>
+            <div>
+              <div class="contact-item-k">Manufacturing Base</div>
+              <div class="contact-item-v">Building A8, Green Energy Industrial Park, Binhai New Area, Tianjin, China</div>
+            </div>
+            <div>
+              <div class="contact-item-k">WeChat B2B · Business Hours</div>
+              <div class="contact-item-v">VerdantEnergy_B2B  |  Monday – Friday: 8:30 AM – 6:00 PM (GMT+8)</div>
+            </div>
+          </div>
+
+          <div class="back-disclaimer">Copyright © 2026 Verdant New Energy Technology Co., Ltd. All Rights Reserved. Specifications, interfaces, and dimensions are subject to official factory datasheets.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

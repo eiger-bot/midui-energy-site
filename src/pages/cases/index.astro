@@ -35,8 +35,8 @@ const breadcrumbs = [
           class="scroll-mt-28 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center p-6 sm:p-8 rounded-2xl border border-slate-100 shadow-[0_8px_30px_rgba(15,23,42,0.05)] bg-white"
         >
           <div class:list={['lg:col-span-5', idx % 2 === 1 ? 'lg:order-2' : 'lg:order-1']}>
-            <div class="aspect-[4/3] rounded-xl overflow-hidden bg-surface-alt border border-slate-100">
-              <img src={c.image} alt={c.imageAlt} class="w-full h-full object-cover" loading="lazy" />
+            <div class:list={['aspect-[4/3] rounded-xl overflow-hidden border border-slate-100', c.image.startsWith('/images/products/') ? 'bg-white p-5 flex items-center justify-center' : 'bg-surface-alt']}>
+              <img src={c.image} alt={c.imageAlt} class:list={['w-full h-full', c.image.startsWith('/images/products/') ? 'object-contain' : 'object-cover']} loading="lazy" />
             </div>
           </div>
 

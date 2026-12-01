@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none">
+
+  <!-- Left Alpine Glacier Peak -->
+  <!-- Crisp Sunlit Snow Cap (Separated by jagged alpine snowline negative space) -->
+  <polygon points="39,84 63,36 82,76 70,68 62,79 51,71" fill="#F8FAFC" />
+  <polygon points="63,36 82,76 70,68 62,79" fill="#E2E8F0" />
+
+  <!-- Left Dark Glacier Mountain Body (Following jagged snowline underneath) -->
+  <polygon points="14,150 36,93 50,80 62,88 70,77 81,86 58,150" fill="#FFFFFF" />
+  <polygon points="14,150 36,93 50,80 38,150" fill="#CBD5E1" />
+
+  
+  <!-- Unchanged Center Energy Lightning Bolt -->
+  <polygon points="128,40 78,112 106,112 74,162 132,94 104,94" fill="#A6E388" />
+  <polygon points="128,40 104,94 132,94" fill="#52B728" opacity="0" />
+
+  <!-- Right Alpine Glacier Peak -->
+  <!-- Crisp Jagged Snow Cap -->
+  <polygon points="139,44 161,83 151,75 144,85 137,78" fill="#F8FAFC" />
+  <polygon points="139,44 161,83 151,75" fill="#E2E8F0" />
+
+  <!-- Right Dark Glacier Mountain Body -->
+  <polygon points="136,112 144,94 152,85 164,93 186,150 148,150" fill="#FFFFFF" />
+  <polygon points="152,85 164,93 186,150 166,150" fill="#CBD5E1" />
+
+  <!-- Sleek Glacial Ice-Shelf / Frozen Lake Horizon Reflection (Left & Right flanking bolt tip) -->
+  <polygon points="22,158 66,158 61,166 28,166" fill="#E2E8F0" />
+  <polygon points="116,158 178,158 172,166 111,166" fill="#E2E8F0" />
+
+</svg>

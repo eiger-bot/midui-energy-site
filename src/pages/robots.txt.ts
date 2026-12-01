@@ -26,7 +26,7 @@ export const GET: APIRoute = () => {
   ];
 
   const crawlerBlocks = aiCrawlers
-    .map((bot) => `User-agent: ${bot}\nAllow: /`)
+    .map((bot) => `User-agent: ${bot}\nAllow: /\nDisallow: /admin/`)
     .join('\n\n');
 
   const body = `# Robots & AI Search Crawler Policy for ${site.brandName}
@@ -36,6 +36,8 @@ export const GET: APIRoute = () => {
 
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /api/
 
 ${crawlerBlocks}
 

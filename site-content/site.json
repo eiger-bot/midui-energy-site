@@ -26,6 +26,12 @@
     "formEndpoint": "https://api.web3forms.com/submit",
     "web3formsAccessKey": ""
   },
+  "analytics": {
+    "gaMeasurementId": "",
+    "enableSelfHosted": true,
+    "collectEndpoint": "/api/analytics/collect",
+    "statsEndpoint": "/api/analytics/stats"
+  },
   "productCategories": [
     {
       "slug": "12v-24v-lifepo4",

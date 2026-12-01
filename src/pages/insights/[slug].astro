@@ -25,6 +25,7 @@ const breadcrumbs = [
   { name: post.title, url: `/insights/${post.slug}/` },
 ];
 
+const isProductImg = post.image.startsWith('/images/products/');
 const articleJsonLd = buildTechArticleSchema(post, site);
 ---
 
@@ -52,8 +53,8 @@ const articleJsonLd = buildTechArticleSchema(post, site);
         )}
       </div>
 
-      <div class="rounded-2xl overflow-hidden border border-slate-100 shadow-md mb-8 aspect-[16/9] bg-surface-alt">
-        <img src={post.image} alt={post.imageAlt} class="w-full h-full object-cover" />
+      <div class:list={['rounded-2xl overflow-hidden border border-slate-100 shadow-md mb-8', isProductImg ? 'bg-white p-6 sm:p-10 aspect-[16/10] flex items-center justify-center' : 'aspect-[16/9] bg-surface-alt']}>
+        <img src={post.image} alt={post.imageAlt} class:list={['w-full h-full', isProductImg ? 'object-contain' : 'object-cover']} />
       </div>
 
       <!-- Key Takeaways / TL;DR Box (High-Citability Summary for AI Search & Readers) -->

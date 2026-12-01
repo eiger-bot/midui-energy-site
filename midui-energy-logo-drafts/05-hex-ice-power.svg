@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none">
+
+  <!-- Top Ice Sky / Hexagonal Crown Facet -->
+  <polygon points="100,20 166,58 166,94 128,64 100,88 72,64 34,94 34,58" fill="#1B2024" />
+
+  <!-- Left Glacier Snow Peak Facet -->
+  <polygon points="34,108 72,78 96,99 69,141 34,141" fill="#7F97A3" />
+
+  <!-- Right Clean-Energy Glacier Peak / Storage Power Ridge -->
+  <polygon points="81,141 102,107 128,78 166,108 166,141 138,141 125,105 103,141" fill="#52B728" />
+
+  <!-- Bottom Glacial Bedrock Base completing Hexagon -->
+  <polygon points="38,150 162,150 100,184" fill="#1B2024" />
+
+</svg>

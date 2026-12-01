@@ -46,6 +46,12 @@ export interface SiteConfig {
     formEndpoint: string;
     web3formsAccessKey: string;
   };
+  analytics?: {
+    gaMeasurementId?: string;
+    enableSelfHosted?: boolean;
+    collectEndpoint?: string;
+    statsEndpoint?: string;
+  };
   productCategories: Array<{
     slug: string;
     name: string;

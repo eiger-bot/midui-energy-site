@@ -1,0 +1,132 @@
+interface Env {
+  ANALYTICS_DB?: D1Database;
+}
+
+interface CfProperties {
+  country?: string;
+  region?: string;
+  city?: string;
+  latitude?: string;
+  longitude?: string;
+}
+
+interface CollectPayload {
+  eventType?: string;
+  path?: string;
+  title?: string;
+  referrer?: string;
+  source?: string;
+  device?: string;
+  vid?: string;
+}
+
+const BOT_PATTERN =
+  /bot|crawler|spider|slurp|bingpreview|facebookexternalhit|whatsapp|telegrambot|discordbot|headless|lighthouse|pingdom|uptimerobot|gtmetrix|curl|wget|python-requests/i;
+
+function sanitizeText(value: unknown, maxLen: number, fallback = ''): string {
+  if (typeof value !== 'string') return fallback;
+  return value.trim().slice(0, maxLen) || fallback;
+}
+
+async function hashVisitor(raw: string): Promise<string> {
+  const data = new TextEncoder().encode(raw);
+  const digest = await crypto.subtle.digest('SHA-256', data);
+  const bytes = new Uint8Array(digest);
+  let hex = '';
+  for (let i = 0; i < 12; i++) {
+    hex += bytes[i].toString(16).padStart(2, '0');
+  }
+  return hex;
+}
+
+export const onRequestOptions: PagesFunction<Env> = async () => {
+  return new Response(null, {
+    status: 204,
+    headers: {
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Methods': 'POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type',
+    },
+  });
+};
+
+export const onRequestPost: PagesFunction<Env> = async (context) => {
+  const { request, env } = context;
+
+  if (!env.ANALYTICS_DB) {
+    return new Response(JSON.stringify({ ok: false, reason: 'ANALYTICS_DB binding missing' }), {
+      status: 202,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+
+  const ua = request.headers.get('user-agent') || '';
+  if (!ua || BOT_PATTERN.test(ua)) {
+    return new Response(null, { status: 204 });
+  }
+
+  let body: CollectPayload = {};
+  try {
+    body = (await request.json()) as CollectPayload;
+  } catch {
+    return new Response(null, { status: 400 });
+  }
+
+  const path = sanitizeText(body.path, 240, '/');
+  if (path.startsWith('/admin') || path.startsWith('/api')) {
+    return new Response(null, { status: 204 });
+  }
+
+  const allowedEvents = new Set(['pageview', 'whatsapp_click', 'email_click', 'inquiry_submit']);
+  const eventType = allowedEvents.has(String(body.eventType)) ? String(body.eventType) : 'pageview';
+  const title = sanitizeText(body.title, 160);
+  const source = sanitizeText(body.source, 80, 'Direct');
+  const referrer = sanitizeText(body.referrer, 300);
+  const allowedDevices = new Set(['desktop', 'mobile', 'tablet']);
+  const device = allowedDevices.has(String(body.device)) ? String(body.device) : 'desktop';
+
+  const cf = ((request as Request & { cf?: CfProperties }).cf || {}) as CfProperties;
+  const country = sanitizeText(cf.country, 8, 'XX').toUpperCase();
+  const region = sanitizeText(cf.region, 80);
+  const city = sanitizeText(cf.city, 80);
+  const lat = cf.latitude ? Number.parseFloat(cf.latitude) : null;
+  const lng = cf.longitude ? Number.parseFloat(cf.longitude) : null;
+
+  const now = Date.now();
+  const day = new Date(now).toISOString().slice(0, 10);
+  const ip = request.headers.get('cf-connecting-ip') || '0.0.0.0';
+  const vid = sanitizeText(body.vid, 64);
+  const visitorHash = await hashVisitor(`${day}|${vid || ip}|${ua.slice(0, 80)}`);
+
+  try {
+    await env.ANALYTICS_DB.prepare(
+      `INSERT INTO page_views
+        (ts, day, event_type, path, title, source, referrer, device, visitor_hash, country, region, city, lat, lng)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    )
+      .bind(
+        now,
+        day,
+        eventType,
+        path,
+        title,
+        source,
+        referrer,
+        device,
+        visitorHash,
+        country,
+        region,
+        city,
+        Number.isFinite(lat) ? lat : null,
+        Number.isFinite(lng) ? lng : null
+      )
+      .run();
+  } catch (err) {
+    return new Response(JSON.stringify({ ok: false, error: String(err) }), {
+      status: 500,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+
+  return new Response(null, { status: 204 });
+};

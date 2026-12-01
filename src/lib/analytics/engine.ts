@@ -1,0 +1,599 @@
+import { getCountryMeta } from './countries';
+
+export type TimeRange = 'today' | '7d' | '30d' | '180d';
+
+export interface PerMinutePoint {
+  label: string;
+  shortLabel: string;
+  count: number;
+}
+
+export interface ActiveLocation {
+  country: string;
+  city: string;
+  lat: number;
+  lng: number;
+  count: number;
+  lastPath: string;
+  secondsAgo: number;
+}
+
+export interface TrendPoint {
+  dateKey: string;
+  label: string;
+  views: number;
+  visitors: number;
+}
+
+export interface CountryStat {
+  code: string;
+  views: number;
+  visitors: number;
+  share: number;
+}
+
+export interface CityStat {
+  country: string;
+  city: string;
+  lat: number;
+  lng: number;
+  views: number;
+  visitors: number;
+}
+
+export interface PageStat {
+  path: string;
+  title: string;
+  views: number;
+  visitors: number;
+  share: number;
+}
+
+export interface SourceStat {
+  source: string;
+  views: number;
+  visitors: number;
+  share: number;
+}
+
+export interface RecentEvent {
+  ts: number;
+  path: string;
+  country: string;
+  city: string;
+  source: string;
+  device: string;
+  eventType: string;
+}
+
+export interface AnalyticsPayload {
+  mode: 'live' | 'preview';
+  localCapturedCount?: number;
+  includeDemoData?: boolean;
+  range: TimeRange;
+  generatedAt: string;
+  summary: {
+    totalViews: number;
+    uniqueVisitors: number;
+    prevViews: number;
+    prevVisitors: number;
+    inquiryClicks: number;
+    countriesCount: number;
+    avgPagesPerVisitor: number;
+  };
+  realtime: {
+    active30m: number;
+    active5m: number;
+    views30m: number;
+    perMinute: PerMinutePoint[];
+    activeLocations: ActiveLocation[];
+  };
+  trend: TrendPoint[];
+  countries: CountryStat[];
+  cities: CityStat[];
+  topPages: PageStat[];
+  sources: SourceStat[];
+  devices: {
+    desktop: number;
+    mobile: number;
+    tablet: number;
+  };
+  recentEvents: RecentEvent[];
+}
+
+interface LocalVisitRecord {
+  ts: number;
+  path: string;
+  title?: string;
+  referrer?: string;
+  device?: string;
+  vid?: string;
+  eventType?: string;
+  country?: string;
+  city?: string;
+  lat?: number;
+  lng?: number;
+}
+
+const STORAGE_LOCAL_VISITS = 've_local_visits_v1';
+
+export function readLocalVisits(): LocalVisitRecord[] {
+  try {
+    const raw = localStorage.getItem(STORAGE_LOCAL_VISITS);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export function clearLocalVisits(): void {
+  try {
+    localStorage.removeItem(STORAGE_LOCAL_VISITS);
+  } catch {}
+}
+
+// Deterministic pseudo-random helper so preview charts stay stable when switching ranges
+function seeded(seed: number): number {
+  const x = Math.sin(seed * 9301 + 49297) * 233280;
+  return x - Math.floor(x);
+}
+
+interface DemoHub {
+  country: string;
+  city: string;
+  lat: number;
+  lng: number;
+  weight: number;
+}
+
+const DEMO_HUBS: DemoHub[] = [
+  { country: 'DE', city: 'Munich', lat: 48.14, lng: 11.58, weight: 15.5 },
+  { country: 'US', city: 'San Jose', lat: 37.34, lng: -121.89, weight: 13.8 },
+  { country: 'AU', city: 'Sydney', lat: -33.87, lng: 151.21, weight: 11.4 },
+  { country: 'ZA', city: 'Johannesburg', lat: -26.2, lng: 28.05, weight: 9.2 },
+  { country: 'GB', city: 'London', lat: 51.51, lng: -0.13, weight: 7.4 },
+  { country: 'NL', city: 'Rotterdam', lat: 51.92, lng: 4.48, weight: 6.3 },
+  { country: 'US', city: 'Austin', lat: 30.27, lng: -97.74, weight: 5.5 },
+  { country: 'AE', city: 'Dubai', lat: 25.2, lng: 55.27, weight: 5.4 },
+  { country: 'BR', city: 'São Paulo', lat: -23.55, lng: -46.63, weight: 4.6 },
+  { country: 'ES', city: 'Madrid', lat: 40.42, lng: -3.7, weight: 3.8 },
+  { country: 'IT', city: 'Milan', lat: 45.46, lng: 9.19, weight: 3.4 },
+  { country: 'CN', city: 'Tianjin', lat: 39.13, lng: 117.2, weight: 3.1 },
+  { country: 'PL', city: 'Warsaw', lat: 52.23, lng: 21.01, weight: 2.7 },
+  { country: 'SA', city: 'Riyadh', lat: 24.71, lng: 46.68, weight: 2.5 },
+  { country: 'CA', city: 'Toronto', lat: 43.65, lng: -79.38, weight: 2.2 },
+  { country: 'NG', city: 'Lagos', lat: 6.52, lng: 3.38, weight: 2.0 },
+  { country: 'PK', city: 'Karachi', lat: 24.86, lng: 67.0, weight: 1.9 },
+  { country: 'AU', city: 'Brisbane', lat: -27.47, lng: 153.03, weight: 1.8 },
+  { country: 'FR', city: 'Lyon', lat: 45.76, lng: 4.84, weight: 1.7 },
+  { country: 'SG', city: 'Singapore', lat: 1.35, lng: 103.82, weight: 1.5 },
+  { country: 'DE', city: 'Hamburg', lat: 53.55, lng: 9.99, weight: 1.4 },
+  { country: 'JP', city: 'Tokyo', lat: 35.68, lng: 139.65, weight: 1.3 },
+];
+
+const DEMO_PAGES = [
+  { path: '/', title: 'Home | VERDANT ENERGY LiFePO4 BESS Manufacturer', weight: 26 },
+  { path: '/products/', title: 'Products Center | All LiFePO4 Battery Series', weight: 17 },
+  { path: '/products/cies-128k-241k/', title: 'CIES 128K–241K Commercial & Industrial BESS Cabinet', weight: 13 },
+  { path: '/products/lite-14k3-air-16k/', title: '51.2V 14.3–16 kWh Floor-Standing Home ESS', weight: 11 },
+  { path: '/products/air-5220-h/', title: 'AIR 5220 H High-Voltage Stackable ESS (10–62 kWh)', weight: 9 },
+  { path: '/products/pps-5000/', title: 'PPS 5000 All-in-One 4.9 kWh Portable Power Station', weight: 7 },
+  { path: '/contact/', title: 'Contact Us | OEM/ODM Quote & Technical Support', weight: 6 },
+  { path: '/manufacturer/', title: 'Manufacturer | Factory Strength & Certifications', weight: 4.5 },
+  { path: '/cases/', title: 'Global Project Cases | Residential & C&I BESS', weight: 3.5 },
+  { path: '/insights/', title: 'Technical Insights & BESS Engineering Guides', weight: 3 },
+];
+
+const DEMO_SOURCES = [
+  { source: 'Google Search', weight: 46 },
+  { source: 'Direct', weight: 21 },
+  { source: 'LinkedIn', weight: 12 },
+  { source: 'ChatGPT / AI', weight: 8.5 },
+  { source: 'Bing Search', weight: 5.5 },
+  { source: 'Perplexity AI', weight: 4 },
+  { source: 'YouTube', weight: 3 },
+];
+
+function buildPreviewTrend(range: TimeRange, now: number, includeDemo: boolean): TrendPoint[] {
+  const points: TrendPoint[] = [];
+  const dayMs = 24 * 60 * 60 * 1000;
+
+  if (range === 'today') {
+    const currentHour = new Date(now);
+    currentHour.setMinutes(0, 0, 0);
+    for (let i = 23; i >= 0; i--) {
+      const start = currentHour.getTime() - i * 3600_000;
+      const d = new Date(start);
+      const hh = String(d.getHours()).padStart(2, '0');
+      const hourFactor = 0.55 + Math.sin(((d.getHours() - 6) / 24) * Math.PI * 2) * 0.35 + 0.35;
+      const views = includeDemo ? Math.max(2, Math.round((7 + seeded(i + 11) * 9) * hourFactor)) : 0;
+      const visitors = includeDemo ? Math.max(1, Math.round(views * (0.58 + seeded(i + 37) * 0.16))) : 0;
+      points.push({
+        dateKey: `${d.toISOString().slice(0, 10)}-${hh}`,
+        label: `${hh}:00`,
+        views,
+        visitors,
+      });
+    }
+    return points;
+  }
+
+  const todayStart = new Date(now);
+  todayStart.setHours(0, 0, 0, 0);
+
+  if (range === '180d') {
+    const weeks = 26;
+    const weekMs = 7 * dayMs;
+    const endBoundary = todayStart.getTime() + dayMs;
+    for (let i = weeks - 1; i >= 0; i--) {
+      const start = endBoundary - (i + 1) * weekMs;
+      const d = new Date(start);
+      // Steady realistic SEO growth curve across 6 months
+      const growth = 0.68 + ((weeks - i) / weeks) * 0.62;
+      const views = includeDemo ? Math.round((860 + seeded(i + 301) * 320) * growth) : 0;
+      const visitors = includeDemo ? Math.round(views * (0.56 + seeded(i + 419) * 0.1)) : 0;
+      points.push({
+        dateKey: d.toISOString().slice(0, 10),
+        label: `${d.getMonth() + 1}/${d.getDate()}`,
+        views,
+        visitors,
+      });
+    }
+    return points;
+  }
+
+  const days = range === '7d' ? 7 : 30;
+  for (let i = days - 1; i >= 0; i--) {
+    const start = todayStart.getTime() - i * dayMs;
+    const d = new Date(start);
+    const isWeekend = d.getDay() === 0 || d.getDay() === 6;
+    const weekendFactor = isWeekend ? 0.76 : 1.08;
+    const growth = 0.88 + ((days - i) / days) * 0.24;
+    const base = 135 + seeded(i + (days === 7 ? 71 : 173)) * 68;
+    const views = includeDemo ? Math.round(base * weekendFactor * growth) : 0;
+    const visitors = includeDemo ? Math.round(views * (0.57 + seeded(i + 97) * 0.12)) : 0;
+    points.push({
+      dateKey: d.toISOString().slice(0, 10),
+      label: `${d.getMonth() + 1}/${d.getDate()}`,
+      views,
+      visitors,
+    });
+  }
+  return points;
+}
+
+export function buildLocalPreviewPayload(range: TimeRange, includeDemo: boolean): AnalyticsPayload {
+  const now = Date.now();
+  const localRecords = readLocalVisits();
+  const rangeMsMap: Record<TimeRange, number> = {
+    today: 24 * 60 * 60 * 1000,
+    '7d': 7 * 24 * 60 * 60 * 1000,
+    '30d': 30 * 24 * 60 * 60 * 1000,
+    '180d': 180 * 24 * 60 * 60 * 1000,
+  };
+  const since = now - rangeMsMap[range];
+  const localInRange = localRecords.filter((r) => r.ts >= since);
+  const localPageviews = localInRange.filter((r) => (r.eventType || 'pageview') === 'pageview');
+  const localClicks = localInRange.filter((r) => (r.eventType || 'pageview') !== 'pageview');
+
+  const trend = buildPreviewTrend(range, now, includeDemo);
+
+  // Merge real local pageviews into trend buckets
+  if (localPageviews.length > 0 && trend.length > 0) {
+    const lastIdx = trend.length - 1;
+    const localVids = new Set(localPageviews.map((r) => r.vid || 'local'));
+    trend[lastIdx].views += localPageviews.length;
+    trend[lastIdx].visitors += localVids.size;
+  }
+
+  const totalDemoViews = includeDemo ? trend.reduce((acc, p) => acc + p.views, 0) - localPageviews.length : 0;
+  const totalViews = Math.max(0, totalDemoViews) + localPageviews.length;
+  const uniqueLocalVids = new Set(localPageviews.map((r) => r.vid || 'local')).size;
+  const uniqueDemoVisitors = includeDemo ? Math.round(totalDemoViews * 0.59) : 0;
+  const uniqueVisitors = uniqueDemoVisitors + uniqueLocalVids;
+
+  const prevViews = includeDemo ? Math.round(totalDemoViews * (range === '180d' ? 0.78 : 0.87)) : 0;
+  const prevVisitors = includeDemo ? Math.round(uniqueDemoVisitors * (range === '180d' ? 0.8 : 0.89)) : 0;
+
+  // Cities & Countries aggregation
+  const cityMap = new Map<string, CityStat>();
+  const countryMap = new Map<string, { views: number; visitors: number }>();
+
+  if (includeDemo && totalDemoViews > 0) {
+    const weightSum = DEMO_HUBS.reduce((s, h) => s + h.weight, 0);
+    for (let i = 0; i < DEMO_HUBS.length; i++) {
+      const hub = DEMO_HUBS[i];
+      const jitter = 0.88 + seeded(i * 13 + range.length * 7) * 0.24;
+      const views = Math.max(1, Math.round((totalDemoViews * (hub.weight / weightSum)) * jitter));
+      const visitors = Math.max(1, Math.round(views * 0.6));
+      const key = `${hub.country}|${hub.city}`;
+      cityMap.set(key, {
+        country: hub.country,
+        city: hub.city,
+        lat: hub.lat,
+        lng: hub.lng,
+        views,
+        visitors,
+      });
+      const prevC = countryMap.get(hub.country) || { views: 0, visitors: 0 };
+      countryMap.set(hub.country, {
+        views: prevC.views + views,
+        visitors: prevC.visitors + visitors,
+      });
+    }
+  }
+
+  for (const r of localPageviews) {
+    const code = (r.country || 'CN').toUpperCase();
+    const meta = getCountryMeta(code);
+    const city = r.city || meta.en;
+    const lat = typeof r.lat === 'number' ? r.lat : meta.coords[1];
+    const lng = typeof r.lng === 'number' ? r.lng : meta.coords[0];
+    const key = `${code}|${city}`;
+    const existingCity = cityMap.get(key);
+    if (existingCity) {
+      existingCity.views += 1;
+      existingCity.visitors += 1;
+    } else {
+      cityMap.set(key, { country: code, city, lat, lng, views: 1, visitors: 1 });
+    }
+    const existingCountry = countryMap.get(code) || { views: 0, visitors: 0 };
+    countryMap.set(code, {
+      views: existingCountry.views + 1,
+      visitors: existingCountry.visitors + 1,
+    });
+  }
+
+  const countryTotalViews = Array.from(countryMap.values()).reduce((s, c) => s + c.views, 0) || 1;
+  const countries: CountryStat[] = Array.from(countryMap.entries())
+    .map(([code, data]) => ({
+      code,
+      views: data.views,
+      visitors: data.visitors,
+      share: Number(((data.views / countryTotalViews) * 100).toFixed(1)),
+    }))
+    .sort((a, b) => b.views - a.views);
+
+  const cities = Array.from(cityMap.values()).sort((a, b) => b.views - a.views);
+
+  // Pages aggregation
+  const pageMap = new Map<string, { title: string; views: number; visitors: number }>();
+  if (includeDemo && totalDemoViews > 0) {
+    const wSum = DEMO_PAGES.reduce((s, p) => s + p.weight, 0);
+    for (const p of DEMO_PAGES) {
+      const views = Math.max(1, Math.round(totalDemoViews * (p.weight / wSum)));
+      pageMap.set(p.path, { title: p.title, views, visitors: Math.max(1, Math.round(views * 0.64)) });
+    }
+  }
+  for (const r of localPageviews) {
+    const existing = pageMap.get(r.path);
+    if (existing) {
+      existing.views += 1;
+      existing.visitors += 1;
+    } else {
+      pageMap.set(r.path, { title: r.title || r.path, views: 1, visitors: 1 });
+    }
+  }
+  const pageTotal = Array.from(pageMap.values()).reduce((s, p) => s + p.views, 0) || 1;
+  const topPages: PageStat[] = Array.from(pageMap.entries())
+    .map(([path, data]) => ({
+      path,
+      title: data.title,
+      views: data.views,
+      visitors: data.visitors,
+      share: Number(((data.views / pageTotal) * 100).toFixed(1)),
+    }))
+    .sort((a, b) => b.views - a.views)
+    .slice(0, 12);
+
+  // Sources aggregation
+  const sourceMap = new Map<string, { views: number; visitors: number }>();
+  if (includeDemo && totalDemoViews > 0) {
+    const wSum = DEMO_SOURCES.reduce((s, x) => s + x.weight, 0);
+    for (const src of DEMO_SOURCES) {
+      const views = Math.max(1, Math.round(totalDemoViews * (src.weight / wSum)));
+      sourceMap.set(src.source, { views, visitors: Math.max(1, Math.round(views * 0.62)) });
+    }
+  }
+  for (const r of localPageviews) {
+    const src = r.referrer || 'Direct';
+    const existing = sourceMap.get(src) || { views: 0, visitors: 0 };
+    sourceMap.set(src, { views: existing.views + 1, visitors: existing.visitors + 1 });
+  }
+  const srcTotal = Array.from(sourceMap.values()).reduce((s, x) => s + x.views, 0) || 1;
+  const sources: SourceStat[] = Array.from(sourceMap.entries())
+    .map(([source, data]) => ({
+      source,
+      views: data.views,
+      visitors: data.visitors,
+      share: Number(((data.views / srcTotal) * 100).toFixed(1)),
+    }))
+    .sort((a, b) => b.views - a.views)
+    .slice(0, 10);
+
+  // Devices
+  const devices = {
+    desktop: includeDemo ? Math.round(totalDemoViews * 0.64) : 0,
+    mobile: includeDemo ? Math.round(totalDemoViews * 0.3) : 0,
+    tablet: includeDemo ? Math.max(0, totalDemoViews - Math.round(totalDemoViews * 0.64) - Math.round(totalDemoViews * 0.3)) : 0,
+  };
+  for (const r of localPageviews) {
+    if (r.device === 'mobile') devices.mobile += 1;
+    else if (r.device === 'tablet') devices.tablet += 1;
+    else devices.desktop += 1;
+  }
+
+  // Realtime 30 minutes histogram & active locations
+  const thirtyMinAgo = now - 30 * 60 * 1000;
+  const fiveMinAgo = now - 5 * 60 * 1000;
+  const localRt30 = localPageviews.filter((r) => r.ts >= thirtyMinAgo);
+  const localRt5 = localPageviews.filter((r) => r.ts >= fiveMinAgo);
+
+  const perMinuteCounts = new Array<number>(30).fill(0);
+  if (includeDemo) {
+    const demoWave = [0, 1, 0, 1, 2, 1, 0, 1, 1, 2, 0, 1, 1, 0, 2, 1, 1, 2, 3, 1, 0, 2, 1, 2, 1, 3, 2, 1, 2, 2];
+    for (let i = 0; i < 30; i++) perMinuteCounts[i] = demoWave[i];
+  }
+  for (const r of localRt30) {
+    const minAgo = Math.floor((now - r.ts) / 60_000);
+    if (minAgo >= 0 && minAgo < 30) {
+      perMinuteCounts[29 - minAgo] += 1;
+    }
+  }
+
+  const perMinute: PerMinutePoint[] = perMinuteCounts.map((count, idx) => {
+    const minAgo = 30 - idx;
+    return {
+      label: `-${minAgo} 分钟`,
+      shortLabel: minAgo === 30 || minAgo % 5 === 0 || minAgo === 1 ? `-${minAgo}分钟` : '',
+      count,
+    };
+  });
+
+  const activeLocations: ActiveLocation[] = [];
+  if (includeDemo) {
+    activeLocations.push(
+      { country: 'DE', city: 'Munich', lat: 48.14, lng: 11.58, count: 4, lastPath: '/products/cies-128k-241k/', secondsAgo: 28 },
+      { country: 'US', city: 'San Jose', lat: 37.34, lng: -121.89, count: 3, lastPath: '/products/lite-14k3-air-16k/', secondsAgo: 64 },
+      { country: 'AU', city: 'Sydney', lat: -33.87, lng: 151.21, count: 2, lastPath: '/products/air-5220-h/', secondsAgo: 145 },
+      { country: 'ZA', city: 'Johannesburg', lat: -26.2, lng: 28.05, count: 2, lastPath: '/products/pps-5000/', secondsAgo: 210 },
+      { country: 'AE', city: 'Dubai', lat: 25.2, lng: 55.27, count: 1, lastPath: '/contact/', secondsAgo: 310 }
+    );
+  }
+  for (const r of localRt30) {
+    const code = (r.country || 'CN').toUpperCase();
+    const meta = getCountryMeta(code);
+    const city = r.city || meta.en;
+    const secAgo = Math.max(1, Math.floor((now - r.ts) / 1000));
+    const existing = activeLocations.find((l) => l.country === code && l.city === city);
+    if (existing) {
+      existing.count += 1;
+      existing.secondsAgo = Math.min(existing.secondsAgo, secAgo);
+      existing.lastPath = r.path;
+    } else {
+      activeLocations.unshift({
+        country: code,
+        city,
+        lat: typeof r.lat === 'number' ? r.lat : meta.coords[1],
+        lng: typeof r.lng === 'number' ? r.lng : meta.coords[0],
+        count: 1,
+        lastPath: r.path,
+        secondsAgo: secAgo,
+      });
+    }
+  }
+
+  const localRt30Unique = new Set(localRt30.map((r) => r.vid || 'local')).size;
+  const localRt5Unique = new Set(localRt5.map((r) => r.vid || 'local')).size;
+
+  // Recent events stream
+  const recentEvents: RecentEvent[] = localRecords
+    .slice(-15)
+    .reverse()
+    .map((r) => ({
+      ts: r.ts,
+      path: r.path,
+      country: (r.country || 'CN').toUpperCase(),
+      city: r.city || 'Local Preview',
+      source: r.referrer || 'Direct',
+      device: r.device || 'desktop',
+      eventType: r.eventType || 'pageview',
+    }));
+
+  if (includeDemo) {
+    const demoStream: RecentEvent[] = [
+      { ts: now - 35_000, path: '/products/cies-128k-241k/', country: 'DE', city: 'Munich', source: 'Google Search', device: 'desktop', eventType: 'pageview' },
+      { ts: now - 95_000, path: '/products/lite-14k3-air-16k/', country: 'US', city: 'San Jose', source: 'ChatGPT / AI', device: 'desktop', eventType: 'pageview' },
+      { ts: now - 165_000, path: '/contact/', country: 'AU', city: 'Sydney', source: 'Google Search', device: 'mobile', eventType: 'whatsapp_click' },
+      { ts: now - 245_000, path: '/products/air-5220-h/', country: 'ZA', city: 'Johannesburg', source: 'LinkedIn', device: 'desktop', eventType: 'pageview' },
+      { ts: now - 390_000, path: '/products/pps-5000/', country: 'GB', city: 'London', source: 'Direct', device: 'mobile', eventType: 'pageview' },
+      { ts: now - 520_000, path: '/', country: 'AE', city: 'Dubai', source: 'Perplexity AI', device: 'desktop', eventType: 'pageview' },
+      { ts: now - 710_000, path: '/cases/', country: 'NL', city: 'Rotterdam', source: 'Google Search', device: 'desktop', eventType: 'pageview' },
+      { ts: now - 930_000, path: '/manufacturer/', country: 'BR', city: 'São Paulo', source: 'Bing Search', device: 'tablet', eventType: 'pageview' },
+    ];
+    recentEvents.push(...demoStream);
+  }
+  recentEvents.sort((a, b) => b.ts - a.ts);
+
+  const inquiryClicks =
+    (includeDemo ? Math.max(3, Math.round(totalDemoViews * 0.028)) : 0) + localClicks.length;
+
+  return {
+    mode: 'preview',
+    localCapturedCount: localRecords.length,
+    includeDemoData: includeDemo,
+    range,
+    generatedAt: new Date(now).toISOString(),
+    summary: {
+      totalViews,
+      uniqueVisitors,
+      prevViews,
+      prevVisitors,
+      inquiryClicks,
+      countriesCount: countries.filter((c) => c.code !== 'XX').length,
+      avgPagesPerVisitor: uniqueVisitors > 0 ? Number((totalViews / uniqueVisitors).toFixed(2)) : 0,
+    },
+    realtime: {
+      active30m: (includeDemo ? 12 : 0) + localRt30Unique,
+      active5m: (includeDemo ? 4 : 0) + localRt5Unique,
+      views30m: perMinuteCounts.reduce((a, b) => a + b, 0),
+      perMinute,
+      activeLocations,
+    },
+    trend,
+    countries,
+    cities,
+    topPages,
+    sources,
+    devices,
+    recentEvents: recentEvents.slice(0, 20),
+  };
+}
+
+export async function fetchAnalyticsData(options: {
+  statsEndpoint: string;
+  range: TimeRange;
+  password: string;
+  includeDemo: boolean;
+  forcePreview?: boolean;
+}): Promise<{ ok: true; data: AnalyticsPayload } | { ok: false; code: 'UNAUTHORIZED' | 'ERROR'; message: string }> {
+  const { statsEndpoint, range, password, includeDemo, forcePreview } = options;
+
+  const isLocalHost =
+    window.location.hostname === 'localhost' ||
+    window.location.hostname === '127.0.0.1' ||
+    window.location.protocol === 'file:';
+
+  if (forcePreview || isLocalHost) {
+    return { ok: true, data: buildLocalPreviewPayload(range, includeDemo) };
+  }
+
+  try {
+    const res = await fetch(`${statsEndpoint}?range=${encodeURIComponent(range)}`, {
+      headers: {
+        Authorization: `Bearer ${password}`,
+      },
+      cache: 'no-store',
+    });
+
+    if (res.status === 401) {
+      return { ok: false, code: 'UNAUTHORIZED', message: '后台密码不正确，请重新输入。' };
+    }
+
+    if (res.status === 404 || res.status === 503) {
+      // Static site deployed without Cloudflare D1 bound yet -> gracefully fall back to preview mode
+      return { ok: true, data: buildLocalPreviewPayload(range, includeDemo) };
+    }
+
+    if (!res.ok) {
+      return { ok: false, code: 'ERROR', message: `统计接口异常（HTTP ${res.status}）` };
+    }
+
+    const json = (await res.json()) as AnalyticsPayload;
+    return { ok: true, data: json };
+  } catch {
+    return { ok: true, data: buildLocalPreviewPayload(range, includeDemo) };
+  }
+}

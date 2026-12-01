@@ -1,0 +1,215 @@
+---
+import { getSiteConfig } from '@/lib/content';
+
+const site = getSiteConfig();
+const analytics = site.analytics ?? {};
+const gaId = (analytics.gaMeasurementId || '').trim();
+const enableSelfHosted = analytics.enableSelfHosted !== false;
+const collectEndpoint = analytics.collectEndpoint || '/api/analytics/collect';
+---
+
+{gaId && (
+  <>
+    <script async src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`}></script>
+    <script is:inline define:vars={{ gaId }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', gaId, { anonymize_ip: true });
+    </script>
+  </>
+)}
+
+{enableSelfHosted && (
+  <script is:inline define:vars={{ collectEndpoint, gaId }}>
+    (function () {
+      try {
+        var pathname = window.location.pathname || '/';
+        if (pathname.indexOf('/admin') === 0) return;
+
+        var STORAGE_VID = 've_analytics_vid';
+        var STORAGE_LOCAL_VISITS = 've_local_visits_v1';
+
+        function getVisitorId() {
+          try {
+            var existing = localStorage.getItem(STORAGE_VID);
+            if (existing) return existing;
+            var generated =
+              'v_' +
+              Date.now().toString(36) +
+              '_' +
+              Math.random().toString(36).slice(2, 10);
+            localStorage.setItem(STORAGE_VID, generated);
+            return generated;
+          } catch (e) {
+            return 'v_anon_' + Math.random().toString(36).slice(2, 10);
+          }
+        }
+
+        function detectDevice() {
+          var ua = navigator.userAgent || '';
+          if (/iPad|Tablet|PlayBook|Silk/i.test(ua) || (window.innerWidth >= 768 && window.innerWidth < 1024 && 'ontouchstart' in window)) {
+            return 'tablet';
+          }
+          if (/Mobi|Android|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua) || window.innerWidth < 768) {
+            return 'mobile';
+          }
+          return 'desktop';
+        }
+
+        function normalizeReferrer(rawRef) {
+          if (!rawRef) return 'Direct';
+          try {
+            var u = new URL(rawRef);
+            if (u.hostname === window.location.hostname) return 'Internal';
+            var host = u.hostname.replace(/^www\./, '').toLowerCase();
+            if (host.indexOf('google.') !== -1) return 'Google Search';
+            if (host.indexOf('bing.') !== -1) return 'Bing Search';
+            if (host.indexOf('linkedin.') !== -1) return 'LinkedIn';
+            if (host.indexOf('youtube.') !== -1 || host === 'youtu.be') return 'YouTube';
+            if (host.indexOf('chatgpt.') !== -1 || host.indexOf('openai.') !== -1) return 'ChatGPT / AI';
+            if (host.indexOf('perplexity.') !== -1) return 'Perplexity AI';
+            if (host.indexOf('baidu.') !== -1) return 'Baidu';
+            if (host.indexOf('facebook.') !== -1 || host.indexOf('fb.') !== -1) return 'Facebook';
+            return host;
+          } catch (e) {
+            return 'Direct';
+          }
+        }
+
+        function guessLocalGeo() {
+          var tz = '';
+          try {
+            tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+          } catch (e) {}
+          var tzMap = {
+            'Asia/Shanghai': { country: 'CN', city: 'Shanghai', lat: 31.23, lng: 121.47 },
+            'Asia/Chongqing': { country: 'CN', city: 'Tianjin', lat: 39.13, lng: 117.2 },
+            'Asia/Hong_Kong': { country: 'HK', city: 'Hong Kong', lat: 22.32, lng: 114.17 },
+            'Asia/Tokyo': { country: 'JP', city: 'Tokyo', lat: 35.68, lng: 139.65 },
+            'Asia/Singapore': { country: 'SG', city: 'Singapore', lat: 1.35, lng: 103.82 },
+            'Europe/Berlin': { country: 'DE', city: 'Munich', lat: 48.14, lng: 11.58 },
+            'Europe/London': { country: 'GB', city: 'London', lat: 51.51, lng: -0.13 },
+            'America/Los_Angeles': { country: 'US', city: 'San Jose', lat: 37.34, lng: -121.89 },
+            'America/New_York': { country: 'US', city: 'New York', lat: 40.71, lng: -74.01 },
+            'Australia/Sydney': { country: 'AU', city: 'Sydney', lat: -33.87, lng: 151.21 },
+          };
+          if (tzMap[tz]) return tzMap[tz];
+          var lang = (navigator.language || '').toLowerCase();
+          if (lang.indexOf('zh') === 0) return { country: 'CN', city: 'Tianjin', lat: 39.13, lng: 117.2 };
+          if (lang.indexOf('de') === 0) return { country: 'DE', city: 'Berlin', lat: 52.52, lng: 13.41 };
+          return { country: 'US', city: 'San Jose', lat: 37.34, lng: -121.89 };
+        }
+
+        function saveLocalVisit(payload) {
+          try {
+            var geo = guessLocalGeo();
+            var list = JSON.parse(localStorage.getItem(STORAGE_LOCAL_VISITS) || '[]');
+            if (!Array.isArray(list)) list = [];
+            list.push({
+              ts: Date.now(),
+              path: payload.path,
+              title: payload.title,
+              referrer: payload.source,
+              device: payload.device,
+              vid: payload.vid,
+              eventType: payload.eventType,
+              country: geo.country,
+              city: geo.city,
+              lat: geo.lat,
+              lng: geo.lng,
+            });
+            if (list.length > 600) {
+              list = list.slice(list.length - 600);
+            }
+            localStorage.setItem(STORAGE_LOCAL_VISITS, JSON.stringify(list));
+          } catch (e) {}
+        }
+
+        function sendTelemetry(eventType, extraPath) {
+          var payload = {
+            eventType: eventType || 'pageview',
+            path: extraPath || pathname,
+            title: (document.title || '').slice(0, 140),
+            referrer: (document.referrer || '').slice(0, 300),
+            source: normalizeReferrer(document.referrer),
+            device: detectDevice(),
+            vid: getVisitorId(),
+            lang: (navigator.language || '').slice(0, 20),
+            tz: (function () {
+              try {
+                return Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+              } catch (e) {
+                return '';
+              }
+            })(),
+          };
+
+          var isLocal =
+            window.location.hostname === 'localhost' ||
+            window.location.hostname === '127.0.0.1' ||
+            window.location.protocol === 'file:';
+
+          if (isLocal) {
+            saveLocalVisit(payload);
+            return;
+          }
+
+          var body = JSON.stringify(payload);
+          if (navigator.sendBeacon) {
+            try {
+              var blob = new Blob([body], { type: 'application/json' });
+              var ok = navigator.sendBeacon(collectEndpoint, blob);
+              if (ok) return;
+            } catch (e) {}
+          }
+
+          if (window.fetch) {
+            fetch(collectEndpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: body,
+              keepalive: true,
+            }).catch(function () {
+              saveLocalVisit(payload);
+            });
+          }
+        }
+
+        // Send initial pageview
+        sendTelemetry('pageview');
+
+        // Track key B2B inquiry interactions (WhatsApp, Email & Inquiry Form Submit)
+        document.addEventListener('click', function (ev) {
+          var target = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+          if (!target) return;
+          var href = target.getAttribute('href') || '';
+          if (href.indexOf('wa.me') !== -1 || href.indexOf('whatsapp.com') !== -1) {
+            sendTelemetry('whatsapp_click', pathname);
+            if (gaId && typeof window.gtag === 'function') {
+              window.gtag('event', 'whatsapp_click', { page_path: pathname });
+            }
+          } else if (href.indexOf('mailto:') === 0) {
+            sendTelemetry('email_click', pathname);
+            if (gaId && typeof window.gtag === 'function') {
+              window.gtag('event', 'email_click', { page_path: pathname });
+            }
+          }
+        });
+
+        document.addEventListener('submit', function (ev) {
+          var form = ev.target;
+          if (form && form.id === 'inquiry-form') {
+            sendTelemetry('inquiry_submit', pathname);
+            if (gaId && typeof window.gtag === 'function') {
+              window.gtag('event', 'generate_lead', { page_path: pathname });
+            }
+          }
+        });
+      } catch (e) {}
+    })();
+  </script>
+)}

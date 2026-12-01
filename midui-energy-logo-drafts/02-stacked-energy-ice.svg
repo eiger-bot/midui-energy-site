@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none">
+
+  <!-- Layer 1: Grounded Glacier Bedrock Base -->
+  <polygon points="24,158 40,134 166,134 176,158" fill="#1B2024" />
+  <polygon points="40,134 92,134 80,158 24,158" fill="#3A4A52" />
+
+  <!-- Layer 2: Mid-Lower Glacier Storage Stratum -->
+  <polygon points="42,124 58,100 158,100 144,124" fill="#7F97A3" />
+  <polygon points="104,100 158,100 144,124 94,124" fill="#1B2024" />
+
+  <!-- Layer 3: Upper Charged Energy Stratum -->
+  <polygon points="56,90 74,66 140,66 125,90" fill="#41961E" />
+  <polygon points="74,66 108,66 95,90 56,90" fill="#52B728" />
+
+  <!-- Layer 4: Luminous Glacier Peak Apex -->
+  <polygon points="100,26 124,56 100,56" fill="#41961E" />
+  <polygon points="100,26 76,56 100,56" fill="#70CF45" />
+
+</svg>

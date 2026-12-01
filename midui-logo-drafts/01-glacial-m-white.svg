@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none">
+
+  <!-- Left Glacier Peak (Continuous crisp outer edge 22,162 -> 44,82 -> 64,42) -->
+  <polygon points="44,82 64,42 66,88" fill="#7DD3FC" />
+  <polygon points="64,42 94,100 66,88" fill="#E2E8F0" />
+  <polygon points="22,162 44,82 66,88 46,162" fill="#FFFFFF" />
+  <polygon points="46,162 66,88 94,100 84,116 58,162" fill="#FFFFFF" opacity="1" />
+  <polygon points="66,88 94,100 84,116 58,108" fill="#E2E8F0" opacity="1" />
+
+  <!-- Twin Glacial Waterfalls (Parallel crisp diagonal ribbons forming M center) -->
+  <polygon points="66,162 110,76 125,76 81,162" fill="#BAE6FD" />
+  <polygon points="90,162 134,76 149,76 105,162" fill="#BAE6FD" />
+
+  <!-- Right Glacier Peak Crown -->
+  <polygon points="110,76 135,42 135,76" fill="#7DD3FC" />
+  <polygon points="135,42 157,74 135,76" fill="#E2E8F0" />
+
+  <!-- Right Glacier Peak Outer Pillar (Continuous slope 157,74 -> 178,162) -->
+  <polygon points="135,76 157,74 146,96" fill="#7DD3FC" />
+  <polygon points="146,96 157,74 178,162 152,162 137,112" fill="#FFFFFF" />
+
+  <!-- Sleek Smart Tech Arc & Node (Clean white cutout clearance) -->
+  <path d="M 122 146 C 149 138, 168 117, 177 86" stroke="#0B172A" stroke-width="14" stroke-linecap="round" />
+  <path d="M 122 146 C 149 138, 168 117, 177 86" stroke="#BAE6FD" stroke-width="8" stroke-linecap="round" />
+  <circle cx="179" cy="76" r="8" fill="#BAE6FD" />
+
+</svg>
