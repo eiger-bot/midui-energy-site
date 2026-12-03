@@ -56,6 +56,90 @@ export interface SourceStat {
   share: number;
 }
 
+export type SearchChannel = 'seo' | 'geo' | 'other';
+
+export interface SearchEngineItem {
+  engine: string;
+  channel: 'seo' | 'geo';
+  views: number;
+  visitors: number;
+  shareOfTotal: number;
+  shareOfChannel: number;
+}
+
+export interface SearchTrendPoint {
+  dateKey: string;
+  label: string;
+  seoViews: number;
+  geoViews: number;
+}
+
+export interface SearchLandingPageStat {
+  path: string;
+  title: string;
+  seoViews: number;
+  geoViews: number;
+  totalSearchViews: number;
+}
+
+export interface SearchAcquisitionStats {
+  seo: {
+    views: number;
+    visitors: number;
+    prevViews: number;
+    share: number;
+    engines: SearchEngineItem[];
+  };
+  geo: {
+    views: number;
+    visitors: number;
+    prevViews: number;
+    share: number;
+    engines: SearchEngineItem[];
+  };
+  combinedSearchViews: number;
+  combinedSearchShare: number;
+  trend: SearchTrendPoint[];
+  topLandingPages: SearchLandingPageStat[];
+}
+
+export function classifySearchSource(rawSource: string): { channel: SearchChannel; engine: string } {
+  const src = (rawSource || '').trim();
+  const s = src.toLowerCase();
+
+  if (s.includes('chatgpt') || s.includes('openai')) return { channel: 'geo', engine: 'ChatGPT' };
+  if (s.includes('perplexity')) return { channel: 'geo', engine: 'Perplexity AI' };
+  if (s.includes('claude') || s.includes('anthropic')) return { channel: 'geo', engine: 'Claude AI' };
+  if (s.includes('gemini') || s.includes('bard')) return { channel: 'geo', engine: 'Google Gemini' };
+  if (s.includes('notebooklm')) return { channel: 'geo', engine: 'NotebookLM AI' };
+  if (s.includes('copilot')) return { channel: 'geo', engine: 'Microsoft Copilot' };
+  if (s.includes('deepseek')) return { channel: 'geo', engine: 'DeepSeek AI' };
+  if (s.includes('grok') || s === 'x.ai') return { channel: 'geo', engine: 'Grok AI' };
+  if (s.includes('kimi')) return { channel: 'geo', engine: 'Kimi AI' };
+  if (s.includes('doubao')) return { channel: 'geo', engine: 'Doubao AI' };
+  if (s.includes('yuanbao')) return { channel: 'geo', engine: 'Tencent Yuanbao' };
+  if (s === 'meta ai' || s.includes('meta.ai')) return { channel: 'geo', engine: 'Meta AI' };
+  if (s.includes('you.com')) return { channel: 'geo', engine: 'You.com AI' };
+  if (s.includes('phind')) return { channel: 'geo', engine: 'Phind AI' };
+  if (s === 'poe ai') return { channel: 'geo', engine: 'Poe AI' };
+
+  if (s.includes('google') && !s.includes('gemini') && !s.includes('mail')) return { channel: 'seo', engine: 'Google Search' };
+  if (s.includes('bing')) return { channel: 'seo', engine: 'Bing Search' };
+  if (s.includes('yahoo')) return { channel: 'seo', engine: 'Yahoo Search' };
+  if (s.includes('duckduckgo')) return { channel: 'seo', engine: 'DuckDuckGo' };
+  if (s.includes('brave')) return { channel: 'seo', engine: 'Brave Search' };
+  if (s.includes('yandex')) return { channel: 'seo', engine: 'Yandex Search' };
+  if (s.includes('baidu')) return { channel: 'seo', engine: 'Baidu Search' };
+  if (s.includes('sogou')) return { channel: 'seo', engine: 'Sogou Search' };
+  if (s.includes('360 search')) return { channel: 'seo', engine: '360 Search' };
+  if (s.includes('ecosia')) return { channel: 'seo', engine: 'Ecosia Search' };
+  if (s.includes('naver')) return { channel: 'seo', engine: 'Naver Search' };
+  if (s.includes('startpage')) return { channel: 'seo', engine: 'Startpage Search' };
+  if (s.includes('qwant')) return { channel: 'seo', engine: 'Qwant Search' };
+
+  return { channel: 'other', engine: src || 'Direct' };
+}
+
 export interface RecentEvent {
   ts: number;
   path: string;
@@ -93,6 +177,7 @@ export interface AnalyticsPayload {
   cities: CityStat[];
   topPages: PageStat[];
   sources: SourceStat[];
+  searchAcquisition?: SearchAcquisitionStats;
   devices: {
     desktop: number;
     mobile: number;
@@ -187,13 +272,16 @@ const DEMO_PAGES = [
 ];
 
 const DEMO_SOURCES = [
-  { source: 'Google Search', weight: 46 },
-  { source: 'Direct', weight: 21 },
-  { source: 'LinkedIn', weight: 12 },
-  { source: 'ChatGPT / AI', weight: 8.5 },
-  { source: 'Bing Search', weight: 5.5 },
-  { source: 'Perplexity AI', weight: 4 },
-  { source: 'YouTube', weight: 3 },
+  { source: 'Google Search', weight: 42 },
+  { source: 'Direct', weight: 19 },
+  { source: 'ChatGPT', weight: 10 },
+  { source: 'LinkedIn', weight: 9 },
+  { source: 'Bing Search', weight: 6 },
+  { source: 'Perplexity AI', weight: 5 },
+  { source: 'Claude AI', weight: 3 },
+  { source: 'Google Gemini', weight: 2.5 },
+  { source: 'DuckDuckGo', weight: 1.5 },
+  { source: 'YouTube', weight: 2 },
 ];
 
 function buildPreviewTrend(range: TimeRange, now: number, includeDemo: boolean): TrendPoint[] {
@@ -413,6 +501,124 @@ export function buildLocalPreviewPayload(range: TimeRange, includeDemo: boolean)
     .sort((a, b) => b.views - a.views)
     .slice(0, 10);
 
+  // SEO vs GEO Search Acquisition aggregation
+  const seoEngineMap = new Map<string, { views: number; visitors: number }>();
+  const geoEngineMap = new Map<string, { views: number; visitors: number }>();
+  let seoViewsTotal = 0;
+  let seoVisitorsTotal = 0;
+  let geoViewsTotal = 0;
+  let geoVisitorsTotal = 0;
+
+  for (const [rawSrc, data] of sourceMap.entries()) {
+    const { channel, engine } = classifySearchSource(rawSrc);
+    if (channel === 'seo') {
+      seoViewsTotal += data.views;
+      seoVisitorsTotal += data.visitors;
+      const prev = seoEngineMap.get(engine) || { views: 0, visitors: 0 };
+      seoEngineMap.set(engine, { views: prev.views + data.views, visitors: prev.visitors + data.visitors });
+    } else if (channel === 'geo') {
+      geoViewsTotal += data.views;
+      geoVisitorsTotal += data.visitors;
+      const prev = geoEngineMap.get(engine) || { views: 0, visitors: 0 };
+      geoEngineMap.set(engine, { views: prev.views + data.views, visitors: prev.visitors + data.visitors });
+    }
+  }
+
+  const seoRatio = totalViews > 0 ? seoViewsTotal / totalViews : 0;
+  const geoRatio = totalViews > 0 ? geoViewsTotal / totalViews : 0;
+
+  const searchTrend: SearchTrendPoint[] = trend.map((pt, idx) => {
+    const seoJitter = 0.88 + seeded(idx * 17 + 31) * 0.24;
+    const geoJitter = 0.82 + seeded(idx * 23 + 59) * 0.36;
+    const sv = includeDemo ? Math.round(pt.views * seoRatio * seoJitter) : 0;
+    const gv = includeDemo ? Math.round(pt.views * geoRatio * geoJitter) : 0;
+    return {
+      dateKey: pt.dateKey,
+      label: pt.label,
+      seoViews: sv,
+      geoViews: gv,
+    };
+  });
+
+  if (!includeDemo && localPageviews.length > 0 && searchTrend.length > 0) {
+    const lastIdx = searchTrend.length - 1;
+    for (const r of localPageviews) {
+      const { channel } = classifySearchSource(r.referrer || 'Direct');
+      if (channel === 'seo') searchTrend[lastIdx].seoViews += 1;
+      else if (channel === 'geo') searchTrend[lastIdx].geoViews += 1;
+    }
+  }
+
+  const searchLandingMap = new Map<string, { title: string; seoViews: number; geoViews: number }>();
+  if (includeDemo && totalDemoViews > 0) {
+    const topDemoPages = topPages.slice(0, 8);
+    topDemoPages.forEach((p, idx) => {
+      const sv = Math.max(0, Math.round(p.views * seoRatio * (0.9 + seeded(idx + 11) * 0.25)));
+      const gv = Math.max(0, Math.round(p.views * geoRatio * (0.85 + seeded(idx + 29) * 0.4)));
+      if (sv + gv > 0) {
+        searchLandingMap.set(p.path, { title: p.title, seoViews: sv, geoViews: gv });
+      }
+    });
+  }
+  for (const r of localPageviews) {
+    const { channel } = classifySearchSource(r.referrer || 'Direct');
+    if (channel === 'seo' || channel === 'geo') {
+      const prev = searchLandingMap.get(r.path) || { title: r.title || r.path, seoViews: 0, geoViews: 0 };
+      if (channel === 'seo') prev.seoViews += 1;
+      else prev.geoViews += 1;
+      searchLandingMap.set(r.path, prev);
+    }
+  }
+
+  const combinedSearchViews = seoViewsTotal + geoViewsTotal;
+  const searchAcquisition: SearchAcquisitionStats = {
+    seo: {
+      views: seoViewsTotal,
+      visitors: seoVisitorsTotal,
+      prevViews: includeDemo ? Math.round(seoViewsTotal * 0.86) : 0,
+      share: totalViews > 0 ? Number(((seoViewsTotal / totalViews) * 100).toFixed(1)) : 0,
+      engines: Array.from(seoEngineMap.entries())
+        .map(([engine, info]) => ({
+          engine,
+          channel: 'seo' as const,
+          views: info.views,
+          visitors: info.visitors,
+          shareOfTotal: totalViews > 0 ? Number(((info.views / totalViews) * 100).toFixed(1)) : 0,
+          shareOfChannel: seoViewsTotal > 0 ? Number(((info.views / seoViewsTotal) * 100).toFixed(1)) : 0,
+        }))
+        .sort((a, b) => b.views - a.views),
+    },
+    geo: {
+      views: geoViewsTotal,
+      visitors: geoVisitorsTotal,
+      prevViews: includeDemo ? Math.round(geoViewsTotal * 0.72) : 0,
+      share: totalViews > 0 ? Number(((geoViewsTotal / totalViews) * 100).toFixed(1)) : 0,
+      engines: Array.from(geoEngineMap.entries())
+        .map(([engine, info]) => ({
+          engine,
+          channel: 'geo' as const,
+          views: info.views,
+          visitors: info.visitors,
+          shareOfTotal: totalViews > 0 ? Number(((info.views / totalViews) * 100).toFixed(1)) : 0,
+          shareOfChannel: geoViewsTotal > 0 ? Number(((info.views / geoViewsTotal) * 100).toFixed(1)) : 0,
+        }))
+        .sort((a, b) => b.views - a.views),
+    },
+    combinedSearchViews,
+    combinedSearchShare: totalViews > 0 ? Number(((combinedSearchViews / totalViews) * 100).toFixed(1)) : 0,
+    trend: searchTrend,
+    topLandingPages: Array.from(searchLandingMap.entries())
+      .map(([path, info]) => ({
+        path,
+        title: info.title,
+        seoViews: info.seoViews,
+        geoViews: info.geoViews,
+        totalSearchViews: info.seoViews + info.geoViews,
+      }))
+      .sort((a, b) => b.totalSearchViews - a.totalSearchViews)
+      .slice(0, 8),
+  };
+
   // Devices
   const devices = {
     desktop: includeDemo ? Math.round(totalDemoViews * 0.64) : 0,
@@ -547,6 +753,7 @@ export function buildLocalPreviewPayload(range: TimeRange, includeDemo: boolean)
     cities,
     topPages,
     sources,
+    searchAcquisition,
     devices,
     recentEvents: recentEvents.slice(0, 20),
   };

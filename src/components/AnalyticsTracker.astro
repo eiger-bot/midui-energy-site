@@ -60,19 +60,75 @@ const collectEndpoint = analytics.collectEndpoint || '/api/analytics/collect';
           return 'desktop';
         }
 
-        function normalizeReferrer(rawRef) {
+        function normalizeReferrer(rawRef, currentSearch) {
+          var utm = '';
+          try {
+            var params = new URLSearchParams(currentSearch || window.location.search || '');
+            utm = (params.get('utm_source') || '').trim().toLowerCase();
+          } catch (e) {}
+
+          // Check explicit AI / Search UTM tags first (e.g. ChatGPT often strips Referer and passes utm_source=chatgpt.com)
+          if (utm) {
+            if (utm.indexOf('chatgpt') !== -1 || utm.indexOf('openai') !== -1) return 'ChatGPT';
+            if (utm.indexOf('perplexity') !== -1) return 'Perplexity AI';
+            if (utm.indexOf('claude') !== -1 || utm.indexOf('anthropic') !== -1) return 'Claude AI';
+            if (utm.indexOf('gemini') !== -1 || utm.indexOf('bard') !== -1) return 'Google Gemini';
+            if (utm.indexOf('copilot') !== -1) return 'Microsoft Copilot';
+            if (utm.indexOf('deepseek') !== -1) return 'DeepSeek AI';
+            if (utm.indexOf('grok') !== -1 || utm === 'x.ai') return 'Grok AI';
+            if (utm.indexOf('kimi') !== -1 || utm.indexOf('moonshot') !== -1) return 'Kimi AI';
+            if (utm.indexOf('doubao') !== -1) return 'Doubao AI';
+            if (utm.indexOf('yuanbao') !== -1) return 'Tencent Yuanbao';
+            if (utm.indexOf('meta.ai') !== -1) return 'Meta AI';
+            if (utm === 'google' || utm === 'google_organic') return 'Google Search';
+            if (utm === 'bing') return 'Bing Search';
+            if (utm === 'duckduckgo') return 'DuckDuckGo';
+            if (utm === 'yandex') return 'Yandex Search';
+            if (utm === 'baidu') return 'Baidu Search';
+          }
+
           if (!rawRef) return 'Direct';
           try {
             var u = new URL(rawRef);
             if (u.hostname === window.location.hostname) return 'Internal';
             var host = u.hostname.replace(/^www\./, '').toLowerCase();
-            if (host.indexOf('google.') !== -1) return 'Google Search';
+            var path = (u.pathname || '').toLowerCase();
+
+            // GEO: Generative AI Search Engines (check before general google/bing)
+            if (host.indexOf('chatgpt.') !== -1 || host.indexOf('openai.') !== -1) return 'ChatGPT';
+            if (host.indexOf('perplexity.') !== -1) return 'Perplexity AI';
+            if (host.indexOf('claude.') !== -1 || host.indexOf('anthropic.') !== -1) return 'Claude AI';
+            if (host.indexOf('gemini.google.') !== -1 || host.indexOf('bard.google.') !== -1 || host.indexOf('aistudio.google.') !== -1) return 'Google Gemini';
+            if (host.indexOf('notebooklm.google.') !== -1) return 'NotebookLM AI';
+            if (host.indexOf('copilot.microsoft.') !== -1 || host === 'copilot.cloud.microsoft' || (host.indexOf('bing.') !== -1 && path.indexOf('/chat') === 0)) return 'Microsoft Copilot';
+            if (host.indexOf('deepseek.') !== -1) return 'DeepSeek AI';
+            if (host === 'grok.com' || host.indexOf('.grok.com') !== -1 || host === 'x.ai') return 'Grok AI';
+            if (host.indexOf('kimi.moonshot.') !== -1 || host === 'kimi.ai' || host === 'kimi.com') return 'Kimi AI';
+            if (host.indexOf('doubao.') !== -1) return 'Doubao AI';
+            if (host.indexOf('yuanbao.tencent.') !== -1) return 'Tencent Yuanbao';
+            if (host === 'meta.ai' || host.indexOf('.meta.ai') !== -1) return 'Meta AI';
+            if (host === 'you.com' || host.indexOf('.you.com') !== -1) return 'You.com AI';
+            if (host === 'phind.com' || host.indexOf('.phind.com') !== -1) return 'Phind AI';
+            if (host === 'poe.com' || host.indexOf('.poe.com') !== -1) return 'Poe AI';
+
+            // SEO: Traditional Search Engines
+            if (host.indexOf('mail.google.') === -1 && (host === 'google.com' || host.indexOf('google.') !== -1)) return 'Google Search';
             if (host.indexOf('bing.') !== -1) return 'Bing Search';
+            if (host.indexOf('search.yahoo.') !== -1 || host === 'yahoo.com' || host.indexOf('.yahoo.') !== -1) return 'Yahoo Search';
+            if (host.indexOf('duckduckgo.') !== -1) return 'DuckDuckGo';
+            if (host.indexOf('search.brave.') !== -1) return 'Brave Search';
+            if (host.indexOf('yandex.') !== -1 || host === 'ya.ru') return 'Yandex Search';
+            if (host.indexOf('baidu.') !== -1) return 'Baidu Search';
+            if (host.indexOf('sogou.') !== -1) return 'Sogou Search';
+            if (host === 'so.com' || host.indexOf('.so.com') !== -1) return '360 Search';
+            if (host.indexOf('ecosia.') !== -1) return 'Ecosia Search';
+            if (host.indexOf('search.naver.') !== -1 || host === 'naver.com') return 'Naver Search';
+            if (host.indexOf('startpage.') !== -1) return 'Startpage Search';
+            if (host.indexOf('qwant.') !== -1) return 'Qwant Search';
+
+            // Social & Video
             if (host.indexOf('linkedin.') !== -1) return 'LinkedIn';
             if (host.indexOf('youtube.') !== -1 || host === 'youtu.be') return 'YouTube';
-            if (host.indexOf('chatgpt.') !== -1 || host.indexOf('openai.') !== -1) return 'ChatGPT / AI';
-            if (host.indexOf('perplexity.') !== -1) return 'Perplexity AI';
-            if (host.indexOf('baidu.') !== -1) return 'Baidu';
             if (host.indexOf('facebook.') !== -1 || host.indexOf('fb.') !== -1) return 'Facebook';
             return host;
           } catch (e) {
@@ -135,7 +191,7 @@ const collectEndpoint = analytics.collectEndpoint || '/api/analytics/collect';
             path: extraPath || pathname,
             title: (document.title || '').slice(0, 140),
             referrer: (document.referrer || '').slice(0, 300),
-            source: normalizeReferrer(document.referrer),
+            source: normalizeReferrer(document.referrer, window.location.search),
             device: detectDevice(),
             vid: getVisitorId(),
             lang: (navigator.language || '').slice(0, 20),

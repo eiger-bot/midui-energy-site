@@ -220,6 +220,18 @@ CREATE INDEX IF NOT EXISTS idx_page_views_country_ts ON page_views(country, ts);
             </a>
 
             <a
+              href="#section-search-geo"
+              data-nav-target="section-search-geo"
+              class="flex items-center gap-3 px-3.5 py-2.5 rounded-r-full text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.5-3.5M11 8v6M8 11h6" />
+              </svg>
+              <span>SEO 与 GEO 搜索</span>
+            </a>
+
+            <a
               href="#section-pages"
               data-nav-target="section-pages"
               class="flex items-center gap-3 px-3.5 py-2.5 rounded-r-full text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors"
@@ -550,6 +562,136 @@ CREATE INDEX IF NOT EXISTS idx_page_views_country_ts ON page_views(country, ts);
               <h2 class="text-base font-bold text-slate-900">访客设备终端</h2>
               <p class="text-xs text-slate-500 mt-0.5 mb-2">桌面端 / 手机端 / 平板端访问占比</p>
               <div id="device-chart" class="w-full h-[290px] my-auto"></div>
+            </div>
+          </section>
+
+          <!-- SEO & GEO Search Acquisition Analytics -->
+          <section id="section-search-geo" class="scroll-mt-20 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <h2 class="text-lg font-extrabold text-slate-900 tracking-tight">SEO 与 GEO 搜索流量专项统计</h2>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">SEO 传统搜索</span>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-violet-50 text-violet-700 border border-violet-200">GEO AI 搜索</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                  自动区分 Google / Bing / Yahoo / DuckDuckGo 等自然搜索（SEO）与 ChatGPT / Perplexity / Claude / Gemini / DeepSeek 等生成式 AI 推荐（GEO）
+                </p>
+              </div>
+            </div>
+
+            <!-- 3 Summary Cards: SEO / GEO / Combined Search Share -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="bg-white rounded-2xl border border-emerald-200/80 p-5 shadow-xs">
+                <div class="flex items-center justify-between text-xs font-bold text-emerald-700">
+                  <span>SEO 自然搜索来访</span>
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[11px]">Google / Bing 等</span>
+                </div>
+                <div class="mt-2.5 flex items-baseline gap-2.5">
+                  <span id="kpi-seo-views" class="text-3xl font-extrabold text-slate-900 tracking-tight">—</span>
+                  <span class="text-xs text-slate-500">PV · <strong id="kpi-seo-visitors" class="text-slate-700">—</strong> UV</span>
+                </div>
+                <div class="mt-3 flex items-center justify-between gap-2 text-xs">
+                  <span class="text-slate-500">占全站流量：<strong id="kpi-seo-share" class="text-emerald-700">—</strong></span>
+                  <span id="kpi-seo-delta" class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-500">—</span>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-2xl border border-violet-200/80 p-5 shadow-xs">
+                <div class="flex items-center justify-between text-xs font-bold text-violet-700">
+                  <span>GEO AI 搜索来访</span>
+                  <span class="px-2 py-0.5 rounded-full bg-violet-50 border border-violet-200 text-[11px]">ChatGPT / Perplexity 等</span>
+                </div>
+                <div class="mt-2.5 flex items-baseline gap-2.5">
+                  <span id="kpi-geo-views" class="text-3xl font-extrabold text-slate-900 tracking-tight">—</span>
+                  <span class="text-xs text-slate-500">PV · <strong id="kpi-geo-visitors" class="text-slate-700">—</strong> UV</span>
+                </div>
+                <div class="mt-3 flex items-center justify-between gap-2 text-xs">
+                  <span class="text-slate-500">占全站流量：<strong id="kpi-geo-share" class="text-violet-700">—</strong></span>
+                  <span id="kpi-geo-delta" class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-500">—</span>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col justify-between">
+                <div class="flex items-center justify-between text-xs font-bold text-slate-600">
+                  <span>搜索获客总计（SEO + GEO）</span>
+                  <span id="kpi-search-combined-share" class="text-blue-600 font-extrabold">—</span>
+                </div>
+                <div class="mt-2 flex items-baseline gap-2">
+                  <span id="kpi-search-combined-views" class="text-3xl font-extrabold text-slate-900 tracking-tight">—</span>
+                  <span class="text-xs text-slate-500">次搜索引流浏览</span>
+                </div>
+                <div class="mt-3 space-y-1.5">
+                  <div class="h-2.5 w-full rounded-full bg-slate-100 overflow-hidden flex">
+                    <div id="search-split-seo-bar" class="h-full bg-emerald-500 transition-all" style="width:0%"></div>
+                    <div id="search-split-geo-bar" class="h-full bg-violet-500 transition-all" style="width:0%"></div>
+                  </div>
+                  <div class="flex items-center justify-between text-[11px] text-slate-500">
+                    <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>SEO <strong id="search-split-seo-pct" class="text-slate-700">0%</strong></span>
+                    <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-violet-500"></span>GEO <strong id="search-split-geo-pct" class="text-slate-700">0%</strong></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SEO vs GEO Trend Chart + Engine Breakdowns -->
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+              <div class="xl:col-span-7 bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <div>
+                    <h3 class="text-base font-bold text-slate-900">SEO 与 GEO 搜索趋势对比</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">同步随顶部时间周期（今天 / 近一周 / 近一月 / 近半年）动态变化</p>
+                  </div>
+                </div>
+                <div id="seo-geo-trend-chart" class="w-full h-[290px]"></div>
+              </div>
+
+              <div class="xl:col-span-5 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-4">
+                <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4">
+                  <div class="flex items-center justify-between mb-2">
+                    <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                      SEO 传统搜索引擎明细
+                    </h3>
+                    <span class="text-[11px] text-slate-400">PV / 占比</span>
+                  </div>
+                  <div id="seo-engines-list" class="divide-y divide-slate-100"></div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4">
+                  <div class="flex items-center justify-between mb-2">
+                    <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-violet-500"></span>
+                      GEO 生成式 AI 引擎明细
+                    </h3>
+                    <span class="text-[11px] text-slate-400">PV / 占比</span>
+                  </div>
+                  <div id="geo-engines-list" class="divide-y divide-slate-100"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Top Landing Pages from SEO & GEO -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h3 class="text-base font-bold text-slate-900">SEO & GEO 搜索热门落地页</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">哪些产品页与技术文章最容易被 Google 搜到或被 ChatGPT / Perplexity 推荐</p>
+                </div>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-slate-200 text-[11px] font-bold uppercase text-slate-400">
+                      <th class="pb-2.5 pr-3">着陆页面</th>
+                      <th class="pb-2.5 px-2 text-right">SEO 浏览</th>
+                      <th class="pb-2.5 px-2 text-right">GEO 浏览</th>
+                      <th class="pb-2.5 pl-2 text-right">搜索合计</th>
+                    </tr>
+                  </thead>
+                  <tbody id="search-landing-pages-table" class="text-sm"></tbody>
+                </table>
+              </div>
             </div>
           </section>
 

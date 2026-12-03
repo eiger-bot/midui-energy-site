@@ -34,6 +34,113 @@ function formatDateKey(ms: number): string {
   return new Date(ms).toISOString().slice(0, 10);
 }
 
+type SearchChannel = 'seo' | 'geo' | 'other';
+
+function classifySearchChannel(rawSource: string, rawReferrer = ''): { channel: SearchChannel; engine: string } {
+  const src = (rawSource || '').trim();
+  const s = src.toLowerCase();
+  const ref = (rawReferrer || '').trim().toLowerCase();
+
+  // GEO: Generative AI Search Engines
+  if (s.includes('chatgpt') || s.includes('openai') || ref.includes('chatgpt.') || ref.includes('openai.')) {
+    return { channel: 'geo', engine: 'ChatGPT' };
+  }
+  if (s.includes('perplexity') || ref.includes('perplexity.')) {
+    return { channel: 'geo', engine: 'Perplexity AI' };
+  }
+  if (s.includes('claude') || s.includes('anthropic') || ref.includes('claude.') || ref.includes('anthropic.')) {
+    return { channel: 'geo', engine: 'Claude AI' };
+  }
+  if (
+    s.includes('gemini') ||
+    s.includes('bard') ||
+    ref.includes('gemini.google.') ||
+    ref.includes('bard.google.') ||
+    ref.includes('aistudio.google.')
+  ) {
+    return { channel: 'geo', engine: 'Google Gemini' };
+  }
+  if (s.includes('notebooklm') || ref.includes('notebooklm.google.')) {
+    return { channel: 'geo', engine: 'NotebookLM AI' };
+  }
+  if (s.includes('copilot') || ref.includes('copilot.microsoft.') || ref.includes('copilot.cloud.microsoft')) {
+    return { channel: 'geo', engine: 'Microsoft Copilot' };
+  }
+  if (s.includes('deepseek') || ref.includes('deepseek.')) {
+    return { channel: 'geo', engine: 'DeepSeek AI' };
+  }
+  if (s.includes('grok') || ref.includes('grok.com') || ref.includes('x.ai')) {
+    return { channel: 'geo', engine: 'Grok AI' };
+  }
+  if (s.includes('kimi') || ref.includes('kimi.moonshot.') || ref.includes('kimi.ai') || ref.includes('kimi.com')) {
+    return { channel: 'geo', engine: 'Kimi AI' };
+  }
+  if (s.includes('doubao') || ref.includes('doubao.')) {
+    return { channel: 'geo', engine: 'Doubao AI' };
+  }
+  if (s.includes('yuanbao') || ref.includes('yuanbao.tencent.')) {
+    return { channel: 'geo', engine: 'Tencent Yuanbao' };
+  }
+  if (s === 'meta ai' || ref.includes('meta.ai')) {
+    return { channel: 'geo', engine: 'Meta AI' };
+  }
+  if (s.includes('you.com') || ref.includes('you.com')) {
+    return { channel: 'geo', engine: 'You.com AI' };
+  }
+  if (s.includes('phind') || ref.includes('phind.com')) {
+    return { channel: 'geo', engine: 'Phind AI' };
+  }
+  if (s === 'poe ai' || ref.includes('poe.com')) {
+    return { channel: 'geo', engine: 'Poe AI' };
+  }
+
+  // SEO: Traditional Organic Search Engines
+  if (
+    (s.includes('google') && !s.includes('gemini') && !s.includes('mail')) ||
+    (ref.includes('google.') && !ref.includes('mail.google.') && !ref.includes('gemini.google.'))
+  ) {
+    return { channel: 'seo', engine: 'Google Search' };
+  }
+  if (s.includes('bing') || ref.includes('bing.')) {
+    return { channel: 'seo', engine: 'Bing Search' };
+  }
+  if (s.includes('yahoo') || ref.includes('yahoo.')) {
+    return { channel: 'seo', engine: 'Yahoo Search' };
+  }
+  if (s.includes('duckduckgo') || ref.includes('duckduckgo.')) {
+    return { channel: 'seo', engine: 'DuckDuckGo' };
+  }
+  if (s.includes('brave') || ref.includes('search.brave.')) {
+    return { channel: 'seo', engine: 'Brave Search' };
+  }
+  if (s.includes('yandex') || ref.includes('yandex.') || ref.includes('ya.ru')) {
+    return { channel: 'seo', engine: 'Yandex Search' };
+  }
+  if (s.includes('baidu') || ref.includes('baidu.')) {
+    return { channel: 'seo', engine: 'Baidu Search' };
+  }
+  if (s.includes('sogou') || ref.includes('sogou.')) {
+    return { channel: 'seo', engine: 'Sogou Search' };
+  }
+  if (s.includes('360 search') || ref.includes('so.com')) {
+    return { channel: 'seo', engine: '360 Search' };
+  }
+  if (s.includes('ecosia') || ref.includes('ecosia.')) {
+    return { channel: 'seo', engine: 'Ecosia Search' };
+  }
+  if (s.includes('naver') || ref.includes('naver.')) {
+    return { channel: 'seo', engine: 'Naver Search' };
+  }
+  if (s.includes('startpage') || ref.includes('startpage.')) {
+    return { channel: 'seo', engine: 'Startpage Search' };
+  }
+  if (s.includes('qwant') || ref.includes('qwant.')) {
+    return { channel: 'seo', engine: 'Qwant Search' };
+  }
+
+  return { channel: 'other', engine: src || 'Direct' };
+}
+
 function buildTimeBuckets(range: TimeRange, now: number): Array<{ key: string; label: string; start: number; end: number }> {
   const buckets: Array<{ key: string; label: string; start: number; end: number }> = [];
 
@@ -148,6 +255,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       rt5Row,
       rtRows,
       trendRows,
+      prevSourceRows,
       countryRows,
       cityRows,
       pageRows,
@@ -221,11 +329,27 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
 
       db
         .prepare(
-          `SELECT ts, visitor_hash
+          `SELECT ts, visitor_hash, source, referrer, path, title
            FROM page_views WHERE event_type = 'pageview' AND ts >= ?`
         )
         .bind(since)
-        .all<{ ts: number; visitor_hash: string }>(),
+        .all<{
+          ts: number;
+          visitor_hash: string;
+          source: string;
+          referrer: string;
+          path: string;
+          title: string;
+        }>(),
+
+      db
+        .prepare(
+          `SELECT source, referrer, COUNT(*) AS views
+           FROM page_views WHERE event_type = 'pageview' AND ts >= ? AND ts < ?
+           GROUP BY source, referrer`
+        )
+        .bind(prevSince, since)
+        .all<{ source: string; referrer: string; views: number }>(),
 
       db
         .prepare(
@@ -347,18 +471,133 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       };
     });
 
-    // Aggregate trend buckets
+    // Aggregate trend buckets + SEO & GEO Search Acquisition
     const buckets = buildTimeBuckets(range, now);
-    const bucketSets = buckets.map(() => ({ views: 0, visitors: new Set<string>() }));
+    const bucketSets = buckets.map(() => ({
+      views: 0,
+      visitors: new Set<string>(),
+      seoViews: 0,
+      geoViews: 0,
+    }));
+
+    let seoViews = 0;
+    const seoVisitorSet = new Set<string>();
+    let geoViews = 0;
+    const geoVisitorSet = new Set<string>();
+    const seoEngineMap = new Map<string, { views: number; visitors: Set<string> }>();
+    const geoEngineMap = new Map<string, { views: number; visitors: Set<string> }>();
+    const searchLandingMap = new Map<string, { title: string; seoViews: number; geoViews: number }>();
+
     for (const row of trendRows.results || []) {
+      const { channel, engine } = classifySearchChannel(row.source, row.referrer);
+
       for (let i = 0; i < buckets.length; i++) {
         if (row.ts >= buckets[i].start && row.ts < buckets[i].end) {
           bucketSets[i].views += 1;
           bucketSets[i].visitors.add(row.visitor_hash);
+          if (channel === 'seo') bucketSets[i].seoViews += 1;
+          if (channel === 'geo') bucketSets[i].geoViews += 1;
           break;
         }
       }
+
+      if (channel === 'seo') {
+        seoViews += 1;
+        seoVisitorSet.add(row.visitor_hash);
+        const existing = seoEngineMap.get(engine) || { views: 0, visitors: new Set<string>() };
+        existing.views += 1;
+        existing.visitors.add(row.visitor_hash);
+        seoEngineMap.set(engine, existing);
+      } else if (channel === 'geo') {
+        geoViews += 1;
+        geoVisitorSet.add(row.visitor_hash);
+        const existing = geoEngineMap.get(engine) || { views: 0, visitors: new Set<string>() };
+        existing.views += 1;
+        existing.visitors.add(row.visitor_hash);
+        geoEngineMap.set(engine, existing);
+      }
+
+      if (channel === 'seo' || channel === 'geo') {
+        const lp = searchLandingMap.get(row.path) || {
+          title: row.title || row.path,
+          seoViews: 0,
+          geoViews: 0,
+        };
+        if (channel === 'seo') lp.seoViews += 1;
+        else lp.geoViews += 1;
+        if (!lp.title && row.title) lp.title = row.title;
+        searchLandingMap.set(row.path, lp);
+      }
     }
+
+    let prevSeoViews = 0;
+    let prevGeoViews = 0;
+    for (const row of prevSourceRows.results || []) {
+      const { channel } = classifySearchChannel(row.source, row.referrer);
+      const count = Number(row.views || 0);
+      if (channel === 'seo') prevSeoViews += count;
+      else if (channel === 'geo') prevGeoViews += count;
+    }
+
+    const seoEngines = Array.from(seoEngineMap.entries())
+      .map(([engine, info]) => ({
+        engine,
+        channel: 'seo' as const,
+        views: info.views,
+        visitors: info.visitors.size,
+        shareOfTotal: totalViews > 0 ? Number(((info.views / totalViews) * 100).toFixed(1)) : 0,
+        shareOfChannel: seoViews > 0 ? Number(((info.views / seoViews) * 100).toFixed(1)) : 0,
+      }))
+      .sort((a, b) => b.views - a.views);
+
+    const geoEngines = Array.from(geoEngineMap.entries())
+      .map(([engine, info]) => ({
+        engine,
+        channel: 'geo' as const,
+        views: info.views,
+        visitors: info.visitors.size,
+        shareOfTotal: totalViews > 0 ? Number(((info.views / totalViews) * 100).toFixed(1)) : 0,
+        shareOfChannel: geoViews > 0 ? Number(((info.views / geoViews) * 100).toFixed(1)) : 0,
+      }))
+      .sort((a, b) => b.views - a.views);
+
+    const searchTopLandingPages = Array.from(searchLandingMap.entries())
+      .map(([path, info]) => ({
+        path,
+        title: info.title || path,
+        seoViews: info.seoViews,
+        geoViews: info.geoViews,
+        totalSearchViews: info.seoViews + info.geoViews,
+      }))
+      .sort((a, b) => b.totalSearchViews - a.totalSearchViews)
+      .slice(0, 8);
+
+    const combinedSearchViews = seoViews + geoViews;
+    const searchAcquisition = {
+      seo: {
+        views: seoViews,
+        visitors: seoVisitorSet.size,
+        prevViews: prevSeoViews,
+        share: totalViews > 0 ? Number(((seoViews / totalViews) * 100).toFixed(1)) : 0,
+        engines: seoEngines,
+      },
+      geo: {
+        views: geoViews,
+        visitors: geoVisitorSet.size,
+        prevViews: prevGeoViews,
+        share: totalViews > 0 ? Number(((geoViews / totalViews) * 100).toFixed(1)) : 0,
+        engines: geoEngines,
+      },
+      combinedSearchViews,
+      combinedSearchShare: totalViews > 0 ? Number(((combinedSearchViews / totalViews) * 100).toFixed(1)) : 0,
+      trend: buckets.map((b, i) => ({
+        dateKey: b.key,
+        label: b.label,
+        seoViews: bucketSets[i].seoViews,
+        geoViews: bucketSets[i].geoViews,
+      })),
+      topLandingPages: searchTopLandingPages,
+    };
 
     const trend = buckets.map((b, i) => ({
       dateKey: b.key,
@@ -422,6 +661,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         visitors: Number(r.visitors),
         share: totalViews > 0 ? Number(((Number(r.views) / totalViews) * 100).toFixed(1)) : 0,
       })),
+      searchAcquisition,
       devices,
       recentEvents: (recentRows.results || []).map((r) => ({
         ts: Number(r.ts),

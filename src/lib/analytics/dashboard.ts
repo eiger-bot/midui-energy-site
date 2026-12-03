@@ -2,9 +2,11 @@ import { feature } from 'topojson-client';
 import worldAtlas from 'world-atlas/countries-110m.json';
 import { getCountryByMapName, getCountryMeta } from './countries';
 import {
+  classifySearchSource,
   clearLocalVisits,
   fetchAnalyticsData,
   type AnalyticsPayload,
+  type SearchAcquisitionStats,
   type TimeRange,
 } from './engine';
 
@@ -145,6 +147,7 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
   let rtBarChart: EChartsInstance | null = null;
   let trendChart: EChartsInstance | null = null;
   let deviceChart: EChartsInstance | null = null;
+  let seoGeoTrendChart: EChartsInstance | null = null;
 
   function showLogin(errorMsg = ''): void {
     loginGate?.classList.remove('hidden');
@@ -167,6 +170,7 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
     const rtEl = document.getElementById('realtime-bar-chart');
     const trendEl = document.getElementById('trend-chart');
     const deviceEl = document.getElementById('device-chart');
+    const seoGeoEl = document.getElementById('seo-geo-trend-chart');
 
     if (mapEl && !mapChart) {
       mapChart = ec.init(mapEl);
@@ -180,6 +184,9 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
     if (deviceEl && !deviceChart) {
       deviceChart = ec.init(deviceEl);
     }
+    if (seoGeoEl && !seoGeoTrendChart) {
+      seoGeoTrendChart = ec.init(seoGeoEl);
+    }
   }
 
   function resizeAllCharts(): void {
@@ -187,6 +194,7 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
     rtBarChart?.resize();
     trendChart?.resize();
     deviceChart?.resize();
+    seoGeoTrendChart?.resize();
   }
 
   function renderMap(data: AnalyticsPayload): void {
@@ -605,6 +613,268 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
     });
   }
 
+  function getSearchStats(data: AnalyticsPayload): SearchAcquisitionStats {
+    if (data.searchAcquisition) return data.searchAcquisition;
+    // Fallback synthesis if backend response predates searchAcquisition
+    const total = data.summary.totalViews || 0;
+    const seoEngines: SearchAcquisitionStats['seo']['engines'] = [];
+    const geoEngines: SearchAcquisitionStats['geo']['engines'] = [];
+    let seoViews = 0;
+    let seoVisitors = 0;
+    let geoViews = 0;
+    let geoVisitors = 0;
+    for (const s of data.sources) {
+      const { channel, engine } = classifySearchSource(s.source);
+      if (channel === 'seo') {
+        seoViews += s.views;
+        seoVisitors += s.visitors;
+        seoEngines.push({ engine, channel: 'seo', views: s.views, visitors: s.visitors, shareOfTotal: s.share, shareOfChannel: 0 });
+      } else if (channel === 'geo') {
+        geoViews += s.views;
+        geoVisitors += s.visitors;
+        geoEngines.push({ engine, channel: 'geo', views: s.views, visitors: s.visitors, shareOfTotal: s.share, shareOfChannel: 0 });
+      }
+    }
+    seoEngines.forEach((e) => {
+      e.shareOfChannel = seoViews > 0 ? Number(((e.views / seoViews) * 100).toFixed(1)) : 0;
+    });
+    geoEngines.forEach((e) => {
+      e.shareOfChannel = geoViews > 0 ? Number(((e.views / geoViews) * 100).toFixed(1)) : 0;
+    });
+    const combined = seoViews + geoViews;
+    return {
+      seo: {
+        views: seoViews,
+        visitors: seoVisitors,
+        prevViews: 0,
+        share: total > 0 ? Number(((seoViews / total) * 100).toFixed(1)) : 0,
+        engines: seoEngines,
+      },
+      geo: {
+        views: geoViews,
+        visitors: geoVisitors,
+        prevViews: 0,
+        share: total > 0 ? Number(((geoViews / total) * 100).toFixed(1)) : 0,
+        engines: geoEngines,
+      },
+      combinedSearchViews: combined,
+      combinedSearchShare: total > 0 ? Number(((combined / total) * 100).toFixed(1)) : 0,
+      trend: data.trend.map((t) => ({ dateKey: t.dateKey, label: t.label, seoViews: 0, geoViews: 0 })),
+      topLandingPages: [],
+    };
+  }
+
+  function renderSeoGeoChart(data: AnalyticsPayload): void {
+    if (!seoGeoTrendChart) return;
+    const ec = getECharts();
+    const stats = getSearchStats(data);
+    const labels = stats.trend.map((t) => t.label);
+    const seoSeries = stats.trend.map((t) => t.seoViews);
+    const geoSeries = stats.trend.map((t) => t.geoViews);
+
+    seoGeoTrendChart.setOption(
+      {
+        tooltip: {
+          trigger: 'axis',
+          backgroundColor: 'rgba(255,255,255,0.97)',
+          borderColor: '#DCE4EE',
+          borderWidth: 1,
+          textStyle: { color: '#1E293B', fontSize: 12 },
+          extraCssText: 'box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1); border-radius: 10px;',
+        },
+        legend: {
+          top: 0,
+          right: 4,
+          icon: 'circle',
+          itemWidth: 9,
+          itemHeight: 9,
+          textStyle: { color: '#475569', fontSize: 12 },
+        },
+        grid: { top: 36, right: 16, bottom: 26, left: 44 },
+        xAxis: {
+          type: 'category',
+          boundaryGap: false,
+          data: labels,
+          axisLine: { lineStyle: { color: '#E2E8F0' } },
+          axisTick: { show: false },
+          axisLabel: { color: '#64748B', fontSize: 11 },
+        },
+        yAxis: {
+          type: 'value',
+          minInterval: 1,
+          splitLine: { lineStyle: { color: '#F1F5F9', type: 'dashed' } },
+          axisLabel: { color: '#64748B', fontSize: 11 },
+        },
+        series: [
+          {
+            name: 'SEO 自然搜索 (PV)',
+            type: 'line',
+            smooth: 0.35,
+            showSymbol: stats.trend.length <= 14,
+            symbolSize: 6,
+            data: seoSeries,
+            itemStyle: { color: '#10B981' },
+            lineStyle: { width: 2.5, color: '#10B981' },
+            areaStyle: {
+              color: new ec.graphic.LinearGradient(0, 0, 0, 1, [
+                { offset: 0, color: 'rgba(16, 185, 129, 0.22)' },
+                { offset: 1, color: 'rgba(16, 185, 129, 0.01)' },
+              ]),
+            },
+          },
+          {
+            name: 'GEO AI 搜索 (PV)',
+            type: 'line',
+            smooth: 0.35,
+            showSymbol: stats.trend.length <= 14,
+            symbolSize: 6,
+            data: geoSeries,
+            itemStyle: { color: '#8B5CF6' },
+            lineStyle: { width: 2.5, color: '#8B5CF6' },
+            areaStyle: {
+              color: new ec.graphic.LinearGradient(0, 0, 0, 1, [
+                { offset: 0, color: 'rgba(139, 92, 246, 0.22)' },
+                { offset: 1, color: 'rgba(139, 92, 246, 0.01)' },
+              ]),
+            },
+          },
+        ],
+      },
+      true
+    );
+  }
+
+  function renderSeoGeoCardsAndLists(data: AnalyticsPayload): void {
+    const stats = getSearchStats(data);
+    const setText = (id: string, val: string) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+
+    setText('kpi-seo-views', formatNumber(stats.seo.views));
+    setText('kpi-seo-visitors', formatNumber(stats.seo.visitors));
+    setText('kpi-seo-share', `${stats.seo.share}%`);
+
+    setText('kpi-geo-views', formatNumber(stats.geo.views));
+    setText('kpi-geo-visitors', formatNumber(stats.geo.visitors));
+    setText('kpi-geo-share', `${stats.geo.share}%`);
+
+    setText('kpi-search-combined-views', formatNumber(stats.combinedSearchViews));
+    setText('kpi-search-combined-share', `占全站 ${stats.combinedSearchShare}%`);
+
+    const seoDelta = formatDelta(stats.seo.views, stats.seo.prevViews);
+    const seoDeltaEl = document.getElementById('kpi-seo-delta');
+    if (seoDeltaEl) {
+      seoDeltaEl.textContent = `较上周期 ${seoDelta.text}`;
+      seoDeltaEl.className = `inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold ${seoDelta.cls}`;
+    }
+
+    const geoDelta = formatDelta(stats.geo.views, stats.geo.prevViews);
+    const geoDeltaEl = document.getElementById('kpi-geo-delta');
+    if (geoDeltaEl) {
+      geoDeltaEl.textContent = `较上周期 ${geoDelta.text}`;
+      geoDeltaEl.className = `inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold ${geoDelta.cls}`;
+    }
+
+    // Split bar within combined search
+    const seoShareInSearch =
+      stats.combinedSearchViews > 0 ? Number(((stats.seo.views / stats.combinedSearchViews) * 100).toFixed(1)) : 0;
+    const geoShareInSearch =
+      stats.combinedSearchViews > 0 ? Number(((stats.geo.views / stats.combinedSearchViews) * 100).toFixed(1)) : 0;
+
+    const seoBar = document.getElementById('search-split-seo-bar') as HTMLElement | null;
+    const geoBar = document.getElementById('search-split-geo-bar') as HTMLElement | null;
+    if (seoBar) seoBar.style.width = `${seoShareInSearch}%`;
+    if (geoBar) geoBar.style.width = `${geoShareInSearch}%`;
+    setText('search-split-seo-pct', `${seoShareInSearch}%`);
+    setText('search-split-geo-pct', `${geoShareInSearch}%`);
+
+    // SEO engines breakdown
+    const seoListEl = document.getElementById('seo-engines-list');
+    if (seoListEl) {
+      if (!stats.seo.engines.length) {
+        seoListEl.innerHTML =
+          '<div class="py-5 text-center text-xs text-slate-400">当前周期暂无 SEO 搜索引擎来访（Google / Bing 等收录后将自动显示）</div>';
+      } else {
+        const maxV = Math.max(1, stats.seo.engines[0].views);
+        seoListEl.innerHTML = stats.seo.engines
+          .map((e) => {
+            const w = Math.max(6, Math.round((e.views / maxV) * 100));
+            return `
+              <div class="py-2">
+                <div class="flex items-center justify-between text-xs sm:text-sm mb-1">
+                  <span class="font-semibold text-slate-800">${escapeHtml(e.engine)}</span>
+                  <span class="text-xs text-slate-500">
+                    <strong class="text-slate-900">${formatNumber(e.views)}</strong> PV · ${e.visitors} UV (${e.shareOfChannel}%)
+                  </span>
+                </div>
+                <div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-emerald-500 rounded-full" style="width:${w}%"></div>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+    }
+
+    // GEO AI engines breakdown
+    const geoListEl = document.getElementById('geo-engines-list');
+    if (geoListEl) {
+      if (!stats.geo.engines.length) {
+        geoListEl.innerHTML =
+          '<div class="py-5 text-center text-xs text-slate-400">当前周期暂无 GEO AI 搜索来访（ChatGPT / Perplexity / Claude 等引流后将自动显示）</div>';
+      } else {
+        const maxV = Math.max(1, stats.geo.engines[0].views);
+        geoListEl.innerHTML = stats.geo.engines
+          .map((e) => {
+            const w = Math.max(6, Math.round((e.views / maxV) * 100));
+            return `
+              <div class="py-2">
+                <div class="flex items-center justify-between text-xs sm:text-sm mb-1">
+                  <span class="font-semibold text-slate-800">${escapeHtml(e.engine)}</span>
+                  <span class="text-xs text-slate-500">
+                    <strong class="text-slate-900">${formatNumber(e.views)}</strong> PV · ${e.visitors} UV (${e.shareOfChannel}%)
+                  </span>
+                </div>
+                <div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-violet-500 rounded-full" style="width:${w}%"></div>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+    }
+
+    // Top landing pages from SEO & GEO
+    const lpEl = document.getElementById('search-landing-pages-table');
+    if (lpEl) {
+      if (!stats.topLandingPages.length) {
+        lpEl.innerHTML =
+          '<tr><td colspan="4" class="py-6 text-center text-xs text-slate-400">当前周期暂无来自 SEO / GEO 搜索的着陆记录</td></tr>';
+      } else {
+        lpEl.innerHTML = stats.topLandingPages
+          .map(
+            (p) => `
+            <tr class="border-b border-slate-100 hover:bg-slate-50/80 transition-colors">
+              <td class="py-2.5 pr-3">
+                <a href="${escapeHtml(p.path)}" target="_blank" class="font-semibold text-slate-800 hover:text-blue-600 block truncate max-w-xs sm:max-w-lg">
+                  ${escapeHtml(p.path)}
+                </a>
+                <div class="text-xs text-slate-400 truncate max-w-xs sm:max-w-lg">${escapeHtml(p.title)}</div>
+              </td>
+              <td class="py-2.5 px-2 text-right font-semibold text-emerald-700">${formatNumber(p.seoViews)}</td>
+              <td class="py-2.5 px-2 text-right font-semibold text-violet-700">${formatNumber(p.geoViews)}</td>
+              <td class="py-2.5 pl-2 text-right font-bold text-slate-900">${formatNumber(p.totalSearchViews)}</td>
+            </tr>
+          `
+          )
+          .join('');
+      }
+    }
+  }
+
   function renderTablesAndKpis(data: AnalyticsPayload): void {
     // Mode badge & local toolbar
     const modeBadge = document.getElementById('data-mode-badge');
@@ -805,16 +1075,25 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
         sourcesEl.innerHTML = data.sources
           .map((s) => {
             const width = Math.max(5, Math.round((s.views / maxSrc) * 100));
+            const { channel } = classifySearchSource(s.source);
+            const badge =
+              channel === 'seo'
+                ? '<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">SEO</span>'
+                : channel === 'geo'
+                ? '<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-violet-50 text-violet-700 border border-violet-200">GEO</span>'
+                : '';
+            const barColor =
+              channel === 'seo' ? 'bg-emerald-500' : channel === 'geo' ? 'bg-violet-500' : 'bg-blue-500';
             return `
               <div class="py-2">
                 <div class="flex items-center justify-between text-sm mb-1">
-                  <span class="font-medium text-slate-700 truncate">${escapeHtml(s.source)}</span>
+                  <span class="font-medium text-slate-700 truncate inline-flex items-center">${escapeHtml(s.source)}${badge}</span>
                   <span class="text-xs text-slate-500">
                     <strong class="text-slate-900 font-semibold">${formatNumber(s.views)}</strong> (${s.share}%)
                   </span>
                 </div>
                 <div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
-                  <div class="h-full bg-blue-500 rounded-full" style="width:${width}%"></div>
+                  <div class="h-full ${barColor} rounded-full" style="width:${width}%"></div>
                 </div>
               </div>
             `;
@@ -842,6 +1121,13 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
                 : '<span class="px-1.5 py-0.5 text-[11px] font-medium rounded bg-slate-100 text-slate-600">页面浏览</span>';
             const deviceText =
               ev.device === 'mobile' ? '手机' : ev.device === 'tablet' ? '平板' : '桌面';
+            const { channel } = classifySearchSource(ev.source);
+            const channelBadge =
+              channel === 'seo'
+                ? '<span class="mr-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">SEO</span>'
+                : channel === 'geo'
+                ? '<span class="mr-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-violet-50 text-violet-700 border border-violet-200">GEO</span>'
+                : '';
             return `
               <tr class="border-b border-slate-100 text-xs sm:text-sm">
                 <td class="py-2.5 pr-2 whitespace-nowrap text-slate-500">${formatRelativeTime(ev.ts)}</td>
@@ -849,7 +1135,7 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
                   ${meta.flag} ${escapeHtml(meta.zh)} <span class="text-slate-400">· ${escapeHtml(ev.city)}</span>
                 </td>
                 <td class="py-2.5 px-2 max-w-[200px] truncate text-slate-700 font-mono text-xs">${escapeHtml(ev.path)}</td>
-                <td class="py-2.5 px-2 whitespace-nowrap text-slate-600 hidden md:table-cell">${escapeHtml(ev.source)} · ${deviceText}</td>
+                <td class="py-2.5 px-2 whitespace-nowrap text-slate-600 hidden md:table-cell">${channelBadge}${escapeHtml(ev.source)} · ${deviceText}</td>
                 <td class="py-2.5 pl-2 text-right whitespace-nowrap">${eventTag}</td>
               </tr>
             `;
@@ -885,9 +1171,11 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
     showDashboard();
     initChartsIfNeeded();
     renderTablesAndKpis(res.data);
+    renderSeoGeoCardsAndLists(res.data);
     renderMap(res.data);
     renderRealtimeBar(res.data);
     renderTrendChart(res.data);
+    renderSeoGeoChart(res.data);
     renderDeviceChart(res.data);
     // Ensure proper layout after unhiding container
     requestAnimationFrame(resizeAllCharts);
@@ -919,6 +1207,15 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
     lines.push('"页面路径","浏览量 (PV)","独立访客 (UV)","占比(%)"');
     for (const p of d.topPages) {
       lines.push(`"${p.path}",${p.views},${p.visitors},${p.share}`);
+    }
+    const sg = getSearchStats(d);
+    lines.push('');
+    lines.push('"--- SEO 与 GEO 搜索流量统计 ---"');
+    lines.push(`"SEO 自然搜索 PV",${sg.seo.views},"SEO UV",${sg.seo.visitors},"占全站(%)",${sg.seo.share}`);
+    lines.push(`"GEO AI 搜索 PV",${sg.geo.views},"GEO UV",${sg.geo.visitors},"占全站(%)",${sg.geo.share}`);
+    lines.push('"渠道分类","搜索引擎 / AI 平台","浏览量 (PV)","独立访客 (UV)","占全站(%)"');
+    for (const e of [...sg.seo.engines, ...sg.geo.engines]) {
+      lines.push(`"${e.channel.toUpperCase()}","${e.engine}",${e.views},${e.visitors},${e.shareOfTotal}`);
     }
 
     const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
@@ -1011,10 +1308,10 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
     document.getElementById('simulate-visit-btn')?.addEventListener('click', () => {
       const samples = [
         { country: 'DE', city: 'Frankfurt', lat: 50.11, lng: 8.68, path: '/products/cies-128k-241k/', source: 'Google Search' },
-        { country: 'US', city: 'Los Angeles', lat: 34.05, lng: -118.24, path: '/products/lite-14k3-air-16k/', source: 'ChatGPT / AI' },
-        { country: 'AU', city: 'Melbourne', lat: -37.81, lng: 144.96, path: '/products/air-5220-h/', source: 'Google Search' },
-        { country: 'ZA', city: 'Cape Town', lat: -33.92, lng: 18.42, path: '/products/pps-5000/', source: 'LinkedIn' },
-        { country: 'AE', city: 'Abu Dhabi', lat: 24.45, lng: 54.38, path: '/contact/', source: 'Direct' },
+        { country: 'US', city: 'Los Angeles', lat: 34.05, lng: -118.24, path: '/products/lite-14k3-air-16k/', source: 'ChatGPT' },
+        { country: 'AU', city: 'Melbourne', lat: -37.81, lng: 144.96, path: '/products/air-5220-h/', source: 'Perplexity AI' },
+        { country: 'ZA', city: 'Cape Town', lat: -33.92, lng: 18.42, path: '/products/pps-5000/', source: 'Claude AI' },
+        { country: 'AE', city: 'Abu Dhabi', lat: 24.45, lng: 54.38, path: '/contact/', source: 'Google Gemini' },
         { country: 'GB', city: 'Manchester', lat: 53.48, lng: -2.24, path: '/products/', source: 'Bing Search' },
       ];
       const pick = samples[Math.floor(Math.random() * samples.length)];
