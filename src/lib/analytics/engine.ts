@@ -174,16 +174,16 @@ const DEMO_HUBS: DemoHub[] = [
 ];
 
 const DEMO_PAGES = [
-  { path: '/', title: 'Home | VERDANT ENERGY LiFePO4 BESS Manufacturer', weight: 26 },
-  { path: '/products/', title: 'Products Center | All LiFePO4 Battery Series', weight: 17 },
+  { path: '/', title: 'Home | MIDUI ENERGY Glacier-Grade BESS Manufacturer', weight: 26 },
+  { path: '/products/', title: 'Products Center | Full-Line LiFePO4, Core Cells & Subsea Power', weight: 17 },
   { path: '/products/cies-128k-241k/', title: 'CIES 128K–241K Commercial & Industrial BESS Cabinet', weight: 13 },
-  { path: '/products/lite-14k3-air-16k/', title: '51.2V 14.3–16 kWh Floor-Standing Home ESS', weight: 11 },
-  { path: '/products/air-5220-h/', title: 'AIR 5220 H High-Voltage Stackable ESS (10–62 kWh)', weight: 9 },
-  { path: '/products/pps-5000/', title: 'PPS 5000 All-in-One 4.9 kWh Portable Power Station', weight: 7 },
-  { path: '/contact/', title: 'Contact Us | OEM/ODM Quote & Technical Support', weight: 6 },
-  { path: '/manufacturer/', title: 'Manufacturer | Factory Strength & Certifications', weight: 4.5 },
-  { path: '/cases/', title: 'Global Project Cases | Residential & C&I BESS', weight: 3.5 },
-  { path: '/insights/', title: 'Technical Insights & BESS Engineering Guides', weight: 3 },
+  { path: '/products/lite-14k3-air-16k/', title: '51.2V 14.3–16 kWh Floor-Standing Home ESS', weight: 10 },
+  { path: '/products/supercapacitor-48v-165f/', title: 'PLMC0165C0-0048R0B 48V 165F Supercapacitor Module', weight: 8 },
+  { path: '/products/subsea-jt295d195-bms/', title: 'JT295D195-BMS 533mm Deep-Sea Subsea Power Pack (55.37 kWh)', weight: 7 },
+  { path: '/products/cell-314ah-gsp71173204f/', title: 'GSP71173204F 314Ah Utility Grade-A LiFePO4 Cell', weight: 6 },
+  { path: '/contact/', title: 'Contact Us | MIDUI ENERGY OEM/ODM Quote', weight: 5 },
+  { path: '/manufacturer/', title: 'Manufacturer | 45,000 m² Automated Smart Plant', weight: 4.5 },
+  { path: '/cases/', title: 'Global Project Cases | Alpine, C&I & Subsea', weight: 3.5 },
 ];
 
 const DEMO_SOURCES = [

@@ -17,18 +17,38 @@ const cases = getAllCases();
           {site.footer.aboutText}
         </p>
         <div class="space-y-1.5 text-sm">
-          <p>
-            <span class="text-slate-500">Email:</span>{' '}
-            <a href={`mailto:${site.contact.email}`} class="text-white hover:text-brand transition-colors">
-              {site.contact.email}
-            </a>
-          </p>
-          <p>
-            <span class="text-slate-500">Tel / WhatsApp:</span>{' '}
-            <a href={`tel:${site.contact.phone.replace(/\s+/g, '')}`} class="text-white hover:text-brand transition-colors">
-              {site.contact.phone}
-            </a>
-          </p>
+          {site.contact.teamContacts && site.contact.teamContacts.length > 0 ? (
+            site.contact.teamContacts.map((person) => (
+              <div class="space-y-0.5">
+                <p>
+                  <span class="text-[#38BDF8] font-semibold">{person.role} ({person.name}):</span>{' '}
+                  <a href={`tel:${person.phone.replace(/[^+\d]/g, '')}`} class="text-white hover:text-brand transition-colors">
+                    {person.phone}
+                  </a>
+                </p>
+                <p class="pl-0">
+                  <a href={`mailto:${person.email}`} class="text-slate-300 hover:text-white transition-colors text-xs">
+                    {person.email}
+                  </a>
+                </p>
+              </div>
+            ))
+          ) : (
+            <>
+              <p>
+                <span class="text-slate-500">Email:</span>{' '}
+                <a href={`mailto:${site.contact.email}`} class="text-white hover:text-brand transition-colors">
+                  {site.contact.email}
+                </a>
+              </p>
+              <p>
+                <span class="text-slate-500">Tel / WhatsApp:</span>{' '}
+                <a href={`tel:${site.contact.phone.replace(/\s+/g, '')}`} class="text-white hover:text-brand transition-colors">
+                  {site.contact.phone}
+                </a>
+              </p>
+            </>
+          )}
         </div>
         <a
           href="/contact/"

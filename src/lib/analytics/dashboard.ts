@@ -544,15 +544,15 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
             symbolSize: 6,
             data: visitors,
             itemStyle: {
-              color: '#52B728',
+              color: '#0EA5E9',
               borderRadius: isLine ? 0 : [4, 4, 0, 0],
             },
-            lineStyle: { width: 2.5, color: '#52B728' },
+            lineStyle: { width: 2.5, color: '#0EA5E9' },
             areaStyle: isLine
               ? {
                   color: new ec.graphic.LinearGradient(0, 0, 0, 1, [
-                    { offset: 0, color: 'rgba(82, 183, 40, 0.16)' },
-                    { offset: 1, color: 'rgba(82, 183, 40, 0.01)' },
+                    { offset: 0, color: 'rgba(14, 165, 233, 0.18)' },
+                    { offset: 1, color: 'rgba(14, 165, 233, 0.01)' },
                   ]),
                 }
               : undefined,
@@ -567,8 +567,8 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
     if (!deviceChart) return;
     const total = data.devices.desktop + data.devices.mobile + data.devices.tablet;
     const items = [
-      { value: data.devices.desktop, name: '桌面端 (PC)', itemStyle: { color: '#1A73E8' } },
-      { value: data.devices.mobile, name: '手机端', itemStyle: { color: '#52B728' } },
+      { value: data.devices.desktop, name: '桌面端 (PC)', itemStyle: { color: '#0369A1' } },
+      { value: data.devices.mobile, name: '手机端', itemStyle: { color: '#38BDF8' } },
       { value: data.devices.tablet, name: '平板设备', itemStyle: { color: '#F59E0B' } },
     ];
 

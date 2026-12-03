@@ -11,18 +11,18 @@ export interface Props {
 const {
   title,
   subtitle,
-  image = '/images/banners/banner-forest-cta.jpg',
+  image = '/images/banners/midui-glacier-cta.jpg',
   breadcrumbs,
 } = Astro.props;
 ---
 
-<section class="relative pt-32 pb-20 md:pt-36 md:pb-24 overflow-hidden bg-[#132217]">
+<section class="relative pt-32 pb-20 md:pt-36 md:pb-24 overflow-hidden bg-[#0B1F33]">
   <img
     src={image}
     alt={title}
     class="absolute inset-0 w-full h-full object-cover opacity-55"
   />
-  <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black/65"></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-[#071626]/75 via-[#0B1F33]/50 to-[#071626]/80"></div>
 
   <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
     <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight">
@@ -36,9 +36,9 @@ const {
     <nav aria-label="Breadcrumb" class="mt-6 flex items-center justify-center flex-wrap gap-2 text-xs sm:text-sm text-slate-200">
       {breadcrumbs.map((crumb, idx) => (
         <span class="inline-flex items-center gap-2">
-          {idx > 0 && <span class="text-brand font-bold">/</span>}
+          {idx > 0 && <span class="text-[#38BDF8] font-bold">/</span>}
           {idx < breadcrumbs.length - 1 ? (
-            <a href={crumb.url} class="hover:text-brand transition-colors">
+            <a href={crumb.url} class="hover:text-[#38BDF8] transition-colors">
               {crumb.name}
             </a>
           ) : (

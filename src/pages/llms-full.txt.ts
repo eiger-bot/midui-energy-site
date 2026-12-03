@@ -48,7 +48,11 @@ export const GET: APIRoute = () => {
       `- **Canonical URL**: ${baseUrl}/`,
       `- **Factory Address**: ${site.contact.address}`,
       `- **Sales Email**: ${site.contact.email}${site.contact.secondaryEmail ? ` / ${site.contact.secondaryEmail}` : ''}`,
-      `- **Phone / WhatsApp**: ${site.contact.phone}`,
+      `- **Phone / WhatsApp**: ${
+        site.contact.teamContacts?.length
+          ? site.contact.teamContacts.map((p) => `${p.role} (${p.name}): ${p.phone}`).join(' | ')
+          : site.contact.phone
+      }`,
       `- **Working Hours**: ${site.contact.workingHours}`,
       `- **Target Regions**: ${(site.geo?.areaServed || ['Global']).join(', ')}`,
       `- **Core Certifications**: ${site.footer.certifications.join(', ')}`,

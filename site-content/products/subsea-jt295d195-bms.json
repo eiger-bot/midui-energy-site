@@ -1,0 +1,31 @@
+{
+  "slug": "subsea-jt295d195-bms",
+  "order": 21,
+  "category": "marine-subsea",
+  "categoryLabel": "Marine & Subsea ESS",
+  "model": "JT295D195-BMS · 533mm Subsea Power Pack",
+  "shortTagline": "High-Voltage Flagship 533mm Hull Propulsion Pack (297.66V · 55.37 kWh · ~181 Wh/kg · 82S3P · CAN + RS485) for Large Offshore Underwater Platforms.",
+  "image": "/images/products/subsea-jt295d195-bms.png",
+  "imageAlt": "MIDUI ENERGY JT295D195-BMS 533mm High-Voltage 55.37kWh Subsea Propulsion Power Pack",
+  "imageCaption": "Flagship 533mm hull high-voltage subsea power pack delivering 55.37 kWh with dual CAN + RS485 BMS.",
+  "seoTitle": "JT295D195-BMS 297.66V 55.37kWh 533mm Subsea Power Pack | MIDUI ENERGY",
+  "seoDescription": "JT295D195-BMS 297.66V 55.37kWh flagship 533mm hull subsea propulsion battery pack (~181 Wh/kg, 82S3P, CAN + RS485, 1480×417×320mm, 305.9kg) for large offshore underwater platforms.",
+  "highlights": [
+    "Flagship 55.37 kWh high-voltage propulsion battery pack (297.66V nominal, 82S3P) tailored for standard 533mm underwater hulls.",
+    "High pack-level energy density (~181 Wh/kg at 305.9 kg) engineered for long-range offshore underwater vehicles and subsea stations.",
+    "Dual-protocol industrial smart BMS (CAN + RS485) providing real-time insulation monitoring, thermal telemetry, and fault protection.",
+    "Rigid structural marine frame (1,480 × 417 × 320 mm) designed for shock, vibration, and rapid module maintenance.",
+    "Backed by MIDUI ENERGY's full-stack 12V–520V subsea battery engineering and safety validation laboratory."
+  ],
+  "parameters": [
+    { "label": "Model", "value": "JT295D195-BMS" },
+    { "label": "Application Tier", "value": "533mm Hull Flagship Subsea Propulsion Pack (~181 Wh/kg)" },
+    { "label": "Nominal Voltage / Energy", "value": "297.66 V · 55.37 kWh" },
+    { "label": "Cell Configuration", "value": "82S3P" },
+    { "label": "Communication Interface", "value": "CAN + RS485 Smart BMS" },
+    { "label": "Dimensions (L × W × H)", "value": "1,480 × 417 × 320 mm" },
+    { "label": "Weight", "value": "305.9 kg" },
+    { "label": "Target Platforms", "value": "Large Offshore UUV / AUV Hulls, Subsea Work-Class Platforms & Underwater Power Modules" }
+  ],
+  "notes": "Custom high-voltage subsea strings up to 520V DC, pressure-compensated oil-filled enclosures, and project-specific certification testing available."
+}

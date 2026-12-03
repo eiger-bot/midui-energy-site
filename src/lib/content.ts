@@ -18,6 +18,17 @@ export interface SiteGeoConfig {
   faqs?: FaqItem[];
 }
 
+export interface TeamContactItem {
+  role: string;
+  roleFull: string;
+  name: string;
+  phone: string;
+  whatsapp: string;
+  email: string;
+  wechatQr: string;
+  whatsappQr: string;
+}
+
 export interface SiteConfig {
   siteUrl: string;
   brandName: string;
@@ -36,10 +47,13 @@ export interface SiteConfig {
     email: string;
     secondaryEmail?: string;
     phone: string;
+    secondaryPhone?: string;
     whatsapp: string;
+    secondaryWhatsapp?: string;
     whatsappMessage: string;
     wechatId: string;
     wechatQrImage: string;
+    teamContacts?: TeamContactItem[];
     address: string;
     workingHours: string;
     googleMapsEmbedUrl: string;

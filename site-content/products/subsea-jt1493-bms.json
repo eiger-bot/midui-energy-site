@@ -1,0 +1,31 @@
+{
+  "slug": "subsea-jt1493-bms",
+  "order": 19,
+  "category": "marine-subsea",
+  "categoryLabel": "Marine & Subsea ESS",
+  "model": "JT1493-BMS · Deep-Sea Pressure-Tolerant Battery",
+  "shortTagline": "Hermetically Sealed Stainless-Steel Pressure-Hull Subsea Battery Pack (14.4V · 1.35 kWh · 4S19P · RS485 · Ø128 × 523 mm).",
+  "image": "/images/products/subsea-jt1493-bms.png",
+  "imageAlt": "MIDUI ENERGY JT1493-BMS Deep-Sea Stainless-Steel Pressure-Tolerant Battery Pack",
+  "imageCaption": "Hermetically sealed cylindrical stainless-steel pressure hull engineered for deep-sea exploration and subsea sensors.",
+  "seoTitle": "JT1493-BMS 14.4V 1.35kWh Deep-Sea Pressure-Tolerant Battery | MIDUI ENERGY",
+  "seoDescription": "JT1493-BMS 14.4V 1.35kWh hermetically sealed stainless-steel pressure-tolerant battery pack (4S19P, RS485, Ø128×523mm, 18kg) for deep-sea exploration and underwater sensors.",
+  "highlights": [
+    "Hermetically sealed cylindrical stainless-steel pressure hull built for harsh deep-sea hydrostatic pressure.",
+    "Integrated cell assembly + intelligent BMS with RS485 telemetry and real-time subsea health diagnostics.",
+    "Compact torpedo-cylinder envelope (Ø128 × 523 mm, 18 kg) delivering 1.35 kWh at 14.4V nominal (4S19P).",
+    "Engineered for deep-sea oceanography, subsea observatories, seabed sensors, and autonomous benthic landers.",
+    "Part of MIDUI ENERGY's custom 12V–520V marine & subsea power platform with full OEM mechanical integration."
+  ],
+  "parameters": [
+    { "label": "Model", "value": "JT1493-BMS" },
+    { "label": "Application Tier", "value": "Deep-Sea · Stainless Sealed Pressure-Tolerant" },
+    { "label": "Nominal Voltage / Energy", "value": "14.4 V · 1.35 kWh" },
+    { "label": "Cell Configuration", "value": "4S19P" },
+    { "label": "Communication Interface", "value": "RS485 Smart BMS" },
+    { "label": "Dimensions (Dia × Length)", "value": "Ø128 × 523 mm" },
+    { "label": "Weight", "value": "18 kg" },
+    { "label": "Enclosure & Platform", "value": "Hermetically Sealed Stainless-Steel Pressure Hull · 12V–520V Custom Platform" }
+  ],
+  "notes": "Custom pressure ratings, wet-mateable subsea connectors, and titanium/stainless pressure housings available upon OEM project specification."
+}

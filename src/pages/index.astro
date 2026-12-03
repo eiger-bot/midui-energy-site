@@ -21,7 +21,7 @@ const homeFaqJsonLd = homeFaqs.length > 0 ? buildFaqSchema(homeFaqs, `${getBaseU
   jsonLd={homeFaqJsonLd}
 >
   <!-- 1. Full-Bleed Hero Carousel -->
-  <section class="relative h-[86vh] min-h-[580px] max-h-[820px] w-full overflow-hidden bg-[#101C14]">
+  <section class="relative h-[86vh] min-h-[580px] max-h-[820px] w-full overflow-hidden bg-[#071626]">
     {home.heroSlides.map((slide, index) => (
       <div
         class:list={[
@@ -36,12 +36,13 @@ const homeFaqJsonLd = homeFaqs.length > 0 ? buildFaqSchema(homeFaqs, `${getBaseU
           class="w-full h-full object-cover"
           loading={index === 0 ? 'eager' : 'lazy'}
         />
-        <div class="absolute inset-0 bg-gradient-to-r from-black/72 via-black/30 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#071626]/88 via-[#0B1F33]/55 to-transparent"></div>
 
         <div class="absolute inset-0 flex items-center">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-12">
             <div class="max-w-2xl text-white">
-              <span class="inline-block px-3.5 py-1 rounded-full bg-brand/25 border border-brand/60 text-[#A8F088] text-xs font-bold tracking-widest uppercase mb-5">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-500/20 border border-sky-400/55 text-[#7DD3FC] text-xs font-bold tracking-widest uppercase mb-5 backdrop-blur-xs">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#38BDF8]"></span>
                 {slide.eyebrow}
               </span>
               {index === 0 ? (
@@ -142,10 +143,10 @@ const homeFaqJsonLd = homeFaqs.length > 0 ? buildFaqSchema(homeFaqs, `${getBaseU
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {home.featuredSection.cards.map((card) => (
-          <article class="group bg-white rounded-xl border border-slate-100 shadow-[0_8px_30px_rgba(15,23,42,0.06)] hover:shadow-[0_14px_40px_rgba(82,183,40,0.14)] hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
-            <a href={card.link} class="block bg-white p-6 aspect-[4/3] overflow-hidden">
+          <article class="group bg-white rounded-xl border border-[#DCE8F2] shadow-[0_8px_30px_rgba(11,31,51,0.06)] hover:shadow-[0_14px_40px_rgba(2,132,199,0.16)] hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
+            <a href={card.link} class="block bg-white p-6 aspect-[4/3] overflow-hidden border-b border-slate-100">
               <img
                 src={card.image}
                 alt={card.imageAlt}
@@ -196,24 +197,35 @@ const homeFaqJsonLd = homeFaqs.length > 0 ? buildFaqSchema(homeFaqs, `${getBaseU
 
       <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-6">
         {home.companyOverview.stats.map((stat) => (
-          <div class="bg-white rounded-xl p-6 text-center border border-slate-100 shadow-sm">
-            <div class="text-3xl sm:text-4xl font-extrabold text-brand tracking-tight">{stat.value}</div>
+          <div class="bg-white rounded-xl p-6 text-center border border-[#DCE8F2] border-t-[3px] border-t-brand shadow-sm">
+            <div class="text-3xl sm:text-4xl font-extrabold text-brand-dark tracking-tight">{stat.value}</div>
             <div class="mt-2 text-xs sm:text-sm font-semibold text-ink-muted uppercase tracking-wide">{stat.label}</div>
           </div>
         ))}
       </div>
+
+      <!-- Signature MIDUI Glacier Heritage Bar (from 2026 Catalog Cover) -->
+      <div class="mt-8 rounded-xl bg-[#0B1F33] text-white px-6 py-4 sm:px-8 sm:py-5 flex flex-col md:flex-row md:items-center gap-3 md:gap-6 shadow-md border border-sky-900/60">
+        <div class="inline-flex items-center gap-2 text-xs font-extrabold tracking-widest uppercase text-[#38BDF8] shrink-0">
+          <span>◆</span>
+          <span>INSPIRED BY MIDUI GLACIER, TIBET</span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+          Named after China's iconic maritime glacier — symbolizing pure clean energy and unwavering reliability from sub-zero alpine peaks to homes, commercial microgrids, and deep-sea platforms worldwide.
+        </p>
+      </div>
     </div>
   </section>
 
-  <!-- 4. Mid-Page Green Energy CTA Banner -->
-  <section class="relative py-24 lg:py-28 overflow-hidden bg-[#122618]">
+  <!-- 4. Mid-Page Glacier Energy CTA Banner -->
+  <section class="relative py-24 lg:py-28 overflow-hidden bg-[#0B1F33]">
     <img
       src={home.midCta.image}
       alt={home.midCta.imageAlt}
-      class="absolute inset-0 w-full h-full object-cover opacity-70"
+      class="absolute inset-0 w-full h-full object-cover opacity-65"
       loading="lazy"
     />
-    <div class="absolute inset-0 bg-black/45"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-[#071626]/65 via-[#0B1F33]/55 to-[#071626]/75"></div>
     <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center text-white">
       <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
         {home.midCta.title}
@@ -307,19 +319,19 @@ const homeFaqJsonLd = homeFaqs.length > 0 ? buildFaqSchema(homeFaqs, `${getBaseU
     </div>
   </section>
 
-  <!-- 6. Sustainability Section (Aerial Forest Road + Overlapping White Card) -->
-  <section class="relative w-full min-h-[460px] lg:min-h-[520px] flex items-end bg-[#0E2416] overflow-hidden">
+  <!-- 6. Glacier-Grade Sustainability Section -->
+  <section class="relative w-full min-h-[460px] lg:min-h-[520px] flex items-end bg-[#0B1F33] overflow-hidden">
     <img
       src={home.sustainability.image}
       alt={home.sustainability.imageAlt}
       class="absolute inset-0 w-full h-full object-cover"
       loading="lazy"
     />
-    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-[#071626]/70 via-[#0B1F33]/20 to-[#071626]/30"></div>
 
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12 lg:py-16 flex justify-end">
       <div class="bg-white/95 backdrop-blur-sm rounded-xl p-8 sm:p-10 max-w-xl shadow-2xl border-l-4 border-brand">
-        <span class="text-xs font-bold uppercase tracking-widest text-brand">ESG &amp; Green Manufacturing</span>
+        <span class="text-xs font-bold uppercase tracking-widest text-brand">Glacier-Grade Sustainability</span>
         <h2 class="mt-2 text-3xl font-extrabold text-ink">{home.sustainability.title}</h2>
         <p class="mt-4 text-sm sm:text-base text-ink-muted leading-relaxed">
           {home.sustainability.description}

@@ -1,47 +1,47 @@
 {
-  "seoTitle": "Manufacturer & Factory Capabilities | VERDANT ENERGY",
-  "seoDescription": "Discover Verdant Energy's 3.5 GWh automated lithium battery and BESS manufacturing plant, R&D engineering lab, quality control process, and global safety certifications.",
-  "bannerTitle": "Manufacturer",
-  "bannerSubtitle": "Automated Manufacturing, Rigorous Testing, Global OEM/ODM Delivery",
-  "bannerImage": "/images/banners/banner-forest-cta.jpg",
+  "seoTitle": "Manufacturer & Intelligent Plant Capabilities | MIDUI ENERGY",
+  "seoDescription": "Discover MIDUI ENERGY's 45,000 m² automated smart manufacturing plant (3.5 GWh annual capacity), in-house safety testing lab (-40°C to +65°C), OEM/ODM engineering, and global certifications.",
+  "bannerTitle": "Intelligent Manufacturing",
+  "bannerSubtitle": "45,000 m² Automated Smart Plant · 3.5 GWh Annual Capacity · Global OEM/ODM Delivery",
+  "bannerImage": "/images/banners/midui-glacier-cta.jpg",
   "whoWeAre": {
     "titlePrefix": "Who",
     "titleHighlight": "We Are",
     "paragraphs": [
-      "Founded by senior electrochemists and power electronics engineers, Verdant New Energy Technology Co., Ltd. specializes in high-safety battery energy storage systems (BESS), solid-state lithium modules, and ultra-low-temperature LiFePO4 battery packs.",
-      "Our 45,000 m² intelligent manufacturing base integrates automated cell grading, laser welding, intelligent BMS calibration, and full-load aging test chambers—ensuring consistent quality for utility, commercial, and industrial OEM clients worldwide."
+      "Named after Tibet's iconic maritime Midui Glacier, Midui Energy Technology Co., Ltd. (MIDUI ENERGY) specializes in glacier-grade LiFePO₄ battery energy storage systems (12.8V to 768V), Grade-A 100Ah/314Ah prismatic core cells, 1,000,000-cycle supercapacitor modules, and deep-sea marine battery packs.",
+      "Our 45,000 m² automated smart manufacturing base delivers 3.5 GWh of annual capacity—integrating automated cell grading, precision laser welding, smart BMS calibration, and full-load aging tests to guarantee unwavering reliability for global solar distributors, EPC contractors, and OEM/ODM brands."
     ],
-    "factoryImage": "/images/banners/about-factory.svg",
-    "factoryImageAlt": "Automated lithium battery pack assembly and testing cleanroom facility"
+    "factoryImage": "/images/hero/hero-2.jpg",
+    "factoryImageAlt": "MIDUI ENERGY alpine solar and high-voltage BESS installation"
   },
   "whatWeDo": {
-    "titlePrefix": "What",
-    "titleHighlight": "We Do",
+    "titlePrefix": "Intelligent Manufacturing &",
+    "titleHighlight": "OEM / ODM Capabilities",
     "pillars": [
       {
-        "title": "Custom OEM & ODM Engineering",
-        "description": "Tailored voltage platforms (12V to 1500V DC), custom mechanical enclosures (IP54–IP67), CAN/RS485/Modbus protocol integration, and private-label branding."
+        "title": "Full-Stack OEM & ODM Engineering",
+        "description": "Tailored 12V–1500V DC platforms, IP54–IP67 enclosures, CAN / RS485 / Modbus protocol mapping, conformal & pressure-tolerant marine housings, and private labeling."
       },
       {
-        "title": "Liquid & Air Cooling Thermal Design",
-        "description": "CFD-verified thermal management systems that keep cell-to-cell temperature variance within 2.5°C, extending battery pack lifespan beyond 6,000 cycles."
+        "title": "45,000 m² Automated Smart Plant",
+        "description": "3.5 GWh annual capacity with automated cell grading, precision laser welding, smart BMS calibration, and 100% full-load aging verification before shipment."
       },
       {
-        "title": "Strict Quality & Safety Testing",
-        "description": "In-house nail penetration, thermal chamber (-40°C to +65°C), vibration, salt-spray, and short-circuit testing laboratories ensuring 100% shipment compliance."
+        "title": "In-House Safety Testing Lab",
+        "description": "Nail penetration, −40°C to +65°C extreme thermal chambers, mechanical vibration, salt-spray corrosion, and short-circuit 100% batch verification."
       },
       {
-        "title": "Global Logistics & Certifications",
-        "description": "Full dangerous-goods export documentation (UN38.3, MSDS, sea/air packaging) plus IEC 62619, UL 9540A, CE, and UKCA compliance for smooth customs clearance."
+        "title": "One-Stop Global Export Delivery",
+        "description": "Complete UN38.3, MSDS, dangerous-goods sea/air packing plus CE, IEC 62619, UL 9540A, RoHS / REACH, and ISO 9001 compliance documentation."
       }
     ]
   },
   "certifications": [
-    { "code": "IEC 62619", "desc": "Industrial Lithium Battery Safety" },
-    { "code": "UL 9540A", "desc": "Thermal Runaway Fire Propagation Test" },
-    { "code": "UN 38.3", "desc": "Global Air & Sea Transport Certification" },
-    { "code": "CE / EMC", "desc": "European Union Safety & Compliance" },
-    { "code": "ISO 9001", "desc": "Quality Management System" },
-    { "code": "RoHS / REACH", "desc": "Environmental Substance Compliance" }
+    { "code": "IEC 62619", "desc": "Industrial Battery Safety" },
+    { "code": "UL 9540A", "desc": "Thermal Runaway Test" },
+    { "code": "UN 38.3", "desc": "Global Transport Certified" },
+    { "code": "CE / EMC", "desc": "EU Safety & Compliance" },
+    { "code": "ISO 9001", "desc": "Quality Management" },
+    { "code": "RoHS / REACH", "desc": "Environmental Compliance" }
   ]
 }

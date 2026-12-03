@@ -1,27 +1,51 @@
 {
-  "siteUrl": "https://www.yourdomain.com",
-  "brandName": "VERDANT ENERGY",
-  "companyFullName": "Verdant New Energy Technology Co., Ltd.",
-  "tagline": "Reliable LiFePO4 Energy Storage Systems & Commercial BESS Manufacturer",
+  "siteUrl": "https://www.midui-energy.com",
+  "brandName": "MIDUI ENERGY",
+  "companyFullName": "Midui Energy Technology Co., Ltd.",
+  "tagline": "Glacier-Grade Energy Storage — Full-Line LiFePO₄ BESS, Core Cells, Supercapacitors & Subsea Power",
   "logoLight": "/images/brand/logo-light.svg",
   "logoDark": "/images/brand/logo-dark.svg",
   "favicon": "/images/brand/favicon.svg",
   "defaultSeo": {
-    "title": "VERDANT ENERGY | Residential ESS, High-Voltage Stackable & Commercial C&I BESS Manufacturer",
-    "description": "Global B2B LiFePO4 battery manufacturer offering 12.8V/25.6V lithium packs, 48V/51.2V wall & rack-mount home ESS, high-voltage stackable systems up to 1 MWh, 128–241 kWh C&I BESS cabinets, and 4.9 kWh portable power stations.",
-    "keywords": "LiFePO4 battery manufacturer, 51.2V wall mounted solar battery, high voltage stackable ESS, commercial BESS 241kWh, 3U rack lithium battery, portable solar power station 5kW, CE UN38.3 IEC62619 battery factory",
-    "ogImage": "/images/hero/hero-1.jpg"
+    "title": "MIDUI ENERGY | Glacier-Grade LiFePO₄ BESS, Prismatic Cells, Supercapacitors & Subsea Power",
+    "description": "MIDUI ENERGY manufactures 15+ standardized Grade-A LiFePO4 battery series (1.28–241 kWh), 100Ah/314Ah prismatic core cells, 1,000,000-cycle 48V 165F supercapacitor modules, and deep-sea marine battery packs engineered for extreme cold (-20°C to -40°C).",
+    "keywords": "MIDUI ENERGY, glacier-grade energy storage, LiFePO4 battery manufacturer, 51.2V home ESS, high voltage stackable ESS, commercial C&I BESS 241kWh, 314Ah LFP cell, 48V 165F supercapacitor module, subsea deep-sea battery pack, CE UN38.3 IEC62619",
+    "ogImage": "/images/hero/hero-2.jpg"
   },
   "contact": {
-    "email": "sales@yourdomain.com",
-    "secondaryEmail": "support@yourdomain.com",
-    "phone": "+86 138 0000 0000",
-    "whatsapp": "8613800000000",
-    "whatsappMessage": "Hello, I am interested in your LiFePO4 energy storage systems and battery solutions.",
-    "wechatId": "VerdantEnergy_B2B",
-    "wechatQrImage": "/images/brand/wechat-qr.svg",
+    "email": "vincent.miduienergy@gmail.com",
+    "secondaryEmail": "adam.miduienergy@gmail.com",
+    "phone": "+86-13752791737",
+    "secondaryPhone": "+86-13702084429",
+    "whatsapp": "8613752791737",
+    "secondaryWhatsapp": "8613702084429",
+    "whatsappMessage": "Hello MIDUI ENERGY, I would like official datasheets and factory pricing for your energy storage systems.",
+    "wechatId": "GSD Vincent / MD Adam",
+    "wechatQrImage": "/images/brand/qr-vincent-wechat.png",
+    "teamContacts": [
+      {
+        "role": "GSD",
+        "roleFull": "Global Sales Director",
+        "name": "Vincent",
+        "phone": "+86-13752791737",
+        "whatsapp": "8613752791737",
+        "email": "vincent.miduienergy@gmail.com",
+        "wechatQr": "/images/brand/qr-vincent-wechat.png",
+        "whatsappQr": "/images/brand/qr-vincent-whatsapp.png"
+      },
+      {
+        "role": "MD",
+        "roleFull": "Managing Director",
+        "name": "Adam",
+        "phone": "+86-13702084429",
+        "whatsapp": "8613702084429",
+        "email": "adam.miduienergy@gmail.com",
+        "wechatQr": "/images/brand/qr-adam-wechat.png",
+        "whatsappQr": "/images/brand/qr-adam-whatsapp.png"
+      }
+    ],
     "address": "Building A8, Green Energy Industrial Park, Binhai New Area, Tianjin, China",
-    "workingHours": "Monday – Friday: 8:30 AM – 6:00 PM (GMT+8)",
+    "workingHours": "Monday – Friday: 08:30 – 18:00 (GMT+8)",
     "googleMapsEmbedUrl": "https://www.google.com/maps?q=Tianjin+China&output=embed",
     "formEndpoint": "https://api.web3forms.com/submit",
     "web3formsAccessKey": ""
@@ -35,33 +59,51 @@
   "productCategories": [
     {
       "slug": "12v-24v-lifepo4",
-      "name": "12V / 24V LiFePO4",
+      "name": "12V / 24V LiFePO₄",
       "shortName": "12V / 24V Series",
-      "description": "Drop-in IP54 LAR series (12.8V/25.6V) and wall-mounted 25.6V lite/AIR series lithium batteries from 1.28 kWh to 8 kWh with up to 8,000 cycles."
+      "description": "IP54 drop-in LAR lithium packs (12.8V/25.6V) and sleek wall-mounted 25.6V lite/AIR batteries (1.28–8.0 kWh) supporting 2S4P expansion and up to 8,000 cycles."
     },
     {
       "slug": "low-voltage-ess",
       "name": "48V / 51.2V Home ESS",
       "shortName": "48V / 51.2V ESS",
-      "description": "3U rack-mount, wall-mounted, IP66 stackable (AIR 5220 S), and floor-standing 51.2V LiFePO4 storage systems from 4.9 kWh to 32.1 kWh, expandable up to 63 units in parallel."
+      "description": "3U rack-mount, wall-mounted, IP66 outdoor stackable AIR 5220 S towers, and floor-standing 51.2V LiFePO₄ storage systems from 4.9 kWh to 32.1 kWh, expandable up to 63 parallel units."
     },
     {
       "slug": "high-voltage-ci-ess",
-      "name": "High-Voltage & C&I BESS",
+      "name": "HV & C&I BESS",
       "shortName": "HV & C&I BESS",
-      "description": "High-voltage stackable AIR 5220 H systems (10.44–62.64 kWh, scalable to 1,002.24 kWh) and CIES 128K–241K commercial & industrial BESS cabinets with 8,000 cycles."
+      "description": "IP65 high-voltage stackable AIR 5220 H towers (10.44–62.64 kWh, scalable to 1,002.24 kWh) and CIES 128K–241K commercial outdoor BESS cabinets (8,000 cycles, scalable to 3.85 MWh)."
     },
     {
       "slug": "portable-power",
-      "name": "Portable Power Station",
+      "name": "Portable Power",
       "shortName": "Portable Power",
-      "description": "PPS 5000 all-in-one 4.9 kWh mobile solar power station featuring 5.5 kW MPPT solar input, 5 kW AC rated output, and EU/UK/AU socket versions."
+      "description": "PPS 5000 all-in-one 4.9 kWh mobile solar power station featuring 5.5 kW MPPT solar input, 5 kW AC output, and EU/UK/AU socket configurations."
+    },
+    {
+      "slug": "core-cells",
+      "name": "Grade-A Core Cells",
+      "shortName": "Prismatic Core Cells",
+      "description": "Verified Grade-A prismatic LiFePO₄ cells: 100Ah high-rate 3C/10C pulse cell (IFP50/160/118AA) and 314Ah 8,000-cycle utility LFP cell (GSP71173204F, ≤5,000 m altitude)."
+    },
+    {
+      "slug": "supercapacitors",
+      "name": "Supercapacitors",
+      "shortName": "Supercapacitors",
+      "description": "PLMC0165C0-0048R0B 48V 165F high-power supercapacitor module delivering 1,000,000 cycles, 1,990 A peak current, −40°C to +65°C operation, and IP65 protection."
+    },
+    {
+      "slug": "marine-subsea",
+      "name": "Marine & Subsea ESS",
+      "shortName": "Marine & Subsea",
+      "description": "Integrated cell + BMS + stainless pressure-tolerant and conformal lightweight battery packs (12V–520V custom platform, 1.35 kWh to 55.37 kWh) for AUV/ROV/UUV and deep-sea platforms."
     }
   ],
   "footer": {
-    "aboutText": "Global OEM/ODM manufacturer delivering certified LiFePO4 batteries, residential & high-voltage ESS, commercial BESS cabinets (128–241 kWh), and portable power systems.",
-    "certifications": ["CE", "UN38.3", "IEC 62619", "IEC 61000", "IEC 62040", "RoHS"],
-    "copyright": "Copyright © 2026 Verdant New Energy Technology Co., Ltd. All Rights Reserved."
+    "aboutText": "MIDUI ENERGY — Glacier-Grade Energy Storage manufacturer delivering 15+ standardized LiFePO₄ BESS series (1.28–241 kWh), Grade-A prismatic cells, 1,000,000-cycle supercapacitors, and deep-sea subsea battery packs worldwide.",
+    "certifications": ["CE", "UN38.3", "IEC 62619", "IEC 61000", "IEC 62040", "UL 9540A", "RoHS", "ISO 9001"],
+    "copyright": "Copyright © 2026 Midui Energy Technology Co., Ltd. All Rights Reserved."
   },
   "geo": {
     "foundingLocation": "Tianjin, China",
@@ -74,40 +116,40 @@
       "Africa"
     ],
     "knowsAbout": [
-      "LiFePO4 Battery Manufacturing",
+      "Glacier-Grade LiFePO4 Energy Storage Systems",
       "Residential Solar Energy Storage Systems (48V / 51.2V ESS)",
-      "High-Voltage Stackable Energy Storage Systems",
-      "Commercial & Industrial (C&I) BESS Cabinets",
-      "Drop-In 12.8V & 25.6V Deep-Cycle Lithium Batteries",
-      "Portable Solar Power Stations",
-      "Smart BMS & Inverter Communication (CAN, RS485, RS232)",
-      "OEM & ODM Battery Pack Engineering"
+      "High-Voltage Stackable Energy Storage Systems (AIR 5220 H)",
+      "Commercial & Industrial (C&I) BESS Cabinets (CIES 128K–241K)",
+      "Grade-A Prismatic LiFePO4 Core Cells (100Ah & 314Ah)",
+      "High-Power 48V 165F Supercapacitor Modules (1,000,000 Cycles)",
+      "Marine & Deep-Sea Pressure-Tolerant Subsea Battery Packs (AUV/ROV/UUV)",
+      "OEM & ODM Battery Pack Engineering (12V–1500V DC)"
     ],
     "sameAs": [],
     "faqs": [
       {
-        "question": "What LiFePO4 battery capacities and voltage platforms does Verdant Energy manufacture?",
-        "answer": "Verdant Energy manufactures 15 standardized LiFePO4 series covering 40+ configurations: 12.8V and 25.6V packs (1.28–8.03 kWh), 48V/51.2V residential rack, wall, floor, and IP66 stackable ESS (4.9–32.1 kWh, scalable up to 63 units in parallel), high-voltage stackable AIR 5220 H towers (102.4V–614.4V, 10.44–62.64 kWh, scalable to 1,002.24 kWh), commercial outdoor CIES 128K–241K BESS cabinets (409.6V–768V, scalable to 3.85 MWh), and the 4.9 kWh / 5 kW PPS 5000 portable solar power station."
+        "question": "What energy storage systems and specialty battery lines does MIDUI ENERGY manufacture?",
+        "answer": "MIDUI ENERGY manufactures 15 standardized Grade-A LiFePO4 BESS series covering 40+ configurations (12.8V/25.6V drop-in & wall packs 1.28–8.0 kWh, 48V/51.2V residential ESS 4.9–32.1 kWh, high-voltage AIR 5220 H towers up to 1,002.24 kWh, CIES 128K–241K outdoor C&I cabinets up to 3.85 MWh, and the 4.9 kWh PPS 5000 portable station), plus 100Ah/314Ah prismatic core cells, 1,000,000-cycle 48V 165F supercapacitor modules, and deep-sea marine/subsea battery packs (1.35–55.37 kWh)."
       },
       {
-        "question": "What is the cycle life and operating temperature range of Verdant Energy LiFePO4 systems?",
-        "answer": "Standard residential, 12V/24V, and high-voltage stackable series deliver 6,000 to 8,000 cycles (80% DoD, 25°C, 0.5C, 60% EOL), with commercial CIES 128K–241K cabinets using 314 Ah cells rated for 8,000 cycles. All standard packs support -20°C to +55°C discharging and 0°C to +55°C charging, with custom low-temperature (-40°C discharge) engineering available for extreme cold-climate OEM projects."
+        "question": "What is the cycle life and extreme-cold performance of MIDUI ENERGY systems?",
+        "answer": "Standard residential, 12V/24V, and high-voltage BESS series deliver 6,000 to 8,000+ cycles (80% DoD, 25°C, 0.5C) with -20°C to +55°C discharging; 100Ah & 314Ah prismatic cells discharge down to -30°C (up to 5,000 m altitude for 314Ah); and our 48V 165F supercapacitor module delivers 1,000,000 cycles across -40°C to +65°C with zero thermal runaway."
       },
       {
-        "question": "Which international safety and transport certifications do your energy storage systems hold?",
-        "answer": "Depending on series and target market, our battery systems comply with CE, UN38.3 (global sea and air transport), IEC 62619 (industrial lithium battery safety), IEC 61000 (EMC), IEC 62040 (UPS/power systems), and RoHS, with UL 9540A and ISO 9001 factory quality systems supporting international EPC and distributor compliance."
+        "question": "Which international safety and export certifications do MIDUI ENERGY products hold?",
+        "answer": "Depending on product tier and target region, MIDUI ENERGY products comply with CE, UN38.3 (global sea and air transport), IEC 62619 (industrial battery safety), IEC 61000 (EMC), IEC 62040 (UPS/power), UL 9540A (thermal runaway test), RoHS/REACH, and ISO 9001 quality management."
       },
       {
         "question": "Which solar inverters and BMS communication protocols are supported?",
-        "answer": "Our 48V/51.2V residential ESS, high-voltage stackable AIR 5220 H, and CIES commercial BESS series integrate smart BMS controllers with CAN, RS485, and RS232 interfaces (model-dependent), enabling seamless closed-loop communication with mainstream hybrid solar inverters, PCS units, and third-party EMS/SCADA platforms."
+        "answer": "Our 48V/51.2V home ESS, high-voltage AIR 5220 H, CIES 128K–241K C&I cabinets, and marine subsea packs feature smart BMS controllers with CAN, RS485, and RS232 closed-loop communication (model-dependent), ensuring seamless compatibility with mainstream hybrid solar inverters, PCS units, and industrial SCADA/EMS systems."
       },
       {
-        "question": "How large can your residential and commercial BESS systems scale in parallel?",
-        "answer": "Low-voltage 51.2V wall and floor series scale from 15 units up to 63 units in parallel; the IP66 stackable AIR 5220 S scales up to 15 modules (78.3 kWh); the high-voltage AIR 5220 H scales up to 16 stacks (1,002.24 kWh) via a Level 3 Parallel Box; and CIES 128K–241K commercial cabinets scale up to 16 cabinets in parallel (up to 3.85 MWh)."
+        "question": "Do you supply standalone 100Ah/314Ah prismatic cells, supercapacitors, and custom deep-sea packs?",
+        "answer": "Yes. Beyond turnkey residential and C&I BESS, MIDUI ENERGY supplies factory-verified 100Ah high-rate cells (IFP50/160/118AA, 3C cont / 10C pulse), 314Ah utility LFP cells (GSP71173204F, ≥8,000 cycles), 48V 165F IP65 supercapacitor modules (PLMC0165C0-0048R0B), and custom 12V–520V pressure-tolerant or conformal subsea battery packs for AUV/ROV/UUV platforms."
       },
       {
-        "question": "Do you support OEM/ODM private labeling, custom BMS protocols, and sample orders?",
-        "answer": "Yes. Verdant New Energy Technology Co., Ltd. partners directly with solar distributors, EPC contractors, and OEM brands worldwide, providing private-label branding, custom enclosure colors and IP54–IP66 mechanical designs, tailored CAN/RS485 inverter protocol mapping, datasheets, and sample unit delivery."
+        "question": "Does MIDUI ENERGY support full-stack OEM/ODM customization and global export logistics?",
+        "answer": "Yes. Backed by a 45,000 m² automated smart plant (3.5 GWh annual capacity) and in-house safety testing lab (-40°C to +65°C thermal chambers, nail penetration, salt-spray), Midui Energy Technology Co., Ltd. delivers tailored 12V–1500V DC platforms, IP54–IP67 enclosures, private labeling, and one-stop UN38.3/MSDS dangerous-goods export delivery."
       }
     ]
   }

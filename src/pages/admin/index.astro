@@ -682,7 +682,7 @@ CREATE INDEX IF NOT EXISTS idx_page_views_country_ts ON page_views(country, ts);
 
       const bootEl = document.getElementById('analytics-boot-config');
       initAnalyticsDashboard({
-        brandName: bootEl?.dataset.brand || 'VERDANT ENERGY',
+        brandName: bootEl?.dataset.brand || 'MIDUI ENERGY',
         statsEndpoint: bootEl?.dataset.statsEndpoint || '/api/analytics/stats',
         gaMeasurementId: bootEl?.dataset.gaId || '',
       });

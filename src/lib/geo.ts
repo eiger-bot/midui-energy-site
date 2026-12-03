@@ -74,6 +74,36 @@ export const CATEGORY_COMPARISON_MATRIX: CategoryComparisonRow[] = [
     protection: 'Rugged Portable Case',
     idealUse: 'Emergency rescue, mobile job sites & off-grid solar generation',
   },
+  {
+    series: 'Grade-A Prismatic Core Cells (100Ah / 314Ah)',
+    categorySlug: 'core-cells',
+    voltage: '3.2 Vdc Nominal',
+    capacityRange: '320 Wh – 1,004.8 Wh / cell',
+    scalability: 'OEM Pack & Utility BESS Integration',
+    cycleLife: '4,000 – 8,000+ Cycles',
+    protection: 'Aluminum Prismatic (≤5,000 m alt)',
+    idealUse: 'High-rate 3C/10C pulse packs, utility BESS & custom OEM modules',
+  },
+  {
+    series: 'Supercapacitor Module (48V 165F)',
+    categorySlug: 'supercapacitors',
+    voltage: '48 Vdc (Surge 51.3 V)',
+    capacityRange: '165 F · 1s Peak 1,990 A',
+    scalability: 'Series String up to 800 Vdc',
+    cycleLife: '1,000,000 Cycles (10–15 Yrs)',
+    protection: 'IP65 · −40~+65°C',
+    idealUse: 'Grid frequency regulation, wind pitch control, rail & heavy-duty peak power',
+  },
+  {
+    series: 'Marine & Deep-Sea Subsea Packs',
+    categorySlug: 'marine-subsea',
+    voltage: '14.4 V – 297.66 Vdc (12–520 V custom)',
+    capacityRange: '1.35 – 55.37 kWh / pack',
+    scalability: 'Pressure-Hull & Conformal OEM Systems',
+    cycleLife: 'Deep-Sea / High-Density Engineered',
+    protection: 'Stainless Pressure-Tolerant / Conformal',
+    idealUse: 'AUV/ROV/UUV propulsion, deep-sea exploration & offshore subsea sensors',
+  },
 ];
 
 export function getBaseUrl(site: SiteConfig): string {
@@ -221,16 +251,27 @@ export function buildOrganizationNode(site: SiteConfig, about?: AboutContent): R
     },
     email: site.contact.email,
     telephone: site.contact.phone,
-    contactPoint: [
-      {
-        '@type': 'ContactPoint',
-        telephone: site.contact.phone,
-        contactType: 'sales',
-        email: site.contact.email,
-        availableLanguage: ['English'],
-        ...(site.geo?.areaServed?.length ? { areaServed: site.geo.areaServed } : {}),
-      },
-    ],
+    contactPoint:
+      site.contact.teamContacts && site.contact.teamContacts.length > 0
+        ? site.contact.teamContacts.map((p) => ({
+            '@type': 'ContactPoint',
+            name: `${p.role} (${p.name})`,
+            telephone: p.phone,
+            contactType: p.role === 'GSD' ? 'sales' : 'executive',
+            email: p.email,
+            availableLanguage: ['English', 'Chinese'],
+            ...(site.geo?.areaServed?.length ? { areaServed: site.geo.areaServed } : {}),
+          }))
+        : [
+            {
+              '@type': 'ContactPoint',
+              telephone: site.contact.phone,
+              contactType: 'sales',
+              email: site.contact.email,
+              availableLanguage: ['English'],
+              ...(site.geo?.areaServed?.length ? { areaServed: site.geo.areaServed } : {}),
+            },
+          ],
     address: {
       '@type': 'PostalAddress',
       streetAddress: site.contact.address,

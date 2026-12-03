@@ -25,8 +25,12 @@ export const GET: APIRoute = () => {
     `- **Website**: ${baseUrl}/`,
     `- **Manufacturer**: ${site.companyFullName}`,
     `- **Headquarters / Factory**: ${site.contact.address}`,
-    `- **Sales Email**: ${site.contact.email}`,
-    `- **Phone / WhatsApp**: ${site.contact.phone}`,
+    `- **Sales Email**: ${site.contact.email}${site.contact.secondaryEmail ? ` / ${site.contact.secondaryEmail}` : ''}`,
+    `- **Phone / WhatsApp**: ${
+      site.contact.teamContacts?.length
+        ? site.contact.teamContacts.map((p) => `${p.role} (${p.name}): ${p.phone}`).join(' | ')
+        : site.contact.phone
+    }`,
     `- **Certifications**: ${site.footer.certifications.join(', ')}`,
     `- **Product Portfolio**: ${products.length} standardized LiFePO4 series covering 1.28 kWh drop-in packs to 241 kWh C&I BESS cabinets (up to 3.85 MWh parallel)`,
     `- **Last Updated**: ${updated}`,

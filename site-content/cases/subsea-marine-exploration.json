@@ -1,0 +1,19 @@
+{
+  "slug": "subsea-marine-exploration",
+  "order": 5,
+  "title": "Deep-Sea Subsea & Offshore Propulsion",
+  "shortTitle": "Deep-Sea Subsea Power",
+  "location": "Offshore Oceanography — AUV / ROV / 533mm Hull Platforms",
+  "image": "/images/products/subsea-jt295d195-bms.png",
+  "imageAlt": "MIDUI ENERGY JT295D195-BMS 533mm High-Voltage Subsea Power Pack",
+  "summary": "Hermetically sealed stainless pressure-tolerant packs, ~217 Wh/kg conformal UUV modules, and flagship 55.37 kWh 533mm subsea propulsion packs delivering reliable offshore endurance.",
+  "challenge": "Autonomous underwater vehicles (AUVs), ROVs, and deep-sea seabed observatories require high gravimetric energy density, strict hydrostatic pressure integrity, and fail-safe BMS telemetry.",
+  "solution": "Engineered integrated cell + smart BMS (CAN + RS485) + custom stainless pressure hulls and conformal marine housings spanning 12V to 520V platforms.",
+  "results": [
+    "Flagship JT295D195-BMS delivers 55.37 kWh (~181 Wh/kg) in a standard 533mm hull envelope",
+    "Conformal JT5740-BMS achieves ~217 Wh/kg (10.7 kg) for extended AUV/ROV endurance",
+    "JT1493-BMS stainless-steel pressure hull protects deep-sea sensors under extreme pressure",
+    "Full OEM engineering support across 12V–520V marine & subsea projects"
+  ],
+  "relatedProductSlug": "subsea-jt295d195-bms"
+}

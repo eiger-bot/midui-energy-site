@@ -5,7 +5,19 @@ import { getAllProducts, getSiteConfig } from '@/lib/content';
 
 const site = getSiteConfig();
 const products = getAllProducts();
-const waUrl = `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(site.contact.whatsappMessage)}`;
+const waMsg = encodeURIComponent(site.contact.whatsappMessage);
+const teamContacts = site.contact.teamContacts || [
+  {
+    role: 'GSD',
+    roleFull: 'Global Sales Director',
+    name: 'Vincent',
+    phone: site.contact.phone,
+    whatsapp: site.contact.whatsapp,
+    email: site.contact.email,
+    wechatQr: site.contact.wechatQrImage,
+    whatsappQr: site.contact.wechatQrImage,
+  },
+];
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
@@ -150,28 +162,82 @@ const breadcrumbs = [
           </form>
         </div>
 
-        <!-- Right: Signature Eco-Green Direct Contact Card -->
+        <!-- Right: Signature Glacier Navy Direct Contact Card -->
         <div class="lg:col-span-5 space-y-6">
-          <div class="rounded-2xl bg-[#18381E] text-white p-8 shadow-lg">
-            <span class="text-xs font-bold uppercase tracking-widest text-[#9AF075]">Direct Factory Contact</span>
+          <div class="rounded-2xl bg-[#0B1F33] text-white p-7 sm:p-8 shadow-lg border border-sky-900/50">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#38BDF8]">Direct Factory Contact</span>
             <h3 class="mt-2 text-2xl font-extrabold">{site.companyFullName}</h3>
 
-            <dl class="mt-6 space-y-4 text-sm">
-              <div>
-                <dt class="text-slate-300 text-xs uppercase tracking-wider">Sales Email</dt>
-                <dd class="mt-1 font-semibold">
-                  <a href={`mailto:${site.contact.email}`} class="hover:text-[#9AF075]">{site.contact.email}</a>
-                  {site.contact.secondaryEmail && (
-                    <span class="block text-slate-300 font-normal mt-0.5">{site.contact.secondaryEmail}</span>
-                  )}
-                </dd>
-              </div>
-              <div>
-                <dt class="text-slate-300 text-xs uppercase tracking-wider">Phone / WhatsApp</dt>
-                <dd class="mt-1 font-semibold">
-                  <a href={`tel:${site.contact.phone.replace(/\s+/g, '')}`} class="hover:text-[#9AF075]">{site.contact.phone}</a>
-                </dd>
-              </div>
+            <!-- Direct Executive / Sales Contacts (GSD & MD) -->
+            <div class="mt-6 space-y-4">
+              {teamContacts.map((person) => {
+                const personWaUrl = `https://wa.me/${person.whatsapp}?text=${waMsg}`;
+                return (
+                  <div class="rounded-xl bg-white/6 border border-white/12 p-4 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                      <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded bg-brand/30 border border-sky-400/40 text-[#7DD3FC] text-[11px] font-extrabold tracking-wider">
+                          {person.role}
+                        </span>
+                        <span class="font-bold text-white text-sm">{person.name}</span>
+                        <span class="text-xs text-slate-300 hidden sm:inline">· {person.roleFull}</span>
+                      </div>
+                      <a
+                        href={personWaUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="px-2.5 py-1 rounded bg-brand hover:bg-brand-dark text-white text-[11px] font-bold transition-colors shrink-0"
+                      >
+                        WhatsApp ↗
+                      </a>
+                    </div>
+
+                    <div class="space-y-1 text-xs sm:text-sm">
+                      <div>
+                        <span class="text-slate-400">Tel / WhatsApp: </span>
+                        <a href={`tel:${person.phone.replace(/[^+\d]/g, '')}`} class="font-semibold text-white hover:text-[#7DD3FC]">
+                          {person.phone}
+                        </a>
+                      </div>
+                      <div>
+                        <span class="text-slate-400">Email: </span>
+                        <a href={`mailto:${person.email}`} class="font-semibold text-white hover:text-[#7DD3FC] break-all">
+                          {person.email}
+                        </a>
+                      </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 pt-1">
+                      <a
+                        href={personWaUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="flex flex-col items-center bg-white rounded-lg p-2.5 text-center hover:ring-2 hover:ring-[#38BDF8] transition-all"
+                      >
+                        <img
+                          src={person.whatsappQr}
+                          alt={`${person.role} ${person.name} WhatsApp QR Code`}
+                          class="w-24 h-24 object-contain"
+                          loading="lazy"
+                        />
+                        <span class="mt-1.5 text-[11px] font-bold text-slate-800">WhatsApp QR</span>
+                      </a>
+                      <div class="flex flex-col items-center bg-white rounded-lg p-2.5 text-center">
+                        <img
+                          src={person.wechatQr}
+                          alt={`${person.role} ${person.name} WeChat QR Code`}
+                          class="w-24 h-24 object-contain"
+                          loading="lazy"
+                        />
+                        <span class="mt-1.5 text-[11px] font-bold text-slate-800">WeChat QR</span>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <dl class="mt-6 pt-5 border-t border-white/15 space-y-3 text-sm">
               <div>
                 <dt class="text-slate-300 text-xs uppercase tracking-wider">Working Hours</dt>
                 <dd class="mt-1 text-slate-100">{site.contact.workingHours}</dd>
@@ -181,25 +247,6 @@ const breadcrumbs = [
                 <dd class="mt-1 text-slate-100 leading-relaxed">{site.contact.address}</dd>
               </div>
             </dl>
-
-            <div class="mt-7 pt-6 border-t border-white/15 flex items-center gap-4">
-              <img
-                src={site.contact.wechatQrImage}
-                alt="WeChat QR Code"
-                class="w-20 h-20 rounded-lg bg-white p-1 shrink-0"
-              />
-              <div class="space-y-2">
-                <p class="text-xs text-slate-200">WeChat ID: <strong class="text-white">{site.contact.wechatId}</strong></p>
-                <a
-                  href={waUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-brand hover:bg-brand-dark text-white text-xs font-bold transition-colors"
-                >
-                  Chat Directly on WhatsApp
-                </a>
-              </div>
-            </div>
           </div>
         </div>
       </div>
