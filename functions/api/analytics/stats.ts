@@ -18,8 +18,26 @@ function jsonResponse(payload: unknown, status = 200): Response {
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
+      'X-Robots-Tag': 'noindex, nofollow',
     },
   });
+}
+
+async function verifyPasswordConstantTime(input: string, expected: string): Promise<boolean> {
+  if (!input || !expected) return false;
+  const enc = new TextEncoder();
+  const [hashA, hashB] = await Promise.all([
+    crypto.subtle.digest('SHA-256', enc.encode(input)),
+    crypto.subtle.digest('SHA-256', enc.encode(expected)),
+  ]);
+  const a = new Uint8Array(hashA);
+  const b = new Uint8Array(hashB);
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) {
+    diff |= a[i] ^ b[i];
+  }
+  return diff === 0;
 }
 
 function getBearerToken(request: Request): string {
@@ -225,7 +243,10 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
   }
 
   const token = getBearerToken(request);
-  if (!token || token !== expectedPassword) {
+  const authorized = await verifyPasswordConstantTime(token, expectedPassword);
+  if (!authorized) {
+    // Anti-brute-force delay on invalid admin credentials
+    await new Promise((resolve) => setTimeout(resolve, 800));
     return jsonResponse({ error: 'UNAUTHORIZED', message: 'Invalid admin password.' }, 401);
   }
 

@@ -23,6 +23,42 @@ interface CollectPayload {
 const BOT_PATTERN =
   /bot|crawler|spider|slurp|bingpreview|facebookexternalhit|whatsapp|telegrambot|discordbot|headless|lighthouse|pingdom|uptimerobot|gtmetrix|curl|wget|python-requests/i;
 
+const MAX_BODY_BYTES = 4096;
+
+const ALLOWED_ORIGINS = new Set([
+  'https://www.midui-energy.com',
+  'https://midui-energy.com',
+  'https://midui-energy-site.pages.dev',
+]);
+
+function isAllowedOrigin(origin: string | null, requestUrl: string): boolean {
+  if (!origin) return false;
+  try {
+    const reqOrigin = new URL(requestUrl).origin;
+    if (origin === reqOrigin) return true;
+    if (ALLOWED_ORIGINS.has(origin)) return true;
+    const parsed = new URL(origin);
+    if (parsed.protocol === 'https:' && parsed.hostname.endsWith('.midui-energy-site.pages.dev')) {
+      return true;
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+function extractRequestOrigin(request: Request): string | null {
+  const origin = request.headers.get('origin');
+  if (origin) return origin;
+  const referer = request.headers.get('referer');
+  if (!referer) return null;
+  try {
+    return new URL(referer).origin;
+  } catch {
+    return null;
+  }
+}
+
 function sanitizeText(value: unknown, maxLen: number, fallback = ''): string {
   if (typeof value !== 'string') return fallback;
   return value.trim().slice(0, maxLen) || fallback;
@@ -39,19 +75,38 @@ async function hashVisitor(raw: string): Promise<string> {
   return hex;
 }
 
-export const onRequestOptions: PagesFunction<Env> = async () => {
-  return new Response(null, {
-    status: 204,
-    headers: {
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type',
-    },
-  });
+export const onRequestOptions: PagesFunction<Env> = async ({ request }) => {
+  const origin = request.headers.get('origin');
+  const headers: Record<string, string> = {
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    Vary: 'Origin',
+  };
+  if (isAllowedOrigin(origin, request.url) && origin) {
+    headers['Access-Control-Allow-Origin'] = origin;
+  }
+  return new Response(null, { status: 204, headers });
 };
 
 export const onRequestPost: PagesFunction<Env> = async (context) => {
   const { request, env } = context;
+
+  // Enforce strict same-site origin allowlist to prevent cross-site analytics flooding
+  const reqOrigin = extractRequestOrigin(request);
+  if (!isAllowedOrigin(reqOrigin, request.url)) {
+    return new Response(JSON.stringify({ ok: false, error: 'FORBIDDEN_ORIGIN' }), {
+      status: 403,
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+        'X-Content-Type-Options': 'nosniff',
+      },
+    });
+  }
+
+  const contentLength = Number.parseInt(request.headers.get('content-length') || '0', 10);
+  if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+    return new Response(null, { status: 413 });
+  }
 
   if (!env.ANALYTICS_DB) {
     return new Response(JSON.stringify({ ok: false, reason: 'ANALYTICS_DB binding missing' }), {
@@ -67,7 +122,11 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
 
   let body: CollectPayload = {};
   try {
-    body = (await request.json()) as CollectPayload;
+    const rawText = await request.text();
+    if (rawText.length > MAX_BODY_BYTES) {
+      return new Response(null, { status: 413 });
+    }
+    body = JSON.parse(rawText) as CollectPayload;
   } catch {
     return new Response(null, { status: 400 });
   }
