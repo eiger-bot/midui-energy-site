@@ -59,6 +59,7 @@ export interface SiteConfig {
     googleMapsEmbedUrl: string;
     formEndpoint: string;
     web3formsAccessKey: string;
+    secondaryWeb3formsAccessKey?: string;
   };
   analytics?: {
     gaMeasurementId?: string;
