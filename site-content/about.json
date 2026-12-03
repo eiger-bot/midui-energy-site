@@ -1,21 +1,21 @@
 {
-  "seoTitle": "Manufacturer & Intelligent Plant Capabilities | MIDUI ENERGY",
-  "seoDescription": "Discover MIDUI ENERGY's 45,000 m² automated smart manufacturing plant (3.5 GWh annual capacity), in-house safety testing lab (-40°C to +65°C), OEM/ODM engineering, and global certifications.",
-  "bannerTitle": "Intelligent Manufacturing",
-  "bannerSubtitle": "45,000 m² Automated Smart Plant · 3.5 GWh Annual Capacity · Global OEM/ODM Delivery",
+  "seoTitle": "Joint Smart Manufacturing & OEM/ODM Capabilities | MIDUI ENERGY",
+  "seoDescription": "Discover MIDUI ENERGY's joint smart manufacturing plant, integrated safety testing lab (-40°C to +65°C), OEM/ODM engineering, and global certifications.",
+  "bannerTitle": "Joint Smart Manufacturing",
+  "bannerSubtitle": "Joint Smart Manufacturing Plant · Automated Cell-to-Pack Lines · Global OEM/ODM Delivery",
   "bannerImage": "/images/banners/midui-glacier-cta.jpg",
   "whoWeAre": {
     "titlePrefix": "Who",
     "titleHighlight": "We Are",
     "paragraphs": [
       "Named after Tibet's iconic maritime Midui Glacier, Midui Energy Technology Co., Ltd. (MIDUI ENERGY) specializes in glacier-grade LiFePO₄ battery energy storage systems (12.8V to 768V), Grade-A 100Ah/314Ah prismatic core cells, 1,000,000-cycle supercapacitor modules, and deep-sea marine battery packs.",
-      "Our 45,000 m² automated smart manufacturing base delivers 3.5 GWh of annual capacity—integrating automated cell grading, precision laser welding, smart BMS calibration, and full-load aging tests to guarantee unwavering reliability for global solar distributors, EPC contractors, and OEM/ODM brands."
+      "Backed by our joint smart manufacturing plant, we integrate automated cell grading, precision laser welding, smart BMS calibration, and full-load aging tests to guarantee unwavering reliability for global solar distributors, EPC contractors, and OEM/ODM brands."
     ],
     "factoryImage": "/images/hero/hero-2.jpg",
     "factoryImageAlt": "MIDUI ENERGY alpine solar and high-voltage BESS installation"
   },
   "whatWeDo": {
-    "titlePrefix": "Intelligent Manufacturing &",
+    "titlePrefix": "Joint Smart Manufacturing &",
     "titleHighlight": "OEM / ODM Capabilities",
     "pillars": [
       {
@@ -23,11 +23,11 @@
         "description": "Tailored 12V–1500V DC platforms, IP54–IP67 enclosures, CAN / RS485 / Modbus protocol mapping, conformal & pressure-tolerant marine housings, and private labeling."
       },
       {
-        "title": "45,000 m² Automated Smart Plant",
-        "description": "3.5 GWh annual capacity with automated cell grading, precision laser welding, smart BMS calibration, and 100% full-load aging verification before shipment."
+        "title": "Joint Smart Manufacturing Plant",
+        "description": "Dedicated co-manufacturing production lines with automated cell grading, precision laser welding, smart BMS calibration, and 100% full-load aging verification before shipment."
       },
       {
-        "title": "In-House Safety Testing Lab",
+        "title": "Integrated Safety Testing Lab",
         "description": "Nail penetration, −40°C to +65°C extreme thermal chambers, mechanical vibration, salt-spray corrosion, and short-circuit 100% batch verification."
       },
       {

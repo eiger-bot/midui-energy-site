@@ -182,7 +182,7 @@ const DEMO_PAGES = [
   { path: '/products/subsea-jt295d195-bms/', title: 'JT295D195-BMS 533mm Deep-Sea Subsea Power Pack (55.37 kWh)', weight: 7 },
   { path: '/products/cell-314ah-gsp71173204f/', title: 'GSP71173204F 314Ah Utility Grade-A LiFePO4 Cell', weight: 6 },
   { path: '/contact/', title: 'Contact Us | MIDUI ENERGY OEM/ODM Quote', weight: 5 },
-  { path: '/manufacturer/', title: 'Manufacturer | 45,000 m² Automated Smart Plant', weight: 4.5 },
+  { path: '/manufacturer/', title: 'Manufacturer | Joint Smart Manufacturing Plant', weight: 4.5 },
   { path: '/cases/', title: 'Global Project Cases | Alpine, C&I & Subsea', weight: 3.5 },
 ];
 
