@@ -23,7 +23,7 @@ export const GET: APIRoute = () => {
     `> ${site.defaultSeo.description}`,
     '',
     `- **Website**: ${baseUrl}/`,
-    `- **Manufacturer**: ${site.companyFullName}`,
+    `- **Positioning**: Energy Storage Product Supply Chain Service Provider (${site.companyFullName}, backed by Joint Smart Manufacturing Plant)`,
     `- **Headquarters / Factory**: ${site.contact.address}`,
     `- **Sales Email**: ${site.contact.email}${site.contact.secondaryEmail ? ` / ${site.contact.secondaryEmail}` : ''}`,
     `- **Phone / WhatsApp**: ${

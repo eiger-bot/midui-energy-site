@@ -174,7 +174,7 @@ const DEMO_HUBS: DemoHub[] = [
 ];
 
 const DEMO_PAGES = [
-  { path: '/', title: 'Home | MIDUI ENERGY Glacier-Grade BESS Manufacturer', weight: 26 },
+  { path: '/', title: 'Home | MIDUI ENERGY Product Supply Chain Service Provider', weight: 26 },
   { path: '/products/', title: 'Products Center | Full-Line LiFePO4, Core Cells & Subsea Power', weight: 17 },
   { path: '/products/cies-128k-241k/', title: 'CIES 128K–241K Commercial & Industrial BESS Cabinet', weight: 13 },
   { path: '/products/lite-14k3-air-16k/', title: '51.2V 14.3–16 kWh Floor-Standing Home ESS', weight: 10 },

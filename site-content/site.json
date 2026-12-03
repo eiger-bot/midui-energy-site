@@ -8,8 +8,8 @@
   "favicon": "/images/brand/favicon.svg",
   "defaultSeo": {
     "title": "MIDUI ENERGY | Glacier-Grade LiFePO₄ BESS, Prismatic Cells, Supercapacitors & Subsea Power",
-    "description": "MIDUI ENERGY manufactures 15+ standardized Grade-A LiFePO4 battery series (1.28–241 kWh), 100Ah/314Ah prismatic core cells, 1,000,000-cycle 48V 165F supercapacitor modules, and deep-sea marine battery packs engineered for extreme cold (-20°C to -40°C).",
-    "keywords": "MIDUI ENERGY, glacier-grade energy storage, LiFePO4 battery manufacturer, 51.2V home ESS, high voltage stackable ESS, commercial C&I BESS 241kWh, 314Ah LFP cell, 48V 165F supercapacitor module, subsea deep-sea battery pack, CE UN38.3 IEC62619",
+    "description": "MIDUI ENERGY is an energy storage product supply chain service provider backed by our joint smart manufacturing plant, delivering 15+ standardized Grade-A LiFePO4 battery series (1.28–241 kWh), 100Ah/314Ah prismatic core cells, 1,000,000-cycle 48V 165F supercapacitor modules, and deep-sea marine battery packs engineered for extreme cold (-20°C to -40°C).",
+    "keywords": "MIDUI ENERGY, energy storage product supply chain service provider, glacier-grade energy storage, LiFePO4 BESS supply chain, 51.2V home ESS, high voltage stackable ESS, commercial C&I BESS 241kWh, 314Ah LFP cell, 48V 165F supercapacitor module, subsea deep-sea battery pack, CE UN38.3 IEC62619",
     "ogImage": "/images/hero/hero-2.jpg"
   },
   "contact": {
@@ -102,7 +102,7 @@
     }
   ],
   "footer": {
-    "aboutText": "MIDUI ENERGY — Glacier-Grade Energy Storage manufacturer delivering 15+ standardized LiFePO₄ BESS series (1.28–241 kWh), Grade-A prismatic cells, 1,000,000-cycle supercapacitors, and deep-sea subsea battery packs worldwide.",
+    "aboutText": "MIDUI ENERGY — Glacier-Grade Energy Storage Product Supply Chain Service Provider backed by our joint smart manufacturing plant, delivering 15+ standardized LiFePO₄ BESS series (1.28–241 kWh), Grade-A prismatic cells, 1,000,000-cycle supercapacitors, and deep-sea subsea battery packs worldwide.",
     "certifications": ["CE", "UN38.3", "IEC 62619", "IEC 61000", "IEC 62040", "UL 9540A", "RoHS", "ISO 9001"],
     "copyright": "Copyright © 2026 Midui Energy Technology Co., Ltd. All Rights Reserved."
   },
@@ -129,8 +129,8 @@
     "sameAs": [],
     "faqs": [
       {
-        "question": "What energy storage systems and specialty battery lines does MIDUI ENERGY manufacture?",
-        "answer": "MIDUI ENERGY manufactures 15 standardized Grade-A LiFePO4 BESS series covering 40+ configurations (12.8V/25.6V drop-in & wall packs 1.28–8.0 kWh, 48V/51.2V residential ESS 4.9–32.1 kWh, high-voltage AIR 5220 H towers up to 1,002.24 kWh, CIES 128K–241K outdoor C&I cabinets up to 3.85 MWh, and the 4.9 kWh PPS 5000 portable station), plus 100Ah/314Ah prismatic core cells, 1,000,000-cycle 48V 165F supercapacitor modules, and deep-sea marine/subsea battery packs (1.35–55.37 kWh)."
+        "question": "What energy storage systems and specialty battery lines does MIDUI ENERGY supply?",
+        "answer": "As a full-line energy storage product supply chain service provider backed by our joint smart manufacturing plant, MIDUI ENERGY delivers 15 standardized Grade-A LiFePO4 BESS series covering 40+ configurations (12.8V/25.6V drop-in & wall packs 1.28–8.0 kWh, 48V/51.2V residential ESS 4.9–32.1 kWh, high-voltage AIR 5220 H towers up to 1,002.24 kWh, CIES 128K–241K outdoor C&I cabinets up to 3.85 MWh, and the 4.9 kWh PPS 5000 portable station), plus 100Ah/314Ah prismatic core cells, 1,000,000-cycle 48V 165F supercapacitor modules, and deep-sea marine/subsea battery packs (1.35–55.37 kWh)."
       },
       {
         "question": "What is the cycle life and extreme-cold performance of MIDUI ENERGY systems?",
