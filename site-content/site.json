@@ -48,8 +48,8 @@
     "workingHours": "Monday – Friday: 08:30 – 18:00 (GMT+8)",
     "googleMapsEmbedUrl": "https://www.google.com/maps?q=Tianjin+China&output=embed",
     "formEndpoint": "https://api.web3forms.com/submit",
-    "web3formsAccessKey": "26b8e839-6bf8-4d32-889b-70915a24b8d7",
-    "secondaryWeb3formsAccessKey": "2a69e555-97fe-487a-918b-4a927a894ed2"
+    "web3formsAccessKey": "2a69e555-97fe-487a-918b-4a927a894ed2",
+    "secondaryWeb3formsAccessKey": ""
   },
   "analytics": {
     "gaMeasurementId": "G-BZC6Z4168L",
