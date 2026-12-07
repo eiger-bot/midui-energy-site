@@ -32,6 +32,7 @@ export const GET: APIRoute = () => {
       llmsTxt: `${baseUrl}/llms.txt`,
       llmsFullTxt: `${baseUrl}/llms-full.txt`,
       email: site.contact.email,
+      secondaryEmail: site.contact.secondaryEmail,
       phone: site.contact.phone,
       address: site.contact.address,
       areaServed: site.geo?.areaServed || ['Global'],

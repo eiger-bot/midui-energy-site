@@ -46,7 +46,7 @@ export const GET: APIRoute = () => {
       `- **Legal Entity**: ${site.companyFullName}`,
       `- **Brand Name**: ${site.brandName}`,
       `- **Canonical URL**: ${baseUrl}/`,
-      `- **Factory Address**: ${site.contact.address}`,
+      `- **Company Address**: ${site.contact.address}`,
       `- **Sales Email**: ${site.contact.email}${site.contact.secondaryEmail ? ` / ${site.contact.secondaryEmail}` : ''}`,
       `- **Phone / WhatsApp**: ${
         site.contact.teamContacts?.length

@@ -13,8 +13,8 @@
     "ogImage": "/images/hero/hero-2.jpg"
   },
   "contact": {
-    "email": "vincent.miduienergy@gmail.com",
-    "secondaryEmail": "adam.miduienergy@gmail.com",
+    "email": "vincent@midui-energy.com",
+    "secondaryEmail": "adam@midui-energy.com",
     "phone": "+86-13752791737",
     "secondaryPhone": "+86-13702084429",
     "whatsapp": "8613752791737",
@@ -29,7 +29,7 @@
         "name": "Vincent",
         "phone": "+86-13752791737",
         "whatsapp": "8613752791737",
-        "email": "vincent.miduienergy@gmail.com",
+        "email": "vincent@midui-energy.com",
         "wechatQr": "/images/brand/qr-vincent-wechat.png",
         "whatsappQr": "/images/brand/qr-vincent-whatsapp.png"
       },
@@ -39,14 +39,14 @@
         "name": "Adam",
         "phone": "+86-13702084429",
         "whatsapp": "8613702084429",
-        "email": "adam.miduienergy@gmail.com",
+        "email": "adam@midui-energy.com",
         "wechatQr": "/images/brand/qr-adam-wechat.png",
         "whatsappQr": "/images/brand/qr-adam-whatsapp.png"
       }
     ],
-    "address": "Building A8, Green Energy Industrial Park, Binhai New Area, Tianjin, China",
+    "address": "Room 725, 7/F, Jianshe Building, No. 76 Dongting Road, TEDA, Tianjin, China",
     "workingHours": "Monday – Friday: 08:30 – 18:00 (GMT+8)",
-    "googleMapsEmbedUrl": "https://www.google.com/maps?q=Tianjin+China&output=embed",
+    "googleMapsEmbedUrl": "https://www.google.com/maps?q=%E5%A4%A9%E6%B4%A5%E7%BB%8F%E6%B5%8E%E6%8A%80%E6%9C%AF%E5%BC%80%E5%8F%91%E5%8C%BA%E6%B4%9E%E5%BA%AD%E8%B7%AF76%E5%8F%B7%E5%BB%BA%E8%AE%BE%E5%A4%A7%E5%8E%A6&output=embed",
     "formEndpoint": "https://api.web3forms.com/submit",
     "web3formsAccessKey": "2a69e555-97fe-487a-918b-4a927a894ed2",
     "secondaryWeb3formsAccessKey": ""

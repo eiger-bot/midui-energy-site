@@ -24,7 +24,7 @@ export const GET: APIRoute = () => {
     '',
     `- **Website**: ${baseUrl}/`,
     `- **Positioning**: Energy Storage Product Supply Chain Service Provider (${site.companyFullName}, backed by Joint Smart Manufacturing Plant)`,
-    `- **Headquarters / Factory**: ${site.contact.address}`,
+    `- **Company Address**: ${site.contact.address}`,
     `- **Sales Email**: ${site.contact.email}${site.contact.secondaryEmail ? ` / ${site.contact.secondaryEmail}` : ''}`,
     `- **Phone / WhatsApp**: ${
       site.contact.teamContacts?.length
