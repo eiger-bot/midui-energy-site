@@ -1,10 +1,9 @@
 ---
-import { getAboutContent, getSiteConfig } from '@/lib/content';
+import { getSiteConfig } from '@/lib/content';
 import {
   buildOrganizationNode,
   buildWebSiteNode,
   getBaseUrl,
-  getSiteLastUpdated,
 } from '@/lib/geo';
 
 export interface BreadcrumbItem {
@@ -17,9 +16,11 @@ export interface Props {
   description?: string;
   keywords?: string;
   ogImage?: string;
+  ogImageAlt?: string;
   ogType?: 'website' | 'article' | 'product';
   pageType?: 'WebPage' | 'AboutPage' | 'CollectionPage' | 'ContactPage' | 'ItemPage';
   dateModified?: string;
+  noindex?: boolean;
   speakableSelectors?: string[];
   canonicalPath?: string;
   breadcrumbs?: BreadcrumbItem[];
@@ -27,15 +28,16 @@ export interface Props {
 }
 
 const site = getSiteConfig();
-const about = getAboutContent();
 const {
-  title = site.defaultSeo.title,
+  title: requestedTitle = site.defaultSeo.title,
   description = site.defaultSeo.description,
   keywords = site.defaultSeo.keywords,
   ogImage = site.defaultSeo.ogImage,
+  ogImageAlt,
   ogType = 'website',
   pageType = 'WebPage',
-  dateModified = getSiteLastUpdated(site),
+  dateModified,
+  noindex = false,
   speakableSelectors,
   canonicalPath = Astro.url.pathname,
   breadcrumbs,
@@ -45,8 +47,14 @@ const {
 const baseUrl = getBaseUrl(site);
 const canonicalUrl = `${baseUrl}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${baseUrl}${ogImage}`;
+const rawExtraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const article = ogType === 'article' ? rawExtraSchemas.find((node) => Array.isArray(node['@type']) && node['@type'].includes('Article')) : undefined;
+const headline = article?.headline;
+const title = requestedTitle.length > 65 && typeof headline === 'string' ? headline : requestedTitle;
+const articleImage = article?.image as { caption?: string } | undefined;
+const socialImageAlt = ogImageAlt || articleImage?.caption || site.defaultSeo.ogImageAlt || site.brandName;
 
-const organizationNode = buildOrganizationNode(site, about);
+const organizationNode = buildOrganizationNode(site);
 const webSiteNode = buildWebSiteNode(site);
 
 const breadcrumbNode = breadcrumbs?.length
@@ -91,7 +99,6 @@ const webPageNode: Record<string, unknown> = {
     : {}),
 };
 
-const rawExtraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const extraNodes = rawExtraSchemas.map((schema) => {
   const { ['@context']: _omit, ...rest } = schema;
   return rest;
@@ -114,7 +121,7 @@ const knowledgeGraph = {
 <title>{title}</title>
 <meta name="description" content={description} />
 <meta name="keywords" content={keywords} />
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
 <link rel="canonical" href={canonicalUrl} />
 <link rel="icon" type="image/svg+xml" href={site.favicon} />
 
@@ -129,20 +136,22 @@ const knowledgeGraph = {
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalUrl} />
 <meta property="og:image" content={ogImageUrl} />
+<meta property="og:image:alt" content={socialImageAlt} />
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImageUrl} />
+<meta name="twitter:image:alt" content={socialImageAlt} />
 
 <!-- Typography -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
-  href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+  href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
   rel="stylesheet"
 />
 
 <!-- Unified JSON-LD Knowledge Graph for Search & Generative Engines -->
-<script type="application/ld+json" set:html={JSON.stringify(knowledgeGraph)} />
+<script type="application/ld+json" set:html={JSON.stringify(knowledgeGraph).replace(/</g, '\\u003c')} />

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { marked } from 'marked';
+import { contentSlug, parseFrontmatter } from './content-source.mjs';
 
 const CONTENT_ROOT = path.resolve('./site-content');
 
@@ -42,6 +43,7 @@ export interface SiteConfig {
     description: string;
     keywords: string;
     ogImage: string;
+    ogImageAlt?: string;
   };
   contact: {
     email: string;
@@ -55,6 +57,7 @@ export interface SiteConfig {
     wechatQrImage: string;
     teamContacts?: TeamContactItem[];
     address: string;
+    streetAddress?: string;
     workingHours: string;
     googleMapsEmbedUrl: string;
     formEndpoint: string;
@@ -159,12 +162,22 @@ export interface AboutContent {
   certifications: Array<{ code: string; desc: string }>;
 }
 
+export interface ProductCertification {
+  name: string;
+  issuedBy: string;
+  identification?: string;
+}
+
 export interface ProductItem {
   slug: string;
   order: number;
   category: string;
   categoryLabel: string;
   model: string;
+  chemistry?: string;
+  productTypeLabel?: string;
+  // Strings declare standards. Object entries must come from verified certificates.
+  certifications?: Array<string | ProductCertification>;
   shortTagline: string;
   image: string;
   imageAlt: string;
@@ -192,6 +205,7 @@ export interface CaseItem {
   summary: string;
   challenge: string;
   solution: string;
+  resultsHeading?: string;
   results: string[];
   relatedProductSlug?: string;
 }
@@ -234,7 +248,10 @@ export function getAllProducts(): ProductItem[] {
   return fs
     .readdirSync(dir)
     .filter((file) => file.endsWith('.json'))
-    .map((file) => JSON.parse(fs.readFileSync(path.join(dir, file), 'utf-8')) as ProductItem)
+    .map((file) => {
+      const product = readJson<Omit<ProductItem, 'slug'> & { slug?: string }>(`products/${file}`);
+      return { ...product, slug: contentSlug(product.slug, path.basename(file, '.json')) };
+    })
     .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 }
 
@@ -248,52 +265,6 @@ export function getAllCases(): CaseItem[] {
     .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 }
 
-function stripQuotes(val: string): string {
-  const trimmed = val.trim();
-  if (
-    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
-    (trimmed.startsWith("'") && trimmed.endsWith("'"))
-  ) {
-    return trimmed.slice(1, -1);
-  }
-  return trimmed;
-}
-
-function parseFrontmatter(raw: string): {
-  data: Record<string, string>;
-  lists: Record<string, string[]>;
-  body: string;
-} {
-  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
-  if (!match) return { data: {}, lists: {}, body: raw };
-  const data: Record<string, string> = {};
-  const lists: Record<string, string[]> = {};
-  let activeListKey: string | null = null;
-
-  for (const line of match[1].split(/\r?\n/)) {
-    const listMatch = line.match(/^\s*-\s+(.*)$/);
-    if (listMatch && activeListKey) {
-      lists[activeListKey].push(stripQuotes(listMatch[1]));
-      continue;
-    }
-    const idx = line.indexOf(':');
-    if (idx === -1) {
-      activeListKey = null;
-      continue;
-    }
-    const key = line.slice(0, idx).trim();
-    const rawVal = line.slice(idx + 1).trim();
-    if (rawVal === '') {
-      activeListKey = key;
-      lists[key] = [];
-    } else {
-      activeListKey = null;
-      data[key] = stripQuotes(rawVal);
-    }
-  }
-  return { data, lists, body: match[2].trim() };
-}
-
 export function getAllBlogPosts(): BlogPost[] {
   const dir = path.join(CONTENT_ROOT, 'blog');
   if (!fs.existsSync(dir)) return [];
@@ -303,7 +274,7 @@ export function getAllBlogPosts(): BlogPost[] {
     .map((file) => {
       const raw = fs.readFileSync(path.join(dir, file), 'utf-8');
       const { data, lists, body } = parseFrontmatter(raw);
-      const slug = data.slug || file.replace(/\.md$/, '');
+      const slug = contentSlug(data.slug, path.basename(file, '.md'));
       const html = marked.parse(body, { async: false }) as string;
       const date = data.date || '2026-01-01';
       return {

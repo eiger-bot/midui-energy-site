@@ -2,7 +2,7 @@
 # 如果你在 Cloudflare Dashboard 网页后台直接绑定 D1 和环境变量，可以不需要此文件。
 # 若使用 Wrangler CLI 本地/命令行部署，可复制本文件为 wrangler.toml 并填入真实 database_id。
 
-name = "verdant-energy-site"
+name = "midui-energy-site"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-01-01"
 

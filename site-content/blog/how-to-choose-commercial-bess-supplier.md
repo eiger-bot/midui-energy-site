@@ -1,13 +1,13 @@
 ---
-title: "How to Choose a Commercial BESS Manufacturer in 2026: 7 Critical Engineering Checks"
+title: "How to Choose a Commercial BESS Supplier: 7 Checks for 2026"
 slug: "how-to-choose-commercial-bess-supplier"
 date: "2026-09-18"
-updatedDate: "2026-11-30"
+updatedDate: "2026-12-08"
 category: "BESS Guide"
 author: "MIDUI Engineering Team"
 image: "/images/cases/case-commercial-storage.jpg"
 imageAlt: "Commercial battery energy storage system cabinets installed at an industrial park"
-excerpt: "Evaluating 215kWh liquid-cooled commercial battery storage suppliers? Learn the 7 technical criteria EPC contractors and distributors must verify—from cell grading and ΔT thermal control to UL 9540A compliance."
+excerpt: "Compare 215 kWh commercial BESS suppliers with seven practical checks for EPCs and distributors, from cell traceability and thermal control to UL 9540A."
 takeaways:
   - "Demand Grade-A cell QR traceability, IR/voltage grouping records, and cycle-life data verified at 0.5C / 90% DoD / 25°C."
   - "For systems above 100 kWh running daily peak shaving, intelligent liquid cooling maintaining cell-to-cell ΔT ≤ 2.5°C–3.0°C extends pack life by 15%–20%."

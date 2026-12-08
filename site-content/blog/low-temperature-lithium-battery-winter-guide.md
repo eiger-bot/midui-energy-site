@@ -1,13 +1,13 @@
 ---
-title: "Operating Lithium Batteries at -40°C: Engineering Guide for Cold-Climate Projects"
+title: "Lithium Batteries at −40°C: A Guide to Cold-Climate Power"
 slug: "low-temperature-lithium-battery-winter-guide"
 date: "2026-07-14"
-updatedDate: "2026-11-30"
+updatedDate: "2026-12-08"
 category: "Cold Climate"
 author: "MIDUI Applications Lab"
 image: "/images/cases/case-alpine-storage.jpg"
 imageAlt: "Alpine off-grid solar and cold-weather battery energy storage station"
-excerpt: "Why standard lithium batteries fail below freezing, how lithium plating damages cells during winter charging, and how -40°C specialty LiFePO4 packs solve extreme-cold reliability."
+excerpt: "Learn how cold affects lithium battery charging and discharge, what lithium plating does, and how to evaluate low-temperature packs for −40°C projects."
 takeaways:
   - "Standard lithium batteries can lose 40%–60% of usable discharge capacity at -20°C and suffer irreversible lithium plating when charged below 0°C."
   - "Intrinsic low-temperature LiFePO4 electrochemistry maintains ≥ 80% discharge capacity at -40°C (0.2C) and supports direct charging down to -20°C with zero standby heater waste."

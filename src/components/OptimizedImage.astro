@@ -1,0 +1,65 @@
+---
+import imageMeta from '@/data/image-meta.json';
+
+export interface Props {
+  src: string;
+  alt: string;
+  class?: string;
+  pictureClass?: string;
+  sizes?: string;
+  loading?: 'eager' | 'lazy';
+  decoding?: 'async' | 'sync' | 'auto';
+  fetchpriority?: 'high' | 'low' | 'auto';
+  width?: number;
+  height?: number;
+  ariaHidden?: boolean;
+}
+
+type ImageMetadata = {
+  width: number;
+  height: number;
+  webp?: string;
+  variants?: { width: number; src: string }[];
+};
+
+const {
+  src,
+  alt,
+  class: imageClass,
+  pictureClass = 'contents',
+  sizes,
+  loading,
+  decoding,
+  fetchpriority,
+  width,
+  height,
+  ariaHidden,
+} = Astro.props;
+
+const metadata = (imageMeta as Record<string, ImageMetadata | undefined>)[src];
+const imageWidth = width ?? metadata?.width;
+const imageHeight = height ?? metadata?.height;
+const srcset = metadata?.variants?.map(({ src, width }) => `${src} ${width}w`).join(', ') || metadata?.webp;
+const imageAttributes = {
+  src,
+  alt,
+  width: imageWidth,
+  height: imageHeight,
+  // Keep fluid images at the original aspect ratio when a WebP variant rounds its height.
+  style: srcset && imageWidth && imageHeight ? `aspect-ratio: ${imageWidth} / ${imageHeight}` : undefined,
+  class: imageClass,
+  loading,
+  decoding,
+  fetchpriority,
+  'aria-hidden': ariaHidden,
+};
+---
+
+{srcset ? (
+  <picture class={pictureClass}>
+    <source type="image/webp" srcset={srcset} sizes={sizes} />
+    <img {...imageAttributes} />
+  </picture>
+) : (
+  <img {...imageAttributes} />
+)}

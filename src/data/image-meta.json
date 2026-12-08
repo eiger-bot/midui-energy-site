@@ -1,0 +1,790 @@
+{
+  "/images/banners/about-factory.svg": {
+    "width": 1200,
+    "height": 675
+  },
+  "/images/banners/banner-forest-cta.jpg": {
+    "width": 1376,
+    "height": 768,
+    "webp": "/images/optimized/banners/banner-forest-cta.webp",
+    "variants": [
+      {
+        "width": 640,
+        "src": "/images/optimized/banners/banner-forest-cta-640w.webp"
+      },
+      {
+        "width": 1024,
+        "src": "/images/optimized/banners/banner-forest-cta-1024w.webp"
+      },
+      {
+        "width": 1376,
+        "src": "/images/optimized/banners/banner-forest-cta.webp"
+      }
+    ]
+  },
+  "/images/banners/banner-sustainability.jpg": {
+    "width": 2200,
+    "height": 1467,
+    "webp": "/images/optimized/banners/banner-sustainability.webp",
+    "variants": [
+      {
+        "width": 640,
+        "src": "/images/optimized/banners/banner-sustainability-640w.webp"
+      },
+      {
+        "width": 1024,
+        "src": "/images/optimized/banners/banner-sustainability-1024w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/images/optimized/banners/banner-sustainability-1440w.webp"
+      },
+      {
+        "width": 1600,
+        "src": "/images/optimized/banners/banner-sustainability.webp"
+      }
+    ]
+  },
+  "/images/banners/banner-wind.svg": {
+    "width": 1600,
+    "height": 540
+  },
+  "/images/banners/midui-alpine-home.jpg": {
+    "width": 1920,
+    "height": 1080,
+    "webp": "/images/optimized/banners/midui-alpine-home.webp",
+    "variants": [
+      {
+        "width": 640,
+        "src": "/images/optimized/banners/midui-alpine-home-640w.webp"
+      },
+      {
+        "width": 1024,
+        "src": "/images/optimized/banners/midui-alpine-home-1024w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/images/optimized/banners/midui-alpine-home-1440w.webp"
+      },
+      {
+        "width": 1600,
+        "src": "/images/optimized/banners/midui-alpine-home.webp"
+      }
+    ]
+  },
+  "/images/banners/midui-glacier-cta.jpg": {
+    "width": 1920,
+    "height": 823,
+    "webp": "/images/optimized/banners/midui-glacier-cta.webp",
+    "variants": [
+      {
+        "width": 640,
+        "src": "/images/optimized/banners/midui-glacier-cta-640w.webp"
+      },
+      {
+        "width": 1024,
+        "src": "/images/optimized/banners/midui-glacier-cta-1024w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/images/optimized/banners/midui-glacier-cta-1440w.webp"
+      },
+      {
+        "width": 1600,
+        "src": "/images/optimized/banners/midui-glacier-cta.webp"
+      }
+    ]
+  },
+  "/images/brand/favicon.svg": {
+    "width": 48,
+    "height": 48
+  },
+  "/images/brand/logo-dark.svg": {
+    "width": 250,
+    "height": 48
+  },
+  "/images/brand/logo-light.svg": {
+    "width": 250,
+    "height": 48
+  },
+  "/images/brand/qr-adam-wechat.png": {
+    "width": 500,
+    "height": 500,
+    "webp": "/images/optimized/brand/qr-adam-wechat.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/brand/qr-adam-wechat-480w.webp"
+      },
+      {
+        "width": 500,
+        "src": "/images/optimized/brand/qr-adam-wechat.webp"
+      }
+    ]
+  },
+  "/images/brand/qr-adam-whatsapp.png": {
+    "width": 500,
+    "height": 500,
+    "webp": "/images/optimized/brand/qr-adam-whatsapp.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/brand/qr-adam-whatsapp-480w.webp"
+      },
+      {
+        "width": 500,
+        "src": "/images/optimized/brand/qr-adam-whatsapp.webp"
+      }
+    ]
+  },
+  "/images/brand/qr-vincent-wechat.png": {
+    "width": 500,
+    "height": 500,
+    "webp": "/images/optimized/brand/qr-vincent-wechat.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/brand/qr-vincent-wechat-480w.webp"
+      },
+      {
+        "width": 500,
+        "src": "/images/optimized/brand/qr-vincent-wechat.webp"
+      }
+    ]
+  },
+  "/images/brand/qr-vincent-whatsapp.png": {
+    "width": 500,
+    "height": 500,
+    "webp": "/images/optimized/brand/qr-vincent-whatsapp.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/brand/qr-vincent-whatsapp-480w.webp"
+      },
+      {
+        "width": 500,
+        "src": "/images/optimized/brand/qr-vincent-whatsapp.webp"
+      }
+    ]
+  },
+  "/images/brand/wechat-qr.svg": {
+    "width": 200,
+    "height": 200
+  },
+  "/images/cases/case-alpine-storage.jpg": {
+    "width": 1200,
+    "height": 896,
+    "webp": "/images/optimized/cases/case-alpine-storage.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/cases/case-alpine-storage-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/cases/case-alpine-storage-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/cases/case-alpine-storage.webp"
+      }
+    ]
+  },
+  "/images/cases/case-commercial-storage.jpg": {
+    "width": 1200,
+    "height": 896,
+    "webp": "/images/optimized/cases/case-commercial-storage.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/cases/case-commercial-storage-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/cases/case-commercial-storage-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/cases/case-commercial-storage.webp"
+      }
+    ]
+  },
+  "/images/cases/case-ev-truck.jpg": {
+    "width": 1200,
+    "height": 1448,
+    "webp": "/images/optimized/cases/case-ev-truck.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/cases/case-ev-truck-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/cases/case-ev-truck-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/cases/case-ev-truck.webp"
+      }
+    ]
+  },
+  "/images/cases/case-uav-drone.jpg": {
+    "width": 1200,
+    "height": 896,
+    "webp": "/images/optimized/cases/case-uav-drone.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/cases/case-uav-drone-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/cases/case-uav-drone-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/cases/case-uav-drone.webp"
+      }
+    ]
+  },
+  "/images/hero/hero-1.jpg": {
+    "width": 1376,
+    "height": 768,
+    "webp": "/images/optimized/hero/hero-1.webp",
+    "variants": [
+      {
+        "width": 640,
+        "src": "/images/optimized/hero/hero-1-640w.webp"
+      },
+      {
+        "width": 1024,
+        "src": "/images/optimized/hero/hero-1-1024w.webp"
+      },
+      {
+        "width": 1376,
+        "src": "/images/optimized/hero/hero-1.webp"
+      }
+    ]
+  },
+  "/images/hero/hero-2.jpg": {
+    "width": 2752,
+    "height": 1536,
+    "webp": "/images/optimized/hero/hero-2.webp",
+    "variants": [
+      {
+        "width": 640,
+        "src": "/images/optimized/hero/hero-2-640w.webp"
+      },
+      {
+        "width": 1024,
+        "src": "/images/optimized/hero/hero-2-1024w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/images/optimized/hero/hero-2-1440w.webp"
+      },
+      {
+        "width": 1600,
+        "src": "/images/optimized/hero/hero-2.webp"
+      }
+    ]
+  },
+  "/images/products/air-28k6-air-32k1.png": {
+    "width": 1536,
+    "height": 1024,
+    "webp": "/images/optimized/products/air-28k6-air-32k1.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/air-28k6-air-32k1-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/air-28k6-air-32k1-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/air-28k6-air-32k1-1200w.webp"
+      },
+      {
+        "width": 1536,
+        "src": "/images/optimized/products/air-28k6-air-32k1.webp"
+      }
+    ]
+  },
+  "/images/products/air-5220-h-series.png": {
+    "width": 1254,
+    "height": 1254,
+    "webp": "/images/optimized/products/air-5220-h-series.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/air-5220-h-series-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/air-5220-h-series-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/air-5220-h-series-1200w.webp"
+      },
+      {
+        "width": 1254,
+        "src": "/images/optimized/products/air-5220-h-series.webp"
+      }
+    ]
+  },
+  "/images/products/air-5220-s-series.png": {
+    "width": 1536,
+    "height": 1024,
+    "webp": "/images/optimized/products/air-5220-s-series.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/air-5220-s-series-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/air-5220-s-series-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/air-5220-s-series-1200w.webp"
+      },
+      {
+        "width": 1536,
+        "src": "/images/optimized/products/air-5220-s-series.webp"
+      }
+    ]
+  },
+  "/images/products/cell-100ah-md-lfp100.png": {
+    "width": 1536,
+    "height": 1024,
+    "webp": "/images/optimized/products/cell-100ah-md-lfp100.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/cell-100ah-md-lfp100-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/cell-100ah-md-lfp100-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/cell-100ah-md-lfp100-1200w.webp"
+      },
+      {
+        "width": 1536,
+        "src": "/images/optimized/products/cell-100ah-md-lfp100.webp"
+      }
+    ]
+  },
+  "/images/products/cell-314ah-md-lfp314.png": {
+    "width": 1536,
+    "height": 1024,
+    "webp": "/images/optimized/products/cell-314ah-md-lfp314.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/cell-314ah-md-lfp314-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/cell-314ah-md-lfp314-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/cell-314ah-md-lfp314-1200w.webp"
+      },
+      {
+        "width": 1536,
+        "src": "/images/optimized/products/cell-314ah-md-lfp314.webp"
+      }
+    ]
+  },
+  "/images/products/cell-35-5ah-md-uav35-5.png": {
+    "width": 896,
+    "height": 1200,
+    "webp": "/images/optimized/products/cell-35-5ah-md-uav35-5.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/cell-35-5ah-md-uav35-5-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/cell-35-5ah-md-uav35-5-800w.webp"
+      },
+      {
+        "width": 896,
+        "src": "/images/optimized/products/cell-35-5ah-md-uav35-5.webp"
+      }
+    ]
+  },
+  "/images/products/cies-128k-241k.png": {
+    "width": 1536,
+    "height": 1024,
+    "webp": "/images/optimized/products/cies-128k-241k.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/cies-128k-241k-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/cies-128k-241k-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/cies-128k-241k-1200w.webp"
+      },
+      {
+        "width": 1536,
+        "src": "/images/optimized/products/cies-128k-241k.webp"
+      }
+    ]
+  },
+  "/images/products/lar-1280-12-8v.png": {
+    "width": 1536,
+    "height": 1024,
+    "webp": "/images/optimized/products/lar-1280-12-8v.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/lar-1280-12-8v-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/lar-1280-12-8v-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/lar-1280-12-8v-1200w.webp"
+      },
+      {
+        "width": 1536,
+        "src": "/images/optimized/products/lar-1280-12-8v.webp"
+      }
+    ]
+  },
+  "/images/products/lar-2560-25-6v.png": {
+    "width": 1774,
+    "height": 887,
+    "webp": "/images/optimized/products/lar-2560-25-6v.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/lar-2560-25-6v-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/lar-2560-25-6v-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/lar-2560-25-6v-1200w.webp"
+      },
+      {
+        "width": 1600,
+        "src": "/images/optimized/products/lar-2560-25-6v.webp"
+      }
+    ]
+  },
+  "/images/products/lar-2620-2940-12-8v.png": {
+    "width": 1536,
+    "height": 1024,
+    "webp": "/images/optimized/products/lar-2620-2940-12-8v.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/lar-2620-2940-12-8v-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/lar-2620-2940-12-8v-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/lar-2620-2940-12-8v-1200w.webp"
+      },
+      {
+        "width": 1536,
+        "src": "/images/optimized/products/lar-2620-2940-12-8v.webp"
+      }
+    ]
+  },
+  "/images/products/lite-10k5-air-11k7.png": {
+    "width": 1536,
+    "height": 1024,
+    "webp": "/images/optimized/products/lite-10k5-air-11k7.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/lite-10k5-air-11k7-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/lite-10k5-air-11k7-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/lite-10k5-air-11k7-1200w.webp"
+      },
+      {
+        "width": 1536,
+        "src": "/images/optimized/products/lite-10k5-air-11k7.webp"
+      }
+    ]
+  },
+  "/images/products/lite-14k3-air-16k.png": {
+    "width": 1254,
+    "height": 1254,
+    "webp": "/images/optimized/products/lite-14k3-air-16k.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/lite-14k3-air-16k-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/lite-14k3-air-16k-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/lite-14k3-air-16k-1200w.webp"
+      },
+      {
+        "width": 1254,
+        "src": "/images/optimized/products/lite-14k3-air-16k.webp"
+      }
+    ]
+  },
+  "/images/products/lite-2560-air-2610-25-6v.png": {
+    "width": 1536,
+    "height": 1024,
+    "webp": "/images/optimized/products/lite-2560-air-2610-25-6v.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/lite-2560-air-2610-25-6v-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/lite-2560-air-2610-25-6v-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/lite-2560-air-2610-25-6v-1200w.webp"
+      },
+      {
+        "width": 1536,
+        "src": "/images/optimized/products/lite-2560-air-2610-25-6v.webp"
+      }
+    ]
+  },
+  "/images/products/lite-4900-5220-3u.png": {
+    "width": 1536,
+    "height": 1024,
+    "webp": "/images/optimized/products/lite-4900-5220-3u.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/lite-4900-5220-3u-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/lite-4900-5220-3u-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/lite-4900-5220-3u-1200w.webp"
+      },
+      {
+        "width": 1536,
+        "src": "/images/optimized/products/lite-4900-5220-3u.webp"
+      }
+    ]
+  },
+  "/images/products/lite-5220-air-5220.png": {
+    "width": 1536,
+    "height": 1024,
+    "webp": "/images/optimized/products/lite-5220-air-5220.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/lite-5220-air-5220-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/lite-5220-air-5220-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/lite-5220-air-5220-1200w.webp"
+      },
+      {
+        "width": 1536,
+        "src": "/images/optimized/products/lite-5220-air-5220.webp"
+      }
+    ]
+  },
+  "/images/products/lite-5240-air-5888-25-6v.png": {
+    "width": 1536,
+    "height": 1024,
+    "webp": "/images/optimized/products/lite-5240-air-5888-25-6v.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/lite-5240-air-5888-25-6v-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/lite-5240-air-5888-25-6v-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/lite-5240-air-5888-25-6v-1200w.webp"
+      },
+      {
+        "width": 1536,
+        "src": "/images/optimized/products/lite-5240-air-5888-25-6v.webp"
+      }
+    ]
+  },
+  "/images/products/lite-7160-air-8030-25-6v.png": {
+    "width": 1536,
+    "height": 1024,
+    "webp": "/images/optimized/products/lite-7160-air-8030-25-6v.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/lite-7160-air-8030-25-6v-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/lite-7160-air-8030-25-6v-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/lite-7160-air-8030-25-6v-1200w.webp"
+      },
+      {
+        "width": 1536,
+        "src": "/images/optimized/products/lite-7160-air-8030-25-6v.webp"
+      }
+    ]
+  },
+  "/images/products/pps-5000.png": {
+    "width": 1536,
+    "height": 1024,
+    "webp": "/images/optimized/products/pps-5000.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/pps-5000-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/pps-5000-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/pps-5000-1200w.webp"
+      },
+      {
+        "width": 1536,
+        "src": "/images/optimized/products/pps-5000.webp"
+      }
+    ]
+  },
+  "/images/products/subsea-md-sub1493.png": {
+    "width": 848,
+    "height": 1264,
+    "webp": "/images/optimized/products/subsea-md-sub1493.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/subsea-md-sub1493-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/subsea-md-sub1493-800w.webp"
+      },
+      {
+        "width": 848,
+        "src": "/images/optimized/products/subsea-md-sub1493.webp"
+      }
+    ]
+  },
+  "/images/products/subsea-md-sub295.png": {
+    "width": 1536,
+    "height": 1024,
+    "webp": "/images/optimized/products/subsea-md-sub295.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/subsea-md-sub295-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/subsea-md-sub295-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/subsea-md-sub295-1200w.webp"
+      },
+      {
+        "width": 1536,
+        "src": "/images/optimized/products/subsea-md-sub295.webp"
+      }
+    ]
+  },
+  "/images/products/subsea-md-sub5740.png": {
+    "width": 1264,
+    "height": 848,
+    "webp": "/images/optimized/products/subsea-md-sub5740.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/subsea-md-sub5740-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/subsea-md-sub5740-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/subsea-md-sub5740-1200w.webp"
+      },
+      {
+        "width": 1264,
+        "src": "/images/optimized/products/subsea-md-sub5740.webp"
+      }
+    ]
+  },
+  "/images/products/supercap-48v-165f.png": {
+    "width": 1536,
+    "height": 1024,
+    "webp": "/images/optimized/products/supercap-48v-165f.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/supercap-48v-165f-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/supercap-48v-165f-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/supercap-48v-165f-1200w.webp"
+      },
+      {
+        "width": 1536,
+        "src": "/images/optimized/products/supercap-48v-165f.webp"
+      }
+    ]
+  }
+}

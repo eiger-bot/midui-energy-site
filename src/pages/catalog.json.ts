@@ -8,8 +8,12 @@ import {
 } from '@/lib/content';
 import {
   CATEGORY_COMPARISON_MATRIX,
+  PRODUCT_PORTFOLIO,
+  buildProductFaqs,
   extractProductQuickFacts,
   getBaseUrl,
+  getProductCertifications,
+  getProductClassification,
   getSiteLastUpdated,
 } from '@/lib/geo';
 
@@ -20,10 +24,13 @@ export const GET: APIRoute = () => {
   const cases = getAllCases();
   const posts = getAllBlogPosts();
   const baseUrl = getBaseUrl(site);
+  const updated = getSiteLastUpdated(site);
 
   const payload = {
     schemaVersion: '1.0',
-    generatedAt: getSiteLastUpdated(site),
+    ...(updated ? { generatedAt: updated } : {}),
+    productPortfolio: `${products.length} product lines covering ${PRODUCT_PORTFOLIO}.`,
+    caseCoverage: 'Representative B2B deployment profiles',
     organization: {
       brandName: site.brandName,
       companyFullName: site.companyFullName,
@@ -49,6 +56,8 @@ export const GET: APIRoute = () => {
       model: p.model,
       category: p.category,
       categoryLabel: p.categoryLabel,
+      ...getProductClassification(p),
+      certifications: getProductCertifications(p),
       url: `${baseUrl}/products/${p.slug}/`,
       image: `${baseUrl}${p.image}`,
       shortTagline: p.shortTagline,
@@ -57,6 +66,7 @@ export const GET: APIRoute = () => {
       variants: p.variants || null,
       parameters: p.parameters,
       notes: p.notes || null,
+      faqs: buildProductFaqs(p, site),
     })),
     cases: cases.map((c) => ({
       slug: c.slug,

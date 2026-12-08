@@ -17,20 +17,21 @@ export interface Props {
   speakableSelectors?: string[];
   breadcrumbs?: BreadcrumbItem[];
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+  solidHeader?: boolean;
 }
 
-const props = Astro.props;
+const { solidHeader, ...seoProps } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <SEOHead {...props} />
+    <SEOHead {...seoProps} />
     <AnalyticsTracker />
   </head>
   <body class="min-h-screen flex flex-col bg-white text-ink">
-    <Header currentPath={Astro.url.pathname} />
-    <main class="flex-1">
+    <Header currentPath={Astro.url.pathname} solidHeader={solidHeader} />
+    <main class:list={['flex-1', solidHeader && 'pt-20']}>
       <slot />
     </main>
     <Footer />

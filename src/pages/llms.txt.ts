@@ -6,7 +6,7 @@ import {
   getAllProducts,
   getSiteConfig,
 } from '@/lib/content';
-import { getBaseUrl, getSiteLastUpdated } from '@/lib/geo';
+import { PRODUCT_PORTFOLIO, getBaseUrl, getSiteLastUpdated } from '@/lib/geo';
 
 export const GET: APIRoute = () => {
   const site = getSiteConfig();
@@ -31,16 +31,16 @@ export const GET: APIRoute = () => {
         ? site.contact.teamContacts.map((p) => `${p.role} (${p.name}): ${p.phone}`).join(' | ')
         : site.contact.phone
     }`,
-    `- **Certifications**: ${site.footer.certifications.join(', ')}`,
-    `- **Product Portfolio**: ${products.length} product lines, including 15 standardized LiFePO₄ BESS and portable power series (1.28–241 kWh), prismatic LFP and UAV pouch cells, a 48V 165F EDLC module, and deep-sea battery packs.`,
-    `- **Last Updated**: ${updated}`,
+    `- **Standards & Compliance**: ${site.footer.certifications.join(', ')}. Check each model for applicable documentation. ISO 9001 refers to quality management.`,
+    `- **Product Portfolio**: ${products.length} product lines covering ${PRODUCT_PORTFOLIO}.`,
+    ...(updated ? [`- **Last Updated**: ${updated}`] : []),
     '',
     '## Core Pages',
     '',
     `- [Home](${baseUrl}/): Overview of the ${site.brandName} energy storage portfolio, manufacturing, and B2B FAQs.`,
     `- [All Battery & Energy Storage Products](${baseUrl}/products/): Complete catalog of ${products.length} product lines across ${site.productCategories.length} categories with a comparison matrix.`,
     `- [Manufacturer & Certifications](${baseUrl}/manufacturer/): ${about.seoDescription}`,
-    `- [Global Application Cases](${baseUrl}/cases/): ${cases.length} verified B2B deployments across C&I BESS, alpine off-grid storage, residential solar, UAVs, and EV fleets.`,
+    `- [Global Application Cases](${baseUrl}/cases/): ${cases.length} representative B2B deployment profiles across C&I BESS, alpine off-grid storage, residential solar, UAVs, and EV fleets.`,
     `- [Industry Insights & Engineering Guides](${baseUrl}/insights/): Technical guides on commercial BESS procurement, solid-state vs. LiFePO4 chemistry, and -40°C cold-climate batteries.`,
     `- [Contact & Request a Quote](${baseUrl}/contact/): Direct factory datasheets, FOB pricing, sample orders, and OEM/ODM inquiries.`,
     '',

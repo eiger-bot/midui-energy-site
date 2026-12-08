@@ -9,8 +9,11 @@ import {
 } from '@/lib/content';
 import {
   CATEGORY_COMPARISON_MATRIX,
+  PRODUCT_PORTFOLIO,
   buildProductFaqs,
   getBaseUrl,
+  getProductCertifications,
+  getProductClassification,
   getSiteLastUpdated,
 } from '@/lib/geo';
 
@@ -55,8 +58,9 @@ export const GET: APIRoute = () => {
       }`,
       `- **Working Hours**: ${site.contact.workingHours}`,
       `- **Target Regions**: ${(site.geo?.areaServed || ['Global']).join(', ')}`,
-      `- **Core Certifications**: ${site.footer.certifications.join(', ')}`,
-      `- **Last Updated**: ${updated}`,
+      `- **Standards & Compliance**: ${site.footer.certifications.join(', ')}. Check each model for applicable documentation. ISO 9001 refers to quality management.`,
+      `- **Product Portfolio**: ${products.length} product lines covering ${PRODUCT_PORTFOLIO}.`,
+      ...(updated ? [`- **Last Updated**: ${updated}`] : []),
       '',
       '## Company & Manufacturing Capabilities',
       '',
@@ -96,9 +100,14 @@ export const GET: APIRoute = () => {
   // 3. Full Product Specifications
   const productBlocks = products.map((p) => {
     const pUrl = `${baseUrl}/products/${p.slug}/`;
+    const { chemistry, productTypeLabel } = getProductClassification(p);
+    const certifications = getProductCertifications(p);
     const parts: string[] = [
       `### ${p.model}`,
       `- **Category**: ${p.categoryLabel}`,
+      `- **Product Type**: ${productTypeLabel}`,
+      ...(chemistry ? [`- **Chemistry / Technology**: ${chemistry}`] : []),
+      ...(certifications.length ? [`- **Model Compliance**: ${certifications.join(', ')}`] : []),
       `- **URL**: ${pUrl}`,
       `- **Summary**: ${p.shortTagline}`,
       '',
@@ -146,12 +155,12 @@ export const GET: APIRoute = () => {
       `- **Summary**: ${c.summary}`,
       `- **Challenge**: ${c.challenge}`,
       `- **Solution**: ${c.solution}`,
-      '- **Measured Results**:',
+      '- **Project Notes**:',
       ...c.results.map((r) => `  - ${r}`),
       ...(c.relatedProductSlug ? [`- **Related Product**: ${baseUrl}/products/${c.relatedProductSlug}/`] : []),
     ].join('\n')
   );
-  sections.push(['## Global Application Cases', '', ...caseBlocks].join('\n\n'));
+  sections.push(['## Representative B2B Deployment Profiles', '', ...caseBlocks].join('\n\n'));
 
   // 5. Global B2B FAQs
   if (site.geo?.faqs?.length) {

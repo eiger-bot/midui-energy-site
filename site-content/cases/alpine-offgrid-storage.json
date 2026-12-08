@@ -6,14 +6,15 @@
   "location": "High-Altitude & Polar Sites — Up to 1 MWh Stackable HV",
   "image": "/images/cases/case-alpine-storage.jpg",
   "imageAlt": "MIDUI ENERGY IP65 high-voltage AIR 5220 H storage station in snowy alpine mountains",
-  "summary": "IP65 high-voltage AIR 5220 H towers (up to 62.64 kWh per stack, scalable to 1 MWh) powering remote alpine telecom and weather monitoring stations through harsh sub-zero winters.",
+  "summary": "Representative off-grid profile for remote alpine telecom and weather stations using AIR 5220 H as the high-voltage platform for a custom extreme-cold storage system.",
   "challenge": "Conventional lead-acid and standard indoor batteries struggled with sub-zero discharge and snow/moisture exposure, leaving unattended high-altitude stations offline during winter storms.",
-  "solution": "Deployed IP65 outdoor AIR 5220 H high-voltage stackable towers paired with 314Ah high-altitude LFP cells (rated up to 5,000 m) and snow-shedding bifacial solar arrays.",
+  "solution": "The custom AIR 5220 H configuration uses self-heating and thermal insulation for extreme cold, with snow-shedding bifacial solar arrays. The standard AIR 5220 H is specified for discharge from −20°C to +55°C and charging from 0°C to +55°C. Sub-zero ambient charging in the custom configuration depends on preheating the cells into their permitted charging range.",
+  "resultsHeading": "Project Objectives & Sizing Notes",
   "results": [
-    "100% uptime across two consecutive winter seasons down to -38°C",
-    "Direct solar recharging at -18°C without parasitic heater drain",
-    "Eliminated quarterly helicopter maintenance battery swaps",
-    "4× longer projected service life compared to AGM lead-acid"
+    "Operating objective: maintain remote-site availability during extended cold spells.",
+    "Charging strategy: preheat cells before solar charging when ambient temperatures fall below freezing.",
+    "Maintenance objective: reduce battery replacement trips to remote stations.",
+    "Confirm the custom system temperature limits and heater energy budget during project sizing."
   ],
   "relatedProductSlug": "air-5220-h-series"
 }

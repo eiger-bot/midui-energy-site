@@ -51,6 +51,7 @@ const breadcrumbs = [
 
           <form
             id="inquiry-form"
+            method="post"
             class="mt-8 space-y-5"
             data-endpoint={site.contact.formEndpoint}
             data-access-key={site.contact.web3formsAccessKey}
@@ -160,7 +161,14 @@ const breadcrumbs = [
               Submit Inquiry
             </button>
 
-            <div id="inquiry-status" class="hidden rounded-lg p-4 text-sm font-medium"></div>
+            <p class="text-xs text-ink-muted">
+              We use the information you submit to handle your business inquiry.
+              <a href="/privacy-policy/" class="underline text-brand-dark">Read our Privacy Policy</a>.
+            </p>
+            <noscript>
+              <p class="text-sm text-ink-muted">Email your inquiry to <a class="underline" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</p>
+            </noscript>
+            <div id="inquiry-status" role="status" class="hidden rounded-lg p-4 text-sm font-medium"></div>
           </form>
         </div>
 
@@ -220,6 +228,8 @@ const breadcrumbs = [
                           src={person.whatsappQr}
                           alt={`${person.role} ${person.name} WhatsApp QR Code`}
                           class="w-24 h-24 object-contain"
+                          width="500"
+                          height="500"
                           loading="lazy"
                         />
                         <span class="mt-1.5 text-[11px] font-bold text-slate-800">WhatsApp QR</span>
@@ -229,6 +239,8 @@ const breadcrumbs = [
                           src={person.wechatQr}
                           alt={`${person.role} ${person.name} WeChat QR Code`}
                           class="w-24 h-24 object-contain"
+                          width="500"
+                          height="500"
                           loading="lazy"
                         />
                         <span class="mt-1.5 text-[11px] font-bold text-slate-800">WeChat QR</span>
@@ -281,12 +293,14 @@ const breadcrumbs = [
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!statusBox || !submitBtn) return;
+    if (!statusBox || !submitBtn || submitBtn.disabled) return;
 
-    const accessKeys = [
+    window.dispatchEvent(new CustomEvent('midui:inquiry-attempt'));
+
+    const accessKeys = [...new Set([
       form.dataset.accessKey?.trim() || '',
       form.dataset.secondaryAccessKey?.trim() || '',
-    ].filter(Boolean);
+    ].filter(Boolean))];
     const endpoint = form.dataset.endpoint || 'https://api.web3forms.com/submit';
     const fallbackEmail = form.dataset.fallbackEmail || '';
     const secondaryEmail = form.dataset.secondaryEmail || '';
@@ -302,7 +316,7 @@ const breadcrumbs = [
         `Email: ${formData.get('email')}\nPhone/WhatsApp: ${formData.get('phone')}\nCompany: ${formData.get('company')}\nCountry: ${formData.get('country')}\nProduct: ${formData.get('product')}\n\nMessage:\n${formData.get('message')}`
       );
       statusBox.className = 'rounded-lg p-4 text-sm font-medium bg-brand-light text-brand-dark border border-brand/30';
-      statusBox.innerHTML = `Your inquiry is ready! <a href="mailto:${allFallbackEmails}?subject=${subject}&body=${body}" class="underline font-bold">Click here to send via email</a> (or add your free Web3Forms key in <code>site-content/site.json</code> for direct 1-click web submission).`;
+      statusBox.innerHTML = `Your inquiry is ready to <a href="mailto:${allFallbackEmails}?subject=${subject}&body=${body}" class="underline font-bold">send from your email app</a>.`;
       statusBox.classList.remove('hidden');
       return;
     }
@@ -312,20 +326,23 @@ const breadcrumbs = [
     const subjectLine = `New B2B Inquiry: ${formData.get('product') || 'Website Contact'}`;
 
     try {
-      let delivered = 0;
+      let delivered = false;
       for (const key of accessKeys) {
         const payload = new FormData(form);
         payload.append('access_key', key);
         payload.append('subject', subjectLine);
         try {
-          const res = await fetch(endpoint, { method: 'POST', body: payload });
-          const data = await res.json();
-          if (data.success) delivered += 1;
+          const response = await fetch(endpoint, { method: 'POST', body: payload });
+          const result = await response.json();
+          if (response.ok && result?.success === true && !delivered) {
+            delivered = true;
+            window.dispatchEvent(new CustomEvent('midui:inquiry-success'));
+          }
         } catch {
           // Continue sequential dispatch to remaining recipient keys
         }
       }
-      if (delivered > 0) {
+      if (delivered) {
         statusBox.className = 'rounded-lg p-4 text-sm font-medium bg-brand-light text-brand-dark border border-brand/30';
         statusBox.textContent = 'Thank you! Your inquiry has been received. Our engineering sales team will respond within 24 hours.';
         statusBox.classList.remove('hidden');

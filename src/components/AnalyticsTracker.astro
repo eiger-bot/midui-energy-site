@@ -23,8 +23,8 @@ const collectEndpoint = analytics.collectEndpoint || '/api/analytics/collect';
   </>
 )}
 
-{enableSelfHosted && (
-  <script is:inline define:vars={{ collectEndpoint, gaId }}>
+{(enableSelfHosted || gaId) && (
+  <script is:inline define:vars={{ collectEndpoint, enableSelfHosted, gaId }}>
     (function () {
       try {
         var pathname = window.location.pathname || '/';
@@ -186,6 +186,7 @@ const collectEndpoint = analytics.collectEndpoint || '/api/analytics/collect';
         }
 
         function sendTelemetry(eventType, extraPath) {
+          if (!enableSelfHosted) return;
           var payload = {
             eventType: eventType || 'pageview',
             path: extraPath || pathname,
@@ -243,26 +244,30 @@ const collectEndpoint = analytics.collectEndpoint || '/api/analytics/collect';
           var target = ev.target && ev.target.closest ? ev.target.closest('a') : null;
           if (!target) return;
           var href = target.getAttribute('href') || '';
-          if (href.indexOf('wa.me') !== -1 || href.indexOf('whatsapp.com') !== -1) {
-            sendTelemetry('whatsapp_click', pathname);
-            if (gaId && typeof window.gtag === 'function') {
-              window.gtag('event', 'whatsapp_click', { page_path: pathname });
-            }
-          } else if (href.indexOf('mailto:') === 0) {
+          if (href.indexOf('mailto:') === 0) {
             sendTelemetry('email_click', pathname);
             if (gaId && typeof window.gtag === 'function') {
               window.gtag('event', 'email_click', { page_path: pathname });
             }
+          } else if (href.indexOf('wa.me') !== -1 || href.indexOf('whatsapp.com') !== -1) {
+            sendTelemetry('whatsapp_click', pathname);
+            if (gaId && typeof window.gtag === 'function') {
+              window.gtag('event', 'whatsapp_click', { page_path: pathname });
+            }
           }
         });
 
-        document.addEventListener('submit', function (ev) {
-          var form = ev.target;
-          if (form && form.id === 'inquiry-form') {
-            sendTelemetry('inquiry_submit', pathname);
-            if (gaId && typeof window.gtag === 'function') {
-              window.gtag('event', 'generate_lead', { page_path: pathname });
-            }
+        window.addEventListener('midui:inquiry-attempt', function () {
+          // The collector treats unknown event names as pageviews.
+          if (gaId && typeof window.gtag === 'function') {
+            window.gtag('event', 'inquiry_attempt', { page_path: pathname });
+          }
+        });
+
+        window.addEventListener('midui:inquiry-success', function () {
+          sendTelemetry('inquiry_submit', pathname);
+          if (gaId && typeof window.gtag === 'function') {
+            window.gtag('event', 'generate_lead', { page_path: pathname });
           }
         });
       } catch (e) {}

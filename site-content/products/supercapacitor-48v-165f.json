@@ -4,12 +4,14 @@
   "category": "supercapacitors",
   "categoryLabel": "Supercapacitors",
   "model": "MD-SC48165 · 48V 165F Supercapacitor Module",
+  "chemistry": "Electrochemical Double-Layer Capacitor (EDLC)",
+  "productTypeLabel": "supercapacitor module",
   "shortTagline": "High-Power 48V 165F IP65 Supercapacitor Module (1,000,000 Cycles · 1,990 A Peak · −40°C to +65°C · Zero Thermal Runaway · Max 800V DC Series).",
   "image": "/images/products/supercap-48v-165f.png",
   "imageAlt": "MIDUI ENERGY MD-SC48165 48V 165F High-Power Supercapacitor Module",
   "imageCaption": "1P18S architecture built from 2.7V 3,000F ultracapacitor cells in an IP65 rugged aluminum housing.",
-  "seoTitle": "MD-SC48165 48V 165F Supercapacitor Module (1M Cycles, IP65) | MIDUI ENERGY",
-  "seoDescription": "48V 165F high-power supercapacitor module MD-SC48165 with 1,000,000 cycles, 1,990A 1s peak current, 6,400 W/kg power density, -40°C to +65°C operation, and IP65 protection for grid frequency, wind pitch, and rail.",
+  "seoTitle": "MD-SC48165 | 48V 165F IP65 EDLC Supercapacitor Module",
+  "seoDescription": "MD-SC48165 is a 48V 165F EDLC supercapacitor rated for one million cycles, 1,990 A one-second peak, and −40°C to +65°C operation in an IP65 housing.",
   "highlights": [
     "1,000,000 charge/discharge cycles (10–15 year service life) with inherently zero thermal runaway risk.",
     "Extreme peak power delivery: 100A / 163A continuous current, 1,990 A 1-second peak current, up to 6,400 W/kg power density.",
@@ -32,6 +34,20 @@
     { "label": "Ingress Protection & Safety", "value": "IP65 Rated · Zero Thermal Runaway" },
     { "label": "Balancing & Monitoring", "value": "500 mA Passive Balancing · NTC + OVP" },
     { "label": "Dimensions & Weight", "value": "418 × 194 × 180 mm · ≤ 15 kg" }
+  ],
+  "faqs": [
+    {
+      "question": "What is the MD-SC48165 48V 165F module?",
+      "answer": "The MD-SC48165 is an electrochemical double-layer capacitor (EDLC) module rated at 48 V DC nominal and 165 F. It supports a 1,990 A one-second peak and is designed for short power bursts in wind pitch, rail regeneration, and grid frequency regulation."
+    },
+    {
+      "question": "What are its temperature and enclosure ratings?",
+      "answer": "The module is rated for operation from −40°C to +65°C, at altitudes up to 4,000 m, with IP65 ingress protection. The catalog lists a design life of 1,000,000 cycles."
+    },
+    {
+      "question": "Can MD-SC48165 modules be connected in series?",
+      "answer": "The catalog lists series strings up to 800 V DC. Each module includes 500 mA passive balancing, NTC temperature monitoring, and overvoltage protection. Request integration details for your system voltage and load."
+    }
   ],
   "notes": "Engineered for hybrid BESS + supercapacitor frequency regulation, wind pitch backup, rail regenerative braking, and cold-climate cranking/peak power."
 }

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageBanner from '@/components/PageBanner.astro';
+import OptimizedImage from '@/components/OptimizedImage.astro';
 import { getAllProducts, getSiteConfig } from '@/lib/content';
 import { CATEGORY_COMPARISON_MATRIX, buildProductCatalogSchema } from '@/lib/geo';
 
@@ -69,10 +70,11 @@ const breadcrumbs = [
               href={`/products/${product.slug}/`}
               class="block bg-white rounded-xl p-4 sm:p-6 aspect-[4/3] overflow-hidden border border-slate-100"
             >
-              <img
+              <OptimizedImage
                 src={product.image}
                 alt={product.imageAlt}
                 class="w-full h-full object-contain hover:scale-105 transition-transform duration-500"
+                sizes="(min-width: 1152px) 313px, (min-width: 1024px) 30vw, (min-width: 640px) calc(100vw - 164px), calc(100vw - 116px)"
                 loading="lazy"
               />
             </a>
@@ -173,10 +175,11 @@ const breadcrumbs = [
 
   <!-- Glacier Energy Bottom CTA Banner -->
   <section class="relative py-20 overflow-hidden bg-[#0B1F33]">
-    <img
+    <OptimizedImage
       src="/images/banners/midui-glacier-cta.jpg"
       alt="Midui Glacier energy storage engineering"
       class="absolute inset-0 w-full h-full object-cover opacity-65"
+      sizes="100vw"
       loading="lazy"
     />
     <div class="absolute inset-0 bg-[#071626]/65"></div>

@@ -1,0 +1,47 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getSiteConfig } from '@/lib/content';
+
+const site = getSiteConfig();
+const analytics = site.analytics ?? {};
+const usesGA4 = Boolean(analytics.gaMeasurementId?.trim());
+const usesSiteAnalytics = analytics.enableSelfHosted !== false;
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Privacy Policy', url: '/privacy-policy/' },
+];
+---
+
+<BaseLayout
+  solidHeader={true}
+  title={`Privacy Policy | ${site.brandName}`}
+  description="Learn how MIDUI ENERGY handles business inquiry data, uses website analytics and cookies, and responds to requests to access or delete personal information."
+  breadcrumbs={breadcrumbs}
+>
+  <article class="mx-auto max-w-3xl px-6 py-16 sm:py-20">
+    <h1 class="text-4xl font-bold text-ink">Privacy Policy</h1>
+    <div class="mt-6 space-y-7 leading-relaxed text-ink-muted">
+      <p>{site.companyFullName} operates the {site.brandName} website. This policy explains how we use information from website visits and business inquiries.</p>
+
+      <section class="space-y-2">
+        <h2 class="text-xl font-bold text-ink">Business inquiries</h2>
+        <p>Our inquiry form collects your business email and project message. You may also provide a name or company, phone or WhatsApp number, country or region, and product of interest. We use these details to reply, prepare quotes and technical materials, and follow up on your project.</p>
+        <p>The online form uses Web3Forms to deliver inquiries to our sales team. If you contact us by email or WhatsApp, the services you use also process your message. Please share only the business information needed for your request.</p>
+      </section>
+
+      {(usesGA4 || usesSiteAnalytics) && (
+        <section class="space-y-2">
+          <h2 class="text-xl font-bold text-ink">Cookies and website analytics</h2>
+          {usesGA4 && <p>Google Analytics 4 can use cookies to measure visits, traffic sources, and interactions such as inquiry submissions. See <a class="underline text-brand-dark" href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites that use its services</a>.</p>}
+          {usesSiteAnalytics && <p>Our first-party analytics uses browser storage for a visitor identifier and may record page views, referring sites, device type, approximate location, and contact interactions. Analytics events for the inquiry form exclude the contents you enter.</p>}
+          <p>You can manage cookies and clear this site's stored data through your browser settings.</p>
+        </section>
+      )}
+
+      <section class="space-y-2">
+        <h2 class="text-xl font-bold text-ink">Retention and privacy requests</h2>
+        <p>We keep inquiry information as needed to respond, manage business communications, and meet applicable recordkeeping obligations. To request access, correction, or deletion of your personal information, email <a class="underline text-brand-dark break-all" href={`mailto:${site.contact.email}?subject=Privacy%20request`}>{site.contact.email}</a> from the email address associated with your inquiry.</p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

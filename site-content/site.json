@@ -7,10 +7,11 @@
   "logoDark": "/images/brand/logo-dark.svg",
   "favicon": "/images/brand/favicon.svg",
   "defaultSeo": {
-    "title": "MIDUI ENERGY | LiFePO₄ BESS, ESS & UAV Cells, Supercapacitors and Subsea Power",
-    "description": "MIDUI ENERGY supplies 15 LiFePO₄ BESS series, MD-LFP100 and MD-LFP314 prismatic cells, the 35.5Ah MD-UAV35.5 pouch cell (≥320 Wh/kg, −40°C discharge), MD-SC48165 supercapacitors, and deep-sea packs.",
+    "title": "MIDUI ENERGY | LiFePO₄ BESS, Supercapacitors & Subsea Power",
+    "description": "Source LiFePO₄ home and commercial BESS, prismatic cells, UAV pouch cells, 48V 165F supercapacitors, and subsea batteries from MIDUI ENERGY for OEM projects.",
     "keywords": "MIDUI ENERGY, LiFePO4 BESS supply chain, 51.2V home ESS, high-voltage stackable ESS, C&I BESS 241kWh, MD-LFP100, MD-LFP314, MD-UAV35.5, 35.5Ah UAV pouch cell, 320 Wh/kg, −40°C discharge, MD-SC48165, 48V 165F supercapacitor, subsea battery",
-    "ogImage": "/images/hero/hero-2.jpg"
+    "ogImage": "/images/hero/hero-2.jpg",
+    "ogImageAlt": "Alpine solar and battery energy storage station in snowy mountains"
   },
   "contact": {
     "email": "vincent@midui-energy.com",
@@ -45,6 +46,7 @@
       }
     ],
     "address": "Room 725, 7/F, Jianshe Building, No. 76 Dongting Road, TEDA, Tianjin, China",
+    "streetAddress": "No. 76 Dongting Road",
     "workingHours": "Monday – Friday: 08:30 – 18:00 (GMT+8)",
     "googleMapsEmbedUrl": "https://www.google.com/maps?q=%E5%A4%A9%E6%B4%A5%E7%BB%8F%E6%B5%8E%E6%8A%80%E6%9C%AF%E5%BC%80%E5%8F%91%E5%8C%BA%E6%B4%9E%E5%BA%AD%E8%B7%AF76%E5%8F%B7%E5%BB%BA%E8%AE%BE%E5%A4%A7%E5%8E%A6&output=embed",
     "formEndpoint": "https://api.web3forms.com/submit",
@@ -107,6 +109,7 @@
     "copyright": "Copyright © 2026 Midui Energy Technology Co., Ltd. All Rights Reserved."
   },
   "geo": {
+    "lastUpdated": "2026-12-08",
     "foundingLocation": "Tianjin, China",
     "areaServed": [
       "Europe",
@@ -139,7 +142,7 @@
       },
       {
         "question": "Which international safety and export certifications do MIDUI ENERGY products hold?",
-        "answer": "Depending on product tier and target region, MIDUI ENERGY products comply with CE, UN38.3 (global sea and air transport), IEC 62619 (industrial battery safety), IEC 61000 (EMC), IEC 62040 (UPS/power), UL 9540A (thermal runaway test), RoHS/REACH, and ISO 9001 quality management."
+        "answer": "Compliance depends on the model and target market. For example, the CIES 128K–241K catalog lists CE and UN38.3, while AIR 5220 S also lists IEC 61000, IEC 62619, IEC 62040, and RoHS. Ask for the available model documentation. ISO 9001 refers to manufacturing quality management."
       },
       {
         "question": "Which solar inverters and BMS communication protocols are supported?",

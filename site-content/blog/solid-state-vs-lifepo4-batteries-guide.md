@@ -1,13 +1,13 @@
 ---
-title: "Solid-State vs. LiFePO4 Batteries: Which Chemistry Fits Your Industrial Application?"
+title: "Solid-State vs. LiFePO4 Batteries for Industrial Projects"
 slug: "solid-state-vs-lifepo4-batteries-guide"
 date: "2026-08-25"
-updatedDate: "2026-11-30"
+updatedDate: "2026-12-08"
 category: "Battery Tech"
 author: "Dr. Lin, Chief Electrochemist"
 image: "/images/products/air-5220-h-series.png"
 imageAlt: "AIR 5220 H Series High-Voltage Stackable LiFePO4 Battery System"
-excerpt: "Comparing gravimetric energy density, cycle life, safety, and total cost of ownership between semi-solid state batteries (270–320 Wh/kg) and LiFePO4 packs for UAVs, EVs, and stationary storage."
+excerpt: "Compare semi-solid-state and LiFePO4 batteries by energy density, cycle life, safety, and total cost to choose a chemistry for UAVs, EVs, or energy storage."
 takeaways:
   - "Semi-solid / solid-state packs achieve 270–345 Wh/kg with 800–1,200 cycles—boosting industrial UAV flight duration by 35%–50% over 180 Wh/kg LiPo packs."
   - "LiFePO4 (LFP) provides 140–180 Wh/kg with 4,000–6,000+ cycles (up to 8,000 cycles in modern 314 Ah BESS cells), delivering the lowest levelized cost of storage (LCOS)."

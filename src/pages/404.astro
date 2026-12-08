@@ -1,0 +1,26 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getSiteConfig } from '@/lib/content';
+
+const site = getSiteConfig();
+const seo = { noindex: true, canonicalPath: '/404.html' };
+---
+
+<BaseLayout
+  {...seo}
+  solidHeader={true}
+  title={`Page Not Found | ${site.brandName}`}
+  description="Find the MIDUI ENERGY product catalog, engineering insights, and sales contacts."
+>
+  <section class="mx-auto max-w-3xl px-6 py-20 sm:py-28 text-center">
+    <p class="text-sm font-bold text-brand-dark">404</p>
+    <h1 class="mt-3 text-4xl font-bold text-ink">Page not found</h1>
+    <p class="mt-4 text-ink-muted">The page you requested may have moved. Find what you need using the links below.</p>
+    <nav aria-label="Helpful links" class="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-3 font-semibold text-brand-dark">
+      <a href="/" class="underline">Home</a>
+      <a href="/products/" class="underline">Products</a>
+      <a href="/insights/" class="underline">Engineering Insights</a>
+      <a href="/contact/" class="underline">Contact Us</a>
+    </nav>
+  </section>
+</BaseLayout>

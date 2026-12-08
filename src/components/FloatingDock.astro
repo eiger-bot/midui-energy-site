@@ -68,7 +68,7 @@ const teamContacts = site.contact.teamContacts || [
             rel="noopener noreferrer"
             class="block p-1.5 rounded-lg border border-slate-100 hover:border-brand transition-colors"
           >
-            <img src={p.whatsappQr} alt={`${p.role} ${p.name} WhatsApp QR`} class="w-28 h-28 mx-auto object-contain" />
+            <img src={p.whatsappQr} alt={`${p.role} ${p.name} WhatsApp QR`} class="w-28 h-28 mx-auto object-contain" width="500" height="500" />
             <p class="text-[11px] font-bold text-ink mt-1">{p.role} · {p.name}</p>
             <p class="text-[10px] text-slate-500">{p.phone}</p>
           </a>
@@ -89,7 +89,7 @@ const teamContacts = site.contact.teamContacts || [
       <div class="grid grid-cols-2 gap-2.5 text-center">
         {teamContacts.map((p) => (
           <div class="p-1.5 rounded-lg border border-slate-100">
-            <img src={p.wechatQr} alt={`${p.role} ${p.name} WeChat QR`} class="w-28 h-28 mx-auto object-contain" />
+            <img src={p.wechatQr} alt={`${p.role} ${p.name} WeChat QR`} class="w-28 h-28 mx-auto object-contain" width="500" height="500" />
             <p class="text-[11px] font-bold text-ink mt-1">{p.role} · {p.name}</p>
             <p class="text-[10px] text-slate-500">{p.phone}</p>
           </div>

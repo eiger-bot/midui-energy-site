@@ -1,5 +1,4 @@
 import type {
-  AboutContent,
   BlogPost,
   CaseItem,
   FaqItem,
@@ -110,8 +109,8 @@ export function getBaseUrl(site: SiteConfig): string {
   return site.siteUrl.replace(/\/$/, '');
 }
 
-export function getSiteLastUpdated(site: SiteConfig): string {
-  return site.geo?.lastUpdated || new Date().toISOString().slice(0, 10);
+export function getSiteLastUpdated(site: SiteConfig): string | undefined {
+  return site.geo?.lastUpdated;
 }
 
 export function findParamValue(product: ProductItem, patterns: RegExp[]): string | undefined {
@@ -166,13 +165,42 @@ export function extractProductQuickFacts(product: ProductItem): ProductQuickFact
   return facts.flatMap(([label, value]) => value ? [{ label, value }] : []).slice(0, 4);
 }
 
-function getProductTechnology(product: ProductItem): string {
-  if (product.category === 'supercapacitors') return 'Electrostatic Double-Layer Supercapacitor (EDLC)';
-  if (product.category === 'core-cells' && findParamValue(product, [/^cell model$/i]) === 'MD-UAV35.5') {
-    return 'High-Energy-Density Lithium Pouch Cell (≥320 Wh/kg)';
-  }
-  if (product.category === 'marine-subsea') return 'Marine-Grade Lithium Battery Pack';
-  return 'LiFePO4 (Lithium Iron Phosphate)';
+const BATTERY_TYPES: Record<string, string> = {
+  '12v-24v-lifepo4': 'LiFePO4 battery pack',
+  'low-voltage-ess': 'residential energy storage system',
+  'high-voltage-ci-ess': 'battery energy storage system',
+  'portable-power': 'portable power station',
+};
+
+export const PRODUCT_PORTFOLIO = 'LiFePO₄ batteries and BESS, portable power stations, prismatic LiFePO₄ and UAV pouch cells, a 48V 165F EDLC supercapacitor module, and marine/subsea lithium battery packs';
+
+export function getProductClassification(product: ProductItem) {
+  const batteryType = BATTERY_TYPES[product.category];
+  return {
+    productTypeLabel: product.productTypeLabel || batteryType || product.categoryLabel,
+    chemistry: product.chemistry
+      || findParamValue(product, [/^(?:cell )?chemistry$/i, /^cell chemistry & cycle life$/i])?.split(';')[0].trim()
+      || (batteryType ? 'LiFePO₄ (Lithium Iron Phosphate)' : undefined),
+  };
+}
+
+const STANDARD_NAMES = new Map([
+  'CE', 'RoHS', 'REACH', 'UN38.3', 'IEC 62619', 'IEC 61000', 'IEC 62040', 'UL 9540A',
+].map((name) => [name.toUpperCase(), name]));
+
+export function getProductCertifications(product: ProductItem): string[] {
+  const declared = product.certifications?.filter((entry) => typeof entry === 'string') ?? [];
+  const entries = declared.length ? declared : product.parameters
+    .filter(({ label }) => /^compliance(?: & supply)?$/i.test(label))
+    .flatMap(({ value }) => value.split(/[,;\/·]/u));
+
+  const standards = entries.flatMap((entry) => {
+    const trimmed = entry.trim();
+    const key = trimmed.replace(/^UN\s*38\.3$/i, 'UN38.3').toUpperCase();
+    const name = STANDARD_NAMES.get(key) ?? (declared.length ? trimmed : undefined);
+    return name ? [name] : [];
+  });
+  return [...new Set(standards)];
 }
 
 export function buildProductFaqs(product: ProductItem, site: SiteConfig): FaqItem[] {
@@ -188,6 +216,8 @@ export function buildProductFaqs(product: ProductItem, site: SiteConfig): FaqIte
   const coldPerformance = findParamValue(product, [/^extreme-cold performance$/i]);
   const ip = findParamValue(product, [/^ingress protection/i])?.match(/\bIP\d{2}\b/i)?.[0];
   const compliance = findParamValue(product, [/compliance/i]);
+  const certifications = getProductCertifications(product);
+  const { chemistry, productTypeLabel } = getProductClassification(product);
 
   // Q1: Core specs & models
   const modelList =
@@ -196,7 +226,7 @@ export function buildProductFaqs(product: ProductItem, site: SiteConfig): FaqIte
       : '';
   faqs.push({
     question: `What are the core specifications of the ${product.model}?`,
-    answer: `${product.model} from ${site.brandName} uses ${getProductTechnology(product)} technology. ${product.shortTagline} ${modelList}`.trim(),
+    answer: `${product.model} from ${site.brandName} is a ${productTypeLabel}${chemistry ? ` (${chemistry})` : ''}. ${product.shortTagline} ${modelList}`.trim(),
   });
 
   // Q2: Cycle life & operating temperature
@@ -220,20 +250,21 @@ export function buildProductFaqs(product: ProductItem, site: SiteConfig): FaqIte
   }
 
   // Q4: Communication & Certifications
-  if (communication || compliance) {
+  if (communication || compliance || certifications.length) {
+    const listedCompliance = compliance?.split(' / ')[0] || certifications.join(', ');
     faqs.push({
       question: `What does the catalog list for ${[
         communication && 'communication interfaces',
-        compliance && 'compliance documentation',
+        listedCompliance && 'compliance documentation',
       ].filter(Boolean).join(' and ')} on ${product.model}?`,
-      answer: `${communication ? `The communication specification lists ${communication}. ` : ''}${compliance ? `The product documentation lists ${compliance.split(' / ')[0]}.` : ''}`.trim(),
+      answer: `${communication ? `The communication specification lists ${communication}. ` : ''}${listedCompliance ? `The product documentation lists ${listedCompliance}.` : ''}`.trim(),
     });
   }
 
   // Q5: B2B OEM / Datasheet
   faqs.push({
     question: `Does ${site.brandName} provide datasheets and OEM/ODM customization for ${product.model}?`,
-    answer: `Yes. ${site.companyFullName} supplies complete technical datasheets, certification reports, factory FOB quotations, and OEM/ODM options (including private-label branding and BMS protocol tailoring) for distributors and EPC contractors.`,
+    answer: `Contact ${site.companyFullName} for the model datasheet, any available compliance documentation, a factory FOB quotation, and OEM/ODM options for your project.`,
   });
 
   return faqs;
@@ -243,9 +274,8 @@ export function buildProductFaqs(product: ProductItem, site: SiteConfig): FaqIte
 // Schema.org Knowledge Graph Builders (Unified @id Entity Linking)
 // ============================================================================
 
-export function buildOrganizationNode(site: SiteConfig, about?: AboutContent): Record<string, unknown> {
+export function buildOrganizationNode(site: SiteConfig): Record<string, unknown> {
   const baseUrl = getBaseUrl(site);
-  const certList = about?.certifications?.map((c) => `${c.code} (${c.desc})`) || site.footer.certifications;
 
   const org: Record<string, unknown> = {
     '@type': 'Organization',
@@ -284,15 +314,13 @@ export function buildOrganizationNode(site: SiteConfig, about?: AboutContent): R
           ],
     address: {
       '@type': 'PostalAddress',
-      streetAddress: site.contact.address,
+      streetAddress: site.contact.streetAddress || site.contact.address,
+      addressLocality: 'Tianjin',
+      addressRegion: 'Tianjin',
+      addressCountry: 'CN',
     },
     ...(site.geo?.knowsAbout?.length ? { knowsAbout: site.geo.knowsAbout } : {}),
     ...(site.geo?.areaServed?.length ? { areaServed: site.geo.areaServed } : {}),
-    hasCredential: certList.map((cert) => ({
-      '@type': 'EducationalOccupationalCredential',
-      credentialCategory: 'certification',
-      name: cert,
-    })),
   };
 
   if (site.geo?.sameAs && site.geo.sameAs.length > 0) {
@@ -336,12 +364,33 @@ export function buildProductSchemas(product: ProductItem, site: SiteConfig): Arr
   const baseUrl = getBaseUrl(site);
   const pageUrl = `${baseUrl}/products/${product.slug}/`;
   const imageUrl = `${baseUrl}${product.image}`;
-  const material = getProductTechnology(product);
+  const { chemistry, productTypeLabel } = getProductClassification(product);
+  const hasCertification = (product.certifications ?? []).flatMap((entry) => {
+    if (!entry || typeof entry !== 'object') return [];
+    const name = typeof entry.name === 'string' && entry.name.trim();
+    const issuer = typeof entry.issuedBy === 'string' && entry.issuedBy.trim();
+    if (!name || !issuer) return [];
+    const identification = typeof entry.identification === 'string' && entry.identification.trim();
+    return [{
+      '@type': 'Certification',
+      name,
+      issuedBy: { '@type': 'Organization', name: issuer },
+      ...(identification ? { certificationIdentification: identification } : {}),
+    }];
+  });
   const additionalProperty = product.parameters.map((param) => ({
     '@type': 'PropertyValue',
     name: param.label,
     value: param.value,
   }));
+  const complianceStandards = getProductCertifications(product);
+  if (complianceStandards.length) {
+    additionalProperty.push({
+      '@type': 'PropertyValue',
+      name: 'Compliance Standards',
+      value: complianceStandards.join(', '),
+    });
+  }
 
   const hasMultipleVariants = Boolean(product.variants && product.variants.rows.length > 1);
   const primaryNode: Record<string, unknown> = {
@@ -351,8 +400,8 @@ export function buildProductSchemas(product: ProductItem, site: SiteConfig): Arr
     description: product.seoDescription,
     url: pageUrl,
     image: imageUrl,
-    category: product.categoryLabel,
-    material,
+    category: productTypeLabel,
+    material: chemistry,
     brand: {
       '@type': 'Brand',
       name: site.brandName,
@@ -361,19 +410,20 @@ export function buildProductSchemas(product: ProductItem, site: SiteConfig): Arr
       '@id': `${baseUrl}/#organization`,
     },
     additionalProperty,
+    ...(hasCertification.length ? { hasCertification } : {}),
   };
 
   if (hasMultipleVariants && product.variants) {
     const headers = product.variants.headers;
     primaryNode.productGroupID = product.slug;
-    primaryNode.variesBy = headers.slice(1);
+    // Current variants differ by electrical and engineering specs, not retail attributes.
     primaryNode.hasVariant = product.variants.rows.map((row) => ({
       '@type': 'Product',
       name: row[0],
       sku: row[0].replace(/\s+/g, '-').toUpperCase(),
       mpn: row[0],
       image: imageUrl,
-      material,
+      material: chemistry,
       description: `${row[0]} (${product.categoryLabel}): ${headers
         .slice(1)
         .map((h, i) => `${h}: ${row[i + 1]}`)
@@ -403,12 +453,22 @@ export function buildProductSchemas(product: ProductItem, site: SiteConfig): Arr
 export function buildTechArticleSchema(post: BlogPost, site: SiteConfig): Record<string, unknown> {
   const baseUrl = getBaseUrl(site);
   const pageUrl = `${baseUrl}/insights/${post.slug}/`;
+  const [authorName, jobTitle] = post.author.split(/,\s*/, 2);
+  const author = jobTitle
+    ? {
+        '@type': 'Person',
+        name: authorName,
+        jobTitle,
+        worksFor: { '@id': `${baseUrl}/#organization` },
+        url: `${baseUrl}/manufacturer/#engineering-team`,
+      }
+    : { '@type': 'Organization', name: authorName, url: `${baseUrl}/manufacturer/` };
   return {
-    '@type': 'TechArticle',
+    '@type': ['Article', 'TechArticle'],
     '@id': `${pageUrl}#article`,
     headline: post.title,
     description: post.excerpt,
-    image: `${baseUrl}${post.image}`,
+    image: { '@type': 'ImageObject', url: `${baseUrl}${post.image}`, caption: post.imageAlt },
     datePublished: post.date,
     dateModified: post.updatedDate || post.date,
     inLanguage: 'en',
@@ -416,11 +476,7 @@ export function buildTechArticleSchema(post: BlogPost, site: SiteConfig): Record
     mainEntityOfPage: {
       '@id': `${pageUrl}#webpage`,
     },
-    author: {
-      '@type': 'Organization',
-      name: post.author,
-      url: `${baseUrl}/manufacturer/`,
-    },
+    author,
     publisher: {
       '@id': `${baseUrl}/#organization`,
     },

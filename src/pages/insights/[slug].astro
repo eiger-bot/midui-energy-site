@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageBanner from '@/components/PageBanner.astro';
+import OptimizedImage from '@/components/OptimizedImage.astro';
 import { getAllBlogPosts, getSiteConfig, type BlogPost } from '@/lib/content';
 import { buildTechArticleSchema } from '@/lib/geo';
 
@@ -54,7 +55,12 @@ const articleJsonLd = buildTechArticleSchema(post, site);
       </div>
 
       <div class:list={['rounded-2xl overflow-hidden border border-slate-100 shadow-md mb-8', isProductImg ? 'bg-white p-6 sm:p-10 aspect-[16/10] flex items-center justify-center' : 'aspect-[16/9] bg-surface-alt']}>
-        <img src={post.image} alt={post.imageAlt} class:list={['w-full h-full', isProductImg ? 'object-contain' : 'object-cover']} />
+        <OptimizedImage
+          src={post.image}
+          alt={post.imageAlt}
+          class:list={['w-full h-full', isProductImg ? 'object-contain' : 'object-cover']}
+          sizes="(min-width: 1024px) 702px, (min-width: 768px) 718px, 100vw"
+        />
       </div>
 
       <!-- Key Takeaways / TL;DR Box (High-Citability Summary for AI Search & Readers) -->

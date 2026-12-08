@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageBanner from '@/components/PageBanner.astro';
+import OptimizedImage from '@/components/OptimizedImage.astro';
 import { getAllCases, getSiteConfig } from '@/lib/content';
 import { buildCaseListSchema } from '@/lib/geo';
 
@@ -36,7 +37,13 @@ const breadcrumbs = [
         >
           <div class:list={['lg:col-span-5', idx % 2 === 1 ? 'lg:order-2' : 'lg:order-1']}>
             <div class:list={['aspect-[4/3] rounded-xl overflow-hidden border border-slate-100', c.image.startsWith('/images/products/') ? 'bg-white p-5 flex items-center justify-center' : 'bg-surface-alt']}>
-              <img src={c.image} alt={c.imageAlt} class:list={['w-full h-full', c.image.startsWith('/images/products/') ? 'object-contain' : 'object-cover']} loading="lazy" />
+              <OptimizedImage
+                src={c.image}
+                alt={c.imageAlt}
+                class:list={['w-full h-full', c.image.startsWith('/images/products/') ? 'object-contain' : 'object-cover']}
+                sizes="(min-width: 1152px) 362px, (min-width: 1024px) 33vw, 100vw"
+                loading="lazy"
+              />
             </div>
           </div>
 
@@ -59,7 +66,7 @@ const breadcrumbs = [
             </div>
 
             <div class="pt-2">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Measured Results</h3>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">{c.resultsHeading || 'Measured Results'}</h3>
               <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {c.results.map((r) => (
                   <li class="flex items-start gap-2 text-sm text-ink">

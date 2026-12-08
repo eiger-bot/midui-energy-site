@@ -13,7 +13,6 @@ export const GET: APIRoute = () => {
     'ClaudeBot',
     'Claude-SearchBot',
     'Claude-User',
-    'anthropic-ai',
     'PerplexityBot',
     'Perplexity-User',
     'Google-Extended',
@@ -25,8 +24,8 @@ export const GET: APIRoute = () => {
     'Meta-ExternalAgent',
   ];
 
-  const crawlerBlocks = aiCrawlers
-    .map((bot) => `User-agent: ${bot}\nAllow: /\nDisallow: /admin/`)
+  const crawlerBlocks = ['*', ...aiCrawlers]
+    .map((bot) => `User-agent: ${bot}\nAllow: /\nDisallow: /api/`)
     .join('\n\n');
 
   const body = `# Robots & AI Search Crawler Policy for ${site.brandName}
@@ -34,10 +33,8 @@ export const GET: APIRoute = () => {
 # Full Technical Knowledge Base: ${baseUrl}/llms-full.txt
 # Structured JSON Catalog: ${baseUrl}/catalog.json
 
-User-agent: *
-Allow: /
-Disallow: /admin/
-Disallow: /api/
+# /admin/ remains crawlable so crawlers can read its X-Robots-Tag and HTML noindex, nofollow directives.
+# /api/ endpoints are excluded from crawling for every user agent.
 
 ${crawlerBlocks}
 

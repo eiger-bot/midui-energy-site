@@ -2,12 +2,13 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageBanner from '@/components/PageBanner.astro';
 import FaqSection from '@/components/FaqSection.astro';
+import OptimizedImage from '@/components/OptimizedImage.astro';
 import { getAllProducts, getSiteConfig, type ProductItem } from '@/lib/content';
 import {
   buildProductFaqs,
   buildProductSchemas,
   extractProductQuickFacts,
-  findParamValue,
+  getProductCertifications,
 } from '@/lib/geo';
 
 export function getStaticPaths() {
@@ -43,14 +44,14 @@ const breadcrumbs = [
 const quickFacts = extractProductQuickFacts(product);
 const productFaqs = buildProductFaqs(product, site);
 const productJsonLd = buildProductSchemas(product, site);
-const compliance = findParamValue(product, [/^compliance(?: & supply)?$/i]);
-const complianceBadges = compliance?.split(' / ')[0].split(',').map((item) => item.trim()) ?? [];
+const complianceBadges = getProductCertifications(product);
+const socialImage = { ogImage: product.image, ogImageAlt: product.imageAlt };
 ---
 
 <BaseLayout
   title={product.seoTitle}
   description={product.seoDescription}
-  ogImage={product.image}
+  {...socialImage}
   ogType="product"
   pageType="ItemPage"
   speakableSelectors={['h1', '[data-geo-summary]', '[data-geo-faq]']}
@@ -66,10 +67,14 @@ const complianceBadges = compliance?.split(' / ')[0].split(',').map((item) => it
         <!-- Studio Product Image -->
         <div class="lg:col-span-5">
           <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-sm aspect-[4/3] flex items-center justify-center">
-            <img
+            <OptimizedImage
               src={product.image}
               alt={product.imageAlt}
               class="w-full h-full object-contain"
+              sizes="(min-width: 1152px) 355px, (min-width: 1024px) 31vw, (min-width: 640px) calc(100vw - 114px), calc(100vw - 82px)"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
             />
           </div>
           {product.imageCaption && (
@@ -78,11 +83,11 @@ const complianceBadges = compliance?.split(' / ')[0].split(',').map((item) => it
             </p>
           )}
           {complianceBadges.length > 0 && (
-            <div class="mt-4 flex flex-wrap gap-2 justify-center">
+            <ul aria-label="Model compliance" class="mt-4 flex flex-wrap gap-2 justify-center">
               {complianceBadges.map((item) => (
-                <span class="px-2.5 py-1 rounded bg-slate-100 text-slate-600 text-xs font-semibold">{item}</span>
+                <li class="px-2.5 py-1 rounded bg-slate-100 text-slate-600 text-xs font-semibold">{item}</li>
               ))}
-            </div>
+            </ul>
           )}
         </div>
 
@@ -92,7 +97,7 @@ const complianceBadges = compliance?.split(' / ')[0].split(',').map((item) => it
             {product.categoryLabel}
           </span>
           <h2 class="mt-3 text-2xl sm:text-3xl font-extrabold text-ink">
-            {product.model}
+            Technical Specifications &amp; Model Overview
           </h2>
           <p class="mt-3 text-ink-muted leading-relaxed" data-geo-summary>
             {product.shortTagline}
@@ -213,7 +218,7 @@ const complianceBadges = compliance?.split(' / ')[0].split(',').map((item) => it
           </p>
         )}
         <p class="mt-3 text-xs text-slate-500">
-          * Specifications are based on factory technical documentation and can be tailored for OEM/ODM volume orders. Contact our engineering team for complete datasheets and certification reports.
+          * Specifications are based on factory technical documentation. Ask our engineering team about OEM/ODM options, datasheets, and any available model compliance documentation.
         </p>
       </div>
     </div>
@@ -223,7 +228,7 @@ const complianceBadges = compliance?.split(' / ')[0].split(',').map((item) => it
   <FaqSection
     titlePrefix={`${product.model}`}
     titleHighlight="Technical FAQ"
-    subtitle="Verified answers on voltage, capacity configurations, scalability, compliance, and OEM options."
+    subtitle="Answers for this model based on the published specifications."
     faqs={productFaqs}
     bgClass="bg-white"
     compact={true}
@@ -242,10 +247,11 @@ const complianceBadges = compliance?.split(' / ')[0].split(',').map((item) => it
             class="group bg-white rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col"
           >
             <div class="p-6 aspect-[4/3] bg-white">
-              <img
+              <OptimizedImage
                 src={item.image}
                 alt={item.imageAlt}
                 class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                sizes="(min-width: 1152px) 297px, (min-width: 768px) 33vw, 100vw"
                 loading="lazy"
               />
             </div>
