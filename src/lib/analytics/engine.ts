@@ -777,12 +777,15 @@ export async function fetchAnalyticsData(options: {
     return { ok: true, data: buildLocalPreviewPayload(range, includeDemo) };
   }
 
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), 15_000);
   try {
     const res = await fetch(`${statsEndpoint}?range=${encodeURIComponent(range)}`, {
       headers: {
         Authorization: `Bearer ${password}`,
       },
       cache: 'no-store',
+      signal: controller.signal,
     });
 
     if (res.status === 401) {
@@ -801,6 +804,14 @@ export async function fetchAnalyticsData(options: {
     const json = (await res.json()) as AnalyticsPayload;
     return { ok: true, data: json };
   } catch {
-    return { ok: true, data: buildLocalPreviewPayload(range, includeDemo) };
+    return {
+      ok: false,
+      code: 'ERROR',
+      message: controller.signal.aborted
+        ? '请求超时（超过 15 秒），请检查网络后重试。'
+        : '无法获取统计数据，请检查网络后重试。',
+    };
+  } finally {
+    window.clearTimeout(timeout);
   }
 }

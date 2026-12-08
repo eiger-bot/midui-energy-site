@@ -1,5 +1,3 @@
-import { feature } from 'topojson-client';
-import worldAtlas from 'world-atlas/countries-110m.json';
 import { getCountryByMapName, getCountryMeta } from './countries';
 import {
   classifySearchSource,
@@ -55,15 +53,17 @@ const RANGE_LABELS: Record<TimeRange, { title: string; subtitle: string }> = {
 
 let worldMapRegistered = false;
 
-function ensureWorldMapRegistered(): void {
+async function ensureWorldMapRegistered(): Promise<void> {
   if (worldMapRegistered) return;
-  const topology = worldAtlas as unknown as {
-    objects: { countries: unknown };
+  const [{ feature }, { default: worldAtlas }] = await Promise.all([
+    import('topojson-client'),
+    import('world-atlas/countries-110m.json'),
+  ]);
+  if (worldMapRegistered) return;
+  const topology = worldAtlas as unknown as Parameters<typeof feature>[0] & {
+    objects: { countries: Parameters<typeof feature>[1] };
   };
-  const geoJson = feature(
-    topology as Parameters<typeof feature>[0],
-    topology.objects.countries as Parameters<typeof feature>[1]
-  ) as unknown as {
+  const geoJson = feature(topology, topology.objects.countries) as unknown as {
     type: string;
     features: Array<{ properties?: { name?: string } }>;
   };
@@ -75,6 +75,10 @@ function ensureWorldMapRegistered(): void {
 
   getECharts().registerMap('world', geoJson);
   worldMapRegistered = true;
+}
+
+function nextFrame(): Promise<void> {
+  return new Promise((resolve) => requestAnimationFrame(() => resolve()));
 }
 
 function escapeHtml(text: string): string {
@@ -121,8 +125,13 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
   const loginForm = document.getElementById('admin-login-form') as HTMLFormElement | null;
   const passwordInput = document.getElementById('admin-password-input') as HTMLInputElement | null;
   const loginError = document.getElementById('admin-login-error');
-  const previewQuickBtn = document.getElementById('admin-quick-preview-btn');
+  const loginSubmitBtn = document.getElementById('admin-login-submit-btn') as HTMLButtonElement | null;
+  const loginSubmitLabel = document.getElementById('admin-login-submit-label');
+  const loginSpinner = document.getElementById('admin-login-spinner');
+  const previewQuickBtn = document.getElementById('admin-quick-preview-btn') as HTMLButtonElement | null;
   const logoutBtn = document.getElementById('admin-logout-btn');
+  const refreshIcon = document.getElementById('refresh-icon');
+  const lastUpdatedEl = document.getElementById('last-updated-label');
 
   const isLocalHost =
     window.location.hostname === 'localhost' ||
@@ -142,6 +151,9 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
   let focusedCountryCode: string | null = null;
   let latestPayload: AnalyticsPayload | null = null;
   let refreshTimer: number | null = null;
+  let isLoggingIn = false;
+  let requestSeq = 0;
+  let requestInFlight = false;
 
   let mapChart: EChartsInstance | null = null;
   let rtBarChart: EChartsInstance | null = null;
@@ -163,30 +175,67 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
     dashboardShell?.classList.remove('hidden');
   }
 
-  function initChartsIfNeeded(): void {
-    const ec = getECharts();
-    ensureWorldMapRegistered();
-    const mapEl = document.getElementById('world-map-chart');
-    const rtEl = document.getElementById('realtime-bar-chart');
-    const trendEl = document.getElementById('trend-chart');
-    const deviceEl = document.getElementById('device-chart');
-    const seoGeoEl = document.getElementById('seo-geo-trend-chart');
+  function setLoginLoading(loading: boolean): void {
+    isLoggingIn = loading;
+    if (loginSubmitBtn) loginSubmitBtn.disabled = loading;
+    if (passwordInput) passwordInput.disabled = loading;
+    if (previewQuickBtn) previewQuickBtn.disabled = loading;
+    loginSpinner?.classList.toggle('hidden', !loading);
+    if (loginSubmitLabel) {
+      loginSubmitLabel.textContent = loading ? '正在验证并拉取统计数据...' : '登录统计台';
+    }
+  }
 
-    if (mapEl && !mapChart) {
-      mapChart = ec.init(mapEl);
+  function initOrResizeChart(id: string, chart: EChartsInstance | null): EChartsInstance | null {
+    if (chart) {
+      chart.resize();
+      return chart;
     }
-    if (rtEl && !rtBarChart) {
-      rtBarChart = ec.init(rtEl);
+    const element = document.getElementById(id);
+    return element ? getECharts().init(element) : null;
+  }
+
+  function renderChartSafely(id: string, render: () => void): void {
+    try {
+      render();
+    } catch (err) {
+      console.warn(`统计图表渲染失败（${id}）`, err);
     }
-    if (trendEl && !trendChart) {
-      trendChart = ec.init(trendEl);
+  }
+
+  async function renderChartsInFrames(data: AnalyticsPayload): Promise<void> {
+    // Give the browser a paint for the dashboard contents before chart work.
+    await nextFrame();
+    await nextFrame();
+    if (latestPayload !== data) return;
+
+    renderChartSafely('realtime-bar-chart', () => {
+      rtBarChart = initOrResizeChart('realtime-bar-chart', rtBarChart);
+      renderRealtimeBar(data);
+    });
+    try {
+      await ensureWorldMapRegistered();
+      if (latestPayload !== data) return;
+      mapChart = initOrResizeChart('world-map-chart', mapChart);
+      renderMap(data);
+    } catch (err) {
+      console.warn('世界地图渲染失败', err);
     }
-    if (deviceEl && !deviceChart) {
-      deviceChart = ec.init(deviceEl);
-    }
-    if (seoGeoEl && !seoGeoTrendChart) {
-      seoGeoTrendChart = ec.init(seoGeoEl);
-    }
+
+    await nextFrame();
+    if (latestPayload !== data) return;
+    renderChartSafely('trend-chart', () => {
+      trendChart = initOrResizeChart('trend-chart', trendChart);
+      renderTrendChart(data);
+    });
+    renderChartSafely('seo-geo-trend-chart', () => {
+      seoGeoTrendChart = initOrResizeChart('seo-geo-trend-chart', seoGeoTrendChart);
+      renderSeoGeoChart(data);
+    });
+    renderChartSafely('device-chart', () => {
+      deviceChart = initOrResizeChart('device-chart', deviceChart);
+      renderDeviceChart(data);
+    });
   }
 
   function resizeAllCharts(): void {
@@ -880,7 +929,6 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
     const modeBadge = document.getElementById('data-mode-badge');
     const previewBanner = document.getElementById('preview-mode-banner');
     const localCountEl = document.getElementById('local-captured-count');
-    const lastUpdatedEl = document.getElementById('last-updated-label');
 
     if (modeBadge) {
       if (data.mode === 'live') {
@@ -901,10 +949,6 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
     }
     if (localCountEl) {
       localCountEl.textContent = String(data.localCapturedCount ?? 0);
-    }
-    if (lastUpdatedEl) {
-      const d = new Date(data.generatedAt);
-      lastUpdatedEl.textContent = `更新于 ${d.toLocaleTimeString('zh-CN', { hour12: false })}`;
     }
 
     // Period title
@@ -1146,7 +1190,8 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
   }
 
   async function loadAndRender(): Promise<boolean> {
-    const refreshIcon = document.getElementById('refresh-icon');
+    const seq = ++requestSeq;
+    requestInFlight = true;
     refreshIcon?.classList.add('animate-spin');
 
     const res = await fetchAnalyticsData({
@@ -1157,28 +1202,37 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
       forcePreview,
     });
 
+    if (seq !== requestSeq) return false;
+    requestInFlight = false;
     refreshIcon?.classList.remove('animate-spin');
 
     if (!res.ok) {
       if (res.code === 'UNAUTHORIZED') {
         sessionStorage.removeItem(SESSION_AUTH_KEY);
+        currentPassword = '';
+        latestPayload = null;
+        if (refreshTimer) window.clearInterval(refreshTimer);
+        refreshTimer = null;
         showLogin(res.message);
+      } else if (isLoggingIn) {
+        showLogin(res.message);
+      } else if (lastUpdatedEl) {
+        lastUpdatedEl.textContent = res.message;
+        lastUpdatedEl.classList.add('text-rose-600');
       }
       return false;
     }
 
     latestPayload = res.data;
     showDashboard();
-    initChartsIfNeeded();
     renderTablesAndKpis(res.data);
     renderSeoGeoCardsAndLists(res.data);
-    renderMap(res.data);
-    renderRealtimeBar(res.data);
-    renderTrendChart(res.data);
-    renderSeoGeoChart(res.data);
-    renderDeviceChart(res.data);
-    // Ensure proper layout after unhiding container
-    requestAnimationFrame(resizeAllCharts);
+    if (lastUpdatedEl) {
+      const time = new Date(res.data.generatedAt).toLocaleTimeString('zh-CN', { hour12: false });
+      lastUpdatedEl.textContent = `更新于 ${time}`;
+      lastUpdatedEl.classList.remove('text-rose-600');
+    }
+    void renderChartsInFrames(res.data);
     return true;
   }
 
@@ -1381,7 +1435,13 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
       sessionStorage.removeItem(SESSION_AUTH_KEY);
       currentPassword = '';
       forcePreview = false;
+      latestPayload = null;
+      requestSeq++;
+      requestInFlight = false;
+      refreshIcon?.classList.remove('animate-spin');
       if (refreshTimer) window.clearInterval(refreshTimer);
+      refreshTimer = null;
+      setLoginLoading(false);
       showLogin();
     });
   }
@@ -1389,15 +1449,31 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
   function startAutoRefresh(): void {
     if (refreshTimer) window.clearInterval(refreshTimer);
     refreshTimer = window.setInterval(() => {
-      if (!dashboardShell?.classList.contains('hidden')) {
-        loadAndRender();
-      }
+      if (!requestInFlight && latestPayload) void loadAndRender();
     }, 30_000);
   }
 
+  async function login(password: string, preview = false): Promise<void> {
+    if (isLoggingIn) return;
+    currentPassword = password;
+    forcePreview = preview;
+    showLogin();
+    setLoginLoading(true);
+    const seq = requestSeq + 1;
+    try {
+      if (await loadAndRender()) {
+        sessionStorage.setItem(SESSION_AUTH_KEY, password);
+        startAutoRefresh();
+      }
+    } finally {
+      if (seq === requestSeq) setLoginLoading(false);
+    }
+  }
+
   // Login form submission
-  loginForm?.addEventListener('submit', async (e) => {
+  loginForm?.addEventListener('submit', (e) => {
     e.preventDefault();
+    if (isLoggingIn) return;
     const pwd = (passwordInput?.value || '').trim();
     if (!pwd) {
       showLogin('请输入后台访问密码');
@@ -1407,32 +1483,19 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
       showLogin('本地预览默认密码为 admin123，或直接点击下方“一键进入本地预览”');
       return;
     }
-    currentPassword = pwd;
-    forcePreview = false;
-    const ok = await loadAndRender();
-    if (ok) {
-      sessionStorage.setItem(SESSION_AUTH_KEY, pwd);
-      startAutoRefresh();
-    }
+    void login(pwd);
   });
 
   // Quick preview button
-  previewQuickBtn?.addEventListener('click', async () => {
-    currentPassword = 'preview-local';
-    forcePreview = true;
-    sessionStorage.setItem(SESSION_AUTH_KEY, currentPassword);
-    const ok = await loadAndRender();
-    if (ok) startAutoRefresh();
+  previewQuickBtn?.addEventListener('click', () => {
+    void login('preview-local', true);
   });
 
   bindControls();
 
   // Auto-restore session if already logged in during this tab session
   if (currentPassword) {
-    if (currentPassword === 'preview-local') forcePreview = true;
-    loadAndRender().then((ok) => {
-      if (ok) startAutoRefresh();
-    });
+    void login(currentPassword, currentPassword === 'preview-local');
   } else {
     showLogin();
   }

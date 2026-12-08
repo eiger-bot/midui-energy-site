@@ -1,3 +1,5 @@
+import type { AnalyticsPayload } from '../../../src/lib/analytics/engine';
+
 interface Env {
   ANALYTICS_DB?: D1Database;
   ADMIN_PASSWORD?: string;
@@ -12,7 +14,7 @@ const RANGE_MS: Record<TimeRange, number> = {
   '180d': 180 * 24 * 60 * 60 * 1000,
 };
 
-function jsonResponse(payload: unknown, status = 200): Response {
+function jsonResponse(payload: unknown, status = 200, dbDuration?: number): Response {
   return new Response(JSON.stringify(payload), {
     status,
     headers: {
@@ -20,6 +22,7 @@ function jsonResponse(payload: unknown, status = 200): Response {
       'Cache-Control': 'no-store',
       'X-Content-Type-Options': 'nosniff',
       'X-Robots-Tag': 'noindex, nofollow',
+      ...(dbDuration === undefined ? {} : { 'Server-Timing': `db;dur=${dbDuration.toFixed(1)}` }),
     },
   });
 }
@@ -52,111 +55,121 @@ function formatDateKey(ms: number): string {
   return new Date(ms).toISOString().slice(0, 10);
 }
 
-type SearchChannel = 'seo' | 'geo' | 'other';
+type SearchChannel = 'seo' | 'geo';
 
-function classifySearchChannel(rawSource: string, rawReferrer = ''): { channel: SearchChannel; engine: string } {
-  const src = (rawSource || '').trim();
-  const s = src.toLowerCase();
-  const ref = (rawReferrer || '').trim().toLowerCase();
+interface SearchRule {
+  engine: string;
+  sources: string[];
+  referrers: string[];
+  exactSource?: boolean;
+  excludedSources?: string[];
+  excludedReferrers?: string[];
+}
 
-  // GEO: Generative AI Search Engines
-  if (s.includes('chatgpt') || s.includes('openai') || ref.includes('chatgpt.') || ref.includes('openai.')) {
-    return { channel: 'geo', engine: 'ChatGPT' };
-  }
-  if (s.includes('perplexity') || ref.includes('perplexity.')) {
-    return { channel: 'geo', engine: 'Perplexity AI' };
-  }
-  if (s.includes('claude') || s.includes('anthropic') || ref.includes('claude.') || ref.includes('anthropic.')) {
-    return { channel: 'geo', engine: 'Claude AI' };
-  }
-  if (
-    s.includes('gemini') ||
-    s.includes('bard') ||
-    ref.includes('gemini.google.') ||
-    ref.includes('bard.google.') ||
-    ref.includes('aistudio.google.')
-  ) {
-    return { channel: 'geo', engine: 'Google Gemini' };
-  }
-  if (s.includes('notebooklm') || ref.includes('notebooklm.google.')) {
-    return { channel: 'geo', engine: 'NotebookLM AI' };
-  }
-  if (s.includes('copilot') || ref.includes('copilot.microsoft.') || ref.includes('copilot.cloud.microsoft')) {
-    return { channel: 'geo', engine: 'Microsoft Copilot' };
-  }
-  if (s.includes('deepseek') || ref.includes('deepseek.')) {
-    return { channel: 'geo', engine: 'DeepSeek AI' };
-  }
-  if (s.includes('grok') || ref.includes('grok.com') || ref.includes('x.ai')) {
-    return { channel: 'geo', engine: 'Grok AI' };
-  }
-  if (s.includes('kimi') || ref.includes('kimi.moonshot.') || ref.includes('kimi.ai') || ref.includes('kimi.com')) {
-    return { channel: 'geo', engine: 'Kimi AI' };
-  }
-  if (s.includes('doubao') || ref.includes('doubao.')) {
-    return { channel: 'geo', engine: 'Doubao AI' };
-  }
-  if (s.includes('yuanbao') || ref.includes('yuanbao.tencent.')) {
-    return { channel: 'geo', engine: 'Tencent Yuanbao' };
-  }
-  if (s === 'meta ai' || ref.includes('meta.ai')) {
-    return { channel: 'geo', engine: 'Meta AI' };
-  }
-  if (s.includes('you.com') || ref.includes('you.com')) {
-    return { channel: 'geo', engine: 'You.com AI' };
-  }
-  if (s.includes('phind') || ref.includes('phind.com')) {
-    return { channel: 'geo', engine: 'Phind AI' };
-  }
-  if (s === 'poe ai' || ref.includes('poe.com')) {
-    return { channel: 'geo', engine: 'Poe AI' };
-  }
+const GEO_RULES: SearchRule[] = [
+  { engine: 'ChatGPT', sources: ['chatgpt', 'openai'], referrers: ['chatgpt.', 'openai.'] },
+  { engine: 'Perplexity AI', sources: ['perplexity'], referrers: ['perplexity.'] },
+  { engine: 'Claude AI', sources: ['claude', 'anthropic'], referrers: ['claude.', 'anthropic.'] },
+  { engine: 'Google Gemini', sources: ['gemini', 'bard'], referrers: ['gemini.google.', 'bard.google.', 'aistudio.google.'] },
+  { engine: 'NotebookLM AI', sources: ['notebooklm'], referrers: ['notebooklm.google.'] },
+  { engine: 'Microsoft Copilot', sources: ['copilot'], referrers: ['copilot.microsoft.', 'copilot.cloud.microsoft'] },
+  { engine: 'DeepSeek AI', sources: ['deepseek'], referrers: ['deepseek.'] },
+  { engine: 'Grok AI', sources: ['grok'], referrers: ['grok.com', 'x.ai'] },
+  { engine: 'Kimi AI', sources: ['kimi'], referrers: ['kimi.moonshot.', 'kimi.ai', 'kimi.com'] },
+  { engine: 'Doubao AI', sources: ['doubao'], referrers: ['doubao.'] },
+  { engine: 'Tencent Yuanbao', sources: ['yuanbao'], referrers: ['yuanbao.tencent.'] },
+  { engine: 'Meta AI', sources: ['meta ai'], referrers: ['meta.ai'], exactSource: true },
+  { engine: 'You.com AI', sources: ['you.com'], referrers: ['you.com'] },
+  { engine: 'Phind AI', sources: ['phind'], referrers: ['phind.com'] },
+  { engine: 'Poe AI', sources: ['poe ai'], referrers: ['poe.com'], exactSource: true },
+];
 
-  // SEO: Traditional Organic Search Engines
-  if (
-    (s.includes('google') && !s.includes('gemini') && !s.includes('mail')) ||
-    (ref.includes('google.') && !ref.includes('mail.google.') && !ref.includes('gemini.google.'))
-  ) {
-    return { channel: 'seo', engine: 'Google Search' };
-  }
-  if (s.includes('bing') || ref.includes('bing.')) {
-    return { channel: 'seo', engine: 'Bing Search' };
-  }
-  if (s.includes('yahoo') || ref.includes('yahoo.')) {
-    return { channel: 'seo', engine: 'Yahoo Search' };
-  }
-  if (s.includes('duckduckgo') || ref.includes('duckduckgo.')) {
-    return { channel: 'seo', engine: 'DuckDuckGo' };
-  }
-  if (s.includes('brave') || ref.includes('search.brave.')) {
-    return { channel: 'seo', engine: 'Brave Search' };
-  }
-  if (s.includes('yandex') || ref.includes('yandex.') || ref.includes('ya.ru')) {
-    return { channel: 'seo', engine: 'Yandex Search' };
-  }
-  if (s.includes('baidu') || ref.includes('baidu.')) {
-    return { channel: 'seo', engine: 'Baidu Search' };
-  }
-  if (s.includes('sogou') || ref.includes('sogou.')) {
-    return { channel: 'seo', engine: 'Sogou Search' };
-  }
-  if (s.includes('360 search') || ref.includes('so.com')) {
-    return { channel: 'seo', engine: '360 Search' };
-  }
-  if (s.includes('ecosia') || ref.includes('ecosia.')) {
-    return { channel: 'seo', engine: 'Ecosia Search' };
-  }
-  if (s.includes('naver') || ref.includes('naver.')) {
-    return { channel: 'seo', engine: 'Naver Search' };
-  }
-  if (s.includes('startpage') || ref.includes('startpage.')) {
-    return { channel: 'seo', engine: 'Startpage Search' };
-  }
-  if (s.includes('qwant') || ref.includes('qwant.')) {
-    return { channel: 'seo', engine: 'Qwant Search' };
-  }
+const SEO_RULES: SearchRule[] = [
+  {
+    engine: 'Google Search',
+    sources: ['google'],
+    referrers: ['google.'],
+    excludedSources: ['gemini', 'mail'],
+    excludedReferrers: ['mail.google.', 'gemini.google.'],
+  },
+  { engine: 'Bing Search', sources: ['bing'], referrers: ['bing.'] },
+  { engine: 'Yahoo Search', sources: ['yahoo'], referrers: ['yahoo.'] },
+  { engine: 'DuckDuckGo', sources: ['duckduckgo'], referrers: ['duckduckgo.'] },
+  { engine: 'Brave Search', sources: ['brave'], referrers: ['search.brave.'] },
+  { engine: 'Yandex Search', sources: ['yandex'], referrers: ['yandex.', 'ya.ru'] },
+  { engine: 'Baidu Search', sources: ['baidu'], referrers: ['baidu.'] },
+  { engine: 'Sogou Search', sources: ['sogou'], referrers: ['sogou.'] },
+  { engine: '360 Search', sources: ['360 search'], referrers: ['so.com'] },
+  { engine: 'Ecosia Search', sources: ['ecosia'], referrers: ['ecosia.'] },
+  { engine: 'Naver Search', sources: ['naver'], referrers: ['naver.'] },
+  { engine: 'Startpage Search', sources: ['startpage'], referrers: ['startpage.'] },
+  { engine: 'Qwant Search', sources: ['qwant'], referrers: ['qwant.'] },
+];
 
-  return { channel: 'other', engine: src || 'Direct' };
+const SEARCH_RULES = [...GEO_RULES, ...SEO_RULES];
+const GEO_TOTAL = -1;
+const SEO_TOTAL = -2;
+
+function classifySearchChannel(source: string, referrer: string | null): SearchChannel | null {
+  const s = source.trim().toLowerCase();
+  const ref = (referrer ?? '').trim().toLowerCase();
+  const index = SEARCH_RULES.findIndex((rule) => {
+    const sourceMatches = rule.sources.some((term) => rule.exactSource ? s === term : s.includes(term));
+    return (sourceMatches && !rule.excludedSources?.some((term) => s.includes(term))) ||
+      (rule.referrers.some((term) => ref.includes(term)) && !rule.excludedReferrers?.some((term) => ref.includes(term)));
+  });
+  if (index === -1) return null;
+  return index < GEO_RULES.length ? 'geo' : 'seo';
+}
+
+// Use the same ordered rules inside SQLite so distinct counts span all aliases.
+function searchEngineSql(): string {
+  const match = (field: string, terms: string[], excluded: string[] = [], exact = false) => {
+    const include = terms.map((term) => exact ? field + " = '" + term + "'" : "instr(" + field + ", '" + term + "') > 0");
+    const exclude = excluded.map((term) => "instr(" + field + ", '" + term + "') = 0");
+    return '(' + ['(' + include.join(' OR ') + ')', ...exclude].join(' AND ') + ')';
+  };
+  const cases = SEARCH_RULES.map((rule, index) => {
+    const source = match('normalized_source', rule.sources, rule.excludedSources, rule.exactSource);
+    const referrer = match('normalized_referrer', rule.referrers, rule.excludedReferrers);
+    return 'WHEN ' + source + ' OR ' + referrer + ' THEN ' + index;
+  });
+  return 'CASE ' + cases.join(' ') + ' END';
+}
+
+const SEARCH_ENGINE_SQL = searchEngineSql();
+const SEARCH_CANDIDATE = "(source != 'Direct' OR referrer != '')";
+
+// SQLite lower() folds ASCII. Also fold the two non-ASCII characters that
+// JavaScript lowercases to strings containing an ASCII letter.
+function normalizeSearchSql(column: 'source' | 'referrer'): string {
+  return "lower(trim(replace(replace(" + column +
+    ", 'K', 'k'), 'İ', 'i̇'), char(9,10,11,12,13,32,160,5760,8192,8193,8194,8195,8196,8197," +
+    "8198,8199,8200,8201,8202,8232,8233,8239,8287,12288,65279)))";
+}
+
+type Visits = { views: number; visitors: number };
+type SearchSource = { source: string; referrer: string | null; views: number };
+type Page = { path: string; title: string | null };
+type Location = { country: string; city: string };
+type Coordinates = { lat: number; lng: number };
+
+interface StatsRows {
+  summary: Visits & { inquiryClicks: number; countriesCount: number };
+  previous: Visits;
+  realtime: { views30m: number; active30m: number; active5m: number };
+  realtimeEvents: { ts: number; country: string; city: string | null; lat: number | null; lng: number | null; path: string };
+  trend: Visits & { bidx: number };
+  searchTrend: SearchSource & { bidx: number };
+  searchTotals: Visits & { groupId: number };
+  searchLandingPages: SearchSource & Page;
+  previousSearch: SearchSource;
+  countries: Visits & { code: string };
+  cities: Visits & Location & Coordinates;
+  pages: Visits & Page;
+  sources: Visits & { source: string };
+  devices: { device: string; views: number };
+  recent: { ts: number; country: string; city: string | null; path: string; source: string; device: string; event_type: string };
 }
 
 function buildTimeBuckets(range: TimeRange, now: number): Array<{ key: string; label: string; start: number; end: number }> {
@@ -164,7 +177,7 @@ function buildTimeBuckets(range: TimeRange, now: number): Array<{ key: string; l
 
   if (range === 'today') {
     const endHour = new Date(now);
-    endHour.setMinutes(0, 0, 0);
+    endHour.setUTCMinutes(0, 0, 0);
     for (let i = 23; i >= 0; i--) {
       const start = endHour.getTime() - i * 3600_000;
       const d = new Date(start);
@@ -267,183 +280,131 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
   try {
     const db = env.ANALYTICS_DB;
 
-    const [
-      summaryRow,
-      prevRow,
-      inquiriesRow,
-      countriesCountRow,
-      rt30Row,
-      rt5Row,
-      rtRows,
-      trendRows,
-      prevSourceRows,
-      countryRows,
-      cityRows,
-      pageRows,
-      sourceRows,
-      deviceRows,
-      recentRows,
-    ] = await Promise.all([
-      db
-        .prepare(
-          `SELECT COUNT(*) AS views, COUNT(DISTINCT visitor_hash) AS visitors
-           FROM page_views WHERE event_type = 'pageview' AND ts >= ?`
-        )
-        .bind(since)
-        .first<{ views: number; visitors: number }>(),
+    const buckets = buildTimeBuckets(range, now);
+    const firstBucket = buckets[0];
+    const bucketMs = firstBucket.end - firstBucket.start;
+    const bucketEnd = buckets[buckets.length - 1].end;
+    // Keep the original rolling window and clip it to the displayed buckets.
+    const trendStart = Math.max(since, firstBucket.start);
 
-      db
-        .prepare(
-          `SELECT COUNT(*) AS views, COUNT(DISTINCT visitor_hash) AS visitors
-           FROM page_views WHERE event_type = 'pageview' AND ts >= ? AND ts < ?`
+    const statements = {
+      summary: db.prepare(`
+        SELECT COUNT(CASE WHEN event_type = 'pageview' THEN 1 END) AS views,
+               COUNT(DISTINCT CASE WHEN event_type = 'pageview' THEN visitor_hash END) AS visitors,
+               COUNT(CASE WHEN event_type != 'pageview' THEN 1 END) AS inquiryClicks,
+               COUNT(DISTINCT CASE WHEN event_type = 'pageview' AND country != 'XX' THEN country END) AS countriesCount
+        FROM page_views WHERE ts >= ?
+      `).bind(since),
+      previous: db.prepare(`
+        SELECT COUNT(*) AS views, COUNT(DISTINCT visitor_hash) AS visitors
+        FROM page_views WHERE event_type = 'pageview' AND ts >= ? AND ts < ?
+      `).bind(prevSince, since),
+      realtime: db.prepare(`
+        SELECT COUNT(*) AS views30m, COUNT(DISTINCT visitor_hash) AS active30m,
+               COUNT(DISTINCT CASE WHEN ts >= ? THEN visitor_hash END) AS active5m
+        FROM page_views WHERE event_type = 'pageview' AND ts >= ?
+      `).bind(fiveMinAgo, thirtyMinAgo),
+      realtimeEvents: db.prepare(`
+        SELECT ts, country, city, lat, lng, path
+        FROM page_views WHERE event_type = 'pageview' AND ts >= ? ORDER BY ts DESC LIMIT 400
+      `).bind(thirtyMinAgo),
+      trend: db.prepare(`
+        SELECT CAST((ts - ?) / ? AS INTEGER) AS bidx,
+               COUNT(*) AS views, COUNT(DISTINCT visitor_hash) AS visitors
+        FROM page_views WHERE event_type = 'pageview' AND ts >= ? AND ts < ?
+        GROUP BY bidx
+      `).bind(firstBucket.start, bucketMs, trendStart, bucketEnd),
+      searchTrend: db.prepare(`
+        SELECT CAST((ts - ?) / ? AS INTEGER) AS bidx, source, referrer, COUNT(*) AS views
+        FROM page_views
+        WHERE event_type = 'pageview' AND ts >= ? AND ts < ? AND ${SEARCH_CANDIDATE}
+        GROUP BY bidx, source, referrer
+      `).bind(firstBucket.start, bucketMs, trendStart, bucketEnd),
+      searchTotals: db.prepare(`
+        WITH search_views AS MATERIALIZED (
+          SELECT source, COALESCE(referrer, '') AS referrer, visitor_hash
+          FROM page_views WHERE event_type = 'pageview' AND ts >= ? AND ${SEARCH_CANDIDATE}
+        ), source_stats AS (
+          SELECT source, referrer, COUNT(*) AS views, COUNT(DISTINCT visitor_hash) AS visitors,
+                 ${normalizeSearchSql('source')} AS normalized_source,
+                 ${normalizeSearchSql('referrer')} AS normalized_referrer
+          FROM search_views GROUP BY source, referrer
+        ), classified AS (
+          SELECT source, referrer, views, visitors, ${SEARCH_ENGINE_SQL} AS engineId
+          FROM source_stats
+        ), search_groups AS MATERIALIZED (
+          SELECT source, referrer, views, visitors,
+                 CASE WHEN scope = 'engine' THEN engineId
+                      WHEN engineId < ${GEO_RULES.length} THEN ${GEO_TOTAL} ELSE ${SEO_TOTAL} END AS groupId
+          FROM classified CROSS JOIN (SELECT 'engine' AS scope UNION ALL SELECT 'channel')
+          WHERE engineId IS NOT NULL
+        ), totals AS MATERIALIZED (
+          SELECT groupId, SUM(views) AS views,
+                 CASE WHEN COUNT(*) = 1 THEN MAX(visitors) END AS visitors
+          FROM search_groups GROUP BY groupId
+        ), deduped_visitors AS (
+          SELECT g.groupId, COUNT(DISTINCT v.visitor_hash) AS visitors
+          FROM totals t JOIN search_groups g USING (groupId)
+          JOIN search_views v USING (source, referrer)
+          WHERE t.visitors IS NULL GROUP BY g.groupId
         )
-        .bind(prevSince, since)
-        .first<{ views: number; visitors: number }>(),
+        SELECT t.groupId, t.views, COALESCE(t.visitors, d.visitors, 0) AS visitors
+        FROM totals t LEFT JOIN deduped_visitors d USING (groupId)
+      `).bind(since),
+      searchLandingPages: db.prepare(`
+        SELECT path, MAX(title) AS title, source, referrer, COUNT(*) AS views
+        FROM page_views WHERE event_type = 'pageview' AND ts >= ? AND ${SEARCH_CANDIDATE}
+        GROUP BY path, source, referrer ORDER BY views DESC LIMIT 300
+      `).bind(since),
+      previousSearch: db.prepare(`
+        SELECT source, referrer, COUNT(*) AS views
+        FROM page_views WHERE event_type = 'pageview' AND ts >= ? AND ts < ? AND ${SEARCH_CANDIDATE}
+        GROUP BY source, referrer
+      `).bind(prevSince, since),
+      countries: db.prepare(`
+        SELECT country AS code, COUNT(*) AS views, COUNT(DISTINCT visitor_hash) AS visitors
+        FROM page_views WHERE event_type = 'pageview' AND ts >= ?
+        GROUP BY country ORDER BY views DESC LIMIT 30
+      `).bind(since),
+      cities: db.prepare(`
+        SELECT country, COALESCE(NULLIF(city, ''), country) AS city, AVG(lat) AS lat, AVG(lng) AS lng,
+               COUNT(*) AS views, COUNT(DISTINCT visitor_hash) AS visitors
+        FROM page_views
+        WHERE event_type = 'pageview' AND ts >= ? AND lat IS NOT NULL AND lng IS NOT NULL
+        GROUP BY country, COALESCE(NULLIF(city, ''), country) ORDER BY views DESC LIMIT 45
+      `).bind(since),
+      pages: db.prepare(`
+        SELECT path, MAX(title) AS title, COUNT(*) AS views, COUNT(DISTINCT visitor_hash) AS visitors
+        FROM page_views WHERE event_type = 'pageview' AND ts >= ?
+        GROUP BY path ORDER BY views DESC LIMIT 12
+      `).bind(since),
+      sources: db.prepare(`
+        SELECT source, COUNT(*) AS views, COUNT(DISTINCT visitor_hash) AS visitors
+        FROM page_views WHERE event_type = 'pageview' AND ts >= ?
+        GROUP BY source ORDER BY views DESC LIMIT 10
+      `).bind(since),
+      devices: db.prepare(`
+        SELECT device, COUNT(*) AS views
+        FROM page_views WHERE event_type = 'pageview' AND ts >= ? GROUP BY device
+      `).bind(since),
+      recent: db.prepare(`
+        SELECT ts, path, country, city, source, device, event_type
+        FROM page_views ORDER BY ts DESC LIMIT 25
+      `),
+    } satisfies Record<keyof StatsRows, D1PreparedStatement>;
 
-      db
-        .prepare(
-          `SELECT COUNT(*) AS clicks
-           FROM page_views WHERE event_type != 'pageview' AND ts >= ?`
-        )
-        .bind(since)
-        .first<{ clicks: number }>(),
+    const queryKeys = Object.keys(statements) as Array<keyof StatsRows>;
+    const dbStart = performance.now();
+    const results = await db.batch<unknown>(queryKeys.map((key) => statements[key]));
+    const dbDuration = performance.now() - dbStart;
+    // D1 returns the heterogeneous results in statement order.
+    const rows = Object.fromEntries(queryKeys.map((key, index) => [key, results[index].results])) as {
+      [Key in keyof StatsRows]: StatsRows[Key][];
+    };
 
-      db
-        .prepare(
-          `SELECT COUNT(DISTINCT country) AS cnt
-           FROM page_views WHERE event_type = 'pageview' AND ts >= ? AND country != 'XX'`
-        )
-        .bind(since)
-        .first<{ cnt: number }>(),
-
-      db
-        .prepare(
-          `SELECT COUNT(*) AS views, COUNT(DISTINCT visitor_hash) AS visitors
-           FROM page_views WHERE event_type = 'pageview' AND ts >= ?`
-        )
-        .bind(thirtyMinAgo)
-        .first<{ views: number; visitors: number }>(),
-
-      db
-        .prepare(
-          `SELECT COUNT(DISTINCT visitor_hash) AS visitors
-           FROM page_views WHERE event_type = 'pageview' AND ts >= ?`
-        )
-        .bind(fiveMinAgo)
-        .first<{ visitors: number }>(),
-
-      db
-        .prepare(
-          `SELECT ts, country, city, lat, lng, path, visitor_hash
-           FROM page_views WHERE event_type = 'pageview' AND ts >= ? ORDER BY ts DESC LIMIT 400`
-        )
-        .bind(thirtyMinAgo)
-        .all<{
-          ts: number;
-          country: string;
-          city: string;
-          lat: number | null;
-          lng: number | null;
-          path: string;
-          visitor_hash: string;
-        }>(),
-
-      db
-        .prepare(
-          `SELECT ts, visitor_hash, source, referrer, path, title
-           FROM page_views WHERE event_type = 'pageview' AND ts >= ?`
-        )
-        .bind(since)
-        .all<{
-          ts: number;
-          visitor_hash: string;
-          source: string;
-          referrer: string;
-          path: string;
-          title: string;
-        }>(),
-
-      db
-        .prepare(
-          `SELECT source, referrer, COUNT(*) AS views
-           FROM page_views WHERE event_type = 'pageview' AND ts >= ? AND ts < ?
-           GROUP BY source, referrer`
-        )
-        .bind(prevSince, since)
-        .all<{ source: string; referrer: string; views: number }>(),
-
-      db
-        .prepare(
-          `SELECT country AS code, COUNT(*) AS views, COUNT(DISTINCT visitor_hash) AS visitors
-           FROM page_views WHERE event_type = 'pageview' AND ts >= ?
-           GROUP BY country ORDER BY views DESC LIMIT 30`
-        )
-        .bind(since)
-        .all<{ code: string; views: number; visitors: number }>(),
-
-      db
-        .prepare(
-          `SELECT country, COALESCE(NULLIF(city, ''), country) AS city,
-                  AVG(lat) AS lat, AVG(lng) AS lng,
-                  COUNT(*) AS views, COUNT(DISTINCT visitor_hash) AS visitors
-           FROM page_views
-           WHERE event_type = 'pageview' AND ts >= ? AND lat IS NOT NULL AND lng IS NOT NULL
-           GROUP BY country, COALESCE(NULLIF(city, ''), country)
-           ORDER BY views DESC LIMIT 45`
-        )
-        .bind(since)
-        .all<{
-          country: string;
-          city: string;
-          lat: number;
-          lng: number;
-          views: number;
-          visitors: number;
-        }>(),
-
-      db
-        .prepare(
-          `SELECT path, MAX(title) AS title, COUNT(*) AS views, COUNT(DISTINCT visitor_hash) AS visitors
-           FROM page_views WHERE event_type = 'pageview' AND ts >= ?
-           GROUP BY path ORDER BY views DESC LIMIT 12`
-        )
-        .bind(since)
-        .all<{ path: string; title: string; views: number; visitors: number }>(),
-
-      db
-        .prepare(
-          `SELECT source, COUNT(*) AS views, COUNT(DISTINCT visitor_hash) AS visitors
-           FROM page_views WHERE event_type = 'pageview' AND ts >= ?
-           GROUP BY source ORDER BY views DESC LIMIT 10`
-        )
-        .bind(since)
-        .all<{ source: string; views: number; visitors: number }>(),
-
-      db
-        .prepare(
-          `SELECT device, COUNT(*) AS views
-           FROM page_views WHERE event_type = 'pageview' AND ts >= ?
-           GROUP BY device`
-        )
-        .bind(since)
-        .all<{ device: string; views: number }>(),
-
-      db
-        .prepare(
-          `SELECT ts, path, country, city, source, device, event_type
-           FROM page_views ORDER BY ts DESC LIMIT 25`
-        )
-        .all<{
-          ts: number;
-          path: string;
-          country: string;
-          city: string;
-          source: string;
-          device: string;
-          event_type: string;
-        }>(),
-    ]);
-
+    const [summaryRow] = rows.summary;
+    const [prevRow] = rows.previous;
+    const [realtimeRow] = rows.realtime;
     const totalViews = Number(summaryRow?.views || 0);
     const uniqueVisitors = Number(summaryRow?.visitors || 0);
 
@@ -454,7 +415,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       { country: string; city: string; lat: number; lng: number; count: number; lastPath: string; secondsAgo: number }
     >();
 
-    for (const row of rtRows.results || []) {
+    for (const row of rows.realtimeEvents) {
       const minAgo = Math.floor((now - row.ts) / 60_000);
       if (minAgo >= 0 && minAgo < 30) {
         perMinuteCounts[29 - minAgo] += 1;
@@ -492,95 +453,60 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       };
     });
 
-    // Aggregate trend buckets + SEO & GEO Search Acquisition
-    const buckets = buildTimeBuckets(range, now);
-    const bucketSets = buckets.map(() => ({
-      views: 0,
-      visitors: new Set<string>(),
-      seoViews: 0,
-      geoViews: 0,
-    }));
+    const bucketStats = buckets.map(() => ({ views: 0, visitors: 0, seoViews: 0, geoViews: 0 }));
+    for (const { bidx, views, visitors } of rows.trend) {
+      if (bidx >= 0 && bidx < buckets.length) {
+        bucketStats[bidx].views = views;
+        bucketStats[bidx].visitors = visitors;
+      }
+    }
+    for (const { bidx, source, referrer, views } of rows.searchTrend) {
+      if (bidx >= 0 && bidx < buckets.length) {
+        const channel = classifySearchChannel(source, referrer);
+        if (channel === 'seo') bucketStats[bidx].seoViews += views;
+        if (channel === 'geo') bucketStats[bidx].geoViews += views;
+      }
+    }
 
-    let seoViews = 0;
-    const seoVisitorSet = new Set<string>();
-    let geoViews = 0;
-    const geoVisitorSet = new Set<string>();
-    const seoEngineMap = new Map<string, { views: number; visitors: Set<string> }>();
-    const geoEngineMap = new Map<string, { views: number; visitors: Set<string> }>();
     const searchLandingMap = new Map<string, { title: string; seoViews: number; geoViews: number }>();
-
-    for (const row of trendRows.results || []) {
-      const { channel, engine } = classifySearchChannel(row.source, row.referrer);
-
-      for (let i = 0; i < buckets.length; i++) {
-        if (row.ts >= buckets[i].start && row.ts < buckets[i].end) {
-          bucketSets[i].views += 1;
-          bucketSets[i].visitors.add(row.visitor_hash);
-          if (channel === 'seo') bucketSets[i].seoViews += 1;
-          if (channel === 'geo') bucketSets[i].geoViews += 1;
-          break;
-        }
-      }
-
-      if (channel === 'seo') {
-        seoViews += 1;
-        seoVisitorSet.add(row.visitor_hash);
-        const existing = seoEngineMap.get(engine) || { views: 0, visitors: new Set<string>() };
-        existing.views += 1;
-        existing.visitors.add(row.visitor_hash);
-        seoEngineMap.set(engine, existing);
-      } else if (channel === 'geo') {
-        geoViews += 1;
-        geoVisitorSet.add(row.visitor_hash);
-        const existing = geoEngineMap.get(engine) || { views: 0, visitors: new Set<string>() };
-        existing.views += 1;
-        existing.visitors.add(row.visitor_hash);
-        geoEngineMap.set(engine, existing);
-      }
-
-      if (channel === 'seo' || channel === 'geo') {
-        const lp = searchLandingMap.get(row.path) || {
-          title: row.title || row.path,
-          seoViews: 0,
-          geoViews: 0,
-        };
-        if (channel === 'seo') lp.seoViews += 1;
-        else lp.geoViews += 1;
-        if (!lp.title && row.title) lp.title = row.title;
-        searchLandingMap.set(row.path, lp);
-      }
+    for (const row of rows.searchLandingPages) {
+      const channel = classifySearchChannel(row.source, row.referrer);
+      if (!channel) continue;
+      const page = searchLandingMap.get(row.path) || { title: '', seoViews: 0, geoViews: 0 };
+      if (!page.title && row.title) page.title = row.title;
+      if (channel === 'seo') page.seoViews += row.views;
+      else page.geoViews += row.views;
+      searchLandingMap.set(row.path, page);
     }
 
-    let prevSeoViews = 0;
-    let prevGeoViews = 0;
-    for (const row of prevSourceRows.results || []) {
-      const { channel } = classifySearchChannel(row.source, row.referrer);
-      const count = Number(row.views || 0);
-      if (channel === 'seo') prevSeoViews += count;
-      else if (channel === 'geo') prevGeoViews += count;
+    const prevSearchViews = { seo: 0, geo: 0 };
+    for (const row of rows.previousSearch) {
+      const channel = classifySearchChannel(row.source, row.referrer);
+      if (channel) prevSearchViews[channel] += row.views;
     }
 
-    const seoEngines = Array.from(seoEngineMap.entries())
-      .map(([engine, info]) => ({
-        engine,
-        channel: 'seo' as const,
-        views: info.views,
-        visitors: info.visitors.size,
-        shareOfTotal: totalViews > 0 ? Number(((info.views / totalViews) * 100).toFixed(1)) : 0,
-        shareOfChannel: seoViews > 0 ? Number(((info.views / seoViews) * 100).toFixed(1)) : 0,
-      }))
-      .sort((a, b) => b.views - a.views);
+    const searchTotals = new Map(rows.searchTotals.map((row) => [row.groupId, row]));
+    const seoVisits = searchTotals.get(SEO_TOTAL) ?? { views: 0, visitors: 0 };
+    const geoVisits = searchTotals.get(GEO_TOTAL) ?? { views: 0, visitors: 0 };
+    const seoViews = seoVisits.views;
+    const geoViews = geoVisits.views;
+    const share = (views: number, total: number) => total > 0 ? Number(((views / total) * 100).toFixed(1)) : 0;
 
-    const geoEngines = Array.from(geoEngineMap.entries())
-      .map(([engine, info]) => ({
-        engine,
-        channel: 'geo' as const,
-        views: info.views,
-        visitors: info.visitors.size,
-        shareOfTotal: totalViews > 0 ? Number(((info.views / totalViews) * 100).toFixed(1)) : 0,
-        shareOfChannel: geoViews > 0 ? Number(((info.views / geoViews) * 100).toFixed(1)) : 0,
-      }))
-      .sort((a, b) => b.views - a.views);
+    function searchEngines(channel: SearchChannel, channelViews: number) {
+      return rows.searchTotals
+        .filter(({ groupId }) => channel === 'geo'
+          ? groupId >= 0 && groupId < GEO_RULES.length
+          : groupId >= GEO_RULES.length)
+        .map(({ groupId, views, visitors }) => ({
+          engine: SEARCH_RULES[groupId].engine,
+          channel,
+          views,
+          visitors,
+          shareOfTotal: share(views, totalViews),
+          shareOfChannel: share(views, channelViews),
+        }))
+        .sort((a, b) => b.views - a.views);
+    }
 
     const searchTopLandingPages = Array.from(searchLandingMap.entries())
       .map(([path, info]) => ({
@@ -597,25 +523,25 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     const searchAcquisition = {
       seo: {
         views: seoViews,
-        visitors: seoVisitorSet.size,
-        prevViews: prevSeoViews,
-        share: totalViews > 0 ? Number(((seoViews / totalViews) * 100).toFixed(1)) : 0,
-        engines: seoEngines,
+        visitors: seoVisits.visitors,
+        prevViews: prevSearchViews.seo,
+        share: share(seoViews, totalViews),
+        engines: searchEngines('seo', seoViews),
       },
       geo: {
         views: geoViews,
-        visitors: geoVisitorSet.size,
-        prevViews: prevGeoViews,
-        share: totalViews > 0 ? Number(((geoViews / totalViews) * 100).toFixed(1)) : 0,
-        engines: geoEngines,
+        visitors: geoVisits.visitors,
+        prevViews: prevSearchViews.geo,
+        share: share(geoViews, totalViews),
+        engines: searchEngines('geo', geoViews),
       },
       combinedSearchViews,
-      combinedSearchShare: totalViews > 0 ? Number(((combinedSearchViews / totalViews) * 100).toFixed(1)) : 0,
+      combinedSearchShare: share(combinedSearchViews, totalViews),
       trend: buckets.map((b, i) => ({
         dateKey: b.key,
         label: b.label,
-        seoViews: bucketSets[i].seoViews,
-        geoViews: bucketSets[i].geoViews,
+        seoViews: bucketStats[i].seoViews,
+        geoViews: bucketStats[i].geoViews,
       })),
       topLandingPages: searchTopLandingPages,
     };
@@ -623,18 +549,18 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     const trend = buckets.map((b, i) => ({
       dateKey: b.key,
       label: b.label,
-      views: bucketSets[i].views,
-      visitors: bucketSets[i].visitors.size,
+      views: bucketStats[i].views,
+      visitors: bucketStats[i].visitors,
     }));
 
     const devices = { desktop: 0, mobile: 0, tablet: 0 };
-    for (const d of deviceRows.results || []) {
+    for (const d of rows.devices) {
       if (d.device === 'desktop' || d.device === 'mobile' || d.device === 'tablet') {
         devices[d.device] = Number(d.views || 0);
       }
     }
 
-    return jsonResponse({
+    const payload: AnalyticsPayload = {
       mode: 'live',
       range,
       generatedAt: new Date(now).toISOString(),
@@ -643,25 +569,25 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         uniqueVisitors,
         prevViews: Number(prevRow?.views || 0),
         prevVisitors: Number(prevRow?.visitors || 0),
-        inquiryClicks: Number(inquiriesRow?.clicks || 0),
-        countriesCount: Number(countriesCountRow?.cnt || 0),
+        inquiryClicks: Number(summaryRow?.inquiryClicks || 0),
+        countriesCount: Number(summaryRow?.countriesCount || 0),
         avgPagesPerVisitor: uniqueVisitors > 0 ? Number((totalViews / uniqueVisitors).toFixed(2)) : 0,
       },
       realtime: {
-        active30m: Number(rt30Row?.visitors || 0),
-        active5m: Number(rt5Row?.visitors || 0),
-        views30m: Number(rt30Row?.views || 0),
+        active30m: Number(realtimeRow?.active30m || 0),
+        active5m: Number(realtimeRow?.active5m || 0),
+        views30m: Number(realtimeRow?.views30m || 0),
         perMinute,
         activeLocations: Array.from(activeLocMap.values()).slice(0, 20),
       },
       trend,
-      countries: (countryRows.results || []).map((r) => ({
+      countries: rows.countries.map((r) => ({
         code: r.code,
         views: Number(r.views),
         visitors: Number(r.visitors),
         share: totalViews > 0 ? Number(((Number(r.views) / totalViews) * 100).toFixed(1)) : 0,
       })),
-      cities: (cityRows.results || []).map((r) => ({
+      cities: rows.cities.map((r) => ({
         country: r.country,
         city: r.city,
         lat: Number(r.lat),
@@ -669,14 +595,14 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         views: Number(r.views),
         visitors: Number(r.visitors),
       })),
-      topPages: (pageRows.results || []).map((r) => ({
+      topPages: rows.pages.map((r) => ({
         path: r.path,
         title: r.title || r.path,
         views: Number(r.views),
         visitors: Number(r.visitors),
         share: totalViews > 0 ? Number(((Number(r.views) / totalViews) * 100).toFixed(1)) : 0,
       })),
-      sources: (sourceRows.results || []).map((r) => ({
+      sources: rows.sources.map((r) => ({
         source: r.source,
         views: Number(r.views),
         visitors: Number(r.visitors),
@@ -684,7 +610,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       })),
       searchAcquisition,
       devices,
-      recentEvents: (recentRows.results || []).map((r) => ({
+      recentEvents: rows.recent.map((r) => ({
         ts: Number(r.ts),
         path: r.path,
         country: r.country,
@@ -693,7 +619,8 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         device: r.device,
         eventType: r.event_type,
       })),
-    });
+    };
+    return jsonResponse(payload, 200, dbDuration);
   } catch (err) {
     return jsonResponse({ error: 'QUERY_FAILED', message: String(err) }, 500);
   }
