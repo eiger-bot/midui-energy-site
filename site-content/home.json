@@ -3,7 +3,7 @@
     {
       "eyebrow": "FULL-LINE LiFePO₄, SUPERCAPACITORS & SUBSEA POWER",
       "title": "BORN OF THE GLACIER: RESIDENTIAL TO C&I BESS",
-      "subtitle": "Scalable Grade-A LiFePO₄ systems from 1.28 kWh drop-in packs to 241 kWh C&I outdoor cabinets — extended with 100Ah/314Ah prismatic cells, 1,000,000-cycle supercapacitor modules, and deep-sea marine packs engineered for extreme cold (−20°C to −40°C).",
+      "subtitle": "From 1.28 kWh LiFePO₄ drop-in packs to 241 kWh C&I cabinets, the range includes 100Ah and 314Ah prismatic cells, a 35.5Ah UAV pouch cell (≥320 Wh/kg, −40°C discharge), supercapacitors, and deep-sea packs.",
       "image": "/images/hero/hero-1.jpg",
       "imageAlt": "Commercial battery energy storage containers surrounded by mountain forest",
       "ctaText": "Explore Full Catalog",
@@ -11,8 +11,8 @@
     },
     {
       "eyebrow": "GLACIER-GRADE ALL-WEATHER RELIABILITY",
-      "title": "IP66 STACKABLE HV, SUPERCAPACITORS & SUBSEA POWER",
-      "subtitle": "From −30°C high-altitude 314Ah utility cells and IP65/IP66 outdoor solar storage to 1,000,000-cycle 48V supercapacitors and stainless pressure-tolerant deep-sea propulsion packs.",
+      "title": "IP65/IP66 STACKABLE ESS, SUPERCAPACITORS & SUBSEA POWER",
+      "subtitle": "IP65 high-voltage and IP66 low-voltage stackable ESS, 1,000,000-cycle supercapacitors, and pressure-tolerant or conformal battery packs for deep-sea platforms.",
       "image": "/images/hero/hero-2.jpg",
       "imageAlt": "High-resolution alpine solar and battery energy storage station in snowy mountains",
       "ctaText": "View HV & C&I BESS",
@@ -22,7 +22,7 @@
   "featuredSection": {
     "titlePrefix": "Glacier-Grade",
     "titleHighlight": "Energy Storage Portfolio",
-    "intro": "Covering 15+ standardized BESS series (40+ configurations) plus Grade-A 100Ah/314Ah prismatic cells, 1,000,000-cycle 48V supercapacitor modules, and deep-sea marine battery packs engineered for extreme environments.",
+    "intro": "Explore 22 product lines across seven categories, including 15 standardized LiFePO₄ series, 100Ah and 314Ah prismatic cells, a 35.5Ah UAV pouch cell (≥320 Wh/kg, −40°C discharge), supercapacitors, and deep-sea battery packs.",
     "cards": [
       {
         "title": "12V / 24V LiFePO₄ Series",
@@ -33,7 +33,7 @@
       },
       {
         "title": "48V / 51.2V Residential ESS",
-        "description": "3U rack modules, sleek wall/floor units (4.9–32.1 kWh), and IP66 outdoor stackable AIR 5220 S towers with up to 8,000 cycles and 63-unit parallel support.",
+        "description": "3U rack modules, wall and floor ESS up to 32.1 kWh, and IP66 AIR 5220 S stacks up to 26.1 kWh. Selected floor and wall systems support up to 63 parallel units.",
         "image": "/images/products/air-5220-s-series.png",
         "imageAlt": "MIDUI ENERGY AIR 5220 S Series IP66 Stackable 51.2V ESS",
         "link": "/products/?category=low-voltage-ess"
@@ -54,16 +54,16 @@
       },
       {
         "title": "Grade-A Core Cells & Supercapacitors",
-        "description": "100Ah 3C/10C high-rate & 314Ah 8,000-cycle prismatic LFP cells alongside 1,000,000-cycle 48V 165F IP65 supercapacitor modules (−40°C to +65°C).",
+        "description": "100Ah high-rate and 314Ah utility LFP cells, the 35.5Ah MD-UAV35.5 pouch cell (≥320 Wh/kg, −40°C discharge), and the 1,000,000-cycle MD-SC48165 48V 165F supercapacitor.",
         "image": "/images/products/supercap-48v-165f.png",
-        "imageAlt": "MIDUI ENERGY 48V 165F High-Power Supercapacitor Module",
+        "imageAlt": "MIDUI ENERGY MD-SC48165 48V 165F High-Power Supercapacitor Module",
         "link": "/products/?category=supercapacitors"
       },
       {
         "title": "Marine & Deep-Sea Subsea Packs",
         "description": "Integrated cell + BMS + stainless pressure-tolerant & conformal ultra-light (~217 Wh/kg) subsea propulsion packs from 1.35 kWh to 55.37 kWh.",
-        "image": "/images/products/subsea-jt295d195-bms.png",
-        "imageAlt": "MIDUI ENERGY JT295D195-BMS 533mm Deep-Sea Subsea Power Pack",
+        "image": "/images/products/subsea-md-sub295.png",
+        "imageAlt": "MIDUI ENERGY MD-SUB295 533mm Deep-Sea Subsea Power Pack",
         "link": "/products/?category=marine-subsea"
       }
     ]
@@ -72,9 +72,9 @@
     "titlePrefix": "Product Supply Chain Service Provider &",
     "titleHighlight": "Joint Smart Manufacturing Partner",
     "leftParagraph": "As an energy storage product supply chain service provider backed by our joint smart manufacturing plant, MIDUI ENERGY delivers a complete portfolio of Grade-A LiFePO₄ battery systems spanning 12.8V to 768V platforms, engineered with smart BMS protection, CAN / RS485 / RS232 closed-loop inverter compatibility, and intuitive LED or color touchscreen monitoring across every product tier.",
-    "rightParagraph": "Partnering directly with global solar distributors, EPC contractors, and OEM/ODM brands, our 15 standardized BESS series plus core cells, supercapacitors, and subsea packs deliver 6,000–8,000+ cycles, IP20–IP66 protection, −20°C to +55°C discharging, and full CE, UN38.3, IEC 62619, UL 9540A, RoHS, and ISO 9001 compliance.",
+    "rightParagraph": "For solar distributors, EPC contractors, and OEM/ODM brands, we supply 15 standardized LiFePO₄ series plus prismatic ESS cells, UAV pouch cells, supercapacitors, and subsea packs. Select storage systems are rated for 6,000–8,000 cycles, discharging from −20°C to +55°C, and ingress protection up to IP66.",
     "stats": [
-      { "value": "15+ Series", "label": "40+ Standardized Models" },
+      { "value": "15 Series", "label": "40+ Standardized Models" },
       { "value": "8,000+", "label": "Max Deep Cycle Life" },
       { "value": "1.28–241 kWh", "label": "Single-Unit Capacity Range" },
       { "value": "IP66", "label": "Outdoor Stackable Rating" }
@@ -95,7 +95,7 @@
   },
   "sustainability": {
     "title": "Pure Clean Energy, Built for Extremes",
-    "description": "Inspired by Tibet's iconic Midui Glacier, every MIDUI ENERGY system combines cobalt-free, thermally stable Grade-A LiFePO₄ chemistry (up to 8,000+ cycles) and zero-thermal-runaway supercapacitors — maximizing solar self-consumption and long-term grid resilience under CE, UN38.3, IEC 62619, and RoHS / REACH standards.",
+    "description": "Inspired by Tibet’s Midui Glacier, our LiFePO₄ systems support long-cycle solar storage. High-cycle supercapacitors handle short power bursts in applications such as grid frequency regulation and wind pitch control.",
     "ctaText": "Explore Our Joint Smart Plant",
     "ctaLink": "/manufacturer/",
     "image": "/images/banners/midui-alpine-home.jpg",

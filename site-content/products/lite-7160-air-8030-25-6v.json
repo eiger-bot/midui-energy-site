@@ -11,7 +11,7 @@
   "seoTitle": "lite 7160-25.6V & AIR 8030-25.6V | 25.6V 7.16–8kWh 8000-Cycle Solar Battery",
   "seoDescription": "High-capacity 25.6V wall-mounted LiFePO4 batteries: lite 7160-25.6V (280Ah, 7.16kWh) and AIR 8030-25.6V (314Ah, 8kWh) with 8,000 cycles, 200A discharge, and CE / UN38.3.",
   "highlights": [
-    "Next-generation 280 Ah (7.16 kWh) and 314 Ah (8 kWh) Grade-A LiFePO₄ cells rated for 8,000 cycles.",
+    "280 Ah (7.16 kWh) and 314 Ah (8.0 kWh) Grade-A LiFePO₄ batteries rated for 8,000 cycles.",
     "High 100 A charge / 200 A discharge current supporting heavy 24V home and off-grid loads.",
     "Clean wall-mount footprint (580 × 430 × 230 mm, 62 kg) with RS485 inverter communication.",
     "Choose between digital voltmeter (lite 7160) or smart color touchscreen (AIR 8030).",
@@ -22,7 +22,7 @@
     "headers": ["Model", "Nominal Voltage", "Nominal Capacity", "Battery Energy", "Display"],
     "rows": [
       ["lite 7160-25.6V", "25.6 V", "280 Ah", "7.16 kWh", "Voltmeter"],
-      ["AIR 8030-25.6V", "25.6 V", "314 Ah", "8 kWh", "Color Touchscreen"]
+      ["AIR 8030-25.6V", "25.6 V", "314 Ah", "8.0 kWh", "Color Touchscreen"]
     ]
   },
   "parameters": [

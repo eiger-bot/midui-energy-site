@@ -1309,7 +1309,7 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
       const samples = [
         { country: 'DE', city: 'Frankfurt', lat: 50.11, lng: 8.68, path: '/products/cies-128k-241k/', source: 'Google Search' },
         { country: 'US', city: 'Los Angeles', lat: 34.05, lng: -118.24, path: '/products/lite-14k3-air-16k/', source: 'ChatGPT' },
-        { country: 'AU', city: 'Melbourne', lat: -37.81, lng: 144.96, path: '/products/air-5220-h/', source: 'Perplexity AI' },
+        { country: 'AU', city: 'Melbourne', lat: -37.81, lng: 144.96, path: '/products/air-5220-h-series/', source: 'Perplexity AI' },
         { country: 'ZA', city: 'Cape Town', lat: -33.92, lng: 18.42, path: '/products/pps-5000/', source: 'Claude AI' },
         { country: 'AE', city: 'Abu Dhabi', lat: 24.45, lng: 54.38, path: '/contact/', source: 'Google Gemini' },
         { country: 'GB', city: 'Manchester', lat: 53.48, lng: -2.24, path: '/products/', source: 'Bing Search' },

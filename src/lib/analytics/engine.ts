@@ -263,9 +263,9 @@ const DEMO_PAGES = [
   { path: '/products/', title: 'Products Center | Full-Line LiFePO4, Core Cells & Subsea Power', weight: 17 },
   { path: '/products/cies-128k-241k/', title: 'CIES 128K–241K Commercial & Industrial BESS Cabinet', weight: 13 },
   { path: '/products/lite-14k3-air-16k/', title: '51.2V 14.3–16 kWh Floor-Standing Home ESS', weight: 10 },
-  { path: '/products/supercapacitor-48v-165f/', title: 'PLMC0165C0-0048R0B 48V 165F Supercapacitor Module', weight: 8 },
-  { path: '/products/subsea-jt295d195-bms/', title: 'JT295D195-BMS 533mm Deep-Sea Subsea Power Pack (55.37 kWh)', weight: 7 },
-  { path: '/products/cell-314ah-gsp71173204f/', title: 'GSP71173204F 314Ah Utility Grade-A LiFePO4 Cell', weight: 6 },
+  { path: '/products/supercapacitor-48v-165f/', title: 'MD-SC48165 48V 165F Supercapacitor Module', weight: 8 },
+  { path: '/products/subsea-md-sub295/', title: 'MD-SUB295 533mm Deep-Sea Subsea Power Pack (55.37 kWh)', weight: 7 },
+  { path: '/products/cell-314ah-md-lfp314/', title: 'MD-LFP314 314Ah Utility Grade-A LiFePO4 Cell', weight: 6 },
   { path: '/contact/', title: 'Contact Us | MIDUI ENERGY OEM/ODM Quote', weight: 5 },
   { path: '/manufacturer/', title: 'Manufacturer | Joint Smart Manufacturing Plant', weight: 4.5 },
   { path: '/cases/', title: 'Global Project Cases | Alpine, C&I & Subsea', weight: 3.5 },
@@ -663,7 +663,7 @@ export function buildLocalPreviewPayload(range: TimeRange, includeDemo: boolean)
     activeLocations.push(
       { country: 'DE', city: 'Munich', lat: 48.14, lng: 11.58, count: 4, lastPath: '/products/cies-128k-241k/', secondsAgo: 28 },
       { country: 'US', city: 'San Jose', lat: 37.34, lng: -121.89, count: 3, lastPath: '/products/lite-14k3-air-16k/', secondsAgo: 64 },
-      { country: 'AU', city: 'Sydney', lat: -33.87, lng: 151.21, count: 2, lastPath: '/products/air-5220-h/', secondsAgo: 145 },
+      { country: 'AU', city: 'Sydney', lat: -33.87, lng: 151.21, count: 2, lastPath: '/products/air-5220-h-series/', secondsAgo: 145 },
       { country: 'ZA', city: 'Johannesburg', lat: -26.2, lng: 28.05, count: 2, lastPath: '/products/pps-5000/', secondsAgo: 210 },
       { country: 'AE', city: 'Dubai', lat: 25.2, lng: 55.27, count: 1, lastPath: '/contact/', secondsAgo: 310 }
     );
@@ -713,7 +713,7 @@ export function buildLocalPreviewPayload(range: TimeRange, includeDemo: boolean)
       { ts: now - 35_000, path: '/products/cies-128k-241k/', country: 'DE', city: 'Munich', source: 'Google Search', device: 'desktop', eventType: 'pageview' },
       { ts: now - 95_000, path: '/products/lite-14k3-air-16k/', country: 'US', city: 'San Jose', source: 'ChatGPT / AI', device: 'desktop', eventType: 'pageview' },
       { ts: now - 165_000, path: '/contact/', country: 'AU', city: 'Sydney', source: 'Google Search', device: 'mobile', eventType: 'whatsapp_click' },
-      { ts: now - 245_000, path: '/products/air-5220-h/', country: 'ZA', city: 'Johannesburg', source: 'LinkedIn', device: 'desktop', eventType: 'pageview' },
+      { ts: now - 245_000, path: '/products/air-5220-h-series/', country: 'ZA', city: 'Johannesburg', source: 'LinkedIn', device: 'desktop', eventType: 'pageview' },
       { ts: now - 390_000, path: '/products/pps-5000/', country: 'GB', city: 'London', source: 'Direct', device: 'mobile', eventType: 'pageview' },
       { ts: now - 520_000, path: '/', country: 'AE', city: 'Dubai', source: 'Perplexity AI', device: 'desktop', eventType: 'pageview' },
       { ts: now - 710_000, path: '/cases/', country: 'NL', city: 'Rotterdam', source: 'Google Search', device: 'desktop', eventType: 'pageview' },

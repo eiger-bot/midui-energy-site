@@ -1,15 +1,15 @@
 {
   "slug": "supercapacitor-48v-165f",
-  "order": 18,
+  "order": 19,
   "category": "supercapacitors",
   "categoryLabel": "Supercapacitors",
-  "model": "PLMC0165C0-0048R0B · 48V 165F Supercapacitor Module",
+  "model": "MD-SC48165 · 48V 165F Supercapacitor Module",
   "shortTagline": "High-Power 48V 165F IP65 Supercapacitor Module (1,000,000 Cycles · 1,990 A Peak · −40°C to +65°C · Zero Thermal Runaway · Max 800V DC Series).",
   "image": "/images/products/supercap-48v-165f.png",
-  "imageAlt": "MIDUI ENERGY PLMC0165C0-0048R0B 48V 165F High-Power Supercapacitor Module",
+  "imageAlt": "MIDUI ENERGY MD-SC48165 48V 165F High-Power Supercapacitor Module",
   "imageCaption": "1P18S architecture built from 2.7V 3,000F ultracapacitor cells in an IP65 rugged aluminum housing.",
-  "seoTitle": "PLMC0165C0-0048R0B 48V 165F Supercapacitor Module (1M Cycles, IP65) | MIDUI ENERGY",
-  "seoDescription": "48V 165F high-power supercapacitor module PLMC0165C0-0048R0B with 1,000,000 cycles, 1,990A 1s peak current, 6,400 W/kg power density, -40°C to +65°C operation, and IP65 protection for grid frequency, wind pitch, and rail.",
+  "seoTitle": "MD-SC48165 48V 165F Supercapacitor Module (1M Cycles, IP65) | MIDUI ENERGY",
+  "seoDescription": "48V 165F high-power supercapacitor module MD-SC48165 with 1,000,000 cycles, 1,990A 1s peak current, 6,400 W/kg power density, -40°C to +65°C operation, and IP65 protection for grid frequency, wind pitch, and rail.",
   "highlights": [
     "1,000,000 charge/discharge cycles (10–15 year service life) with inherently zero thermal runaway risk.",
     "Extreme peak power delivery: 100A / 163A continuous current, 1,990 A 1-second peak current, up to 6,400 W/kg power density.",
@@ -19,7 +19,7 @@
     "Ideal for grid primary frequency regulation, wind turbine pitch control, rail transit regeneration, and heavy-duty peak shaving."
   ],
   "parameters": [
-    { "label": "Model", "value": "PLMC0165C0-0048R0B" },
+    { "label": "Model", "value": "MD-SC48165" },
     { "label": "Cell Architecture", "value": "1P18S (2.7V 3,000F Supercapacitor Cells)" },
     { "label": "Rated Capacitance", "value": "165 F (0% ~ +10%)" },
     { "label": "Nominal / Surge Voltage", "value": "48 V DC (Surge 51.3 V DC)" },

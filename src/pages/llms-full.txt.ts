@@ -93,7 +93,7 @@ export const GET: APIRoute = () => {
     ].join('\n')
   );
 
-  // 3. Full Product Specifications (All 15 Series)
+  // 3. Full Product Specifications
   const productBlocks = products.map((p) => {
     const pUrl = `${baseUrl}/products/${p.slug}/`;
     const parts: string[] = [
@@ -148,7 +148,7 @@ export const GET: APIRoute = () => {
       `- **Solution**: ${c.solution}`,
       '- **Measured Results**:',
       ...c.results.map((r) => `  - ${r}`),
-      ...(c.relatedProductSlug ? [`- **Featured Product**: ${baseUrl}/products/${c.relatedProductSlug}/`] : []),
+      ...(c.relatedProductSlug ? [`- **Related Product**: ${baseUrl}/products/${c.relatedProductSlug}/`] : []),
     ].join('\n')
   );
   sections.push(['## Global Application Cases', '', ...caseBlocks].join('\n\n'));

@@ -1,15 +1,15 @@
 {
-  "slug": "subsea-jt5740-bms",
-  "order": 20,
+  "slug": "subsea-md-sub5740",
+  "order": 21,
   "category": "marine-subsea",
   "categoryLabel": "Marine & Subsea ESS",
-  "model": "JT5740-BMS · Lightweight Conformal UUV Pack",
+  "model": "MD-SUB5740 · Lightweight Conformal UUV Pack",
   "shortTagline": "Ultra-Light High-Energy-Density (~217 Wh/kg) Conformal Subsea Pack for AUV / ROV / UUV Endurance (57.6V · 2.32 kWh · 10.7 kg).",
-  "image": "/images/products/subsea-jt5740-bms.png",
-  "imageAlt": "MIDUI ENERGY JT5740-BMS Lightweight Conformal UUV/AUV Battery Pack",
+  "image": "/images/products/subsea-md-sub5740.png",
+  "imageAlt": "MIDUI ENERGY MD-SUB5740 Lightweight Conformal UUV/AUV Battery Pack",
   "imageCaption": "Conformal lightweight twin-module architecture (~217 Wh/kg) maximizing underwater vehicle endurance.",
-  "seoTitle": "JT5740-BMS 57.6V 2.32kWh Lightweight UUV/AUV Battery Pack (~217 Wh/kg) | MIDUI ENERGY",
-  "seoDescription": "JT5740-BMS 57.6V 2.32kWh (1.16kWh × 2) conformal lightweight UUV/AUV/ROV battery pack with ~217 Wh/kg energy density, 16S6P × 2 configuration, RS485 BMS, and 10.7 kg total mass.",
+  "seoTitle": "MD-SUB5740 57.6V 2.32kWh Lightweight UUV/AUV Battery Pack (~217 Wh/kg) | MIDUI ENERGY",
+  "seoDescription": "MD-SUB5740 57.6V 2.32kWh (1.16kWh × 2) conformal lightweight UUV/AUV/ROV battery pack with ~217 Wh/kg energy density, 16S6P × 2 configuration, RS485 BMS, and 10.7 kg total mass.",
   "highlights": [
     "Ultra-light ~217 Wh/kg pack-level energy density (10.7 kg total) engineered to maximize AUV/ROV/UUV mission endurance.",
     "Dual conformal 57.6V module architecture (1.16 kWh × 2 = 2.32 kWh total, 16S6P × 2) fitting curved hull geometries.",
@@ -18,7 +18,7 @@
     "Customizable across MIDUI ENERGY's 12V–520V marine & subsea OEM engineering platform."
   ],
   "parameters": [
-    { "label": "Model", "value": "JT5740-BMS" },
+    { "label": "Model", "value": "MD-SUB5740" },
     { "label": "Application Tier", "value": "Ultra-Light Conformal UUV / AUV / ROV Pack (~217 Wh/kg)" },
     { "label": "Nominal Voltage / Energy", "value": "57.6 V · 1.16 kWh × 2 (2.32 kWh Total)" },
     { "label": "Cell Configuration", "value": "16S6P × 2" },

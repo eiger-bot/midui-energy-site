@@ -19,22 +19,22 @@
     "Certified to CE and UN38.3 for global commercial & industrial EPC projects."
   ],
   "variants": {
-    "headers": ["Model", "Nominal Vdc", "Operating Vdc", "Energy (kWh)", "Charge / Discharge Power (kW)", "Weight (kg)"],
+    "headers": ["Model", "Nominal Vdc", "Operating Vdc", "Energy (kWh)", "Rated Discharge Power (kW)", "Weight (kg)"],
     "rows": [
       ["CIES-128K", "409.6 V", "332.8–454.4 V", "128 kWh", "65.54 kW", "1,314 kg"],
       ["CIES-144K", "460.8 V", "374.4–511.2 V", "144 kWh", "73.73 kW", "1,432 kg"],
-      ["CIES-160K", "512 V", "416–568 V", "160 kWh", "81.92 kW", "1,550 kg"],
+      ["CIES-160K", "512.0 V", "416.0–568.0 V", "160 kWh", "81.92 kW", "1,550 kg"],
       ["CIES-176K", "563.2 V", "457.6–624.8 V", "176 kWh", "90.11 kW", "1,668 kg"],
-      ["CIES-192K", "614.4 V", "499.2–681.6 V", "192 kWh", "98.3 kW", "1,786 kg"],
-      ["CIES-208K", "665.6 V", "540.8–738.4 V", "208 kWh", "106.5 kW", "1,904 kg"],
+      ["CIES-192K", "614.4 V", "499.2–681.6 V", "192 kWh", "98.30 kW", "1,786 kg"],
+      ["CIES-208K", "665.6 V", "540.8–738.4 V", "208 kWh", "106.50 kW", "1,904 kg"],
       ["CIES-225K", "716.8 V", "582.4–795.2 V", "225 kWh", "114.69 kW", "2,022 kg"],
-      ["CIES-241K", "768 V", "624–852 V", "241 kWh", "122.88 kW", "2,140 kg"]
+      ["CIES-241K", "768.0 V", "624.0–852.0 V", "241 kWh", "122.88 kW", "2,140 kg"]
     ]
   },
   "parameters": [
     { "label": "Nominal Cell Capacity", "value": "314 Ah" },
     { "label": "Charge / Discharge Current", "value": "120 A / 160 A" },
-    { "label": "Power Specification Note", "value": "Rated charge and discharge power values shown per factory specification table" },
+    { "label": "Rated Discharge Power", "value": "65.54–122.88 kW (by cabinet model)" },
     { "label": "Cell Chemistry", "value": "LiFePO₄ (Lithium Iron Phosphate)" },
     { "label": "Display", "value": "7-inch Color Touchscreen (16:9)" },
     { "label": "Communication", "value": "CAN" },

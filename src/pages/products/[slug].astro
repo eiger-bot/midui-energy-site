@@ -7,6 +7,7 @@ import {
   buildProductFaqs,
   buildProductSchemas,
   extractProductQuickFacts,
+  findParamValue,
 } from '@/lib/geo';
 
 export function getStaticPaths() {
@@ -42,6 +43,8 @@ const breadcrumbs = [
 const quickFacts = extractProductQuickFacts(product);
 const productFaqs = buildProductFaqs(product, site);
 const productJsonLd = buildProductSchemas(product, site);
+const compliance = findParamValue(product, [/^compliance(?: & supply)?$/i]);
+const complianceBadges = compliance?.split(' / ')[0].split(',').map((item) => item.trim()) ?? [];
 ---
 
 <BaseLayout
@@ -74,11 +77,13 @@ const productJsonLd = buildProductSchemas(product, site);
               {product.imageCaption}
             </p>
           )}
-          <div class="mt-4 flex flex-wrap gap-2 justify-center">
-            {site.footer.certifications.map((cert) => (
-              <span class="px-2.5 py-1 rounded bg-slate-100 text-slate-600 text-xs font-semibold">{cert}</span>
-            ))}
-          </div>
+          {complianceBadges.length > 0 && (
+            <div class="mt-4 flex flex-wrap gap-2 justify-center">
+              {complianceBadges.map((item) => (
+                <span class="px-2.5 py-1 rounded bg-slate-100 text-slate-600 text-xs font-semibold">{item}</span>
+              ))}
+            </div>
+          )}
         </div>
 
         <!-- Selling Points & B2B CTA -->

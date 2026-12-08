@@ -27,7 +27,7 @@
   },
   "parameters": [
     { "label": "Charge / Discharge Current", "value": "100 A / 170 A" },
-    { "label": "Charge / Discharge Power", "value": "6.14 kW* / 8.7 kW" },
+    { "label": "Rated Discharge Power", "value": "8.7 kW (170 A)" },
     { "label": "Short-Circuit Current", "value": "540 A" },
     { "label": "Cell Chemistry", "value": "LiFePO₄ (Lithium Iron Phosphate)" },
     { "label": "Communication", "value": "CAN, RS485, RS232" },
@@ -41,6 +41,5 @@
     { "label": "Scalability", "value": "Max. 63 Units in Parallel" },
     { "label": "Compliance", "value": "CE, UN38.3" },
     { "label": "Ordering & Delivery", "value": "lite 10K5 Battery / AIR 11K7 Battery (incl. Cables & Wall Mount Bracket)" }
-  ],
-  "notes": "*Factory brochure lists Charge Power as 6.14 kWh (nominal unit subject to final factory datasheet confirmation)."
+  ]
 }

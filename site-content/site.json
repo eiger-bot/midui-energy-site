@@ -7,9 +7,9 @@
   "logoDark": "/images/brand/logo-dark.svg",
   "favicon": "/images/brand/favicon.svg",
   "defaultSeo": {
-    "title": "MIDUI ENERGY | Glacier-Grade LiFePO₄ BESS, Prismatic Cells, Supercapacitors & Subsea Power",
-    "description": "MIDUI ENERGY is an energy storage product supply chain service provider backed by our joint smart manufacturing plant, delivering 15+ standardized Grade-A LiFePO4 battery series (1.28–241 kWh), 100Ah/314Ah prismatic core cells, 1,000,000-cycle 48V 165F supercapacitor modules, and deep-sea marine battery packs engineered for extreme cold (-20°C to -40°C).",
-    "keywords": "MIDUI ENERGY, energy storage product supply chain service provider, glacier-grade energy storage, LiFePO4 BESS supply chain, 51.2V home ESS, high voltage stackable ESS, commercial C&I BESS 241kWh, 314Ah LFP cell, 48V 165F supercapacitor module, subsea deep-sea battery pack, CE UN38.3 IEC62619",
+    "title": "MIDUI ENERGY | LiFePO₄ BESS, ESS & UAV Cells, Supercapacitors and Subsea Power",
+    "description": "MIDUI ENERGY supplies 15 LiFePO₄ BESS series, MD-LFP100 and MD-LFP314 prismatic cells, the 35.5Ah MD-UAV35.5 pouch cell (≥320 Wh/kg, −40°C discharge), MD-SC48165 supercapacitors, and deep-sea packs.",
+    "keywords": "MIDUI ENERGY, LiFePO4 BESS supply chain, 51.2V home ESS, high-voltage stackable ESS, C&I BESS 241kWh, MD-LFP100, MD-LFP314, MD-UAV35.5, 35.5Ah UAV pouch cell, 320 Wh/kg, −40°C discharge, MD-SC48165, 48V 165F supercapacitor, subsea battery",
     "ogImage": "/images/hero/hero-2.jpg"
   },
   "contact": {
@@ -85,24 +85,24 @@
     {
       "slug": "core-cells",
       "name": "Grade-A Core Cells",
-      "shortName": "Prismatic Core Cells",
-      "description": "Verified Grade-A prismatic LiFePO₄ cells: 100Ah high-rate 3C/10C pulse cell (IFP50/160/118AA) and 314Ah 8,000-cycle utility LFP cell (GSP71173204F, ≤5,000 m altitude)."
+      "shortName": "ESS & UAV Core Cells",
+      "description": "MD-LFP100 100Ah prismatic LFP cell (3C continuous discharge, 10C pulse), MD-LFP314 314Ah utility LFP cell (≥8,000 cycles, ≤5,000 m), and MD-UAV35.5 35.5Ah lithium pouch cell for UAVs (≥320 Wh/kg, ≥70% discharge capacity retention at −40°C)."
     },
     {
       "slug": "supercapacitors",
       "name": "Supercapacitors",
       "shortName": "Supercapacitors",
-      "description": "PLMC0165C0-0048R0B 48V 165F high-power supercapacitor module delivering 1,000,000 cycles, 1,990 A peak current, −40°C to +65°C operation, and IP65 protection."
+      "description": "MD-SC48165 48V 165F high-power supercapacitor module delivering 1,000,000 cycles, 1,990 A peak current, −40°C to +65°C operation, and IP65 protection."
     },
     {
       "slug": "marine-subsea",
       "name": "Marine & Subsea ESS",
       "shortName": "Marine & Subsea",
-      "description": "Integrated cell + BMS + stainless pressure-tolerant and conformal lightweight battery packs (12V–520V custom platform, 1.35 kWh to 55.37 kWh) for AUV/ROV/UUV and deep-sea platforms."
+      "description": "MD-SUB1493 pressure-tolerant battery, MD-SUB5740 conformal UUV pack, and MD-SUB295 533 mm subsea power pack. Integrated cells, BMS, and enclosures for AUVs, ROVs, UUVs, and subsea systems, with a 12–520 V custom platform."
     }
   ],
   "footer": {
-    "aboutText": "MIDUI ENERGY — Glacier-Grade Energy Storage Product Supply Chain Service Provider backed by our joint smart manufacturing plant, delivering 15+ standardized LiFePO₄ BESS series (1.28–241 kWh), Grade-A prismatic cells, 1,000,000-cycle supercapacitors, and deep-sea subsea battery packs worldwide.",
+    "aboutText": "MIDUI ENERGY supplies 15 LiFePO₄ series (1.28–241 kWh), MD-LFP100 and MD-LFP314 prismatic cells, the 35.5Ah MD-UAV35.5 UAV pouch cell (≥320 Wh/kg, −40°C discharge), MD-SC48165 supercapacitors, and deep-sea battery packs.",
     "certifications": ["CE", "UN38.3", "IEC 62619", "IEC 61000", "IEC 62040", "UL 9540A", "RoHS", "ISO 9001"],
     "copyright": "Copyright © 2026 Midui Energy Technology Co., Ltd. All Rights Reserved."
   },
@@ -121,20 +121,21 @@
       "Residential Solar Energy Storage Systems (48V / 51.2V ESS)",
       "High-Voltage Stackable Energy Storage Systems (AIR 5220 H)",
       "Commercial & Industrial (C&I) BESS Cabinets (CIES 128K–241K)",
-      "Grade-A Prismatic LiFePO4 Core Cells (100Ah & 314Ah)",
-      "High-Power 48V 165F Supercapacitor Modules (1,000,000 Cycles)",
-      "Marine & Deep-Sea Pressure-Tolerant Subsea Battery Packs (AUV/ROV/UUV)",
+      "Grade-A prismatic LiFePO₄ cells (MD-LFP100 100Ah and MD-LFP314 314Ah)",
+      "High-energy-density UAV pouch cells (MD-UAV35.5, 35.5Ah, ≥320 Wh/kg, −40°C discharge)",
+      "48V 165F EDLC supercapacitor modules (MD-SC48165; 1,000,000 cycles)",
+      "Marine and deep-sea battery packs (MD-SUB1493, MD-SUB5740, and MD-SUB295)",
       "OEM & ODM Battery Pack Engineering (12V–1500V DC)"
     ],
     "sameAs": [],
     "faqs": [
       {
         "question": "What energy storage systems and specialty battery lines does MIDUI ENERGY supply?",
-        "answer": "As a full-line energy storage product supply chain service provider backed by our joint smart manufacturing plant, MIDUI ENERGY delivers 15 standardized Grade-A LiFePO4 BESS series covering 40+ configurations (12.8V/25.6V drop-in & wall packs 1.28–8.0 kWh, 48V/51.2V residential ESS 4.9–32.1 kWh, high-voltage AIR 5220 H towers up to 1,002.24 kWh, CIES 128K–241K outdoor C&I cabinets up to 3.85 MWh, and the 4.9 kWh PPS 5000 portable station), plus 100Ah/314Ah prismatic core cells, 1,000,000-cycle 48V 165F supercapacitor modules, and deep-sea marine/subsea battery packs (1.35–55.37 kWh)."
+        "answer": "The catalog covers 22 product lines. Its 15 standardized LiFePO₄ series span 1.28 kWh drop-in batteries, residential ESS, IP65 high-voltage stacks, 128–241 kWh C&I cabinets, and the 4.9 kWh PPS 5000 portable station. Specialty lines include MD-LFP100, MD-LFP314, and MD-UAV35.5 core cells, the MD-SC48165 48V 165F supercapacitor, and three MD-SUB deep-sea packs."
       },
       {
         "question": "What is the cycle life and extreme-cold performance of MIDUI ENERGY systems?",
-        "answer": "Standard residential, 12V/24V, and high-voltage BESS series deliver 6,000 to 8,000+ cycles (80% DoD, 25°C, 0.5C) with -20°C to +55°C discharging; 100Ah & 314Ah prismatic cells discharge down to -30°C (up to 5,000 m altitude for 314Ah); and our 48V 165F supercapacitor module delivers 1,000,000 cycles across -40°C to +65°C with zero thermal runaway."
+        "answer": "Standard residential, 12V/24V, and high-voltage storage models are rated for 6,000–8,000 cycles (model-dependent, 80% DoD, 25°C, 0.5C) and discharge from −20°C to +55°C. MD-LFP100 supports discharge down to −30°C, MD-LFP314 operates at up to 5,000 m, and MD-UAV35.5 retains ≥70% of discharge capacity at −40°C. The MD-SC48165 supercapacitor is rated for 1,000,000 cycles and operates from −40°C to +65°C."
       },
       {
         "question": "Which international safety and export certifications do MIDUI ENERGY products hold?",
@@ -145,8 +146,8 @@
         "answer": "Our 48V/51.2V home ESS, high-voltage AIR 5220 H, CIES 128K–241K C&I cabinets, and marine subsea packs feature smart BMS controllers with CAN, RS485, and RS232 closed-loop communication (model-dependent), ensuring seamless compatibility with mainstream hybrid solar inverters, PCS units, and industrial SCADA/EMS systems."
       },
       {
-        "question": "Do you supply standalone 100Ah/314Ah prismatic cells, supercapacitors, and custom deep-sea packs?",
-        "answer": "Yes. Beyond turnkey residential and C&I BESS, MIDUI ENERGY supplies factory-verified 100Ah high-rate cells (IFP50/160/118AA, 3C cont / 10C pulse), 314Ah utility LFP cells (GSP71173204F, ≥8,000 cycles), 48V 165F IP65 supercapacitor modules (PLMC0165C0-0048R0B), and custom 12V–520V pressure-tolerant or conformal subsea battery packs for AUV/ROV/UUV platforms."
+        "question": "Do you supply standalone LFP and UAV cells, supercapacitors, and custom deep-sea packs?",
+        "answer": "Yes. MIDUI ENERGY offers MD-LFP100 100Ah high-rate LFP cells (3C continuous discharge, 10C pulse), MD-LFP314 314Ah utility LFP cells (≥8,000 cycles), the 35.5Ah MD-UAV35.5 UAV pouch cell (≥320 Wh/kg, ≥70% discharge capacity retention at −40°C), MD-SC48165 48V 165F IP65 supercapacitors, and custom 12–520 V subsea packs."
       },
       {
         "question": "Does MIDUI ENERGY support full-stack OEM/ODM customization and global export logistics?",

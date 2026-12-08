@@ -28,8 +28,8 @@ export const CATEGORY_COMPARISON_MATRIX: CategoryComparisonRow[] = [
     series: '12V / 24V LiFePO₄ Series',
     categorySlug: '12v-24v-lifepo4',
     voltage: '12.8 V / 25.6 V',
-    capacityRange: '1.28 – 8.03 kWh',
-    scalability: 'Series / Parallel (up to 4P / 15P)',
+    capacityRange: '1.28 – 8.0 kWh',
+    scalability: 'Series / Parallel (up to 2S4P)',
     cycleLife: '6,000 – 8,000 Cycles',
     protection: 'IP20 – IP54',
     idealUse: 'Lead-acid replacement, RV/marine, telecom & small off-grid solar',
@@ -37,7 +37,7 @@ export const CATEGORY_COMPARISON_MATRIX: CategoryComparisonRow[] = [
   {
     series: '48V / 51.2V Home ESS',
     categorySlug: 'low-voltage-ess',
-    voltage: '51.2 Vdc',
+    voltage: '48 V / 51.2 Vdc',
     capacityRange: '4.9 – 32.1 kWh',
     scalability: 'Up to 15 – 63 Units Parallel',
     cycleLife: '6,000 – 8,000 Cycles',
@@ -75,17 +75,17 @@ export const CATEGORY_COMPARISON_MATRIX: CategoryComparisonRow[] = [
     idealUse: 'Emergency rescue, mobile job sites & off-grid solar generation',
   },
   {
-    series: 'Grade-A Prismatic Core Cells (100Ah / 314Ah)',
+    series: '100Ah / 314Ah Prismatic & 35.5Ah UAV Pouch',
     categorySlug: 'core-cells',
-    voltage: '3.2 Vdc Nominal',
-    capacityRange: '320 Wh – 1,004.8 Wh / cell',
-    scalability: 'OEM Pack & Utility BESS Integration',
-    cycleLife: '4,000 – 8,000+ Cycles',
-    protection: 'Aluminum Prismatic (≤5,000 m alt)',
-    idealUse: 'High-rate 3C/10C pulse packs, utility BESS & custom OEM modules',
+    voltage: '3.2 V / 3.57 V',
+    capacityRange: '126.7 – 1,004.8 Wh / cell',
+    scalability: 'OEM Pack Integration',
+    cycleLife: '1,000 – 8,000+ Cycles',
+    protection: 'Prismatic LFP (MD-LFP314 ≤5,000 m) & ≥320 Wh/kg UAV Pouch (−40°C Discharge)',
+    idealUse: 'High-rate 3C/10C pulse packs, utility BESS & industrial UAVs',
   },
   {
-    series: 'Supercapacitor Module (48V 165F)',
+    series: 'MD-SC48165 · 48V 165F Supercapacitor',
     categorySlug: 'supercapacitors',
     voltage: '48 Vdc (Surge 51.3 V)',
     capacityRange: '165 F · 1s Peak 1,990 A',
@@ -95,7 +95,7 @@ export const CATEGORY_COMPARISON_MATRIX: CategoryComparisonRow[] = [
     idealUse: 'Grid frequency regulation, wind pitch control, rail & heavy-duty peak power',
   },
   {
-    series: 'Marine & Deep-Sea Subsea Packs',
+    series: 'MD-SUB Series · Marine & Deep-Sea Packs',
     categorySlug: 'marine-subsea',
     voltage: '14.4 V – 297.66 Vdc (12–520 V custom)',
     capacityRange: '1.35 – 55.37 kWh / pack',
@@ -123,53 +123,56 @@ export function findParamValue(product: ProductItem, patterns: RegExp[]): string
   return undefined;
 }
 
+const NOMINAL_VOLTAGE = /^nominal voltage$|^voltage$/i;
+const VOLTAGE_AND_ENERGY = /^nominal voltage \/ (?:capacity|energy)$/i;
+const VOLTAGE_AND_SURGE = /^nominal \/ surge voltage$/i;
+
+function getVariantRange(product: ProductItem, headerPattern: RegExp): string | undefined {
+  if (!product.variants) return undefined;
+
+  const { headers, rows } = product.variants;
+  const index = headers.findIndex((header) => headerPattern.test(header));
+  if (index === -1) return undefined;
+
+  const values = [...new Set(rows.map((row) => row[index]).filter(Boolean))];
+  return values.length > 1 ? `${values[0]} – ${values[values.length - 1]}` : values[0];
+}
+
 export function extractProductQuickFacts(product: ProductItem): ProductQuickFact[] {
-  const facts: ProductQuickFact[] = [];
+  const param = (...patterns: RegExp[]) => findParamValue(product, patterns);
+  const voltageAndEnergy = param(VOLTAGE_AND_ENERGY);
+  const cycleLife = param(/cycle life/i);
+  const protection = param(/^ingress protection/i);
+  const facts: Array<[string, string | undefined]> = [
+    ['Voltage / Energy', voltageAndEnergy],
+    ['Nominal / Surge Voltage', param(VOLTAGE_AND_SURGE)],
+    ['Nominal Voltage', voltageAndEnergy ? undefined : (param(NOMINAL_VOLTAGE) ?? getVariantRange(product, /^nominal v/i))],
+    ['AC Output', param(/^rated ac output$/i)],
+    ['Energy Capacity', voltageAndEnergy ? undefined : (param(/^battery energy$/i) ?? getVariantRange(product, /energy/i))],
+    ['Energy Density', param(/^energy density$/i)],
+    ['Rated Capacitance', param(/^rated capacitance$/i)],
+    ['Extreme-Cold Performance', param(/^extreme-cold performance$/i)],
+    ['Cycle Life', cycleLife?.match(/(?:≥\s*)?[\d,]+\s*Cycles/i)?.[0] ?? cycleLife],
+    ['Protection', protection?.match(/\bIP\d{2}\b/i)?.[0] ?? protection],
+    ['Charge / Discharge Rate', param(/^c-rate capability$/i)],
+    ['Power Rate', param(/^power rate$/i)],
+    ['Operating Altitude', param(/^operating altitude$/i)],
+    ['Cell Configuration', param(/^cell configuration$/i)],
+    ['Communication', param(/^communication/i)],
+    ['Dimensions', param(/^dimensions/i)],
+    ['Compliance', param(/^compliance/i)],
+  ];
 
-  // 1. Voltage
-  let voltage = findParamValue(product, [/nominal voltage/i, /^voltage$/i]);
-  if (!voltage && product.variants) {
-    const vIdx = product.variants.headers.findIndex((h) => /nominal\s*v|voltage/i.test(h));
-    if (vIdx !== -1 && product.variants.rows.length > 0) {
-      const vals = product.variants.rows.map((r) => r[vIdx]).filter(Boolean);
-      const unique = Array.from(new Set(vals));
-      voltage = unique.length > 1 ? `${unique[0]} – ${unique[unique.length - 1]}` : unique[0];
-    }
+  return facts.flatMap(([label, value]) => value ? [{ label, value }] : []).slice(0, 4);
+}
+
+function getProductTechnology(product: ProductItem): string {
+  if (product.category === 'supercapacitors') return 'Electrostatic Double-Layer Supercapacitor (EDLC)';
+  if (product.category === 'core-cells' && findParamValue(product, [/^cell model$/i]) === 'MD-UAV35.5') {
+    return 'High-Energy-Density Lithium Pouch Cell (≥320 Wh/kg)';
   }
-  if (!voltage) {
-    const pv = findParamValue(product, [/rated ac output/i]);
-    if (pv) voltage = pv;
-  }
-  if (voltage) facts.push({ label: 'Voltage / Output', value: voltage });
-
-  // 2. Energy Range
-  let energy: string | undefined;
-  if (product.variants) {
-    const eIdx = product.variants.headers.findIndex((h) => /energy|kwh/i.test(h));
-    if (eIdx !== -1 && product.variants.rows.length > 0) {
-      const vals = product.variants.rows.map((r) => r[eIdx]).filter(Boolean);
-      const unique = Array.from(new Set(vals));
-      energy = unique.length > 1 ? `${unique[0]} – ${unique[unique.length - 1]}` : unique[0];
-    }
-  }
-  if (energy) facts.push({ label: 'Energy Capacity', value: energy });
-
-  // 3. Cycle Life
-  const cycleLife = findParamValue(product, [/cycle life/i]);
-  if (cycleLife) {
-    const shortCycle = cycleLife.match(/[\d,]+\s*Cycles/i)?.[0] || cycleLife;
-    facts.push({ label: 'Cycle Life', value: shortCycle });
-  }
-
-  // 4. Protection Rating
-  const ip = findParamValue(product, [/ingress protection/i, /\bip\b/i]);
-  if (ip) facts.push({ label: 'Protection', value: ip });
-
-  // 5. Compliance
-  const compliance = findParamValue(product, [/compliance/i, /certif/i]);
-  if (compliance) facts.push({ label: 'Certifications', value: compliance });
-
-  return facts.slice(0, 4);
+  if (product.category === 'marine-subsea') return 'Marine-Grade Lithium Battery Pack';
+  return 'LiFePO4 (Lithium Iron Phosphate)';
 }
 
 export function buildProductFaqs(product: ProductItem, site: SiteConfig): FaqItem[] {
@@ -178,12 +181,12 @@ export function buildProductFaqs(product: ProductItem, site: SiteConfig): FaqIte
   }
 
   const faqs: FaqItem[] = [];
-  const voltage = findParamValue(product, [/nominal voltage/i]);
   const cycleLife = findParamValue(product, [/cycle life/i]);
   const scalability = findParamValue(product, [/scalability/i]);
   const communication = findParamValue(product, [/communication/i]);
-  const temp = findParamValue(product, [/operating temperature/i]);
-  const ip = findParamValue(product, [/ingress protection/i]);
+  const temp = findParamValue(product, [/^operating temperature/i]);
+  const coldPerformance = findParamValue(product, [/^extreme-cold performance$/i]);
+  const ip = findParamValue(product, [/^ingress protection/i])?.match(/\bIP\d{2}\b/i)?.[0];
   const compliance = findParamValue(product, [/compliance/i]);
 
   // Q1: Core specs & models
@@ -193,14 +196,18 @@ export function buildProductFaqs(product: ProductItem, site: SiteConfig): FaqIte
       : '';
   faqs.push({
     question: `What are the core specifications of the ${product.model}?`,
-    answer: `${product.model} is a ${product.categoryLabel} LiFePO4 battery system by ${site.brandName}. ${product.shortTagline} ${voltage ? `Nominal voltage is ${voltage}. ` : ''}${modelList}`.trim(),
+    answer: `${product.model} from ${site.brandName} uses ${getProductTechnology(product)} technology. ${product.shortTagline} ${modelList}`.trim(),
   });
 
   // Q2: Cycle life & operating temperature
-  if (cycleLife || temp) {
+  if (cycleLife || temp || coldPerformance) {
     faqs.push({
-      question: `What is the expected cycle life and operating temperature range of ${product.model}?`,
-      answer: `${cycleLife ? `The ${product.model} is rated for ${cycleLife}. ` : ''}${temp ? `Its operating temperature window is ${temp}. ` : ''}${ip ? `The enclosure is rated ${ip}.` : ''}`.trim(),
+      question: `How is ${product.model} rated for ${[
+        cycleLife && 'cycle life',
+        temp && 'operating temperature',
+        coldPerformance && 'cold-weather discharge',
+      ].filter(Boolean).join(' and ')}?`,
+      answer: `${cycleLife ? `The ${product.model} is rated for ${cycleLife}. ` : ''}${temp ? `Operating temperature is ${temp}. ` : ''}${coldPerformance ? `Cold-weather discharge rating is ${coldPerformance}. ` : ''}${ip ? `The enclosure is rated ${ip}.` : ''}`.trim(),
     });
   }
 
@@ -215,8 +222,11 @@ export function buildProductFaqs(product: ProductItem, site: SiteConfig): FaqIte
   // Q4: Communication & Certifications
   if (communication || compliance) {
     faqs.push({
-      question: `What communication interfaces and international certifications does ${product.model} include?`,
-      answer: `${communication ? `It supports ${communication} communication for seamless inverter and BMS monitoring. ` : ''}${compliance ? `Factory compliance includes ${compliance} for international project deployment and global transport.` : ''}`.trim(),
+      question: `What does the catalog list for ${[
+        communication && 'communication interfaces',
+        compliance && 'compliance documentation',
+      ].filter(Boolean).join(' and ')} on ${product.model}?`,
+      answer: `${communication ? `The communication specification lists ${communication}. ` : ''}${compliance ? `The product documentation lists ${compliance.split(' / ')[0]}.` : ''}`.trim(),
     });
   }
 
@@ -326,6 +336,7 @@ export function buildProductSchemas(product: ProductItem, site: SiteConfig): Arr
   const baseUrl = getBaseUrl(site);
   const pageUrl = `${baseUrl}/products/${product.slug}/`;
   const imageUrl = `${baseUrl}${product.image}`;
+  const material = getProductTechnology(product);
   const additionalProperty = product.parameters.map((param) => ({
     '@type': 'PropertyValue',
     name: param.label,
@@ -341,7 +352,7 @@ export function buildProductSchemas(product: ProductItem, site: SiteConfig): Arr
     url: pageUrl,
     image: imageUrl,
     category: product.categoryLabel,
-    material: 'LiFePO4 (Lithium Iron Phosphate)',
+    material,
     brand: {
       '@type': 'Brand',
       name: site.brandName,
@@ -362,6 +373,7 @@ export function buildProductSchemas(product: ProductItem, site: SiteConfig): Arr
       sku: row[0].replace(/\s+/g, '-').toUpperCase(),
       mpn: row[0],
       image: imageUrl,
+      material,
       description: `${row[0]} (${product.categoryLabel}): ${headers
         .slice(1)
         .map((h, i) => `${h}: ${row[i + 1]}`)
@@ -381,7 +393,7 @@ export function buildProductSchemas(product: ProductItem, site: SiteConfig): Arr
     }));
   } else {
     primaryNode.sku = product.slug.toUpperCase();
-    primaryNode.mpn = product.model;
+    primaryNode.mpn = findParamValue(product, [/^(?:cell )?model$/i]) ?? product.model;
   }
 
   const faqs = buildProductFaqs(product, site);
@@ -424,7 +436,7 @@ export function buildProductCatalogSchema(products: ProductItem[], site: SiteCon
   return {
     '@type': 'ItemList',
     '@id': `${baseUrl}/products/#itemlist`,
-    name: `${site.brandName} LiFePO4 Battery & Energy Storage Product Catalog`,
+    name: `${site.brandName} Battery & Energy Storage Product Catalog`,
     numberOfItems: products.length,
     itemListElement: products.map((p, idx) => ({
       '@type': 'ListItem',

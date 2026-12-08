@@ -1,0 +1,33 @@
+{
+  "slug": "cell-100ah-md-lfp100",
+  "order": 16,
+  "category": "core-cells",
+  "categoryLabel": "Grade-A Core Cells",
+  "model": "100Ah High-Rate LFP Cell (MD-LFP100)",
+  "shortTagline": "Grade-A 3.2V 100Ah Prismatic LiFePO₄ High-Rate Cell (320 Wh · ≤0.3 mΩ ACR · 3C Continuous / 10C Pulse Discharge · −30°C to +60°C).",
+  "image": "/images/products/cell-100ah-md-lfp100.png",
+  "imageAlt": "MIDUI ENERGY MD-LFP100 3.2V 100Ah High-Rate Prismatic LiFePO4 Core Cell",
+  "imageCaption": "MD-LFP100 Grade-A prismatic LiFePO₄ cell.",
+  "seoTitle": "MD-LFP100 3.2V 100Ah High-Rate LiFePO4 Cell (3C/10C) | MIDUI ENERGY",
+  "seoDescription": "Grade-A 3.2V 100Ah (320 Wh) prismatic LiFePO4 high-rate cell MD-LFP100 with ≤0.3 mΩ internal resistance, 2C charge, 3C continuous / 10C pulse discharge, 4,000 cycles, and -30°C discharge.",
+  "highlights": [
+    "Supports 2C charging, 3C continuous discharging, and up to 10C pulse discharge.",
+    "Ultra-low internal resistance (ACR ≤ 0.3 mΩ) minimizing heat generation under heavy power draw.",
+    "Wide extreme-cold discharge window from −30°C to +60°C.",
+    "Rated for 4,000 cycles.",
+    "Compact aluminum prismatic housing (160 × 50 × 118.6 mm, 1,940 ± 100 g) for OEM high-rate modules."
+  ],
+  "parameters": [
+    { "label": "Cell Model", "value": "MD-LFP100" },
+    { "label": "Chemistry", "value": "Grade-A Prismatic LiFePO₄ (Lithium Iron Phosphate)" },
+    { "label": "Nominal Voltage / Capacity", "value": "3.2 V · 100 Ah · 320 Wh" },
+    { "label": "Internal Resistance (ACR)", "value": "≤ 0.3 mΩ" },
+    { "label": "Cell Weight", "value": "1,940 ± 100 g" },
+    { "label": "C-Rate Capability", "value": "2C Charge / 3C Continuous Discharge / 10C Pulse Discharge" },
+    { "label": "Cycle Life", "value": "4,000 Cycles" },
+    { "label": "Operating Temperature", "value": "−30°C to +60°C (Discharge)" },
+    { "label": "Dimensions (W × T × H)", "value": "160 × 50 × 118.6 mm" },
+    { "label": "Documentation & Supply", "value": "Contact MIDUI ENERGY for documentation and matched cell grading" }
+  ],
+  "notes": "For OEM pack integration, request the cell datasheet for pulse duration, charging limits, and cycle-life test conditions."
+}

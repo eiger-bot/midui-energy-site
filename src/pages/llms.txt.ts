@@ -32,13 +32,13 @@ export const GET: APIRoute = () => {
         : site.contact.phone
     }`,
     `- **Certifications**: ${site.footer.certifications.join(', ')}`,
-    `- **Product Portfolio**: ${products.length} standardized LiFePO4 series covering 1.28 kWh drop-in packs to 241 kWh C&I BESS cabinets (up to 3.85 MWh parallel)`,
+    `- **Product Portfolio**: ${products.length} product lines, including 15 standardized LiFePO₄ BESS and portable power series (1.28–241 kWh), prismatic LFP and UAV pouch cells, a 48V 165F EDLC module, and deep-sea battery packs.`,
     `- **Last Updated**: ${updated}`,
     '',
     '## Core Pages',
     '',
-    `- [Home](${baseUrl}/): Overview of ${site.brandName} LiFePO4 battery & BESS product lines, manufacturing scale, and global B2B FAQs.`,
-    `- [All Battery & BESS Products](${baseUrl}/products/): Complete catalog of ${products.length} LiFePO4 series plus cross-series comparison matrix.`,
+    `- [Home](${baseUrl}/): Overview of the ${site.brandName} energy storage portfolio, manufacturing, and B2B FAQs.`,
+    `- [All Battery & Energy Storage Products](${baseUrl}/products/): Complete catalog of ${products.length} product lines across ${site.productCategories.length} categories with a comparison matrix.`,
     `- [Manufacturer & Certifications](${baseUrl}/manufacturer/): ${about.seoDescription}`,
     `- [Global Application Cases](${baseUrl}/cases/): ${cases.length} verified B2B deployments across C&I BESS, alpine off-grid storage, residential solar, UAVs, and EV fleets.`,
     `- [Industry Insights & Engineering Guides](${baseUrl}/insights/): Technical guides on commercial BESS procurement, solid-state vs. LiFePO4 chemistry, and -40°C cold-climate batteries.`,
@@ -50,7 +50,7 @@ export const GET: APIRoute = () => {
       (cat) => `- [${cat.name}](${baseUrl}/products/?category=${cat.slug}): ${cat.description}`
     ),
     '',
-    `## All Product Series (${products.length} Series)`,
+    `## All Product Lines (${products.length})`,
     '',
     ...products.map((p) => {
       const models =

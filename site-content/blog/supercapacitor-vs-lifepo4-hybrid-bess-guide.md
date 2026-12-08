@@ -6,11 +6,11 @@ updatedDate: "2026-12-03"
 category: "Hybrid BESS & GEO"
 author: "MIDUI Engineering Team"
 image: "/images/products/supercap-48v-165f.png"
-imageAlt: "MIDUI ENERGY PLMC0165C0-0048R0B 48V 165F IP65 High-Power Supercapacitor Module"
+imageAlt: "MIDUI ENERGY MD-SC48165 48V 165F IP65 High-Power Supercapacitor Module"
 excerpt: "Comparing 48V 165F IP65 supercapacitor modules (1,000,000 cycles, 1,990 A peak, -40°C) against 314Ah Grade-A LiFePO4 cells (8,000 cycles, 1,004.8 Wh) for grid frequency regulation, wind turbine pitch control, rail braking, and hybrid C&I BESS."
 takeaways:
-  - "A 48V 165F supercapacitor module (PLMC0165C0-0048R0B) delivers 1,000,000 cycles, 1,990 A 1-second peak current, 6,400 W/kg power density, and -40°C to +65°C operation with zero thermal runaway."
-  - "A Grade-A 3.2V 314Ah prismatic LiFePO4 cell (GSP71173204F) stores 1,004.8 Wh per cell with ≥8,000 cycles, 0.17 ± 0.05 mΩ ACR, and -30°C discharge down to 5,000 m altitude—ideal for multi-hour energy shifting."
+  - "A 48V 165F supercapacitor module (MD-SC48165) delivers 1,000,000 cycles, 1,990 A 1-second peak current, 6,400 W/kg power density, and -40°C to +65°C operation with zero thermal runaway."
+  - "A Grade-A 3.2V 314Ah prismatic LiFePO4 cell (MD-LFP314) stores 1,004.8 Wh per cell with ≥8,000 cycles, 0.17 ± 0.05 mΩ ACR, and operation up to 5,000 m altitude, suitable for multi-hour energy shifting."
   - "Pairing supercapacitors (second-level power buffer) with 314Ah LiFePO4 BESS cabinets (hour-level energy reserve) cuts battery micro-cycling stress and extends overall BESS service life in frequency regulation and heavy-load factories."
   - "Use standalone 48V 165F modules (series up to 800V DC) for wind turbine pitch backup, rail regeneration, and -40°C cranking; use 128–241 kWh CIES cabinets for peak shaving and solar self-consumption."
 ---
@@ -19,22 +19,22 @@ When EPC contractors, wind OEMs, and grid integrators specify energy storage for
 
 Treating them as competing substitutes is the most common sizing mistake in industrial storage. Supercapacitors are **electrostatic power devices** engineered for millisecond-to-second bursts over a million cycles; LiFePO4 batteries are **electrochemical energy reservoirs** engineered for multi-hour storage at the lowest levelized cost per kWh.
 
-Below is an exact, datasheet-backed engineering comparison based on two production-verified building blocks supplied through MIDUI ENERGY's joint smart manufacturing supply chain: the **[PLMC0165C0-0048R0B 48V 165F IP65 Supercapacitor Module](/products/supercapacitor-48v-165f/)** and the **[GSP71173204F 3.2V 314Ah Utility Prismatic LiFePO4 Cell](/products/cell-314ah-gsp71173204f/)**.
+Below is an exact, datasheet-backed engineering comparison based on two production-verified building blocks supplied through MIDUI ENERGY's joint smart manufacturing supply chain: the **[MD-SC48165 48V 165F IP65 Supercapacitor Module](/products/supercapacitor-48v-165f/)** and the **[MD-LFP314 3.2V 314Ah Utility Prismatic LiFePO4 Cell](/products/cell-314ah-md-lfp314/)**.
 
 ## Direct Engineering Comparison: 48V 165F Supercapacitor vs. 314Ah LiFePO4
 
-| Technical Parameter | 48V 165F Supercapacitor Module (`PLMC0165C0-0048R0B`) | 314Ah Utility LiFePO4 Cell (`GSP71173204F`) | C&I BESS Cabinet (`CIES 128K–241K`) |
+| Technical Parameter | 48V 165F Supercapacitor Module (`MD-SC48165`) | 314Ah Utility LiFePO4 Cell (`MD-LFP314`) | C&I BESS Cabinet (`CIES 128K–241K`) |
 | :--- | :--- | :--- | :--- |
 | **Storage Mechanism** | Electrostatic double-layer (EDLC) | Lithium Iron Phosphate (LiFePO₄) | 314Ah LiFePO₄ high-voltage cabinet |
 | **Nominal Voltage** | 48 V DC (Surge 51.3 V; up to 800 V DC series) | 3.2 V DC per cell | 409.6 V – 768 V DC |
 | **Capacity / Energy** | 165 F (1P18S of 2.7V 3,000F cells) | 314 Ah / 1,004.8 Wh per cell | 128 – 241 kWh per cabinet (up to 3.85 MWh parallel) |
-| **Internal Resistance** | DC ESR ≤ 6 mΩ (entire 48V module) | ACR 0.17 ± 0.05 mΩ (1 kHz per cell) | System-matched low-impedance bus |
-| **Peak / Continuous Current** | 100 A / 163 A cont. · **1,990 A 1s peak** | Standard 0.5P · Max 1.0P continuous | 120 A charge / 160 A discharge (up to 122.88 kW) |
+| **Internal Resistance** | DC ESR ≤ 6 mΩ (entire 48V module) | ACR 0.17 ± 0.05 mΩ per cell | System-matched low-impedance bus |
+| **Peak / Continuous Current** | 100 A / 163 A cont. · **1,990 A 1s peak** | Standard 0.5P · Max 1.0P | 120 A charge / 160 A discharge (up to 122.88 kW) |
 | **Power Density** | Up to **6,400 W/kg** | Optimized for high Wh/kg energy | Optimized for 2-hour C&I shifting |
-| **Cycle Life** | **1,000,000 cycles** (10–15 years) | **≥ 8,000 cycles** (25°C, 0.5P, 70% EOL) | **8,000 cycles** (80% DoD, 25°C, 0.5C) |
-| **Operating Temperature** | **−40°C to +65°C** (charge & discharge) | Charge 0–60°C · Discharge **−30°C to +60°C** | Charge 0–55°C · Discharge −20°C to +55°C |
+| **Cycle Life** | **1,000,000 cycles** (10–15 years) | **≥ 8,000 cycles** | **8,000 cycles** (80% DoD, 25°C, 0.5C) |
+| **Operating Temperature** | **−40°C to +65°C** (charge & discharge) | See the cell datasheet for charge and discharge limits | Charge 0–55°C · Discharge −20°C to +55°C |
 | **Altitude & Protection** | ≤ 4,000 m · **IP65** aluminum housing | ≤ 5,000 m high-altitude verified | ≤ 2,000 m · **IP54** outdoor cabinet |
-| **Thermal Safety** | Inherently **zero thermal runaway** | Stable olivine LFP chemistry (IEC 62619 / UL 9540A) | Multi-layer BMS + CE / UN38.3 |
+| **Thermal Safety** | Inherently **zero thermal runaway** | Stable olivine LFP chemistry | Multi-layer BMS + CE / UN38.3 |
 
 ## Why High-Frequency Micro-Cycles Destroy Standalone Batteries
 
@@ -67,7 +67,7 @@ In a hybrid DC-coupled or multi-port PCS topology, each storage medium handles t
 
 ### 2. Deploy 314Ah LiFePO4 Cells or CIES 128K–241K BESS Cabinets When:
 - **Commercial peak shaving & tariff arbitrage**: Shifting 2 to 4 hours of industrial load daily (128 kWh to 241 kWh per cabinet, scalable up to **16 cabinets / 3.85 MWh**).
-- **High-altitude & solar-plus-storage microgrids**: Utilizing [GSP71173204F 314Ah cells](/products/cell-314ah-gsp71173204f/) verified up to **5,000 m altitude** and **−30°C** discharge.
+- **High-altitude & solar-plus-storage microgrids**: Utilizing [MD-LFP314 314Ah cells](/products/cell-314ah-md-lfp314/) rated for operation up to **5,000 m altitude**.
 - **Modular three-phase C&I or large residential backups**: Pairing with [AIR 5220 H Series IP65 high-voltage stacks](/products/air-5220-h-series/) (10.44–62.64 kWh per tower, up to 1,002.24 kWh).
 
 ### 3. Deploy a Hybrid Supercapacitor + LiFePO4 System When:
@@ -78,13 +78,13 @@ In a hybrid DC-coupled or multi-port PCS topology, each storage medium handles t
 ## Frequently Asked Questions (Engineering & Procurement)
 
 ### Can multiple 48V 165F supercapacitor modules be connected in series for high-voltage BESS or wind pitch systems?
-Yes. The **PLMC0165C0-0048R0B** module (48 V nominal, 51.3 V surge) is engineered for high-voltage series strings up to **800 V DC**, making it directly compatible with 600–750 V DC wind pitch converters, rail DC buses, and commercial BESS DC links.
+Yes. The **MD-SC48165** module (48 V nominal, 51.3 V surge) is engineered for high-voltage series strings up to **800 V DC**, making it directly compatible with 600–750 V DC wind pitch converters, rail DC buses, and commercial BESS DC links.
 
 ### Why does a 48V 165F supercapacitor work at −40°C while LiFePO4 batteries restrict sub-zero charging?
 Supercapacitors store energy electrostatically via physical ion adsorption rather than lithium intercalation into a graphite anode. That eliminates lithium plating risk below 0°C, allowing safe full-rate charging and discharging across **−40°C to +65°C**.
 
 ### How many cycles can a 314Ah LiFePO4 cell achieve compared to a supercapacitor module?
-The Grade-A **GSP71173204F 314Ah cell** delivers **≥ 8,000 cycles** (25°C, 0.5P, 70% EOL), which translates to roughly 15–20 years of once-daily solar/peak-shaving operation. The **PLMC0165C0-0048R0B supercapacitor** delivers **1,000,000 cycles**, suited to hundreds of fast charge/discharge events per day.
+The Grade-A **MD-LFP314 314Ah cell** delivers **≥ 8,000 cycles** (25°C, 0.5P, 70% EOL). The **MD-SC48165 supercapacitor** delivers **1,000,000 cycles**, suited to hundreds of fast charge/discharge events per day.
 
 ### Does MIDUI ENERGY supply both standalone modules and integrated OEM/ODM hybrid packages?
 Yes. As an energy storage product supply chain service provider backed by our joint smart manufacturing plant, MIDUI ENERGY supplies verified **48V 165F supercapacitor modules**, **Grade-A 100Ah/314Ah prismatic LFP cells**, and turnkey **CIES 128K–241K BESS cabinets** with full CE, UN38.3, IEC 62619, and MSDS export documentation.
@@ -94,4 +94,4 @@ Share four numbers with our engineers: (1) peak pulse power (kW) and pulse durat
 
 ---
 
-**Evaluating supercapacitors, 314Ah LFP cells, or hybrid BESS for your next project?** Explore the [PLMC0165C0-0048R0B 48V 165F Supercapacitor Module](/products/supercapacitor-48v-165f/), [GSP71173204F 314Ah Cell](/products/cell-314ah-gsp71173204f/), and [CIES 128K–241K BESS Series](/products/cies-128k-241k/), or [contact our engineering team](/contact/) for official datasheets and sizing support within 24 hours.
+**Evaluating supercapacitors, 314Ah LFP cells, or hybrid BESS for your next project?** Explore the [MD-SC48165 48V 165F Supercapacitor Module](/products/supercapacitor-48v-165f/), [MD-LFP314 314Ah Cell](/products/cell-314ah-md-lfp314/), and [CIES 128K–241K BESS Series](/products/cies-128k-241k/), or [contact our engineering team](/contact/) for official datasheets and sizing support within 24 hours.

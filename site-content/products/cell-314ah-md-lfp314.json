@@ -1,0 +1,33 @@
+{
+  "slug": "cell-314ah-md-lfp314",
+  "order": 17,
+  "category": "core-cells",
+  "categoryLabel": "Grade-A Core Cells",
+  "model": "314Ah Utility LFP Cell (MD-LFP314)",
+  "shortTagline": "Grade-A 3.2V 314Ah Utility-Scale Prismatic LiFePO₄ Cell (1,004.8 Wh · ≥8,000 Cycles · 0.17±0.05 mΩ ACR · High-Altitude ≤5,000 m).",
+  "image": "/images/products/cell-314ah-md-lfp314.png",
+  "imageAlt": "MIDUI ENERGY MD-LFP314 3.2V 314Ah Utility Prismatic LiFePO4 Core Cell",
+  "imageCaption": "MD-LFP314 Grade-A prismatic LiFePO₄ cell for utility energy storage.",
+  "seoTitle": "MD-LFP314 3.2V 314Ah Utility LiFePO4 Cell (8,000 Cycles) | MIDUI ENERGY",
+  "seoDescription": "Grade-A 3.2V 314Ah (1,004.8 Wh) utility prismatic LiFePO4 cell MD-LFP314 rated for ≥8,000 cycles, 0.17 ± 0.05 mΩ ACR, 1.0P maximum power rate, and operation up to 5,000 m altitude.",
+  "highlights": [
+    "High energy per cell (3.2 V · 314 Ah · 1,004.8 Wh) engineered for C&I BESS cabinets and utility-scale containers.",
+    "Rated for ≥8,000 cycles in utility energy storage applications.",
+    "Ultra-low ACR of 0.17 ± 0.05 mΩ supporting standard 0.5P and maximum 1.0P power rates.",
+    "Supports operation at altitudes up to 5,000 m.",
+    "Precision prismatic dimensions (173.9 × 71.7 × 207.2 mm, 5.60 ± 0.15 kg)."
+  ],
+  "parameters": [
+    { "label": "Cell Model", "value": "MD-LFP314" },
+    { "label": "Chemistry", "value": "Grade-A Prismatic LiFePO₄ (Lithium Iron Phosphate)" },
+    { "label": "Nominal Voltage / Capacity", "value": "3.2 V · 314 Ah · 1,004.8 Wh" },
+    { "label": "Internal Resistance (ACR)", "value": "0.17 ± 0.05 mΩ" },
+    { "label": "Cell Weight", "value": "5.60 ± 0.15 kg" },
+    { "label": "Power Rate", "value": "Standard 0.5P · Maximum 1.0P" },
+    { "label": "Cycle Life", "value": "≥ 8,000 Cycles" },
+    { "label": "Operating Altitude", "value": "≤ 5,000 m" },
+    { "label": "Dimensions (W × T × H)", "value": "173.9 × 71.7 × 207.2 mm" },
+    { "label": "Documentation & Supply", "value": "Contact MIDUI ENERGY for documentation and cell grading" }
+  ],
+  "notes": "Request the cell datasheet for power-rate conditions and utility-scale pack integration."
+}
