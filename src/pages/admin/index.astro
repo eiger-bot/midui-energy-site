@@ -146,7 +146,8 @@ CREATE INDEX IF NOT EXISTS idx_page_views_country_ts ON page_views(country, ts);
             <button
               id="manual-refresh-btn"
               type="button"
-              title="刷新数据"
+              title="手动刷新完整报表"
+              aria-label="手动刷新完整报表"
               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
             >
               <svg id="refresh-icon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -729,7 +730,7 @@ CREATE INDEX IF NOT EXISTS idx_page_views_country_ts ON page_views(country, ts);
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div>
                 <h2 class="text-base font-bold text-slate-900">最新访客实时流水</h2>
-                <p class="text-xs text-slate-500 mt-0.5">每 30 秒自动刷新，实时记录访客国家/城市、受访页面与询盘点击</p>
+                <p class="text-xs text-slate-500 mt-0.5">页面可见时，每 60 秒自动刷新实时访客与流水。切换周期或点击「刷新」可更新完整报表。</p>
               </div>
             </div>
             <div class="overflow-x-auto">

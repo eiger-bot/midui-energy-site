@@ -3,6 +3,7 @@ import {
   classifySearchSource,
   clearLocalVisits,
   fetchAnalyticsData,
+  fetchRealtimeAnalyticsData,
   type AnalyticsPayload,
   type SearchAcquisitionStats,
   type TimeRange,
@@ -43,6 +44,8 @@ interface DashboardConfig {
 
 const SESSION_AUTH_KEY = 've_admin_session_token';
 const DEMO_TOGGLE_KEY = 've_admin_include_demo';
+const REALTIME_REFRESH_MS = 60_000;
+const REALTIME_PULSE_SERIES_ID = 'realtime-pulse';
 
 const RANGE_LABELS: Record<TimeRange, { title: string; subtitle: string }> = {
   today: { title: '今天（近 24 小时）', subtitle: '按小时统计浏览量与独立访客' },
@@ -151,6 +154,10 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
   let focusedCountryCode: string | null = null;
   let latestPayload: AnalyticsPayload | null = null;
   let refreshTimer: number | null = null;
+  let lastRealtimeUpdate = 0;
+  let realtimeFailures = 0;
+  let pollingPausedMessage = '';
+  let fullReportError = '';
   let isLoggingIn = false;
   let requestSeq = 0;
   let requestInFlight = false;
@@ -207,23 +214,24 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
     // Give the browser a paint for the dashboard contents before chart work.
     await nextFrame();
     await nextFrame();
-    if (latestPayload !== data) return;
+    if (latestPayload?.summary !== data.summary) return;
 
+    const snapshot = latestPayload;
     renderChartSafely('realtime-bar-chart', () => {
       rtBarChart = initOrResizeChart('realtime-bar-chart', rtBarChart);
-      renderRealtimeBar(data);
+      renderRealtimeBar(snapshot);
     });
     try {
       await ensureWorldMapRegistered();
-      if (latestPayload !== data) return;
+      if (latestPayload?.summary !== data.summary) return;
       mapChart = initOrResizeChart('world-map-chart', mapChart);
-      renderMap(data);
+      renderMap(latestPayload);
     } catch (err) {
       console.warn('世界地图渲染失败', err);
     }
 
     await nextFrame();
-    if (latestPayload !== data) return;
+    if (latestPayload?.summary !== data.summary) return;
     renderChartSafely('trend-chart', () => {
       trendChart = initOrResizeChart('trend-chart', trendChart);
       renderTrendChart(data);
@@ -244,6 +252,22 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
     trendChart?.resize();
     deviceChart?.resize();
     seoGeoTrendChart?.resize();
+  }
+
+  function getRealtimePulseData(data: AnalyticsPayload) {
+    return data.realtime.activeLocations.map((loc) => {
+      const meta = getCountryMeta(loc.country);
+      return {
+        name: loc.city,
+        value: [loc.lng, loc.lat, loc.count],
+        countryCode: loc.country,
+        countryZh: meta.zh,
+        flag: meta.flag,
+        lastPath: loc.lastPath,
+        secondsAgo: loc.secondsAgo,
+        symbolSize: Math.max(11, Math.min(20, 10 + loc.count * 2)),
+      };
+    });
   }
 
   function renderMap(data: AnalyticsPayload): void {
@@ -290,20 +314,6 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
         flag: meta.flag,
         visitors: city.visitors,
         symbolSize: Math.max(9, Math.min(28, 9 + ratio * 19)),
-      };
-    });
-
-    const realtimePulseData = data.realtime.activeLocations.map((loc) => {
-      const meta = getCountryMeta(loc.country);
-      return {
-        name: loc.city,
-        value: [loc.lng, loc.lat, loc.count],
-        countryCode: loc.country,
-        countryZh: meta.zh,
-        flag: meta.flag,
-        lastPath: loc.lastPath,
-        secondsAgo: loc.secondsAgo,
-        symbolSize: Math.max(11, Math.min(20, 10 + loc.count * 2)),
       };
     });
 
@@ -447,6 +457,7 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
             data: cityScatterData,
           },
           {
+            id: REALTIME_PULSE_SERIES_ID,
             name: '实时活跃访客',
             type: 'effectScatter',
             coordinateSystem: 'geo',
@@ -464,7 +475,7 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
               shadowBlur: 12,
               shadowColor: 'rgba(26, 115, 232, 0.5)',
             },
-            data: realtimePulseData,
+            data: getRealtimePulseData(data),
           },
         ],
       },
@@ -924,6 +935,16 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
     }
   }
 
+  function setText(id: string, value: string): void {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+  }
+
+  function renderRealtimeNumbers(data: AnalyticsPayload): void {
+    setText('rt-active-30m', formatNumber(data.realtime.active30m));
+    setText('rt-active-5m', formatNumber(data.realtime.active5m));
+  }
+
   function renderTablesAndKpis(data: AnalyticsPayload): void {
     // Mode badge & local toolbar
     const modeBadge = document.getElementById('data-mode-badge');
@@ -958,11 +979,6 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
     if (trendSub) trendSub.textContent = RANGE_LABELS[data.range].subtitle;
 
     // KPI Cards
-    const setText = (id: string, val: string) => {
-      const el = document.getElementById(id);
-      if (el) el.textContent = val;
-    };
-
     setText('kpi-views', formatNumber(data.summary.totalViews));
     setText('kpi-visitors', formatNumber(data.summary.uniqueVisitors));
     setText('kpi-countries', String(data.summary.countriesCount));
@@ -983,10 +999,6 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
       kpiVisitorsDelta.textContent = `较上周期 ${visitorsDelta.text}`;
       kpiVisitorsDelta.className = `inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold ${visitorsDelta.cls}`;
     }
-
-    // Realtime overlay numbers
-    setText('rt-active-30m', formatNumber(data.realtime.active30m));
-    setText('rt-active-5m', formatNumber(data.realtime.active5m));
 
     // Focus pill on map
     const focusBadge = document.getElementById('map-focus-badge');
@@ -1145,13 +1157,14 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
           .join('');
       }
     }
+  }
 
-    // Recent events stream
+  function renderRecentEvents(data: AnalyticsPayload): void {
     const recentEl = document.getElementById('recent-events-list');
     if (recentEl) {
       if (!data.recentEvents.length) {
         recentEl.innerHTML =
-          '<tr><td colspan="5" class="py-8 text-center text-sm text-slate-400">暂无实时访问流水（去打开官网任意页面，此处立即刷新）</td></tr>';
+          '<tr><td colspan="5" class="py-8 text-center text-sm text-slate-400">暂无实时访问流水，打开官网任意页面后可在下次更新时查看。</td></tr>';
       } else {
         recentEl.innerHTML = data.recentEvents
           .slice(0, 12)
@@ -1189,14 +1202,122 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
     }
   }
 
-  async function loadAndRender(): Promise<boolean> {
+  function setUpdateStatus(message: string, isError = false): void {
+    if (lastUpdatedEl) {
+      lastUpdatedEl.textContent = fullReportError && message !== fullReportError
+        ? `${fullReportError} ${message}`
+        : message;
+      lastUpdatedEl.classList.toggle('text-rose-600', isError || !!fullReportError);
+    }
+  }
+
+  function showUpdatedAt(generatedAt: string, realtimeOnly = false): void {
+    lastRealtimeUpdate = Date.now();
+    const unresolvedError = pollingPausedMessage || fullReportError;
+    if (unresolvedError) {
+      setUpdateStatus(unresolvedError, true);
+      return;
+    }
+    const time = new Date(generatedAt).toLocaleTimeString('zh-CN', { hour12: false });
+    setUpdateStatus(`${realtimeOnly ? '实时更新于' : '更新于'} ${time}`);
+  }
+
+  function stopAutoRefresh(): void {
+    if (refreshTimer !== null) window.clearInterval(refreshTimer);
+    refreshTimer = null;
+  }
+
+  function pauseAutoRefresh(message: string): void {
+    pollingPausedMessage = message;
+    stopAutoRefresh();
+    setUpdateStatus(message, true);
+  }
+
+  function logout(message = ''): void {
+    sessionStorage.removeItem(SESSION_AUTH_KEY);
+    currentPassword = '';
+    forcePreview = false;
+    latestPayload = null;
+    requestSeq++;
+    requestInFlight = false;
+    lastRealtimeUpdate = 0;
+    realtimeFailures = 0;
+    pollingPausedMessage = '';
+    fullReportError = '';
+    refreshIcon?.classList.remove('animate-spin');
+    stopAutoRefresh();
+    document.removeEventListener('visibilitychange', onVisibilityChange);
+    setLoginLoading(false);
+    showLogin(message);
+  }
+
+  async function refreshRealtimeOnly(): Promise<void> {
+    if (document.hidden || !currentPassword || !latestPayload || requestInFlight || pollingPausedMessage) return;
+    const seq = ++requestSeq;
+    requestInFlight = true;
+    const res = await fetchRealtimeAnalyticsData({
+      statsEndpoint: config.statsEndpoint,
+      password: currentPassword,
+      includeDemo,
+      forcePreview: latestPayload.mode === 'preview',
+    });
+    if (seq !== requestSeq || !latestPayload) return;
+    requestInFlight = false;
+
+    if (!res.ok) {
+      if (res.code === 'UNAUTHORIZED') {
+        logout(res.message);
+      } else if (res.code === 'QUOTA_EXCEEDED') {
+        pauseAutoRefresh(res.message);
+      } else if (++realtimeFailures >= 2) {
+        pauseAutoRefresh(`${res.message} 已暂停自动刷新，请点击「刷新」重试。`);
+      } else {
+        setUpdateStatus(res.message, true);
+      }
+      return;
+    }
+
+    const { realtime, recentEvents, generatedAt, localCapturedCount } = res.data;
+    const data = {
+      ...latestPayload, realtime, recentEvents, generatedAt,
+      localCapturedCount: localCapturedCount ?? latestPayload.localCapturedCount,
+    };
+    latestPayload = data;
+    if (localCapturedCount !== undefined) setText('local-captured-count', String(localCapturedCount));
+    realtimeFailures = 0;
+    renderRealtimeNumbers(data);
+    renderRecentEvents(data);
+    renderChartSafely('realtime-bar-chart', () => renderRealtimeBar(data));
+    renderChartSafely('world-map-chart', () => {
+      mapChart?.setOption({ series: [{ id: REALTIME_PULSE_SERIES_ID, data: getRealtimePulseData(data) }] });
+    });
+    showUpdatedAt(generatedAt, true);
+  }
+
+  function startAutoRefresh(): void {
+    stopAutoRefresh();
+    if (document.hidden || !currentPassword || !latestPayload || pollingPausedMessage) return;
+    refreshTimer = window.setInterval(() => void refreshRealtimeOnly(), REALTIME_REFRESH_MS);
+  }
+
+  function onVisibilityChange(): void {
+    if (document.hidden) {
+      stopAutoRefresh();
+      return;
+    }
+    if (Date.now() - lastRealtimeUpdate >= REALTIME_REFRESH_MS) void refreshRealtimeOnly();
+    startAutoRefresh();
+  }
+
+  async function loadAndRender(resumePolling = false, range = currentRange): Promise<boolean> {
+    if (!currentPassword) return false;
     const seq = ++requestSeq;
     requestInFlight = true;
     refreshIcon?.classList.add('animate-spin');
 
     const res = await fetchAnalyticsData({
       statsEndpoint: config.statsEndpoint,
-      range: currentRange,
+      range,
       password: currentPassword,
       includeDemo,
       forcePreview,
@@ -1208,30 +1329,32 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
 
     if (!res.ok) {
       if (res.code === 'UNAUTHORIZED') {
-        sessionStorage.removeItem(SESSION_AUTH_KEY);
-        currentPassword = '';
-        latestPayload = null;
-        if (refreshTimer) window.clearInterval(refreshTimer);
-        refreshTimer = null;
-        showLogin(res.message);
-      } else if (isLoggingIn) {
-        showLogin(res.message);
-      } else if (lastUpdatedEl) {
-        lastUpdatedEl.textContent = res.message;
-        lastUpdatedEl.classList.add('text-rose-600');
+        logout(res.message);
+      } else {
+        fullReportError = res.message;
+        if (res.code === 'QUOTA_EXCEEDED') pauseAutoRefresh(res.message);
+        if (isLoggingIn) showLogin(res.message);
+        else if (res.code !== 'QUOTA_EXCEEDED') setUpdateStatus(fullReportError, true);
       }
       return false;
     }
 
+    fullReportError = '';
     latestPayload = res.data;
+    currentRange = res.data.range;
+    renderRangeButtons();
     showDashboard();
     renderTablesAndKpis(res.data);
     renderSeoGeoCardsAndLists(res.data);
-    if (lastUpdatedEl) {
-      const time = new Date(res.data.generatedAt).toLocaleTimeString('zh-CN', { hour12: false });
-      lastUpdatedEl.textContent = `更新于 ${time}`;
-      lastUpdatedEl.classList.remove('text-rose-600');
+    renderRealtimeNumbers(res.data);
+    renderRecentEvents(res.data);
+    if (resumePolling) {
+      realtimeFailures = 0;
+      pollingPausedMessage = '';
+      document.addEventListener('visibilitychange', onVisibilityChange);
     }
+    showUpdatedAt(res.data.generatedAt);
+    startAutoRefresh();
     void renderChartsInFrames(res.data);
     return true;
   }
@@ -1281,20 +1404,21 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
     URL.revokeObjectURL(url);
   }
 
+  function renderRangeButtons(): void {
+    document.querySelectorAll<HTMLButtonElement>('[data-range-btn]').forEach((btn) => {
+      btn.className = btn.dataset.rangeBtn === currentRange
+        ? 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow-sm transition-all cursor-pointer'
+        : 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all cursor-pointer';
+    });
+  }
+
   function bindControls(): void {
     // Range selector buttons
     document.querySelectorAll<HTMLButtonElement>('[data-range-btn]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const range = btn.dataset.rangeBtn as TimeRange;
         if (!range || range === currentRange) return;
-        currentRange = range;
-        document.querySelectorAll<HTMLButtonElement>('[data-range-btn]').forEach((b) => {
-          const active = b.dataset.rangeBtn === currentRange;
-          b.className = active
-            ? 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow-sm transition-all cursor-pointer'
-            : 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all cursor-pointer';
-        });
-        loadAndRender();
+        void loadAndRender(false, range);
       });
     });
 
@@ -1343,7 +1467,7 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
 
     // Refresh & Export buttons
     document.getElementById('manual-refresh-btn')?.addEventListener('click', () => {
-      loadAndRender();
+      void loadAndRender(true);
     });
     document.getElementById('export-csv-btn')?.addEventListener('click', exportCsv);
 
@@ -1431,26 +1555,7 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
     window.addEventListener('resize', resizeAllCharts);
 
     // Logout
-    logoutBtn?.addEventListener('click', () => {
-      sessionStorage.removeItem(SESSION_AUTH_KEY);
-      currentPassword = '';
-      forcePreview = false;
-      latestPayload = null;
-      requestSeq++;
-      requestInFlight = false;
-      refreshIcon?.classList.remove('animate-spin');
-      if (refreshTimer) window.clearInterval(refreshTimer);
-      refreshTimer = null;
-      setLoginLoading(false);
-      showLogin();
-    });
-  }
-
-  function startAutoRefresh(): void {
-    if (refreshTimer) window.clearInterval(refreshTimer);
-    refreshTimer = window.setInterval(() => {
-      if (!requestInFlight && latestPayload) void loadAndRender();
-    }, 30_000);
+    logoutBtn?.addEventListener('click', () => logout());
   }
 
   async function login(password: string, preview = false): Promise<void> {
@@ -1461,9 +1566,8 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
     setLoginLoading(true);
     const seq = requestSeq + 1;
     try {
-      if (await loadAndRender()) {
+      if (await loadAndRender(true)) {
         sessionStorage.setItem(SESSION_AUTH_KEY, password);
-        startAutoRefresh();
       }
     } finally {
       if (seq === requestSeq) setLoginLoading(false);

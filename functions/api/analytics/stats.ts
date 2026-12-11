@@ -1,4 +1,4 @@
-import type { AnalyticsPayload } from '../../../src/lib/analytics/engine';
+import type { AnalyticsPayload, AnalyticsRealtimePayload } from '../../../src/lib/analytics/engine';
 
 interface Env {
   ANALYTICS_DB?: D1Database;
@@ -110,9 +110,9 @@ const SEARCH_RULES = [...GEO_RULES, ...SEO_RULES];
 const GEO_TOTAL = -1;
 const SEO_TOTAL = -2;
 
-function classifySearchChannel(source: string, referrer: string | null): SearchChannel | null {
-  const s = source.trim().toLowerCase();
-  const ref = (referrer ?? '').trim().toLowerCase();
+function classifySearchChannel(source: unknown, referrer: unknown): SearchChannel | null {
+  const s = String(source ?? '').trim().toLowerCase();
+  const ref = String(referrer ?? '').trim().toLowerCase();
   const index = SEARCH_RULES.findIndex((rule) => {
     const sourceMatches = rule.sources.some((term) => rule.exactSource ? s === term : s.includes(term));
     return (sourceMatches && !rule.excludedSources?.some((term) => s.includes(term))) ||
@@ -142,34 +142,98 @@ const SEARCH_CANDIDATE = "(source != 'Direct' OR referrer != '')";
 
 // SQLite lower() folds ASCII. Also fold the two non-ASCII characters that
 // JavaScript lowercases to strings containing an ASCII letter.
-function normalizeSearchSql(column: 'source' | 'referrer'): string {
+function normalizeSearchSql(column: string): string {
   return "lower(trim(replace(replace(" + column +
     ", 'K', 'k'), 'İ', 'i̇'), char(9,10,11,12,13,32,160,5760,8192,8193,8194,8195,8196,8197," +
     "8198,8199,8200,8201,8202,8232,8233,8239,8287,12288,65279)))";
 }
 
+// A historical BLOB is returned as bytes by the binding. Its string form
+// contains no search terms, so it must not be interpreted as UTF-8 text here.
+const NORMALIZED_CHANNEL_FIELDS = (['source', 'referrer'] as const).map((column) =>
+  `${normalizeSearchSql(`CASE WHEN typeof(${column}) != 'blob' THEN ${column} END`)} AS normalized_${column}`
+).join(', ');
+
+function periodStatsSql(byBucket: boolean): string {
+  const bucketColumn = byBucket ? 'bidx, ' : '';
+  const bucketValue = byBucket ? 'CAST((ts - ?) / ? AS INTEGER) AS bidx, ' : '';
+  const bucketGroup = byBucket ? 'GROUP BY bidx' : '';
+  const searchJoin = byBucket ? 'LEFT JOIN search_totals USING (bidx)' : 'CROSS JOIN search_totals';
+
+  // Reuse one indexed page_views scan for PV/UV and search counts. Materialize
+  // the distinct pairs and their classifications so each is evaluated once.
+  return `
+    WITH period_views AS MATERIALIZED (
+      SELECT ${bucketValue}visitor_hash, source, referrer
+      FROM page_views WHERE event_type = 'pageview' AND ts >= ? AND ts < ?
+    ), totals AS (
+      SELECT ${bucketColumn}COUNT(*) AS views, COUNT(DISTINCT visitor_hash) AS visitors
+      FROM period_views ${bucketGroup}
+    ), source_counts AS MATERIALIZED (
+      SELECT ${bucketColumn}source, referrer, COUNT(*) AS views
+      FROM period_views WHERE ${SEARCH_CANDIDATE}
+      GROUP BY ${bucketColumn}source, referrer
+    ), normalized AS MATERIALIZED (
+      SELECT source, referrer, ${NORMALIZED_CHANNEL_FIELDS}
+      FROM (SELECT DISTINCT source, referrer FROM source_counts)
+    ), classified AS MATERIALIZED (
+      SELECT source, referrer, ${SEARCH_ENGINE_SQL} AS engineId FROM normalized
+    ), search_totals AS (
+      SELECT ${byBucket ? 'c.bidx, ' : ''}
+             SUM(CASE WHEN s.engineId >= ${GEO_RULES.length} THEN c.views END) AS seoViews,
+             SUM(CASE WHEN s.engineId < ${GEO_RULES.length} THEN c.views END) AS geoViews
+      FROM source_counts c
+      JOIN classified s ON s.source IS c.source AND s.referrer IS c.referrer
+      ${bucketGroup}
+    )
+    SELECT totals.*, COALESCE(search_totals.seoViews, 0) AS seoViews,
+           COALESCE(search_totals.geoViews, 0) AS geoViews
+    FROM totals ${searchJoin}
+  `;
+}
+
+const D1_QUOTA_ERROR = /quota|daily.*limit|read.*limit|rows read|free tier/i;
+const LIMIT_ERROR = /limit exceeded|exceeded.*limit/i;
+const RATE_LIMIT_ERROR = /\brate[\s-]+limit\b/i;
+
+function isD1QuotaError(message: string): boolean {
+  return D1_QUOTA_ERROR.test(message) || (LIMIT_ERROR.test(message) && !RATE_LIMIT_ERROR.test(message));
+}
+
 type Visits = { views: number; visitors: number };
+type SearchViews = { seoViews: number; geoViews: number };
 type SearchSource = { source: string; referrer: string | null; views: number };
 type Page = { path: string; title: string | null };
 type Location = { country: string; city: string };
 type Coordinates = { lat: number; lng: number };
 
 interface StatsRows {
-  summary: Visits & { inquiryClicks: number; countriesCount: number };
-  previous: Visits;
+  summary: Visits & { inquiryClicks: number; countriesCount: number; desktopViews: number; mobileViews: number; tabletViews: number };
+  previous: Visits & SearchViews;
   realtime: { views30m: number; active30m: number; active5m: number };
   realtimeEvents: { ts: number; country: string; city: string | null; lat: number | null; lng: number | null; path: string };
-  trend: Visits & { bidx: number };
-  searchTrend: SearchSource & { bidx: number };
+  trend: Visits & SearchViews & { bidx: number };
   searchTotals: Visits & { groupId: number };
   searchLandingPages: SearchSource & Page;
-  previousSearch: SearchSource;
   countries: Visits & { code: string };
   cities: Visits & Location & Coordinates;
   pages: Visits & Page;
   sources: Visits & { source: string };
-  devices: { device: string; views: number };
   recent: { ts: number; country: string; city: string | null; path: string; source: string; device: string; event_type: string };
+}
+
+type RealtimeRowKey = 'realtime' | 'realtimeEvents' | 'recent';
+
+async function queryStats<Key extends keyof StatsRows>(db: D1Database, statements: Record<Key, D1PreparedStatement>) {
+  const keys = Object.keys(statements) as Key[];
+  const dbStart = performance.now();
+  const results = await db.batch<unknown>(keys.map((key) => statements[key]));
+  const dbDuration = performance.now() - dbStart;
+  // D1 returns the heterogeneous results in statement order.
+  const rows = Object.fromEntries(keys.map((key, index) => [key, results[index].results])) as {
+    [K in Key]: StatsRows[K][];
+  };
+  return { rows, dbDuration };
 }
 
 function buildTimeBuckets(range: TimeRange, now: number): Array<{ key: string; label: string; start: number; end: number }> {
@@ -231,6 +295,75 @@ function buildTimeBuckets(range: TimeRange, now: number): Array<{ key: string; l
   return buckets;
 }
 
+function buildRealtimePayload(rows: { [K in RealtimeRowKey]: StatsRows[K][] }, now: number) {
+  const [realtimeRow] = rows.realtime;
+  // Build 30-minute per-minute histogram
+  const perMinuteCounts = new Array<number>(30).fill(0);
+  const activeLocMap = new Map<
+    string,
+    { country: string; city: string; lat: number; lng: number; count: number; lastPath: string; secondsAgo: number }
+  >();
+
+  for (const row of rows.realtimeEvents) {
+    const minAgo = Math.floor((now - row.ts) / 60_000);
+    if (minAgo >= 0 && minAgo < 30) {
+      perMinuteCounts[29 - minAgo] += 1;
+    }
+    if (row.lat !== null && row.lng !== null) {
+      const key = `${row.country}|${row.city || row.country}`;
+      const existing = activeLocMap.get(key);
+      const secondsAgo = Math.max(1, Math.floor((now - row.ts) / 1000));
+      if (existing) {
+        existing.count += 1;
+        if (secondsAgo < existing.secondsAgo) {
+          existing.secondsAgo = secondsAgo;
+          existing.lastPath = row.path;
+        }
+      } else {
+        activeLocMap.set(key, {
+          country: row.country,
+          city: row.city || row.country,
+          lat: Number(row.lat),
+          lng: Number(row.lng),
+          count: 1,
+          lastPath: row.path,
+          secondsAgo,
+        });
+      }
+    }
+  }
+
+  const perMinute = perMinuteCounts.map((count, idx) => {
+    const minAgo = 30 - idx;
+    return {
+      label: `-${minAgo} 分钟`,
+      shortLabel: minAgo === 30 || minAgo % 5 === 0 || minAgo === 1 ? `-${minAgo}分` : '',
+      count,
+    };
+  });
+
+  return {
+    mode: 'live' as const,
+    generatedAt: new Date(now).toISOString(),
+    realtime: {
+      active30m: Number(realtimeRow?.active30m || 0),
+      active5m: Number(realtimeRow?.active5m || 0),
+      views30m: Number(realtimeRow?.views30m || 0),
+      perMinute,
+      activeLocations: Array.from(activeLocMap.values()).slice(0, 20),
+    },
+    recentEvents: rows.recent.map((r) => ({
+      ts: Number(r.ts),
+      path: r.path,
+      country: r.country,
+      city: r.city || r.country,
+      source: String(r.source ?? ''),
+      device: r.device,
+      eventType: r.event_type,
+    })),
+  };
+}
+
 export const onRequestGet: PagesFunction<Env> = async (context) => {
   const { request, env } = context;
 
@@ -271,34 +404,12 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       : '30d';
 
   const now = Date.now();
-  const windowMs = RANGE_MS[range];
-  const since = now - windowMs;
-  const prevSince = since - windowMs;
   const thirtyMinAgo = now - 30 * 60 * 1000;
   const fiveMinAgo = now - 5 * 60 * 1000;
 
   try {
     const db = env.ANALYTICS_DB;
-
-    const buckets = buildTimeBuckets(range, now);
-    const firstBucket = buckets[0];
-    const bucketMs = firstBucket.end - firstBucket.start;
-    const bucketEnd = buckets[buckets.length - 1].end;
-    // Keep the original rolling window and clip it to the displayed buckets.
-    const trendStart = Math.max(since, firstBucket.start);
-
-    const statements = {
-      summary: db.prepare(`
-        SELECT COUNT(CASE WHEN event_type = 'pageview' THEN 1 END) AS views,
-               COUNT(DISTINCT CASE WHEN event_type = 'pageview' THEN visitor_hash END) AS visitors,
-               COUNT(CASE WHEN event_type != 'pageview' THEN 1 END) AS inquiryClicks,
-               COUNT(DISTINCT CASE WHEN event_type = 'pageview' AND country != 'XX' THEN country END) AS countriesCount
-        FROM page_views WHERE ts >= ?
-      `).bind(since),
-      previous: db.prepare(`
-        SELECT COUNT(*) AS views, COUNT(DISTINCT visitor_hash) AS visitors
-        FROM page_views WHERE event_type = 'pageview' AND ts >= ? AND ts < ?
-      `).bind(prevSince, since),
+    const realtimeStatements = {
       realtime: db.prepare(`
         SELECT COUNT(*) AS views30m, COUNT(DISTINCT visitor_hash) AS active30m,
                COUNT(DISTINCT CASE WHEN ts >= ? THEN visitor_hash END) AS active5m
@@ -308,18 +419,42 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         SELECT ts, country, city, lat, lng, path
         FROM page_views WHERE event_type = 'pageview' AND ts >= ? ORDER BY ts DESC LIMIT 400
       `).bind(thirtyMinAgo),
-      trend: db.prepare(`
-        SELECT CAST((ts - ?) / ? AS INTEGER) AS bidx,
-               COUNT(*) AS views, COUNT(DISTINCT visitor_hash) AS visitors
-        FROM page_views WHERE event_type = 'pageview' AND ts >= ? AND ts < ?
-        GROUP BY bidx
-      `).bind(firstBucket.start, bucketMs, trendStart, bucketEnd),
-      searchTrend: db.prepare(`
-        SELECT CAST((ts - ?) / ? AS INTEGER) AS bidx, source, referrer, COUNT(*) AS views
-        FROM page_views
-        WHERE event_type = 'pageview' AND ts >= ? AND ts < ? AND ${SEARCH_CANDIDATE}
-        GROUP BY bidx, source, referrer
-      `).bind(firstBucket.start, bucketMs, trendStart, bucketEnd),
+      recent: db.prepare(`
+        SELECT ts, path, country, city, source, device, event_type
+        FROM page_views ORDER BY ts DESC LIMIT 25
+      `),
+    } satisfies Record<RealtimeRowKey, D1PreparedStatement>;
+
+    if (url.searchParams.get('scope') === 'realtime') {
+      const { rows, dbDuration } = await queryStats(db, realtimeStatements);
+      const payload: AnalyticsRealtimePayload = { scope: 'realtime', ...buildRealtimePayload(rows, now) };
+      return jsonResponse(payload, 200, dbDuration);
+    }
+
+    const windowMs = RANGE_MS[range];
+    const since = now - windowMs;
+    const prevSince = since - windowMs;
+    const buckets = buildTimeBuckets(range, now);
+    const firstBucket = buckets[0];
+    const bucketMs = firstBucket.end - firstBucket.start;
+    const bucketEnd = buckets[buckets.length - 1].end;
+    // Keep the original rolling window and clip it to the displayed buckets.
+    const trendStart = Math.max(since, firstBucket.start);
+
+    const statements = {
+      ...realtimeStatements,
+      summary: db.prepare(`
+        SELECT COUNT(CASE WHEN event_type = 'pageview' THEN 1 END) AS views,
+               COUNT(DISTINCT CASE WHEN event_type = 'pageview' THEN visitor_hash END) AS visitors,
+               COUNT(CASE WHEN event_type != 'pageview' THEN 1 END) AS inquiryClicks,
+               COUNT(DISTINCT CASE WHEN event_type = 'pageview' AND country != 'XX' THEN country END) AS countriesCount,
+               COUNT(CASE WHEN event_type = 'pageview' AND device = 'desktop' THEN 1 END) AS desktopViews,
+               COUNT(CASE WHEN event_type = 'pageview' AND device = 'mobile' THEN 1 END) AS mobileViews,
+               COUNT(CASE WHEN event_type = 'pageview' AND device = 'tablet' THEN 1 END) AS tabletViews
+        FROM page_views WHERE ts >= ?
+      `).bind(since),
+      previous: db.prepare(periodStatsSql(false)).bind(prevSince, since),
+      trend: db.prepare(periodStatsSql(true)).bind(firstBucket.start, bucketMs, trendStart, bucketEnd),
       searchTotals: db.prepare(`
         WITH search_views AS MATERIALIZED (
           SELECT source, COALESCE(referrer, '') AS referrer, visitor_hash
@@ -356,11 +491,6 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         FROM page_views WHERE event_type = 'pageview' AND ts >= ? AND ${SEARCH_CANDIDATE}
         GROUP BY path, source, referrer ORDER BY views DESC LIMIT 300
       `).bind(since),
-      previousSearch: db.prepare(`
-        SELECT source, referrer, COUNT(*) AS views
-        FROM page_views WHERE event_type = 'pageview' AND ts >= ? AND ts < ? AND ${SEARCH_CANDIDATE}
-        GROUP BY source, referrer
-      `).bind(prevSince, since),
       countries: db.prepare(`
         SELECT country AS code, COUNT(*) AS views, COUNT(DISTINCT visitor_hash) AS visitors
         FROM page_views WHERE event_type = 'pageview' AND ts >= ?
@@ -383,88 +513,19 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         FROM page_views WHERE event_type = 'pageview' AND ts >= ?
         GROUP BY source ORDER BY views DESC LIMIT 10
       `).bind(since),
-      devices: db.prepare(`
-        SELECT device, COUNT(*) AS views
-        FROM page_views WHERE event_type = 'pageview' AND ts >= ? GROUP BY device
-      `).bind(since),
-      recent: db.prepare(`
-        SELECT ts, path, country, city, source, device, event_type
-        FROM page_views ORDER BY ts DESC LIMIT 25
-      `),
     } satisfies Record<keyof StatsRows, D1PreparedStatement>;
 
-    const queryKeys = Object.keys(statements) as Array<keyof StatsRows>;
-    const dbStart = performance.now();
-    const results = await db.batch<unknown>(queryKeys.map((key) => statements[key]));
-    const dbDuration = performance.now() - dbStart;
-    // D1 returns the heterogeneous results in statement order.
-    const rows = Object.fromEntries(queryKeys.map((key, index) => [key, results[index].results])) as {
-      [Key in keyof StatsRows]: StatsRows[Key][];
-    };
+    const { rows, dbDuration } = await queryStats(db, statements);
 
     const [summaryRow] = rows.summary;
     const [prevRow] = rows.previous;
-    const [realtimeRow] = rows.realtime;
     const totalViews = Number(summaryRow?.views || 0);
     const uniqueVisitors = Number(summaryRow?.visitors || 0);
 
-    // Build 30-minute per-minute histogram
-    const perMinuteCounts = new Array<number>(30).fill(0);
-    const activeLocMap = new Map<
-      string,
-      { country: string; city: string; lat: number; lng: number; count: number; lastPath: string; secondsAgo: number }
-    >();
-
-    for (const row of rows.realtimeEvents) {
-      const minAgo = Math.floor((now - row.ts) / 60_000);
-      if (minAgo >= 0 && minAgo < 30) {
-        perMinuteCounts[29 - minAgo] += 1;
-      }
-      if (row.lat !== null && row.lng !== null) {
-        const key = `${row.country}|${row.city || row.country}`;
-        const existing = activeLocMap.get(key);
-        const secondsAgo = Math.max(1, Math.floor((now - row.ts) / 1000));
-        if (existing) {
-          existing.count += 1;
-          if (secondsAgo < existing.secondsAgo) {
-            existing.secondsAgo = secondsAgo;
-            existing.lastPath = row.path;
-          }
-        } else {
-          activeLocMap.set(key, {
-            country: row.country,
-            city: row.city || row.country,
-            lat: Number(row.lat),
-            lng: Number(row.lng),
-            count: 1,
-            lastPath: row.path,
-            secondsAgo,
-          });
-        }
-      }
-    }
-
-    const perMinute = perMinuteCounts.map((count, idx) => {
-      const minAgo = 30 - idx;
-      return {
-        label: `-${minAgo} 分钟`,
-        shortLabel: minAgo === 30 || minAgo % 5 === 0 || minAgo === 1 ? `-${minAgo}分` : '',
-        count,
-      };
-    });
-
     const bucketStats = buckets.map(() => ({ views: 0, visitors: 0, seoViews: 0, geoViews: 0 }));
-    for (const { bidx, views, visitors } of rows.trend) {
+    for (const { bidx, ...counts } of rows.trend) {
       if (bidx >= 0 && bidx < buckets.length) {
-        bucketStats[bidx].views = views;
-        bucketStats[bidx].visitors = visitors;
-      }
-    }
-    for (const { bidx, source, referrer, views } of rows.searchTrend) {
-      if (bidx >= 0 && bidx < buckets.length) {
-        const channel = classifySearchChannel(source, referrer);
-        if (channel === 'seo') bucketStats[bidx].seoViews += views;
-        if (channel === 'geo') bucketStats[bidx].geoViews += views;
+        bucketStats[bidx] = counts;
       }
     }
 
@@ -477,12 +538,6 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       if (channel === 'seo') page.seoViews += row.views;
       else page.geoViews += row.views;
       searchLandingMap.set(row.path, page);
-    }
-
-    const prevSearchViews = { seo: 0, geo: 0 };
-    for (const row of rows.previousSearch) {
-      const channel = classifySearchChannel(row.source, row.referrer);
-      if (channel) prevSearchViews[channel] += row.views;
     }
 
     const searchTotals = new Map(rows.searchTotals.map((row) => [row.groupId, row]));
@@ -524,14 +579,14 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       seo: {
         views: seoViews,
         visitors: seoVisits.visitors,
-        prevViews: prevSearchViews.seo,
+        prevViews: Number(prevRow?.seoViews || 0),
         share: share(seoViews, totalViews),
         engines: searchEngines('seo', seoViews),
       },
       geo: {
         views: geoViews,
         visitors: geoVisits.visitors,
-        prevViews: prevSearchViews.geo,
+        prevViews: Number(prevRow?.geoViews || 0),
         share: share(geoViews, totalViews),
         engines: searchEngines('geo', geoViews),
       },
@@ -553,17 +608,9 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       visitors: bucketStats[i].visitors,
     }));
 
-    const devices = { desktop: 0, mobile: 0, tablet: 0 };
-    for (const d of rows.devices) {
-      if (d.device === 'desktop' || d.device === 'mobile' || d.device === 'tablet') {
-        devices[d.device] = Number(d.views || 0);
-      }
-    }
-
     const payload: AnalyticsPayload = {
-      mode: 'live',
+      ...buildRealtimePayload(rows, now),
       range,
-      generatedAt: new Date(now).toISOString(),
       summary: {
         totalViews,
         uniqueVisitors,
@@ -572,13 +619,6 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         inquiryClicks: Number(summaryRow?.inquiryClicks || 0),
         countriesCount: Number(summaryRow?.countriesCount || 0),
         avgPagesPerVisitor: uniqueVisitors > 0 ? Number((totalViews / uniqueVisitors).toFixed(2)) : 0,
-      },
-      realtime: {
-        active30m: Number(realtimeRow?.active30m || 0),
-        active5m: Number(realtimeRow?.active5m || 0),
-        views30m: Number(realtimeRow?.views30m || 0),
-        perMinute,
-        activeLocations: Array.from(activeLocMap.values()).slice(0, 20),
       },
       trend,
       countries: rows.countries.map((r) => ({
@@ -603,25 +643,25 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         share: totalViews > 0 ? Number(((Number(r.views) / totalViews) * 100).toFixed(1)) : 0,
       })),
       sources: rows.sources.map((r) => ({
-        source: r.source,
+        source: String(r.source ?? ''),
         views: Number(r.views),
         visitors: Number(r.visitors),
         share: totalViews > 0 ? Number(((Number(r.views) / totalViews) * 100).toFixed(1)) : 0,
       })),
       searchAcquisition,
-      devices,
-      recentEvents: rows.recent.map((r) => ({
-        ts: Number(r.ts),
-        path: r.path,
-        country: r.country,
-        city: r.city || r.country,
-        source: r.source,
-        device: r.device,
-        eventType: r.event_type,
-      })),
+      devices: {
+        desktop: Number(summaryRow?.desktopViews || 0),
+        mobile: Number(summaryRow?.mobileViews || 0),
+        tablet: Number(summaryRow?.tabletViews || 0),
+      },
     };
     return jsonResponse(payload, 200, dbDuration);
   } catch (err) {
-    return jsonResponse({ error: 'QUERY_FAILED', message: String(err) }, 500);
+    console.error('[analytics/stats] query failed:', err);
+    const message = String(err);
+    if (isD1QuotaError(message) || (err instanceof Error && isD1QuotaError(String(err.cause)))) {
+      return jsonResponse({ error: 'D1_QUOTA_EXCEEDED', message }, 429);
+    }
+    return jsonResponse({ error: 'QUERY_FAILED', message }, 500);
   }
 };

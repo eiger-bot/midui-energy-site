@@ -186,6 +186,10 @@ export interface AnalyticsPayload {
   recentEvents: RecentEvent[];
 }
 
+export type AnalyticsRealtimePayload = Pick<AnalyticsPayload, 'mode' | 'generatedAt' | 'realtime' | 'recentEvents' | 'localCapturedCount'> & {
+  scope: 'realtime';
+};
+
 interface LocalVisitRecord {
   ts: number;
   path: string;
@@ -759,28 +763,68 @@ export function buildLocalPreviewPayload(range: TimeRange, includeDemo: boolean)
   };
 }
 
-export async function fetchAnalyticsData(options: {
+interface AnalyticsRequestOptions {
   statsEndpoint: string;
-  range: TimeRange;
   password: string;
   includeDemo: boolean;
   forcePreview?: boolean;
-}): Promise<{ ok: true; data: AnalyticsPayload } | { ok: false; code: 'UNAUTHORIZED' | 'ERROR'; message: string }> {
-  const { statsEndpoint, range, password, includeDemo, forcePreview } = options;
+}
 
-  const isLocalHost =
+type AnalyticsResult<Payload> =
+  | { ok: true; data: Payload }
+  | { ok: false; code: 'UNAUTHORIZED' | 'QUOTA_EXCEEDED' | 'ERROR'; message: string };
+
+const D1_QUOTA_ERROR = /quota|daily.*limit|read.*limit|rows read|free tier/i;
+const LIMIT_ERROR = /limit exceeded|exceeded.*limit/i;
+const RATE_LIMIT_ERROR = /\brate[\s-]+limit\b/i;
+
+function isD1QuotaError(message: string): boolean {
+  return D1_QUOTA_ERROR.test(message) || (LIMIT_ERROR.test(message) && !RATE_LIMIT_ERROR.test(message));
+}
+
+function useLocalAnalytics(forcePreview?: boolean): boolean {
+  return !!forcePreview ||
     window.location.hostname === 'localhost' ||
     window.location.hostname === '127.0.0.1' ||
     window.location.protocol === 'file:';
+}
 
-  if (forcePreview || isLocalHost) {
-    return { ok: true, data: buildLocalPreviewPayload(range, includeDemo) };
+export async function fetchAnalyticsData(options: AnalyticsRequestOptions & { range: TimeRange }): Promise<AnalyticsResult<AnalyticsPayload>> {
+  const { range, includeDemo, forcePreview } = options;
+  const preview = () => buildLocalPreviewPayload(range, includeDemo);
+  if (useLocalAnalytics(forcePreview)) {
+    return { ok: true, data: preview() };
   }
+  return fetchLiveAnalytics(options, { scope: 'full', range }, preview);
+}
 
+export async function fetchRealtimeAnalyticsData(options: AnalyticsRequestOptions): Promise<AnalyticsResult<AnalyticsRealtimePayload>> {
+  if (useLocalAnalytics(options.forcePreview)) {
+    const { mode, generatedAt, realtime, recentEvents, localCapturedCount } = buildLocalPreviewPayload('today', options.includeDemo);
+    return { ok: true, data: { mode, scope: 'realtime', generatedAt, realtime, recentEvents, localCapturedCount } };
+  }
+  const result = await fetchLiveAnalytics<AnalyticsRealtimePayload>(options, { scope: 'realtime' });
+  if (!result.ok) return result;
+  const data = result.data;
+  if (data?.scope !== 'realtime' || data.mode !== 'live' || typeof data.generatedAt !== 'string' ||
+      !Array.isArray(data.realtime?.perMinute) || !Array.isArray(data.realtime.activeLocations) ||
+      !Array.isArray(data.recentEvents)) {
+    return { ok: false, code: 'ERROR', message: '统计接口返回的实时数据格式异常。' };
+  }
+  return result;
+}
+
+async function fetchLiveAnalytics<Payload>(
+  { statsEndpoint, password }: AnalyticsRequestOptions,
+  query: Record<string, string>,
+  staticPreview?: () => Payload,
+): Promise<AnalyticsResult<Payload>> {
   const controller = new AbortController();
   const timeout = window.setTimeout(() => controller.abort(), 15_000);
   try {
-    const res = await fetch(`${statsEndpoint}?range=${encodeURIComponent(range)}`, {
+    const url = new URL(statsEndpoint, window.location.href);
+    for (const [key, value] of Object.entries(query)) url.searchParams.set(key, value);
+    const res = await fetch(url, {
       headers: {
         Authorization: `Bearer ${password}`,
       },
@@ -788,20 +832,37 @@ export async function fetchAnalyticsData(options: {
       signal: controller.signal,
     });
 
-    if (res.status === 401) {
-      return { ok: false, code: 'UNAUTHORIZED', message: '后台密码不正确，请重新输入。' };
-    }
-
-    if (res.status === 404 || res.status === 503) {
-      // Static site deployed without Cloudflare D1 bound yet -> gracefully fall back to preview mode
-      return { ok: true, data: buildLocalPreviewPayload(range, includeDemo) };
-    }
-
     if (!res.ok) {
-      return { ok: false, code: 'ERROR', message: `统计接口异常（HTTP ${res.status}）` };
+      let body: { error?: unknown; message?: unknown } | null = null;
+      try {
+        body = await res.json();
+      } catch {
+        // Static hosts and upstream errors can return HTML or an empty body.
+      }
+      const message = typeof body?.message === 'string' ? body.message.replace(/\s+/g, ' ').trim() : '';
+      const error = typeof body?.error === 'string' ? body.error.replace(/\s+/g, ' ').trim() : '';
+      if (error === 'D1_QUOTA_EXCEEDED' || isD1QuotaError(message)) {
+        return {
+          ok: false,
+          code: 'QUOTA_EXCEEDED',
+          message: 'Cloudflare D1 今日免费读取额度已用完（UTC 00:00 / 北京时间 08:00 自动重置），已暂停自动刷新。',
+        };
+      }
+      if (res.status === 401) {
+        return { ok: false, code: 'UNAUTHORIZED', message: '后台密码不正确，请重新输入。' };
+      }
+      const unconfigured = res.status === 503 &&
+        (error === 'DATABASE_NOT_CONFIGURED' || error === 'ADMIN_PASSWORD_NOT_SET');
+      if (staticPreview && (unconfigured || (res.status === 404 && !message && !error))) {
+        return { ok: true, data: staticPreview() };
+      }
+      const detail = message || error;
+      const shortDetail = detail.length > 120 ? `${detail.slice(0, 119)}…` : detail;
+      const status = res.status === 429 ? 'HTTP 429，接口暂时限流' : `HTTP ${res.status}`;
+      return { ok: false, code: 'ERROR', message: `统计接口异常（${status}${shortDetail ? `：${shortDetail}` : ''}）` };
     }
 
-    const json = (await res.json()) as AnalyticsPayload;
+    const json = (await res.json()) as Payload;
     return { ok: true, data: json };
   } catch {
     return {
