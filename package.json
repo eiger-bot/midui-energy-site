@@ -8,6 +8,7 @@
     "prebuild": "node scripts/optimize-images.mjs",
     "build": "astro build",
     "preview": "astro preview",
+    "seo:indexnow": "node scripts/submit-indexnow.mjs",
     "optimize:images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {

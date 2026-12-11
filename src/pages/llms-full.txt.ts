@@ -146,6 +146,16 @@ export const GET: APIRoute = () => {
 
   sections.push(['## Complete Product Specifications', '', ...productBlocks].join('\n\n'));
 
+  sections.push([
+    '## BESS Sizing & ROI Calculator',
+    '',
+    `Use the [interactive estimator](${baseUrl}/bess-calculator/) to screen residential LiFePO4 and commercial battery configurations.`,
+    '',
+    '- **Home solar and backup** — Enter evening or critical-load energy, reserve days, inverter architecture, savings per kWh, and minimum site temperature. Nominal capacity uses 80% depth of discharge and 92% round-trip efficiency. Results include catalog model sizing, annual self-consumption savings, and cycle-based DC energy throughput.',
+    '- **C&I peak shaving** — Enter daily shifted energy, peak discharge power, tariff spread, annual operating days, and any pulse-load or sub-zero surge requirement. The tool screens tower or cabinet counts for energy and power and estimates gross savings at 85% round-trip efficiency. Optional installed cost gives indicative simple payback.',
+    `- **Engineering handoff** — Copy the sizing summary and [request a factory quote](${baseUrl}/contact/) with the selected product prefilled. Confirm inverter or PCS compatibility, tariff scheduling, installed costs, and the bill of materials before procurement.`,
+  ].join('\n'));
+
   // 4. Global Application Cases
   const caseBlocks = cases.map((c) =>
     [

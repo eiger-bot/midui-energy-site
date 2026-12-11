@@ -44,6 +44,7 @@ const pageSources = new Map([
   ['/', ['src/pages/index.astro', 'site-content/site.json', 'site-content/home.json', ...cases, ...posts]],
   ['/manufacturer', ['src/pages/manufacturer/index.astro', 'site-content/about.json', 'site-content/home.json']],
   ['/products', ['src/pages/products/index.astro', 'site-content/site.json', ...products]],
+  ['/bess-calculator', ['src/pages/bess-calculator/index.astro', 'site-content/site.json', ...products]],
   ['/cases', ['src/pages/cases/index.astro', ...cases]],
   ['/insights', ['src/pages/insights/index.astro', ...posts]],
   ['/contact', ['src/pages/contact/index.astro', 'site-content/site.json']],

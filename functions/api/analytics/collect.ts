@@ -31,32 +31,51 @@ const ALLOWED_ORIGINS = new Set([
   'https://midui-energy-site.pages.dev',
 ]);
 
+function isProjectPreviewHost(hostname: string): boolean {
+  return hostname.endsWith('.midui-energy-site.pages.dev');
+}
+
 function isAllowedOrigin(origin: string | null, requestUrl: string): boolean {
   if (!origin) return false;
+  if (ALLOWED_ORIGINS.has(origin)) return true;
+
   try {
-    const reqOrigin = new URL(requestUrl).origin;
-    if (origin === reqOrigin) return true;
-    if (ALLOWED_ORIGINS.has(origin)) return true;
     const parsed = new URL(origin);
-    if (parsed.protocol === 'https:' && parsed.hostname.endsWith('.midui-energy-site.pages.dev')) {
+    if (parsed.origin !== origin) return false;
+    if (parsed.protocol === 'https:' && !parsed.port && isProjectPreviewHost(parsed.hostname)) {
       return true;
     }
-    return false;
+    return (parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1') &&
+      origin === new URL(requestUrl).origin;
   } catch {
     return false;
   }
 }
 
-function extractRequestOrigin(request: Request): string | null {
+function hasAllowedRequestOrigin(request: Request): boolean {
   const origin = request.headers.get('origin');
-  if (origin) return origin;
   const referer = request.headers.get('referer');
-  if (!referer) return null;
-  try {
-    return new URL(referer).origin;
-  } catch {
-    return null;
+
+  if (origin !== null && !isAllowedOrigin(origin, request.url)) return false;
+  if (referer !== null) {
+    try {
+      if (!isAllowedOrigin(new URL(referer).origin, request.url)) return false;
+    } catch {
+      return false;
+    }
   }
+  if (origin !== null || referer !== null) return true;
+
+  // Some clients strip both source headers from same-origin requests.
+  if (request.headers.get('sec-fetch-site') !== 'same-origin') return false;
+  const host = request.headers.get('host')?.toLowerCase();
+  if (!host || host !== new URL(request.url).host) return false;
+  return (
+    host === 'www.midui-energy.com' ||
+    host === 'midui-energy.com' ||
+    host === 'midui-energy-site.pages.dev' ||
+    isProjectPreviewHost(host)
+  );
 }
 
 function sanitizeText(value: unknown, maxLen: number, fallback = ''): string {
@@ -92,8 +111,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   const { request, env } = context;
 
   // Enforce strict same-site origin allowlist to prevent cross-site analytics flooding
-  const reqOrigin = extractRequestOrigin(request);
-  if (!isAllowedOrigin(reqOrigin, request.url)) {
+  if (!hasAllowedRequestOrigin(request)) {
     return new Response(JSON.stringify({ ok: false, error: 'FORBIDDEN_ORIGIN' }), {
       status: 403,
       headers: {
@@ -136,7 +154,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     return new Response(null, { status: 204 });
   }
 
-  const allowedEvents = new Set(['pageview', 'whatsapp_click', 'email_click', 'inquiry_submit']);
+  const allowedEvents = new Set(['pageview', 'whatsapp_click', 'email_click', 'inquiry_submit', 'calculator_used']);
   const eventType = allowedEvents.has(String(body.eventType)) ? String(body.eventType) : 'pageview';
   const title = sanitizeText(body.title, 160);
   const source = sanitizeText(body.source, 80, 'Direct');

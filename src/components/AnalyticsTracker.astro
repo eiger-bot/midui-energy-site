@@ -270,6 +270,17 @@ const collectEndpoint = analytics.collectEndpoint || '/api/analytics/collect';
             window.gtag('event', 'generate_lead', { page_path: pathname });
           }
         });
+
+        window.addEventListener('midui:calculator-used', function (ev) {
+          // Track calculator engagement in GA4 only so D1 inquiryClicks (all non-pageview events) stays strictly for inquiries.
+          if (gaId && typeof window.gtag === 'function') {
+            var detail = ev && ev.detail ? ev.detail : {};
+            window.gtag('event', 'bess_calculator_used', {
+              page_path: pathname,
+              calculator_mode: detail.mode || 'unknown',
+            });
+          }
+        });
       } catch (e) {}
     })();
   </script>

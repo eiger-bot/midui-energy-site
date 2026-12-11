@@ -39,6 +39,7 @@ export const GET: APIRoute = () => {
     '',
     `- [Home](${baseUrl}/): Overview of the ${site.brandName} energy storage portfolio, manufacturing, and B2B FAQs.`,
     `- [All Battery & Energy Storage Products](${baseUrl}/products/): Complete catalog of ${products.length} product lines across ${site.productCategories.length} categories with a comparison matrix.`,
+    `- [BESS Sizing & ROI Calculator](${baseUrl}/bess-calculator/): Estimate home battery capacity, C&I peak-shaving configurations, tariff savings, and indicative payback using MIDUI product specifications.`,
     `- [Manufacturer & Certifications](${baseUrl}/manufacturer/): ${about.seoDescription}`,
     `- [Global Application Cases](${baseUrl}/cases/): ${cases.length} representative B2B deployment profiles across C&I BESS, alpine off-grid storage, residential solar, UAVs, and EV fleets.`,
     `- [Industry Insights & Engineering Guides](${baseUrl}/insights/): Technical guides on commercial BESS procurement, solid-state vs. LiFePO4 chemistry, and -40°C cold-climate batteries.`,

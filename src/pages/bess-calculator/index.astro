@@ -1,0 +1,530 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageBanner from '@/components/PageBanner.astro';
+import { getAllProducts, getSiteConfig, type ProductItem } from '@/lib/content';
+import { findParamValue, getBaseUrl } from '@/lib/geo';
+
+const site = getSiteConfig();
+const title = 'BESS Sizing & ROI Calculator';
+const description = 'Estimate LiFePO4 capacity, peak-shaving savings and payback. Compare MIDUI systems for solar installers, EPCs and commercial energy buyers worldwide.';
+const pagePath = '/bess-calculator/';
+const pageUrl = `${getBaseUrl(site)}${pagePath}`;
+const breadcrumbs = [{ name: 'Home', url: '/' }, { name: 'BESS Calculator', url: pagePath }];
+const application = {
+  '@type': 'WebApplication',
+  '@id': `${pageUrl}#calculator`,
+  name: title,
+  url: pageUrl,
+  description,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any',
+  browserRequirements: 'Requires JavaScript',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+  mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
+  publisher: { '@id': `${getBaseUrl(site)}/#organization` },
+};
+
+const products = getAllProducts();
+const getProduct = (slug: string) => {
+  const product = products.find((item) => item.slug === slug);
+  if (!product) throw new Error(`Missing calculator product ${slug}`);
+  return product;
+};
+const productHref = (product: ProductItem) => `/products/${product.slug}/`;
+const spec = (product: ProductItem, label: RegExp) => {
+  const value = findParamValue(product, [label]);
+  if (!value) throw new Error(`Missing ${label} for ${product.slug}`);
+  return value;
+};
+const readNumber = (value: string | undefined, pattern: RegExp) => {
+  const number = value?.match(pattern)?.[1];
+  if (number === undefined) throw new Error(`Cannot read ${pattern} from ${value}`);
+  return Number(number.replaceAll(',', ''));
+};
+
+function getVariants(slug: string, kind: 'unit' | 'tower' | 'cabinet') {
+  const product = getProduct(slug);
+  const variants = product.variants;
+  if (!variants?.rows.length) throw new Error(`Missing calculator variants for ${slug}`);
+  const parallel = spec(product, /^Scalability$/);
+  const maxParallel = readNumber(parallel, /Max\.\s*(\d+)/i);
+  const cycleLife = spec(product, /^Cycle Life$/);
+  const protection = spec(product, /^Ingress Protection$/);
+  const temperature = spec(product, /^Operating Temperature$/);
+  const chargeMin = readNumber(temperature, /Charge: (-?\d+)/);
+  const dischargeMin = readNumber(temperature, /Discharge: (-?\d+)/);
+  const stackedLv = slug === 'air-5220-s-series';
+  const energyColumn = variants.headers.findIndex((label) => /^(?:Battery Energy|Energy \(kWh\))$/.test(label));
+  const energyPattern = /([\d.]+) kWh/;
+  const baseEnergy = readNumber(variants.rows[0][energyColumn], energyPattern);
+
+  return variants.rows.map((row) => {
+    const column = (header: RegExp) => row[variants.headers.findIndex((label) => header.test(label))];
+    const energy = readNumber(row[energyColumn], energyPattern);
+    const powerSpec = column(/^(?:Rated Discharge Power|Charge \/ Discharge) \((?:A \/ )?kW\)$/)
+      ?? spec(product, /^(Charge \/ Discharge Power|Rated Discharge Power|Discharge Current & Power)$/);
+    return {
+      model: row[0],
+      href: productHref(product),
+      kind,
+      energy,
+      power: readNumber(powerSpec, /([\d.]+)\s*kW(?!.*kW)/),
+      voltage: column(/^Nominal (?:Voltage|Vdc)$/) ?? spec(product, /^Nominal Voltage$/),
+      operatingVoltage: column(/^Operating Vdc$/),
+      protection,
+      temperature,
+      chargeMin,
+      dischargeMin,
+      cycleLife,
+      cycles: readNumber(cycleLife, /([\d,]+) Cycles/),
+      maxCount: stackedLv
+        ? Math.floor(maxParallel / Math.round(energy / baseEnergy))
+        : maxParallel,
+      parallelBox: parallel.includes('Level 3 Parallel Box') && 'Level 3 Parallel Box',
+    };
+  });
+}
+
+const hv = getProduct('air-5220-h-series');
+const supercap = getProduct('supercapacitor-48v-165f');
+const cell = getProduct('cell-314ah-md-lfp314');
+const temperature = spec(hv, /^Operating Temperature$/);
+const dischargeMin = readNumber(temperature, /Discharge: (-?\d+)/);
+const hybridGuide = '/insights/supercapacitor-vs-lifepo4-hybrid-bess-guide/';
+const catalog = {
+  lv: [
+    ...getVariants('lite-5220-air-5220', 'unit'),
+    ...getVariants('lite-10k5-air-11k7', 'unit'),
+    ...getVariants('lite-14k3-air-16k', 'unit'),
+    ...getVariants('air-5220-s-series', 'tower'),
+    ...getVariants('air-28k6-air-32k1', 'cabinet'),
+  ],
+  hv: getVariants(hv.slug, 'tower'),
+  ci: getVariants('cies-128k-241k', 'cabinet'),
+  supercapModel: supercap.model,
+  dod: 0.8,
+  homeEfficiency: 0.92,
+  ciEfficiency: 0.85,
+};
+const homeFields = [
+  { id: 'home-load', label: 'Daily evening or backup load (kWh/day)', min: 3, max: 60, step: 0.5, initial: 12 },
+  { id: 'home-reserve', label: 'Backup autonomy (days)', min: 0.5, max: 3, step: 0.5, initial: 1 },
+  { id: 'home-rate', label: 'Effective self-consumption savings (USD/kWh)', min: 0, max: 1, step: 0.01, initial: 0.25 },
+  { id: 'home-temperature', label: 'Coldest ambient site temperature (°C)', min: -40, max: 45, step: 1, initial: 5 },
+];
+const ciFields = [
+  { id: 'ci-energy', label: 'Target daily peak-shaving energy (kWh/day)', min: 30, max: 3500, step: 1, initial: 200 },
+  { id: 'ci-power', label: 'Peak discharge power needed (kW)', min: 15, max: 1500, step: 1, initial: 100 },
+  { id: 'ci-rate', label: 'Peak vs. off-peak tariff spread (USD/kWh)', min: 0, max: 1, step: 0.01, initial: 0.18 },
+  { id: 'ci-days', label: 'Operating days per year', min: 1, max: 365, step: 1, initial: 300 },
+];
+const modes = [
+  { id: 'home', title: 'Home Solar ESS Sizing', fields: homeFields },
+  { id: 'ci', title: 'C&I BESS Peak-Shaving & ROI', fields: ciFields },
+];
+const resultClass = 'rounded-xl border border-slate-200 bg-white p-4 sm:p-5';
+const linkClass = 'font-semibold text-brand-dark underline underline-offset-4 hover:text-brand';
+const numberClass = 'w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-base tabular-nums focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-dark';
+---
+
+<BaseLayout title={`${title} | ${site.brandName}`} description={description} breadcrumbs={breadcrumbs} jsonLd={application}>
+  <PageBanner
+    title={title}
+    subtitle="Estimate residential backup capacity, commercial peak-shaving power, and tariff savings before requesting a factory quote."
+    breadcrumbs={breadcrumbs}
+  />
+
+  <section class="bg-surface-alt py-10 sm:py-14" aria-label="Battery sizing and savings estimator">
+    <div id="bess-calculator" data-catalog={JSON.stringify(catalog)} class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-2 rounded-xl border border-slate-200 bg-white p-2 shadow-sm sm:grid-cols-2" role="tablist" aria-label="Calculator mode">
+        {modes.map((mode, index) => (
+          <button
+            type="button" role="tab" id={`tab-${mode.id}`} data-mode={mode.id}
+            aria-selected={index === 0 ? 'true' : 'false'} aria-controls={`panel-${mode.id}`} tabindex={index === 0 ? 0 : -1}
+            class="cursor-pointer rounded-lg px-4 py-3 text-sm font-bold text-ink-muted hover:bg-surface-alt aria-selected:bg-brand-dark aria-selected:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-dark sm:text-base"
+          >{mode.title}</button>
+        ))}
+      </div>
+
+      {modes.map(({ id, fields }, index) => (
+        <div id={`panel-${id}`} role="tabpanel" aria-labelledby={`tab-${id}`} hidden={index !== 0} class="mt-5">
+          <div class="grid items-start gap-5 lg:grid-cols-2">
+            <div class="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+              <h2 class="text-xl font-extrabold">Project inputs</h2>
+              <div class="mt-5 grid gap-5">
+                {fields.map((field) => (
+                  <div>
+                    <label for={field.id} class="block text-sm font-semibold">{field.label}</label>
+                    <div class="mt-1 grid grid-cols-[minmax(0,1fr)_5.75rem] items-center gap-3 sm:gap-5">
+                      <input
+                        type="range" min={field.min} max={field.max} step={field.step} value={field.initial}
+                        data-for={field.id} aria-label={`${field.label} slider`}
+                        class="w-full min-w-0 cursor-pointer accent-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-dark"
+                      />
+                      <input type="number" id={field.id} min={field.min} max={field.max} step={field.step} value={field.initial} class={numberClass} />
+                    </div>
+                  </div>
+                ))}
+                {id === 'home' ? (
+                  <div>
+                    <label for="home-architecture" class="block text-sm font-semibold">Architecture preference</label>
+                    <select id="home-architecture" class={`${numberClass} mt-1`}>
+                      <option value="lv">48V / 51.2V Low-Voltage</option>
+                      <option value="hv">High-Voltage Stackable (3-Phase)</option>
+                    </select>
+                  </div>
+                ) : (
+                  <>
+                    <label class="flex cursor-pointer items-start gap-3 rounded-xl bg-surface-alt p-3 text-sm font-semibold">
+                      <input id="ci-pulse" type="checkbox" class="mt-0.5 h-4 w-4 shrink-0 accent-brand-dark" />
+                      <span>High-frequency pulse load or sub-zero surge?
+                        <span class="mt-1 block text-xs font-normal text-ink-muted">Mine hoists, port cranes, wind pitch systems, and cold starts.</span>
+                      </span>
+                    </label>
+                    <div>
+                      <label for="ci-cost" class="block text-sm font-semibold">Installed project cost (USD, optional)</label>
+                      <input type="number" id="ci-cost" min="1" max="1000000000" step="any" placeholder="Enter installed cost" class={`${numberClass} mt-1`} />
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
+
+            <div class="min-w-0 space-y-3">
+              <div class="rounded-2xl bg-glacier-navy p-5 text-white shadow-sm sm:p-7">
+                <p class="text-sm font-semibold text-brand-light">Recommended nominal battery capacity</p>
+                <p class="mt-1 text-3xl font-extrabold tabular-nums sm:text-4xl"><span data-result="capacity">—</span> <span class="text-lg text-brand-light">kWh</span></p>
+                <p class="mt-2 text-sm text-slate-200">{id === 'home' ? '80% depth of discharge · 92% round-trip efficiency' : '80% depth of discharge · 85% round-trip efficiency'}</p>
+              </div>
+
+              <div class={resultClass}>
+                <h3 class="text-sm font-semibold text-ink-muted">{id === 'home' ? 'Recommended MIDUI system' : 'Recommended MIDUI configuration'}</h3>
+                <a data-result="model" href="/products/" class={`${linkClass} mt-1 inline-block break-words text-lg`}>View MIDUI systems</a>
+                <p data-result="configuration" class="mt-2 text-sm leading-relaxed text-ink-muted"></p>
+                <p data-result="limit" hidden class="mt-3 rounded-lg bg-amber-50 p-3 text-sm font-semibold text-amber-950"></p>
+              </div>
+
+              <dl class="grid gap-3 sm:grid-cols-2">
+                <div class={resultClass}>
+                  <dt class="text-sm font-semibold text-ink-muted">{id === 'home' ? 'Estimated annual electricity savings' : 'Estimated annual tariff arbitrage savings'}</dt>
+                  <dd class="mt-1 break-words text-xl font-extrabold tabular-nums" data-result="annual">—</dd>
+                </div>
+                <div class={resultClass}>
+                  <dt class="text-sm font-semibold text-ink-muted">{id === 'home' ? 'Estimated usable lifetime energy throughput' : '10-year cumulative gross savings'}</dt>
+                  <dd class="mt-1 break-words text-xl font-extrabold tabular-nums" data-result="secondary">—</dd>
+                  {id === 'home' && <dd class="mt-1 text-xs leading-relaxed text-ink-muted" data-result="cycles"></dd>}
+                </div>
+              </dl>
+
+              {id === 'home' ? (
+                <div class="rounded-xl border border-brand/20 bg-brand-light/60 p-4 text-sm leading-relaxed sm:p-5">
+                  <h3 class="font-bold text-brand-dark">Cold-weather engineering note</h3>
+                  <p class="mt-1" data-result="temperature">Battery limits depend on cell temperature.</p>
+                  <p class="mt-2" data-result="hybrid" hidden>
+                    For short, high-current surges, evaluate the <a href={productHref(supercap)} class={linkClass}>{supercap.model}</a> with an engineered interface. Size sustained backup with a temperature-controlled battery system.
+                  </p>
+                </div>
+              ) : (
+                <>
+                  <div class={resultClass}>
+                    <h3 class="text-sm font-semibold text-ink-muted">Indicative simple payback</h3>
+                    <p data-result="payback" class="mt-1 text-sm font-bold">Enter installed project cost to estimate.</p>
+                    <p class="mt-2 text-sm leading-relaxed text-ink-muted">Indicative Engineering Estimate — Request Factory Quote for Exact Project BOM &amp; Payback.</p>
+                  </div>
+                  <div data-result="hybrid" hidden class="rounded-xl border border-brand/20 bg-brand-light/60 p-4 text-sm leading-relaxed sm:p-5">
+                    <h3 class="font-bold text-brand-dark">Hybrid architecture for short transients</h3>
+                    <p class="mt-1">Evaluate the <a href={productHref(supercap)} class={linkClass}>{supercap.model}</a> for short surges. Check pulse duration, current, and the DC coupling design separately from sustained BESS dispatch. <a href={hybridGuide} class={linkClass}>Read the hybrid BESS engineering guide</a>.</p>
+                  </div>
+                </>
+              )}
+
+              <div class="flex flex-wrap items-start gap-3 pt-2">
+                <a data-result="quote" href="/contact/" class="inline-flex justify-center rounded-lg bg-brand-dark px-4 py-3 text-center text-sm font-bold text-white hover:bg-glacier-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-dark">Request Datasheets &amp; Factory Quote for This Sizing</a>
+                <button data-copy type="button" class="cursor-pointer rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-brand-dark hover:bg-brand-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-dark">Copy sizing summary</button>
+              </div>
+              <p data-copy-status role="status" class="text-sm text-ink-muted"></p>
+              <textarea data-copy-fallback hidden readonly rows="5" aria-label="Sizing summary for manual copy" class={numberClass}></textarea>
+            </div>
+          </div>
+        </div>
+      ))}
+      <noscript><p class="mt-5 text-sm text-ink-muted">Enable JavaScript to calculate a configuration, or <a href="/contact/" class={linkClass}>send your requirements to engineering</a>.</p></noscript>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8" aria-labelledby="formulas-heading">
+    <h2 id="formulas-heading" class="text-2xl font-extrabold sm:text-3xl">Engineering formulas and assumptions</h2>
+    <div class="mt-5 grid gap-4 text-sm leading-relaxed text-ink-muted lg:grid-cols-2">
+      <div class={resultClass}>
+        <h3 class="text-base font-bold text-ink">Home solar and backup</h3>
+        <ul class="mt-2 list-disc space-y-2 pl-5">
+          <li>Nominal kWh = daily load × autonomy days ÷ (0.80 × 0.92). The full round-trip efficiency is a conservative sizing allowance.</li>
+          <li>Annual savings = daily load covered × 365 × effective savings per delivered kWh. Enter a rate that reflects your avoided import cost, export value and charging losses. The estimate assumes adequate daily recharge.</li>
+          <li>Lifetime DC throughput (MWh) = installed nominal kWh × 0.80 × catalog cycle rating ÷ 1,000. This is a cycle-based estimate from initial capacity. Actual throughput depends on degradation, temperature and duty cycle.</li>
+        </ul>
+      </div>
+      <div class={resultClass}>
+        <h3 class="text-base font-bold text-ink">C&amp;I peak shaving and simple payback</h3>
+        <ul class="mt-2 list-disc space-y-2 pl-5">
+          <li>Nominal kWh = daily shift target ÷ (0.80 × 0.85). The model assumes one daily dispatch. It checks battery power using √0.85 as an estimated one-way conversion factor. Verify continuous AC power at the PCS.</li>
+          <li>Annual gross savings ≈ feasible shifted kWh/day × tariff spread × operating days × 0.85. The model uses the lower end of the 85–90% efficiency assumption to discount spread-based revenue. An exact energy bill model needs both tariff prices and metered charging energy.</li>
+          <li>10-year gross savings = annual savings × 10. Simple payback = installed cost ÷ annual gross savings. These estimates assume flat tariffs and dispatch and exclude demand charges, operating costs, degradation, financing and replacements.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="mt-12 text-2xl font-extrabold sm:text-3xl">BESS sizing FAQ</h2>
+    <div class="mt-5 divide-y divide-slate-200 rounded-xl border border-slate-200">
+      <details class="p-4 sm:p-5">
+        <summary class="cursor-pointer font-bold">How does depth of discharge affect battery size?</summary>
+        <p class="mt-2 text-sm leading-relaxed text-ink-muted">Depth of discharge (DoD) describes the fraction of nominal capacity used per cycle. At 80% DoD the sizing model reserves 20% of nominal capacity before conversion losses. Check the approved operating window for your BMS and inverter.</p>
+      </details>
+      <details class="p-4 sm:p-5">
+        <summary class="cursor-pointer font-bold">What does round-trip efficiency mean for savings?</summary>
+        <p class="mt-2 text-sm leading-relaxed text-ink-muted">Round-trip efficiency is energy recovered divided by energy used to recharge the system. Tariff spreads must cover those energy losses. This tool uses 92% for home sizing and 85% for C&amp;I screening. Use measured AC-to-AC efficiency and your separate import tariffs for a bankable estimate.</p>
+      </details>
+      <details class="p-4 sm:p-5">
+        <summary class="cursor-pointer font-bold">Should my inverter use a low-voltage bank or a high-voltage stack?</summary>
+        <p class="mt-2 text-sm leading-relaxed text-ink-muted">Start with the inverter’s approved battery voltage window and BMS protocol. A high-voltage stack can reduce DC current at a given power. Check the actual operating voltage range of the selected stack, especially for three-phase inverters. <a href="/products/" class={linkClass}>Compare MIDUI battery systems</a>.</p>
+      </details>
+      <details class="p-4 sm:p-5">
+        <summary class="cursor-pointer font-bold">How do I size a two-hour C&amp;I battery?</summary>
+        <p class="mt-2 text-sm leading-relaxed text-ink-muted">Multiply the required AC power by two hours for the delivered energy. For example, 100 kW for two hours requires 200 kWh at the load. Then allow for the usable DoD, efficiency, and the cabinet and PCS power ratings. MIDUI lists {spec(cell, /^Power Rate$/)} for its <a href={productHref(cell)} class={linkClass}>{spec(cell, /^Cell Model$/)}</a> cell. Use cabinet and PCS ratings to establish system power.</p>
+      </details>
+      <details class="p-4 sm:p-5">
+        <summary class="cursor-pointer font-bold">What changes for LiFePO4 storage at sub-zero sites?</summary>
+        <p class="mt-2 text-sm leading-relaxed text-ink-muted">The catalog lists {temperature} for the {hv.model}. Use battery temperature and BMS permissions to decide when to preheat before charging. Below {dischargeMin} °C, keep the battery within its operating range before dispatch. For short surges, a separately engineered supercapacitor can share the load. <a href="/insights/" class={linkClass}>Explore engineering guides</a> or <a href="/contact/" class={linkClass}>review your site with engineering</a>.</p>
+      </details>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  type Variant = {
+    model: string;
+    href: string;
+    kind: string;
+    energy: number;
+    power: number;
+    voltage: string;
+    operatingVoltage?: string;
+    protection: string;
+    temperature: string;
+    chargeMin: number;
+    dischargeMin: number;
+    cycleLife: string;
+    cycles: number;
+    maxCount: number;
+    parallelBox: string | false;
+  };
+  type Mode = 'home' | 'ci';
+  const calculator = document.querySelector<HTMLElement>('#bess-calculator')!;
+  const catalog = JSON.parse(calculator.dataset.catalog!) as {
+    lv: Variant[];
+    hv: Variant[];
+    ci: Variant[];
+    supercapModel: string;
+    dod: number;
+    homeEfficiency: number;
+    ciEfficiency: number;
+  };
+  const { dod, homeEfficiency, ciEfficiency } = catalog;
+  const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
+  const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+  const tabs = [...calculator.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+  const input = (id: string) => calculator.querySelector<HTMLInputElement>(`#${id}`)!;
+  const value = (id: string) => calculator.querySelector<HTMLInputElement>(`[data-for="${id}"]`)!.valueAsNumber;
+  const panel = (mode: Mode) => calculator.querySelector<HTMLElement>(`#panel-${mode}`)!;
+  const result = (mode: Mode, key: string) => panel(mode).querySelector<HTMLElement>(`[data-result="${key}"]`)!;
+  const summaries: Record<Mode, string> = { home: '', ci: '' };
+
+  function match(variants: Variant[], needEnergy: number, needPower = 0, energyLimit = Infinity) {
+    return variants.map((variant) => {
+      const count = Math.max(Math.ceil(needEnergy / variant.energy), Math.ceil(needPower / variant.power));
+      return { variant, count, energy: variant.energy * count, power: variant.power * count };
+    }).filter(({ variant, count, energy }) => count <= variant.maxCount && energy <= energyLimit)
+      .sort((a, b) => a.count - b.count || a.energy - b.energy)[0];
+  }
+
+  function showConfiguration(mode: Mode, target: number, variant: Variant, count: number, limit = '') {
+    const configuration = `${count} ${variant.kind}${count === 1 ? '' : 's in parallel'} × ${number.format(variant.energy)} kWh · ${number.format(count * variant.energy)} kWh installed`;
+    const voltage = variant.operatingVoltage ? `${variant.voltage} nominal (${variant.operatingVoltage} operating)` : variant.voltage;
+    const parallel = count > 1 && variant.parallelBox ? ` · Requires ${variant.parallelBox}` : '';
+    const details = `${configuration} · ${voltage} · ${variant.protection}${parallel}`;
+    const product = result(mode, 'model') as HTMLAnchorElement;
+    product.textContent = variant.model;
+    product.href = variant.href;
+    result(mode, 'capacity').textContent = number.format(Math.ceil(target * 100) / 100);
+    result(mode, 'configuration').textContent = details;
+    result(mode, 'limit').textContent = limit;
+    result(mode, 'limit').hidden = !limit;
+    const quote = result(mode, 'quote') as HTMLAnchorElement;
+    quote.href = `/contact/?${new URLSearchParams({ product: variant.model })}`;
+    return `${variant.model} · ${details}`;
+  }
+
+  function renderHome() {
+    const load = value('home-load');
+    const reserve = value('home-reserve');
+    const rate = value('home-rate');
+    const temperature = value('home-temperature');
+    const architecture = calculator.querySelector<HTMLSelectElement>('#home-architecture')!;
+    const need = load * reserve / (dod * homeEfficiency);
+    const { variant, count, energy } = match(architecture.value === 'hv' ? catalog.hv : catalog.lv, need)!;
+    const configuration = showConfiguration('home', need, variant, count);
+    const annual = Math.min(load, energy * dod * homeEfficiency) * 365 * rate;
+    const throughput = energy * dod * variant.cycles / 1000;
+    result('home', 'annual').textContent = `${usd.format(annual)} / yr`;
+    result('home', 'secondary').textContent = `${number.format(throughput)} MWh`;
+    result('home', 'cycles').textContent = variant.cycleLife;
+
+    let coldNote = `Catalog limits for this battery: ${variant.temperature}. Confirm the battery’s cell temperature at the installation site.`;
+    if (temperature < variant.chargeMin) {
+      coldNote = `Use BMS-controlled preheating to reach at least ${variant.chargeMin} °C at the cells before charging. The catalog permits discharge down to ${variant.dischargeMin} °C. Verify allowable power and usable capacity at site temperature.`;
+    }
+    if (temperature < variant.dischargeMin) {
+      coldNote = `Below the catalog’s ${variant.dischargeMin} °C discharge limit, use a heated enclosure and verify cell temperature before dispatch or charging.`;
+    }
+    result('home', 'temperature').textContent = coldNote;
+    result('home', 'hybrid').hidden = temperature >= variant.dischargeMin;
+    summaries.home = [
+      'MIDUI ENERGY — Home Solar ESS Sizing',
+      `Daily load: ${load} kWh/day · Autonomy: ${reserve} days · Effective savings rate: ${rate} USD/kWh · Minimum ambient: ${temperature} °C`,
+      `Architecture: ${architecture.selectedOptions[0].text} · Nominal target: ${number.format(Math.ceil(need * 100) / 100)} kWh`,
+      configuration,
+      `Estimated annual savings: ${usd.format(annual)} · Estimated lifetime DC throughput: ${number.format(throughput)} MWh`,
+      coldNote,
+      ...(temperature < variant.dischargeMin ? [`Short-surge option: ${catalog.supercapModel}`] : []),
+    ].join('\n');
+  }
+
+  function renderCi() {
+    const daily = value('ci-energy');
+    const peak = value('ci-power');
+    const rate = value('ci-rate');
+    const days = value('ci-days');
+    const cost = input('ci-cost');
+    const hybrid = input('ci-pulse').checked;
+    const need = daily / (dod * ciEfficiency);
+    const conversion = Math.sqrt(ciEfficiency);
+    const maxCabinet = catalog.ci.reduce((largest, variant) => variant.energy > largest.energy ? variant : largest);
+    const matchAtTarget = (need < 100 ? match(catalog.hv, need, peak / conversion, 100) : undefined)
+      ?? match(catalog.ci, need, peak / conversion);
+    const { variant, count, energy, power } = matchAtTarget ?? {
+      variant: maxCabinet,
+      count: maxCabinet.maxCount,
+      energy: maxCabinet.maxCount * maxCabinet.energy,
+      power: maxCabinet.maxCount * maxCabinet.power,
+    };
+    const feasible = Math.min(daily, energy * dod * ciEfficiency);
+    const powerNote = `${number.format(power)} kW rated battery discharge (DC) · ${number.format(power * conversion)} kW estimated AC before PCS limits`;
+    const limit = matchAtTarget ? '' : `Largest single catalog bank shown. Engineering must size additional banks or revise the dispatch target. Estimated one-cycle shift is capped at ${number.format(feasible)} kWh/day.`;
+    const configuration = showConfiguration('ci', need, variant, count, limit);
+    result('ci', 'configuration').textContent += ` · ${powerNote}`;
+    const annual = feasible * rate * days * ciEfficiency;
+    const payback = !cost.validity.valid ? 'Enter an installed cost from $1 to $1 billion.'
+      : !cost.value ? 'Enter installed project cost to estimate.'
+      : annual > 0 ? `${number.format(cost.valueAsNumber / annual)} years at estimated gross savings`
+      : 'Set a positive tariff spread to estimate payback.';
+    result('ci', 'annual').textContent = `${usd.format(annual)} / yr`;
+    result('ci', 'secondary').textContent = usd.format(annual * 10);
+    result('ci', 'payback').textContent = payback;
+    result('ci', 'hybrid').hidden = !hybrid;
+    summaries.ci = [
+      'MIDUI ENERGY — C&I BESS Peak-Shaving & ROI',
+      `Daily shift target: ${daily} kWh/day · Peak discharge: ${peak} kW AC · Tariff spread: ${rate} USD/kWh · ${days} operating days/year`,
+      `Nominal target: ${number.format(Math.ceil(need * 100) / 100)} kWh`,
+      configuration,
+      powerNote,
+      limit,
+      `Estimated gross savings: ${usd.format(annual)}/yr · ${usd.format(annual * 10)} over 10 years`,
+      cost.value && cost.validity.valid ? `Installed cost: ${usd.format(cost.valueAsNumber)} · ${payback}` : '',
+      hybrid ? `Short-surge option: ${catalog.supercapModel}` : '',
+    ].filter(Boolean).join('\n');
+  }
+
+  const render = { home: renderHome, ci: renderCi };
+  let firstMode: Mode | undefined;
+  let eventTimer: number;
+  let eventSent = false;
+  function recordUse(mode: Mode) {
+    if (eventSent) return;
+    firstMode ??= mode;
+    window.clearTimeout(eventTimer);
+    eventTimer = window.setTimeout(() => {
+      eventSent = true;
+      window.dispatchEvent(new CustomEvent('midui:calculator-used', { detail: { mode: firstMode } }));
+    }, 180);
+  }
+
+  function selectTab(tab: HTMLButtonElement) {
+    if (tab.getAttribute('aria-selected') === 'true') return;
+    const active = tab.dataset.mode as Mode;
+    for (const item of tabs) {
+      const selected = item === tab;
+      item.setAttribute('aria-selected', String(selected));
+      item.tabIndex = selected ? 0 : -1;
+      panel(item.dataset.mode as Mode).hidden = !selected;
+    }
+    render[active]();
+    recordUse(active);
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectTab(tab));
+    tab.addEventListener('keydown', (event) => {
+      const keys: Record<string, number | undefined> = {
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+      };
+      const target = keys[event.key];
+      if (target === undefined) return;
+      event.preventDefault();
+      tabs[target].focus();
+      selectTab(tabs[target]);
+    });
+  });
+
+  for (const mode of ['home', 'ci'] as const) {
+    const current = panel(mode);
+    // The range input handles bounds and step normalization for typed values.
+    current.querySelectorAll<HTMLInputElement>('input[type="range"]').forEach((range) => {
+      const numeric = input(range.dataset.for!);
+      range.addEventListener('input', () => { numeric.value = range.value; });
+      numeric.addEventListener('input', () => {
+        if (Number.isFinite(numeric.valueAsNumber)) range.value = numeric.value;
+      });
+      numeric.addEventListener('blur', () => { numeric.value = range.value; });
+    });
+    // Use the normalized range value even while the user is still typing.
+    current.addEventListener('input', () => {
+      render[mode]();
+      recordUse(mode);
+    });
+
+    const status = current.querySelector<HTMLElement>('[data-copy-status]')!;
+    const fallback = current.querySelector<HTMLTextAreaElement>('[data-copy-fallback]')!;
+    current.querySelector('[data-copy]')!.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(summaries[mode]);
+        fallback.hidden = true;
+        status.textContent = 'Sizing summary copied. Paste it into Project Requirements on the inquiry form.';
+      } catch {
+        fallback.hidden = false;
+        fallback.value = summaries[mode];
+        fallback.focus();
+        fallback.select();
+        status.textContent = 'Copy the selected summary, then paste it into Project Requirements on the inquiry form.';
+      }
+    });
+    current.addEventListener('input', (event) => {
+      if (event.target === fallback) return;
+      status.textContent = '';
+      if (!fallback.hidden) fallback.value = summaries[mode];
+    });
+    render[mode]();
+  }
+</script>

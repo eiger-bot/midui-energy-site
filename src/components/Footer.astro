@@ -85,6 +85,7 @@ const engineeringArticle = Astro.url.pathname.replace(/\/$/, '') === '/manufactu
           <li>
             <a href="/products/" class="hover:text-brand transition-colors">All Battery Solutions</a>
           </li>
+          <li><a href="/bess-calculator/" class="hover:text-brand transition-colors">BESS Calculator</a></li>
           {site.productCategories.map((cat) => (
             <li>
               <a href={`/products/?category=${cat.slug}`} class="hover:text-brand transition-colors">
