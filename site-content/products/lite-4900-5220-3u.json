@@ -1,6 +1,7 @@
 {
   "slug": "lite-4900-5220-3u",
   "order": 7,
+  "updatedDate": "2026-12-15",
   "category": "low-voltage-ess",
   "categoryLabel": "48V / 51.2V Home ESS",
   "model": "lite 4900-3U & lite 5220-3U",
@@ -8,12 +9,12 @@
   "image": "/images/products/lite-4900-5220-3u.png",
   "imageAlt": "lite 4900-3U and lite 5220-3U 3U Rack-Mount LiFePO4 Battery Systems",
   "imageCaption": "3U rack-mount cabinet group illustration (48V lite 4900-3U & 51.2V lite 5220-3U series).",
-  "seoTitle": "lite 4900-3U & 5220-3U | 48V/51.2V Rack LiFePO4 Batteries",
+  "seoTitle": "lite 4900-3U & 5220-3U 48V / 51.2V Rack Batteries | MIDUI ENERGY",
   "seoDescription": "Modular 3U rack-mount LiFePO4 batteries: lite 4900-3U (48V 4.9kWh) and lite 5220-3U (51.2V 5.2kWh) with CAN/RS485/RS232, up to 15 parallel units, and 6,000 cycles.",
   "highlights": [
     "Standard 3U chassis (440 × 500 × 132 mm) available in 48 Vdc (4.9 kWh) and 51.2 Vdc (5.2 kWh).",
     "Up to 15 units in parallel (up to 78 kWh) for residential cabinets, telecom racks, and small commercial backup.",
-    "Full CAN, RS485, and RS232 communication compatibility with mainstream hybrid inverters.",
+    "CAN, RS485 and RS232 interfaces are provided. Confirm the exact inverter model, protocol and firmware before integration.",
     "50 A charge / 100 A discharge (up to 2.56 kW charge / 5.12 kW discharge per module).",
     "Front-panel SOC status indicators and LED alarms for rapid cabinet diagnostics.",
     "6,000-cycle LiFePO₄ lifespan with optional 10 × 3U rack cabinet and 25 mm² power cable kit."
@@ -40,7 +41,13 @@
     { "label": "Ingress Protection", "value": "IP20" },
     { "label": "Cycle Life", "value": "6,000 Cycles (80% DoD, 25 °C, 0.5C, 60% EOL)" },
     { "label": "Scalability", "value": "Max. 15 Units in Parallel" },
-    { "label": "Compliance", "value": "CE, UN38.3" },
+    { "label": "Compliance references (verify by model)", "value": "CE, UN38.3" },
     { "label": "Ordering & Delivery", "value": "lite 4900-3U / lite 5220-3U (incl. Mini Rack); 10 × 3U Rack; 25 mm² Power Cable Kit" }
-  ]
+  ],
+  "datasheetUrl": "/datasheets/midui-48v-51-2v-residential-ess-datasheet.pdf",
+  "datasheetLabel": "48V / 51.2V Residential ESS Datasheet (PDF)",
+  "relatedProductSlugs": ["lite-5220-air-5220", "air-5220-s-series", "lite-10k5-air-11k7"],
+  "relatedArticleSlugs": ["51-2v-home-lifepo4-battery-sizing-guide", "solar-inverter-lifepo4-bms-communication-guide"],
+  "relatedCaseSlugs": [],
+  "showCalculatorLink": true
 }

@@ -3,17 +3,20 @@
   "order": 4,
   "title": "Mobile & Emergency Power Fleets",
   "shortTitle": "Mobile & Emergency Power",
-  "location": "Scandinavia & Off-Grid Fleets — PPS 5000 & LAR Drop-In",
+  "location": "Cold-weather field crews and support vehicles",
   "image": "/images/cases/case-ev-truck.jpg",
-  "imageAlt": "MIDUI ENERGY mobile fleet and emergency power applications with PPS 5000 and IP54 LAR batteries",
-  "summary": "PPS 5000 5 kW mobile solar generators and IP54 LAR 12V/24V drop-in packs keeping off-grid fleets, cold-chain trucks, and emergency job sites powered reliably in sub-zero winters.",
-  "challenge": "Sub-zero winter routes and remote field sites severely reduced auxiliary battery runtime for cabin HVAC, mobile tools, and emergency equipment.",
-  "solution": "Supplied ruggedized IP54 LAR 12.8V/25.6V LiFePO₄ drop-in packs (up to 2S4P) alongside plug-and-play PPS 5000 4.9 kWh mobile solar power stations.",
+  "imageAlt": "Support truck illustrating a mobile auxiliary power application",
+  "summary": "A winter fleet concept uses LAR 12.8 V or 25.6 V packs for vehicle auxiliaries and a separate PPS 5000 for field tools. Sub-zero sites require a custom heating and insulation review.",
+  "challenge": "The auxiliary bus and AC tools have different startup currents. Overnight parking can leave the cells too cold to accept a charge on return to the depot.",
+  "solution": "Size the LAR pack for the vehicle bus and use the PPS 5000 as a separate AC source. For cold routes, specify a custom insulated compartment, controlled preheating and temperature interlocks. The standard units list 0°C to +55°C charging and −20°C to +55°C discharge.",
   "results": [
-    "Maintained 85%+ auxiliary runtime during -25°C overnight routes",
-    "Reduced vehicle curb weight by 180 kg vs. lead-acid banks",
-    "Direct depot charging without pre-heating delays",
-    "Zero moisture ingress despite heavy winter road salt exposure"
+    "Budget auxiliary loads, heater energy and standby consumption separately.",
+    "Block charging until cell temperature returns to the specified range. Validate any operation below standard limits as a custom configuration.",
+    "Plan for 4 kW battery-only AC from the PPS 5000. Its 5 kW rating requires combined PV and battery input.",
+    "Keep the separate 4.8 kW maximum battery discharge rating distinct from AC output."
   ],
-  "relatedProductSlug": "lar-2620-2940-12-8v"
+  "relatedProductSlug": "lar-2620-2940-12-8v",
+  "updatedDate": "2026-12-15",
+  "evidenceType": "engineering-target",
+  "resultsHeading": "Cold-Weather Design Targets"
 }

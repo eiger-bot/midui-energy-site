@@ -444,14 +444,20 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     const statements = {
       ...realtimeStatements,
       summary: db.prepare(`
+        WITH events AS (
+          -- The old tracker sent inquiry_submit only on confirmed success.
+          SELECT CASE WHEN event_type = 'inquiry_submit' THEN 'inquiry_submit_success' ELSE event_type END AS event_type,
+                 visitor_hash, country, device
+          FROM page_views WHERE ts >= ?
+        )
         SELECT COUNT(CASE WHEN event_type = 'pageview' THEN 1 END) AS views,
                COUNT(DISTINCT CASE WHEN event_type = 'pageview' THEN visitor_hash END) AS visitors,
-               COUNT(CASE WHEN event_type != 'pageview' THEN 1 END) AS inquiryClicks,
+               COUNT(CASE WHEN event_type IN ('inquiry_submit_success', 'inquiry_submit_attempt', 'email_click', 'whatsapp_click') THEN 1 END) AS inquiryClicks,
                COUNT(DISTINCT CASE WHEN event_type = 'pageview' AND country != 'XX' THEN country END) AS countriesCount,
                COUNT(CASE WHEN event_type = 'pageview' AND device = 'desktop' THEN 1 END) AS desktopViews,
                COUNT(CASE WHEN event_type = 'pageview' AND device = 'mobile' THEN 1 END) AS mobileViews,
                COUNT(CASE WHEN event_type = 'pageview' AND device = 'tablet' THEN 1 END) AS tabletViews
-        FROM page_views WHERE ts >= ?
+        FROM events
       `).bind(since),
       previous: db.prepare(periodStatsSql(false)).bind(prevSince, since),
       trend: db.prepare(periodStatsSql(true)).bind(firstBucket.start, bucketMs, trendStart, bucketEnd),

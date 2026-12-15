@@ -91,33 +91,34 @@ const breadcrumbs = [
     </div>
   </section>
 
-  <!-- Global Certifications -->
+  <!-- Standards and supporting documents -->
   <section id="certifications" class="scroll-mt-24 py-20 bg-white">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-12">
         <h2 class="text-3xl sm:text-4xl font-extrabold text-ink">
-          Global <span class="text-brand">Certifications</span>
+          Standards &amp; <span class="text-brand">Documentation</span>
         </h2>
         <p class="mt-3 text-ink-muted">
-          Engineered and tested to meet rigorous international electrical, thermal, and dangerous-goods transport standards.
+          Use these references to request the documents for your model and destination. Check the issuing body, holder, scope and validity before placing an order.
         </p>
       </div>
 
       <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
         {about.certifications.map((cert) => (
-          <div class="p-6 rounded-xl border border-slate-200 bg-surface-alt text-center hover:border-brand transition-colors">
+          <div class="p-3 sm:p-6 rounded-xl border border-slate-200 bg-surface-alt text-center hover:border-brand transition-colors [overflow-wrap:anywhere]">
             <div class="text-xl font-extrabold text-brand-dark">{cert.code}</div>
             <p class="mt-2 text-sm text-ink-muted">{cert.desc}</p>
           </div>
         ))}
       </div>
 
-      <div class="mt-14 text-center">
+      <div class="mt-14 flex flex-wrap items-center justify-center gap-4 text-center">
+        <a href="/downloads/" class="px-8 py-4 rounded-md border border-brand-dark text-brand-dark hover:bg-brand-light font-bold">Datasheets &amp; Docs</a>
         <a
           href="/contact/"
           class="inline-flex items-center gap-2 px-8 py-4 rounded-md bg-brand hover:bg-brand-dark text-white font-bold text-base transition-colors shadow-md"
         >
-          Schedule a Virtual Factory Tour →
+          Request Model Documentation →
         </a>
       </div>
     </div>

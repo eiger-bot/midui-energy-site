@@ -2,23 +2,31 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageBanner from '@/components/PageBanner.astro';
 import OptimizedImage from '@/components/OptimizedImage.astro';
-import { getAllBlogPosts, getSiteConfig, type BlogPost } from '@/lib/content';
+import { getAllBlogPosts, getAllProducts, getSiteConfig, productsForArticle, type BlogPost, type ProductItem } from '@/lib/content';
 import { buildTechArticleSchema } from '@/lib/geo';
 
 export function getStaticPaths() {
   const posts = getAllBlogPosts();
+  const products = getAllProducts();
   return posts.map((post) => ({
     params: { slug: post.slug },
-    props: { post },
+    props: { post, related: productsForArticle(products, post) },
   }));
 }
 
 interface Props {
   post: BlogPost;
+  related: ProductItem[];
 }
 
-const { post } = Astro.props;
+const { post, related } = Astro.props;
 const site = getSiteConfig();
+const families = site.productCategories.map((category) => {
+  const models = related.filter((product) => product.category === category.slug);
+  const sheets = new Map(models.filter((product) => product.datasheetUrl)
+    .map((product) => [product.datasheetUrl, product.datasheetLabel] as const));
+  return { category, models, sheets };
+}).filter(({ models }) => models.length);
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
@@ -31,7 +39,7 @@ const articleJsonLd = buildTechArticleSchema(post, site);
 ---
 
 <BaseLayout
-  title={`${post.title} | ${site.brandName}`}
+  title={post.seoTitle || `${post.title} | ${site.brandName}`}
   description={post.excerpt}
   ogImage={post.image}
   ogType="article"
@@ -40,7 +48,7 @@ const articleJsonLd = buildTechArticleSchema(post, site);
   breadcrumbs={breadcrumbs}
   jsonLd={articleJsonLd}
 >
-  <PageBanner title={post.title} subtitle={`${post.category} · Published ${post.date} · By ${post.author}`} breadcrumbs={breadcrumbs} />
+  <PageBanner title={post.title} breadcrumbs={breadcrumbs} />
 
   <article class="py-16 lg:py-20 bg-white">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -87,10 +95,43 @@ const articleJsonLd = buildTechArticleSchema(post, site);
 
       <div class="prose-article" set:html={post.html} />
 
+      {families.length > 0 && (
+        <nav data-related-systems aria-labelledby="related-systems" class="mt-12 border-t border-slate-200 pt-8">
+          <h2 id="related-systems" class="text-2xl font-extrabold text-ink">Related Battery Systems &amp; Technical Datasheets</h2>
+          <div class="mt-6 space-y-5">
+            {families.map(({ category, models, sheets }) => (
+              <section class="overflow-hidden rounded-xl border border-slate-200">
+                <h3 class="bg-glacier-ice px-5 py-4 font-bold text-brand-dark">
+                  <a href={`/products/${category.slug}/`} class="hover:underline">
+                    {category.name} <span aria-hidden="true">→</span>
+                  </a>
+                </h3>
+                <ul class:list={['grid gap-x-5 gap-y-2 p-4', models.length > 1 && 'sm:grid-cols-2']}>
+                  {models.map((product) => (
+                    <li>
+                      <a href={`/products/${product.slug}/`} class="flex items-center gap-3 py-2 text-sm font-semibold text-ink hover:text-brand-dark hover:underline">
+                        <OptimizedImage src={product.image} alt="" ariaHidden={true} class="h-12 w-12 shrink-0 object-contain" sizes="48px" loading="lazy" />
+                        {product.model}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                {Array.from(sheets, ([url, label]) => (
+                  <a href={url} download class="block border-t border-slate-100 px-5 py-4 text-sm font-bold text-brand-dark hover:underline">
+                    <span aria-hidden="true">↓ </span>Download {label || 'Datasheet (PDF)'}
+                  </a>
+                ))}
+              </section>
+            ))}
+          </div>
+          <a href="/downloads/" class="mt-5 inline-block text-sm font-bold text-brand-dark hover:underline">All Datasheets &amp; Docs →</a>
+        </nav>
+      )}
+
       <div class="mt-14 p-8 rounded-2xl bg-surface-alt border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div>
           <h3 class="text-xl font-bold text-ink">Need Technical Support for Your Battery Project?</h3>
-          <p class="mt-1 text-sm text-ink-muted">Get datasheets, factory pricing, and OEM/ODM consultation within 24 hours.</p>
+          <p class="mt-1 text-sm text-ink-muted">Request model-specific documentation, a quotation or an OEM/ODM engineering review.</p>
         </div>
         <a
           href="/contact/"

@@ -1,24 +1,25 @@
 {
   "slug": "supercapacitor-48v-165f",
   "order": 19,
+  "updatedDate": "2026-12-15",
   "category": "supercapacitors",
   "categoryLabel": "Supercapacitors",
   "model": "MD-SC48165 · 48V 165F Supercapacitor Module",
   "chemistry": "Electrochemical Double-Layer Capacitor (EDLC)",
   "productTypeLabel": "supercapacitor module",
-  "shortTagline": "High-Power 48V 165F IP65 Supercapacitor Module (1,000,000 Cycles · 1,990 A Peak · −40°C to +65°C · Zero Thermal Runaway · Max 800V DC Series).",
+  "shortTagline": "48V 165F IP65 EDLC module with 1,990 A one-second peak current and a −40°C to +65°C operating range for short-duration power support.",
   "image": "/images/products/supercap-48v-165f.png",
   "imageAlt": "MIDUI ENERGY MD-SC48165 48V 165F High-Power Supercapacitor Module",
   "imageCaption": "1P18S architecture built from 2.7V 3,000F ultracapacitor cells in an IP65 rugged aluminum housing.",
-  "seoTitle": "MD-SC48165 | 48V 165F IP65 EDLC Supercapacitor Module",
+  "seoTitle": "MD-SC48165 48V 165F IP65 EDLC Supercapacitor | MIDUI ENERGY",
   "seoDescription": "MD-SC48165 is a 48V 165F EDLC supercapacitor rated for one million cycles, 1,990 A one-second peak, and −40°C to +65°C operation in an IP65 housing.",
   "highlights": [
-    "1,000,000 charge/discharge cycles (10–15 year service life) with inherently zero thermal runaway risk.",
-    "Extreme peak power delivery: 100A / 163A continuous current, 1,990 A 1-second peak current, up to 6,400 W/kg power density.",
-    "Built in 1P18S topology using 2.7V 3,000F cells, supporting high-voltage series strings up to 800V DC.",
-    "Glacier-grade −40°C to +65°C operating temperature range, ≤4,000 m altitude, and IP65 dust/water ingress protection.",
+    "The listed design targets are 1,000,000 cycles and 10–15 years. Voltage, temperature, duty cycle and end-of-life criteria affect service life.",
+    "The 1,990 A rating is a one-second peak. Confirm cooling and allowable temperature rise for the 100 A and 163 A continuous ratings.",
+    "The 1P18S module uses 2.7V 3,000F cells and has a maximum system series voltage of 800 V DC, subject to string design review.",
+    "Specified for operation from −40°C to +65°C at up to 4,000 m, with IP65 ingress protection. Verify low-temperature ESR and pulse limits.",
     "Integrated 500 mA passive balancing, NTC temperature sensing, and OVP over-voltage protection in a compact ≤15 kg housing.",
-    "Ideal for grid primary frequency regulation, wind turbine pitch control, rail transit regeneration, and heavy-duty peak shaving."
+    "Evaluate the load profile for grid frequency response, wind turbine pitch control, regenerative braking and short peak loads."
   ],
   "parameters": [
     { "label": "Model", "value": "MD-SC48165" },
@@ -29,9 +30,9 @@
     { "label": "DC ESR (Internal Resistance)", "value": "≤ 6 mΩ" },
     { "label": "Continuous / 1s Peak Current", "value": "Continuous 100 A / 163 A | 1s Peak 1,990 A" },
     { "label": "Max Power Density", "value": "6,400 W/kg" },
-    { "label": "Cycle Life / Design Life", "value": "1,000,000 Cycles (10–15 Years)" },
+    { "label": "Cycle Life / Design Life", "value": "1,000,000 cycles / 10–15 years (design targets, duty-dependent)" },
     { "label": "Operating Temperature & Altitude", "value": "−40°C ~ +65°C | Altitude ≤ 4,000 m" },
-    { "label": "Ingress Protection & Safety", "value": "IP65 Rated · Zero Thermal Runaway" },
+    { "label": "Ingress Protection & Safety", "value": "IP65 enclosure with temperature monitoring and overvoltage protection" },
     { "label": "Balancing & Monitoring", "value": "500 mA Passive Balancing · NTC + OVP" },
     { "label": "Dimensions & Weight", "value": "418 × 194 × 180 mm · ≤ 15 kg" }
   ],
@@ -42,12 +43,22 @@
     },
     {
       "question": "What are its temperature and enclosure ratings?",
-      "answer": "The module is rated for operation from −40°C to +65°C, at altitudes up to 4,000 m, with IP65 ingress protection. The catalog lists a design life of 1,000,000 cycles."
+      "answer": "The operating range is −40°C to +65°C at up to 4,000 m, with an IP65 enclosure. Check the temperature-dependent ESR, current limits and cooling conditions for the duty cycle."
     },
     {
       "question": "Can MD-SC48165 modules be connected in series?",
-      "answer": "The catalog lists series strings up to 800 V DC. Each module includes 500 mA passive balancing, NTC temperature monitoring, and overvoltage protection. Request integration details for your system voltage and load."
+      "answer": "The listed series ceiling is 800 V DC. Review voltage sharing, insulation and protection at string level. For a high-voltage BESS bus, specify a bidirectional DC-DC converter and check its current limits across the full capacitor voltage range."
+    },
+    {
+      "question": "Who can review the MD-SC48165 integration requirements?",
+      "answer": "The MD-SC48165 is supplied by MIDUI ENERGY through its engineering and joint smart manufacturing partnerships. Send the DC bus voltage, pulse duration, repetition rate and ambient temperature for review."
     }
   ],
-  "notes": "Engineered for hybrid BESS + supercapacitor frequency regulation, wind pitch backup, rail regenerative braking, and cold-climate cranking/peak power."
+  "notes": "EDLCs store energy differently from lithium-ion cells. High fault current, overheating and overvoltage still require protection. Confirm the duty cycle, thermal design and bidirectional DC-DC converter before coupling the module to a high-voltage DC bus.",
+  "datasheetUrl": "/datasheets/midui-md-sc48165-48v-165f-supercapacitor-datasheet.pdf",
+  "datasheetLabel": "MD-SC48165 48V 165F Supercapacitor Datasheet (PDF)",
+  "relatedProductSlugs": ["cies-128k-241k", "cell-314ah-md-lfp314", "cell-100ah-md-lfp100"],
+  "relatedArticleSlugs": ["supercapacitor-vs-lifepo4-hybrid-bess-guide", "ci-bess-peak-shaving-sizing-roi-guide"],
+  "relatedCaseSlugs": [],
+  "showCalculatorLink": false
 }

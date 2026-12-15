@@ -1,6 +1,7 @@
 {
   "slug": "lite-2560-air-2610-25-6v",
   "order": 4,
+  "updatedDate": "2026-12-15",
   "category": "12v-24v-lifepo4",
   "categoryLabel": "12V / 24V LiFePO4",
   "model": "lite 2560-25.6V & AIR 2610-25.6V",
@@ -8,15 +9,15 @@
   "image": "/images/products/lite-2560-air-2610-25-6v.png",
   "imageAlt": "lite 2560-25.6V and AIR 2610-25.6V Wall-Mounted 25.6V LiFePO4 Batteries",
   "imageCaption": "Left: lite 2560-25.6V (Voltmeter) · Right: AIR 2610-25.6V (Color Touchscreen).",
-  "seoTitle": "lite 2560 & AIR 2610 | 25.6V Wall-Mount LiFePO4 Batteries",
-  "seoDescription": "Compare lite 2560 and AIR 2610 wall-mounted 25.6V LiFePO4 solar batteries with 2.56–2.61 kWh, RS485 communication, 6,000 cycles, and CE / UN38.3 compliance.",
+  "seoTitle": "lite 2560 & AIR 2610 25.6V LiFePO4 Wall Batteries | MIDUI ENERGY",
+  "seoDescription": "Compare lite 2560 and AIR 2610 wall-mounted 25.6V LiFePO4 batteries with 2.56–2.61 kWh, RS485 communication and up to 100 A discharge.",
   "highlights": [
     "Two display tiers: economical lite 2560-25.6V (digital voltmeter) and smart AIR 2610-25.6V (color touchscreen).",
     "Space-saving 155 mm slim wall-mounted design weighing only 26 kg for easy residential installation.",
-    "Built-in RS485 communication for seamless inverter and monitoring integration.",
-    "50 A charge / 100 A discharge current with ~2,000 A short-circuit protection.",
+    "The RS485 interface supports monitoring. Confirm the inverter protocol and firmware pairing before installation.",
+    "50 A charge and 100 A discharge ratings, with approximately 2,000 A listed short-circuit current.",
     "6,000 deep cycles (80% DoD, 25°C, 0.5C, 60% EOL) and expansion up to 2S4P.",
-    "CE and UN38.3 certified LiFePO₄ safety for indoor residential solar storage."
+    "Choose a dry indoor installation location for the IP20 enclosure."
   ],
   "variants": {
     "headers": ["Model", "Nominal Voltage", "Nominal Capacity", "Battery Energy", "Display"],
@@ -40,7 +41,13 @@
     { "label": "Ingress Protection", "value": "IP20" },
     { "label": "Cycle Life", "value": "6,000 Cycles (80% DoD, 25 °C, 0.5C, 60% EOL)" },
     { "label": "Scalability", "value": "Max. 2 in Series, 4 in Parallel" },
-    { "label": "Compliance", "value": "CE, UN38.3" },
+    { "label": "Compliance references (verify by model)", "value": "CE, UN38.3" },
     { "label": "Ordering & Delivery", "value": "lite 2560-25.6V Battery / AIR 2610-25.6V Battery" }
-  ]
+  ],
+  "datasheetUrl": "/datasheets/midui-12v-24v-and-portable-power-datasheet.pdf",
+  "datasheetLabel": "12V / 24V LiFePO₄ & Portable Power Datasheet (PDF)",
+  "relatedProductSlugs": ["lar-2560-25-6v", "lite-5240-air-5888-25-6v", "lite-7160-air-8030-25-6v"],
+  "relatedArticleSlugs": ["solar-inverter-lifepo4-bms-communication-guide", "low-temperature-lithium-battery-winter-guide"],
+  "relatedCaseSlugs": [],
+  "showCalculatorLink": true
 }

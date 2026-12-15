@@ -14,7 +14,6 @@ export interface BreadcrumbItem {
 export interface Props {
   title?: string;
   description?: string;
-  keywords?: string;
   ogImage?: string;
   ogImageAlt?: string;
   ogType?: 'website' | 'article' | 'product';
@@ -29,9 +28,8 @@ export interface Props {
 
 const site = getSiteConfig();
 const {
-  title: requestedTitle = site.defaultSeo.title,
+  title = site.defaultSeo.title,
   description = site.defaultSeo.description,
-  keywords = site.defaultSeo.keywords,
   ogImage = site.defaultSeo.ogImage,
   ogImageAlt,
   ogType = 'website',
@@ -49,8 +47,11 @@ const canonicalUrl = `${baseUrl}${canonicalPath.startsWith('/') ? canonicalPath 
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${baseUrl}${ogImage}`;
 const rawExtraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const article = ogType === 'article' ? rawExtraSchemas.find((node) => Array.isArray(node['@type']) && node['@type'].includes('Article')) : undefined;
-const headline = article?.headline;
-const title = requestedTitle.length > 65 && typeof headline === 'string' ? headline : requestedTitle;
+const entityId = ['product', 'article', 'webapp', 'itemlist']
+  .map((fragment) => `${canonicalUrl}#${fragment}`)
+  .find((id) => rawExtraSchemas.some((node) => node['@id'] === id));
+const organizationId = `${baseUrl}/#organization`;
+const mainEntityId = entityId ?? (['/', '/manufacturer/', '/contact/'].includes(canonicalPath) ? organizationId : undefined);
 const articleImage = article?.image as { caption?: string } | undefined;
 const socialImageAlt = ogImageAlt || articleImage?.caption || site.defaultSeo.ogImageAlt || site.brandName;
 
@@ -81,9 +82,8 @@ const webPageNode: Record<string, unknown> = {
   isPartOf: {
     '@id': `${baseUrl}/#website`,
   },
-  about: {
-    '@id': `${baseUrl}/#organization`,
-  },
+  about: { '@id': entityId ?? organizationId },
+  ...(mainEntityId ? { mainEntity: { '@id': mainEntityId } } : {}),
   primaryImageOfPage: {
     '@type': 'ImageObject',
     url: ogImageUrl,
@@ -120,7 +120,6 @@ const knowledgeGraph = {
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>{title}</title>
 <meta name="description" content={description} />
-<meta name="keywords" content={keywords} />
 <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
 <link rel="canonical" href={canonicalUrl} />
 <link rel="icon" type="image/svg+xml" href={site.favicon} />

@@ -1,0 +1,131 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import OptimizedImage from '@/components/OptimizedImage.astro';
+import EngineeringTable from '@/components/EngineeringTable.astro';
+import { categoryHubs, type HubSlug } from '@/data/category-hubs';
+import { getAllProducts, getSiteConfig, type ProductItem } from '@/lib/content';
+import { findParamValue, getBaseUrl, getProductCertifications } from '@/lib/geo';
+
+const site = getSiteConfig();
+const base = getBaseUrl(site);
+const products = getAllProducts();
+const groups = new Map<string, ProductItem[]>();
+for (const p of products) {
+  if (!p.datasheetUrl || !p.datasheetLabel) throw new Error('Missing series PDF for ' + p.slug);
+  const members = groups.get(p.datasheetUrl) ?? [];
+  members.push(p);
+  groups.set(p.datasheetUrl, members);
+}
+const documents = Array.from(groups, ([url, members]) => {
+  const first = members[0];
+  const categories = site.productCategories.filter(c => members.some(p => p.category === c.slug));
+  const hero = members.find(p => p.slug === categoryHubs[first.category as HubSlug].featured)!;
+  return {
+    url, members, hero, categories,
+    title: first.datasheetLabel!.replace(/ Datasheet \(PDF\)$/, ''),
+    summary: categories.map(c => {
+      if (c.slug === 'marine-subsea') return 'Compare 14.4 V / 1.35 kWh, 57.6 V / 2.32 kWh and 297.66 V / 55.37 kWh packs. Check hull geometry, mass, BMS ports and pressure boundaries.';
+      if (c.slug === 'core-cells') return 'Compare 3.2 V prismatic LFP cells at 100 and 314 Ah with the 3.57 V, 35.5 Ah UAV pouch cell. Check pulse duty, AC resistance and −40°C discharge test conditions.';
+      return c.description;
+    }).join(' '),
+  };
+});
+const date = site.geo?.lastUpdated;
+const breadcrumbs = [{ name: 'Home', url: '/' }, { name: 'Datasheets & Docs', url: '/downloads/' }];
+const jsonLd = {
+  '@type': 'ItemList', '@id': base + '/downloads/#itemlist', name: 'MIDUI ENERGY Technical Datasheets',
+  numberOfItems: documents.length,
+  itemListElement: documents.map((doc, index) => ({
+    '@type': 'ListItem', position: index + 1,
+    item: { '@type': 'DigitalDocument', name: doc.title + ' Datasheet', url: base + doc.url,
+      encodingFormat: 'application/pdf', dateModified: date, inLanguage: 'en', publisher: { '@id': base + '/#organization' },
+      about: doc.members.map(p => ({ '@id': base + '/products/' + p.slug + '/#product' })),
+    },
+  })),
+};
+const matrix = products.map(p => {
+  const port = findParamValue(p, [/^Communication/]);
+  const standards = getProductCertifications(p);
+  const interfaces = port ?? (p.category === 'core-cells' ? 'Cell only. Specify a pack BMS.'
+    : p.category === 'supercapacitors' ? 'NTC + OVP. No data bus listed.' : 'No port listed. Confirm by RFQ.');
+  return { cells: [p.model, interfaces, standards.join(', ') || 'Request model-specific evidence.'], href: '/products/' + p.slug + '/' };
+});
+const container = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
+---
+<BaseLayout title="Battery Datasheets & BMS Interface Matrix | MIDUI ENERGY"
+  description="Download MIDUI ENERGY PDF specifications for home ESS, subsea packs, supercapacitors, CIES cabinets, cells and portable power. Check interfaces and OEM scope."
+  pageType="CollectionPage" solidHeader {breadcrumbs} {jsonLd} dateModified={date}>
+  <section class="bg-glacier-navy text-white">
+    <div class={container + ' py-9 md:py-12'}>
+      <nav aria-label="Breadcrumb" class="flex items-center gap-3 text-sm text-sky-100">
+        <a href="/" class="hover:underline">Home</a><span aria-hidden="true">/</span><span aria-current="page">Datasheets &amp; Docs</span>
+      </nav>
+      <h1 class="mt-6 text-3xl sm:text-5xl font-extrabold tracking-tight">Datasheets &amp; Docs</h1>
+      <p class="mt-4 text-slate-200 max-w-3xl leading-relaxed">Download {documents.length} English PDF datasheets covering {products.length} product lines. Each document includes model specifications and engineering checks. For certificates or test summaries, identify the model, destination and production revision in your request.</p>
+      <div class="mt-6 flex flex-wrap gap-x-7 gap-y-3 text-sm font-bold text-sky-200">
+        <a href="#datasheets" class="hover:underline">PDF library ↓</a>
+        <a href="#oem" class="hover:underline">OEM / ODM scope ↓</a>
+        <a href="#interfaces" class="hover:underline">BMS &amp; compliance matrix ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="datasheets" class={container + ' scroll-mt-20 py-12'}>
+    <h2 class="sr-only">Product datasheets</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+      {documents.map(({ url, title, summary, members, hero, categories }, i) => (
+        <article class="flex flex-col rounded-xl overflow-hidden border border-slate-200 shadow-sm" data-datasheet>
+          <div class="bg-surface-alt border-b border-slate-200 px-5 py-5 sm:px-7 flex items-center justify-between gap-3">
+            <div>
+              <p class="text-xs text-brand-dark font-bold tracking-wide">PDF {String(i + 1).padStart(2, '0')} &nbsp; / &nbsp; <time datetime={date}>{date}</time></p>
+              <h3 class="mt-2 font-extrabold text-xl text-glacier-navy leading-snug">{title}</h3>
+            </div>
+            <OptimizedImage src={hero.image} alt={hero.imageAlt} class="size-20 sm:size-24 shrink-0 mix-blend-multiply object-contain" sizes="96px" loading={i < 2 ? 'eager' : 'lazy'} />
+          </div>
+          <div class="flex flex-1 flex-col p-5 sm:p-7">
+            <p class="text-ink-muted text-sm leading-relaxed">{summary}</p>
+            <ul class="my-5 grid gap-2 text-sm font-semibold">
+              {members.map(p => <li><a class="text-brand-dark hover:underline" href={'/products/' + p.slug + '/'}>{p.model} →</a></li>)}
+              {members.some(p => p.slug === 'cies-128k-241k') && <li><a class="text-brand-dark hover:underline" href="/products/cies-241k/">CIES-241K · DC and PCS engineering scope →</a></li>}
+            </ul>
+            <div class="mt-auto flex flex-wrap gap-3 items-center border-t border-slate-100 pt-5">
+              <a href={url} download aria-label={'Download ' + title + ' datasheet (PDF)'} class="rounded-md bg-brand-dark px-4 py-3 text-white hover:bg-glacier-navy font-bold text-sm">↓ Download Datasheet (PDF)</a>
+              {categories.map(c => <a class="text-sm font-semibold text-brand-dark hover:underline" href={'/products/' + c.slug + '/'}>{c.shortName} overview →</a>)}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="oem" class="scroll-mt-20 py-12 bg-surface-alt border-y border-slate-200">
+    <div class={container}>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-glacier-navy">OEM / ODM Joint Engineering Scope</h2>
+      <p class="mt-4 max-w-4xl text-ink-muted">MIDUI ENERGY acts as an energy storage product supply chain service provider and joint smart manufacturing partner. We review your requirements with the production partner and agree the scope and acceptance criteria before quotation.</p>
+      <div class="mt-7 grid gap-6 md:grid-cols-3">
+        <div>
+          <h3 class="text-lg font-bold">12V–1500V DC engineering platform</h3>
+          <p class="text-sm mt-2 text-ink-muted leading-relaxed">Submit the nominal and operating voltage range, energy, peak and continuous current, duty cycle and installation drawing. The overall design range covers multiple platforms. Each catalog model has its own limits.</p>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold">12–520V marine OEM platform</h3>
+          <p class="text-sm mt-2 text-ink-muted leading-relaxed">Identify the pressure boundary, operating and proof pressures, hold times, wet-mate connector and corrosion requirements. Confirm the external hull or compensated enclosure and its test plan separately.</p>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold">Enclosure &amp; protocol review</h3>
+          <p class="text-sm mt-2 text-ink-muted leading-relaxed">Specify exposure, IP target, dimensions and cooling. Share the inverter or PCS model, firmware, pinout and message map. Agree sample tests for charge limits, alarms and loss of communication.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class={container + ' py-12 scroll-mt-20'} id="interfaces">
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-glacier-navy">Compliance &amp; BMS Communication Interface Matrix</h2>
+    <p class="mt-4 mb-6 max-w-4xl text-sm leading-relaxed text-ink-muted">CAN, RS485 and RS232 identify physical interfaces. Verify the protocol, pinout, firmware and tested functions with the exact inverter. CE, UN38.3 and IEC references below are catalog entries. Request supporting declarations, certificates or test summaries for the quoted model and check the holder, scope and destination requirements.</p>
+    <EngineeringTable caption="Communication and compliance references by product line" columns={['Series / model', 'BMS interfaces or monitoring', 'Listed references to verify']} rows={matrix} />
+    <div class="flex items-center flex-wrap gap-5 mt-7">
+      <a href="/contact/?product=Model%20documentation%20and%20protocol%20review" class="inline-block rounded-md bg-brand-dark hover:bg-glacier-navy text-white font-bold text-sm px-5 py-3">Request model documents →</a>
+      <a class="text-brand-dark font-bold text-sm hover:underline" href="/manufacturer/#certifications">Standards &amp; documentation →</a>
+      <a class="text-brand-dark font-bold text-sm hover:underline" href="/insights/lithium-bess-export-compliance-un38-3-msds-guide/">Export documentation guide →</a>
+    </div>
+  </section>
+</BaseLayout>

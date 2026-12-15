@@ -1,0 +1,41 @@
+---
+interface Props {
+  caption: string;
+  columns: string[];
+  rows: { cells: string[]; href?: string }[];
+}
+const { caption, columns, rows } = Astro.props;
+if (!rows.length || rows.some(({ cells }) => cells.length !== columns.length || cells.some(cell => !cell?.trim()))) {
+  throw new Error('Incomplete engineering comparison: ' + caption);
+}
+---
+<div role="region" aria-label={caption} tabindex="0" class="overflow-x-auto overscroll-x-contain border border-slate-200 rounded-xl bg-white focus-visible:outline-brand" data-engineering-table>
+  <table class="text-left w-full text-sm text-slate-700">
+    <caption class="sr-only">{caption}</caption>
+    <thead>
+      <tr class="bg-glacier-navy text-white">
+        {columns.map(title => <th scope="col" class="px-4 py-4 font-semibold">{title}</th>)}
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-200">
+      {rows.map(({ cells: [name, ...values], href }) => (
+        <tr class="even:bg-surface-alt odd:bg-white hover:bg-sky-50 align-top">
+          <th scope="row" class="px-4 py-4 font-bold text-ink">
+            {href ? <a href={href} class="text-brand-dark hover:underline">{name}</a> : name}
+          </th>
+          {values.map(cell => <td class="px-4 py-4 leading-relaxed">{cell}</td>)}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<style>
+  table { border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+  th, td { min-width: 7.5rem; }
+  tr > :first-child { position: sticky; left: 0; min-width: 9rem; background-color: inherit; border-right: 1px solid #94a3b838; }
+  tbody tr + tr > * { border-top: 1px solid #e2e8f0; }
+  @media (max-width: 40rem) {
+    th, td { padding: .75rem; font-size: .8125rem; }
+    tr > :first-child { min-width: 7rem; max-width: 8rem; overflow-wrap: anywhere; }
+  }
+</style>

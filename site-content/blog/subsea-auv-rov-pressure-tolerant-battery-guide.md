@@ -1,5 +1,6 @@
 ---
 title: "Pressure-Tolerant Subsea Battery Selection for AUVs and ROVs"
+seoTitle: "Subsea Battery Selection for AUVs and ROVs | MIDUI ENERGY"
 slug: "subsea-auv-rov-pressure-tolerant-battery-guide"
 date: "2026-12-11"
 updatedDate: "2026-12-11"

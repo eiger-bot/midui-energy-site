@@ -3,17 +3,20 @@
   "order": 1,
   "title": "Residential & Alpine Off-Grid Storage",
   "shortTitle": "Residential & Alpine",
-  "location": "European Alps & North America — All-Weather Home Solar",
+  "location": "Residential solar and backup loads",
   "image": "/images/banners/midui-alpine-home.jpg",
-  "imageAlt": "MIDUI ENERGY wall-mounted and IP66 stackable solar storage in an alpine residential home",
-  "summary": "Modular AIR 5220-S3 (15.66 kWh) IP66 stackable home batteries delivering automatic whole-home outage protection and 82% solar self-consumption.",
-  "challenge": "Homeowners facing Time-of-Use utility rate hikes and seasonal grid outages needed a clean, weatherproof solar storage system that installers could scale rapidly.",
-  "solution": "Partnered with regional solar distributors to deliver modular AIR 5220 S Series stackable LiFePO₄ towers (5.22–26.1 kWh per stack) paired with hybrid inverters via CAN/RS485.",
+  "imageAlt": "Alpine home illustrating a residential solar and storage application",
+  "summary": "An AIR 5220-S3 tower provides 15.66 kWh of nominal storage for a home with rooftop solar. Backup coverage depends on the inverter, loads and available charge.",
+  "challenge": "A household wants evening solar use and outage protection. Heating loads and motor starts can exceed the inverter limit even when the battery has enough stored energy.",
+  "solution": "Compare the measured load profile with a 51.2 V, three-module AIR 5220-S3 and a compatible hybrid inverter. Check the CAN or RS485 protocol, backup transfer behavior and protected circuits before installation.",
   "results": [
-    "Cut average installer labor time by 40% via modular stackable design",
-    "82% average household solar self-consumption achieved",
-    "IP66 weatherproof rating suitable for indoor or outdoor walls",
-    "Expandable up to 15 parallel modules (78.3 kWh) as household loads grow"
+    "Three 5.22 kWh modules give 15.66 kWh nominal energy.",
+    "At 80% depth of discharge, 12.53 kWh is available on the DC side before conversion losses.",
+    "Check the S3 charge and discharge limit of 7.5 kW against continuous loads and startup peaks.",
+    "Assess the IP66 enclosure location, mounting and winter cell temperature before approving the site."
   ],
-  "relatedProductSlug": "air-5220-s-series"
+  "relatedProductSlug": "air-5220-s-series",
+  "updatedDate": "2026-12-15",
+  "evidenceType": "representative-application",
+  "resultsHeading": "Sizing and Acceptance Checks"
 }

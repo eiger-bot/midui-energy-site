@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { marked } from 'marked';
-import { contentSlug, parseFrontmatter } from './content-source.mjs';
+import { contentSlug, isContentDate, parseFrontmatter } from './content-source.mjs';
 
 const CONTENT_ROOT = path.resolve('./site-content');
 
@@ -170,6 +170,14 @@ export interface ProductCertification {
 
 export interface ProductItem {
   slug: string;
+  updatedDate?: string;
+  datasheetUrl?: string;
+  datasheetLabel?: string;
+  relatedProductSlugs?: string[];
+  relatedArticleSlugs?: string[];
+  relatedCaseSlugs?: string[];
+  showCalculatorLink?: boolean;
+  manufacturerName?: string;
   order: number;
   category: string;
   categoryLabel: string;
@@ -196,6 +204,8 @@ export interface ProductItem {
 
 export interface CaseItem {
   slug: string;
+  updatedDate?: string;
+  evidenceType?: 'verified-deployment' | 'representative-application' | 'engineering-target';
   order: number;
   title: string;
   shortTitle: string;
@@ -212,6 +222,7 @@ export interface CaseItem {
 
 export interface BlogPost {
   slug: string;
+  seoTitle?: string;
   title: string;
   date: string;
   updatedDate: string;
@@ -245,6 +256,7 @@ export function getAboutContent(): AboutContent {
 export function getAllProducts(): ProductItem[] {
   const dir = path.join(CONTENT_ROOT, 'products');
   if (!fs.existsSync(dir)) return [];
+  const priority = new Map(getSiteConfig().productCategories.map(({ slug }, index) => [slug, index]));
   return fs
     .readdirSync(dir)
     .filter((file) => file.endsWith('.json'))
@@ -252,7 +264,10 @@ export function getAllProducts(): ProductItem[] {
       const product = readJson<Omit<ProductItem, 'slug'> & { slug?: string }>(`products/${file}`);
       return { ...product, slug: contentSlug(product.slug, path.basename(file, '.json')) };
     })
-    .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+    .sort((a, b) =>
+      (priority.get(a.category) ?? priority.size) - (priority.get(b.category) ?? priority.size)
+      || (a.order ?? 99) - (b.order ?? 99)
+    );
 }
 
 export function getAllCases(): CaseItem[] {
@@ -263,6 +278,25 @@ export function getAllCases(): CaseItem[] {
     .filter((file) => file.endsWith('.json'))
     .map((file) => JSON.parse(fs.readFileSync(path.join(dir, file), 'utf-8')) as CaseItem)
     .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+}
+
+// The product JSON owns these links. Reuse them for return links and machine-readable listings.
+export function productsForCase(products: ProductItem[], item: CaseItem) {
+  return products.filter((product) =>
+    product.slug === item.relatedProductSlug || product.relatedCaseSlugs?.includes(item.slug)
+  );
+}
+
+export function productsForArticle(products: ProductItem[], post: BlogPost) {
+  return products.filter((product) => product.relatedArticleSlugs?.includes(post.slug));
+}
+
+export function resolveRelated<T extends { slug: string }>(items: T[], slugs: string[] = []): T[] {
+  return slugs.map((slug) => {
+    const match = items.find((item) => item.slug === slug);
+    if (!match) throw new Error(`Unknown related content slug: ${slug}`);
+    return match;
+  });
 }
 
 export function getAllBlogPosts(): BlogPost[] {
@@ -276,10 +310,14 @@ export function getAllBlogPosts(): BlogPost[] {
       const { data, lists, body } = parseFrontmatter(raw);
       const slug = contentSlug(data.slug, path.basename(file, '.md'));
       const html = marked.parse(body, { async: false }) as string;
-      const date = data.date || '2026-01-01';
+      const date = data.date;
+      if (!isContentDate(date) || (data.updatedDate && !isContentDate(data.updatedDate))) {
+        throw new Error(`Check publication and update dates in blog/${file}`);
+      }
       return {
         slug,
         title: data.title || slug,
+        seoTitle: data.seoTitle,
         date,
         updatedDate: data.updatedDate || date,
         category: data.category || 'Insights',

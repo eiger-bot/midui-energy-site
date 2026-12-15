@@ -1,6 +1,7 @@
 {
   "slug": "lar-1280-12-8v",
   "order": 1,
+  "updatedDate": "2026-12-15",
   "category": "12v-24v-lifepo4",
   "categoryLabel": "12V / 24V LiFePO4",
   "model": "LAR 1280-12.8V",
@@ -8,15 +9,15 @@
   "image": "/images/products/lar-1280-12-8v.png",
   "imageAlt": "LAR 1280-12.8V 12.8V 100Ah 1.28kWh LiFePO4 Battery",
   "imageCaption": "Single-model frontal view of LAR 1280-12.8V.",
-  "seoTitle": "LAR 1280-12.8V | 12.8V 100Ah 1.28kWh IP54 LiFePO4 Battery",
-  "seoDescription": "LAR 1280-12.8V compact 12.8Vdc 100Ah (1.28 kWh) LiFePO4 battery with IP54 protection, 6,000 cycles, 100A discharge, up to 2S4P expansion, and CE / UN38.3 compliance.",
+  "seoTitle": "LAR 1280-12.8V 100Ah IP54 LiFePO4 Battery | MIDUI ENERGY",
+  "seoDescription": "The LAR 1280-12.8V is a 100 Ah LiFePO4 battery with 1.28 kWh nominal energy, IP54 housing, 100 A discharge and expansion up to 2S4P.",
   "highlights": [
-    "12.8 Vdc nominal voltage, 100 Ah capacity, and 1.28 kWh usable LiFePO₄ energy in a lightweight 10 kg housing.",
+    "12.8 Vdc nominal voltage and 100 Ah capacity provide 1.28 kWh of nominal energy in a 10 kg housing.",
     "Long 6,000-cycle lifespan (80% DoD, 25°C, 0.5C, 60% EOL) for reliable daily deep cycling.",
     "50 A charge / 100 A continuous discharge current with ~1,000 A short-circuit rating.",
     "Wide -20°C to 55°C discharge temperature range and IP54 dust & splash-resistant enclosure.",
     "Flexible system expansion supporting up to 2 units in series and 4 units in parallel.",
-    "Certified to CE and UN38.3 for safe global export and drop-in lead-acid replacement."
+    "Check the charger profile, low-voltage cut-off and connection limits before replacing a lead-acid battery."
   ],
   "variants": {
     "headers": ["Model", "Nominal Voltage", "Nominal Capacity", "Battery Energy"],
@@ -37,7 +38,13 @@
     { "label": "Ingress Protection", "value": "IP54" },
     { "label": "Cycle Life", "value": "6,000 Cycles (80% DoD, 25 °C, 0.5C, 60% EOL)" },
     { "label": "Scalability", "value": "Max. 2 in Series, 4 in Parallel" },
-    { "label": "Compliance", "value": "CE, UN38.3" },
+    { "label": "Compliance references (verify by model)", "value": "CE, UN38.3" },
     { "label": "Ordering & Delivery", "value": "LAR 1280-12.8V Battery" }
-  ]
+  ],
+  "datasheetUrl": "/datasheets/midui-12v-24v-and-portable-power-datasheet.pdf",
+  "datasheetLabel": "12V / 24V LiFePO₄ & Portable Power Datasheet (PDF)",
+  "relatedProductSlugs": ["lar-2620-2940-12-8v", "lar-2560-25-6v", "pps-5000"],
+  "relatedArticleSlugs": ["low-temperature-lithium-battery-winter-guide", "lithium-bess-export-compliance-un38-3-msds-guide"],
+  "relatedCaseSlugs": ["electric-heavy-trucks"],
+  "showCalculatorLink": true
 }

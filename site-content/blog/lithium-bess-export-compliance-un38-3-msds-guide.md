@@ -1,8 +1,9 @@
 ---
 title: "Lithium BESS Export Compliance Guide for UN38.3 and MSDS"
+seoTitle: "Lithium BESS Export Guide to UN38.3 and SDS | MIDUI ENERGY"
 slug: "lithium-bess-export-compliance-un38-3-msds-guide"
 date: "2026-12-11"
-updatedDate: "2026-12-11"
+updatedDate: "2026-12-15"
 category: "Export Compliance"
 author: "MIDUI Engineering Team"
 image: "/images/products/pps-5000.png"
@@ -12,7 +13,7 @@ takeaways:
   - "Class 9 shipments typically use UN3480 for standalone lithium-ion batteries and UN3481 for qualifying batteries packed with or contained in equipment."
   - "For air, PI 965 generally requires no more than 30% state of charge and cargo aircraft only. PI 966 and PI 967 have their own conditions."
   - "Match the battery type to the test summary under UN Manual subsection 38.3.5. Keep the SDS and shipment-specific declarations available for their separate uses."
-  - "CIES 128K–241K and PPS 5000 list CE and UN38.3. AIR 5220 S also lists IEC 61000, IEC 62619, IEC 62040, and RoHS."
+  - "Review the model and configuration behind each catalog reference. Request declarations, test summaries and supporting reports for the quoted goods."
 ---
 
 Before booking a lithium battery or BESS shipment, have the shipper confirm the Class 9 entry for the goods as packed. Match the battery design to its UN38.3 test summary, prepare the requested SDS and shipment paperwork, and obtain carrier acceptance. Check the destination's product conformity and installation requirements in parallel.
@@ -62,13 +63,13 @@ Put a document review step in the purchase order for changes to cells, modules, 
 
 ## Match procurement evidence to its regulatory purpose
 
-The product catalog lists the following documents or compliance references. Use the exact model, variant, and intended market to request the underlying evidence.
+Use these catalog references to prepare a document request. Verify the issuer, edition, model, variant and intended market against the original records before making a conformity claim.
 
-| Published model | Catalog size | Listed compliance or documents | Buyer verification |
+| Published model | Catalog size | References to check | Buyer verification |
 | --- | --- | --- | --- |
 | [AIR 5220 S residential ESS](/products/air-5220-s-series/) | 5.22–26.10 kWh per stack | CE, IEC 61000, IEC 62619, IEC 62040, UN38.3, RoHS | Match the quoted module and configured stack to the applicable declaration and supporting evidence |
 | [CIES 128K–241K industrial cabinet](/products/cies-128k-241k/) | 128–241 kWh per cabinet | CE, UN38.3 | Check cabinet, battery assembly, and PCS boundaries against the quoted scope and installation requirements |
-| MD-UAV35.5 pouch cell | 35.5 Ah, 126.7 Wh per cell | UN38.3, MSDS | Check cell model coverage and obtain evidence for a finished pack separately if that pack is offered for transport |
+| [MD-UAV35.5 pouch cell](/products/cell-35-5ah-md-uav35-5/) | 35.5 Ah, 126.7 Wh per cell | UN38.3, MSDS | Check cell model coverage and obtain evidence for a finished pack separately if that pack is offered for transport |
 | [PPS 5000 portable power station](/products/pps-5000/) | 4.9 kWh, 52.5 kg unit weight | CE, UN38.3 | Match outlet version and battery design, and obtain a written classification for the configured unit |
 
 IEC 62619 addresses safety requirements and tests for industrial lithium cells and batteries, including stationary applications. Ask for the edition, tested model, and report scope. For CE, obtain the EU Declaration of Conformity for the relevant model and identify the applicable legislation, including battery obligations where relevant. When RoHS applies to the delivered electrical or electronic equipment, request the declaration scope and relevant material evidence. [IEC 62619 scope](https://webstore.iec.ch/en/publication/64073), [EU Batteries Regulation](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), [European Commission RoHS overview](https://environment.ec.europa.eu/topics/waste-and-recycling/rohs-directive_en)
@@ -79,7 +80,7 @@ Keep the intended site configuration in the document package for a commercial pr
 
 ## Procurement and RFQ engineering checklist
 
-MIDUI ENERGY is an energy storage product supply chain service provider based in Tianjin TEDA and backed by a joint smart manufacturing plant. Use the [MIDUI ENERGY manufacturing and export overview](/manufacturer/) to identify the parties responsible for the quoted goods and supporting documentation.
+MIDUI ENERGY is an energy storage product supply chain service provider and joint smart manufacturing partner based in Tianjin TEDA. Request the legal manufacturer’s details for the exact model and confirm whose name appears on the transport documents. Use the [MIDUI ENERGY manufacturing and export overview](/manufacturer/) to identify the parties responsible for the quoted goods and supporting documentation.
 
 - Send the purchase order model, battery design reference, ratings, quantities, packing arrangement, package weights, and destination with the intended modes of transport.
 - Assign shipper, trained declarant, freight forwarder, and importer responsibilities. Confirm who measures shipment state of charge and who retains the packing record.

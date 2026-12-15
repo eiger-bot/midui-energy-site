@@ -1,6 +1,7 @@
 {
   "slug": "air-5220-h-series",
   "order": 13,
+  "updatedDate": "2026-12-15",
   "category": "high-voltage-ci-ess",
   "categoryLabel": "High-Voltage & C&I BESS",
   "model": "AIR 5220 H Series (H2–H12)",
@@ -8,7 +9,7 @@
   "image": "/images/products/air-5220-h-series.png",
   "imageAlt": "AIR 5220 H Series High-Voltage Stackable IP65 LiFePO4 Energy Storage System",
   "imageCaption": "High-voltage stackable tower view (H2 through H12 configurations from 10.44 kWh to 62.64 kWh).",
-  "seoTitle": "AIR 5220 H | IP65 High-Voltage Stackable LiFePO4 ESS",
+  "seoTitle": "AIR 5220 H IP65 High-Voltage Stackable LiFePO4 ESS | MIDUI ENERGY",
   "seoDescription": "Size an AIR 5220 H high-voltage LiFePO4 system with 10.44–62.64 kWh per stack, IP65 protection, and up to 16 stacks in parallel for projects up to 1 MWh.",
   "highlights": [
     "Six modular high-voltage stack configurations (H2 to H12) spanning 102.4V–614.4V and 10.44–62.64 kWh.",
@@ -16,7 +17,7 @@
     "High efficiency 50 A charge / 80 A discharge delivering up to 30.72 kW charge / 49.15 kW discharge per stack.",
     "Weather-sealed IP65 floor-standing tower with integrated 4.3-inch (16:9) color touchscreen and CAN bus.",
     "6,000-cycle LiFePO₄ reliability (80% DoD, 25°C, 0.5C, 60% EOL) with -20°C to 55°C discharge.",
-    "Certified to CE and UN38.3 for commercial, agricultural, and three-phase residential HV inverters."
+    "Match the selected stack’s operating voltage range and CAN protocol to the exact high-voltage inverter model."
   ],
   "variants": {
     "headers": ["Model", "Nominal Vdc", "Operating Vdc", "Energy (kWh)", "Charge / Discharge (kW)", "Height (mm)", "Weight (kg)"],
@@ -32,6 +33,7 @@
   "parameters": [
     { "label": "Nominal Capacity", "value": "102 Ah" },
     { "label": "Charge / Discharge Current", "value": "50 A / 80 A" },
+    { "label": "Nominal DC Discharge Power", "value": "8.19–49.15 kW DC per stack (H2–H12)" },
     { "label": "Footprint (W × D)", "value": "620 × 380 mm (Height varies by H2–H12 stack)" },
     { "label": "Cell Chemistry", "value": "LiFePO₄ (Lithium Iron Phosphate)" },
     { "label": "Display", "value": "4.3-inch Color Touchscreen (16:9)" },
@@ -42,7 +44,13 @@
     { "label": "Ingress Protection", "value": "IP65" },
     { "label": "Cycle Life", "value": "6,000 Cycles (80% DoD, 25 °C, 0.5C, 60% EOL)" },
     { "label": "Scalability", "value": "Max. 16 Stacks in Parallel (10.44–1,002.24 kWh, requires Level 3 Parallel Box)" },
-    { "label": "Compliance", "value": "CE, UN38.3" },
+    { "label": "Compliance references (verify by model)", "value": "CE, UN38.3" },
     { "label": "Ordering & Delivery", "value": "AIR 5220-H Battery / AIR 5220-H Main Control / Level 3 Parallel Box" }
-  ]
+  ],
+  "datasheetUrl": "/datasheets/midui-hv-and-cies-ci-bess-datasheet.pdf",
+  "datasheetLabel": "High-Voltage ESS & CIES C&I BESS Datasheet (PDF)",
+  "relatedProductSlugs": ["air-5220-s-series", "cies-128k-241k", "air-28k6-air-32k1"],
+  "relatedArticleSlugs": ["ci-bess-peak-shaving-sizing-roi-guide", "solar-inverter-lifepo4-bms-communication-guide", "low-temperature-lithium-battery-winter-guide"],
+  "relatedCaseSlugs": ["alpine-offgrid-storage"],
+  "showCalculatorLink": true
 }

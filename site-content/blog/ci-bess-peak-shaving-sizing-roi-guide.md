@@ -1,15 +1,16 @@
 ---
 title: "C&I BESS Peak Shaving Guide for Battery Sizing and ROI Analysis"
+seoTitle: "C&I BESS Peak Shaving, Battery Sizing and ROI | MIDUI ENERGY"
 slug: "ci-bess-peak-shaving-sizing-roi-guide"
 date: "2026-12-11"
-updatedDate: "2026-12-11"
+updatedDate: "2026-12-15"
 category: "C&I BESS"
 author: "MIDUI Engineering Team"
 image: "/images/products/cies-128k-241k.png"
 imageAlt: "MIDUI ENERGY CIES 128K–241K floor-standing IP54 commercial battery cabinet"
 excerpt: "Size a C&I battery for peak shaving with interval data, two-hour discharge checks, demand-charge savings, and a practical outdoor installation checklist."
 takeaways:
-  - "CIES cabinets list 128–241 kWh nominal and 65.54–122.88 kW rated DC discharge. Up to 16 cabinets through the Level 3 Parallel Box yield about 3.85 MWh."
+  - "CIES cabinets list 128–241 kWh nominal and 64–122.88 kW nominal DC discharge. Up to 16 cabinets through the Level 3 Parallel Box yield about 3.85 MWh."
   - "A flat 75 kW shave for 2 hours requires 150 kWh at the AC meter. An 80% usable window and 94% discharge efficiency imply about 199.5 kWh nominal when new."
   - "At an illustrative demand rate of $15/kW per month, a verified 75 kW billing-demand reduction over 12 months is worth $13,500 per year before other cash flows."
   - "One IP54 CIES cabinet measures 1,260 × 1,160 × 2,325 mm and weighs 1,314–2,140 kg by variant. Include handling, clearances, and installation loads."
@@ -31,12 +32,14 @@ Check short equipment starts separately because a seconds-long spike can matter 
 
 ## Compare DC cabinet ratings with the actual PCS output
 
-| Published option | Nominal DC voltage | Nominal energy | Catalog rated discharge | Enclosure |
+| Published option | Nominal DC voltage | Nominal energy | Nominal DC discharge | Enclosure |
 | --- | --- | --- | --- | --- |
-| CIES-128K | 409.6 V | 128 kWh | 65.54 kW | IP54 |
+| CIES-128K | 409.6 V | 128 kWh | 64 kW | IP54 |
 | CIES-192K | 614.4 V | 192 kWh | 98.30 kW | IP54 |
 | CIES-241K | 768.0 V | 241 kWh | 122.88 kW | IP54 |
 | AIR 5220-H12 | 614.4 V | 62.64 kWh | 49.15 kW | IP65 |
+
+For the 128K, multiplying 409.6 V by 160 A gives 65.54 kW after rounding. Use the specified 64 kW nominal DC rating for initial sizing. The voltage-current calculation alone cannot establish a continuous rating. Confirm the power curve and duration on the quoted configuration.
 
 The [CIES 128K–241K commercial BESS cabinet](/products/cies-128k-241k/) lists 120 A charge and 160 A discharge and supports up to 16 cabinets with a Level 3 Parallel Box. Sixteen nominal 241 kWh cabinets give 3,856 kWh by multiplication of the rounded catalog values, or approximately 3.85 MWh as described in the site catalog. Check the approved system topology and the aggregate PCS, bus, and transformer capacities for that configuration.
 
@@ -44,7 +47,7 @@ The [AIR 5220 H modular high-voltage range](/products/air-5220-h-series/) spans 
 
 ### Treat two hours as a dispatch target
 
-A nominal energy-to-power ratio of about two hours is a useful starting point. CIES-241K has 241 kWh nominal and 122.88 kW catalog rated discharge, giving a nominal ratio of about 1.96 hours. Net AC delivery depends on the usable state-of-charge window, DC voltage under load, PCS efficiency, and auxiliaries. For a two-hour acceptance test, specify the AC meter point, starting charge, ambient conditions, and minimum end voltage.
+A nominal energy-to-power ratio of about two hours is a useful starting point. CIES-241K has 241 kWh nominal and 122.88 kW nominal DC discharge, giving a nominal ratio of about 1.96 hours. Net AC delivery depends on the usable state-of-charge window, DC voltage under load, PCS efficiency, and auxiliaries. For a two-hour acceptance test, specify the AC meter point, starting charge, ambient conditions, and minimum end voltage.
 
 Suppose a 75 kW AC reduction must last two hours, requiring 150 kWh AC at the meter. At an assumed 80% usable battery window and 94% discharge-path efficiency, the beginning-of-life nominal requirement is about 199.5 kWh before auxiliary loads. To sustain the same delivery with 80% retained battery capacity, the estimate rises to approximately 249.3 kWh commissioned capacity. Apply those illustrative factors once and replace them with warranted project values.
 
@@ -88,7 +91,7 @@ Write down dispatch priorities when backup service is in scope, because a schedu
 - Supply interval meter and PV data, utility bills, full tariff, anticipated load growth, and required peak targets.
 - State the target AC kW, usable AC kWh and event duration, recharge windows, backup reserve, and end-of-life delivery requirement.
 - Provide the single-line diagram, PCS window, protection study inputs, site elevation, ambient conditions, layout, and access constraints.
-- Request cabinet and PCS ratings, auxiliary loads, AC efficiency curves, parallel-box scope, warranties, and a factory and site acceptance plan.
+- Specify the external or integrated power conversion system (PCS). Confirm its AC rating, auxiliary demand and efficiency curve along with thermal management, fire protection, parallel hardware, warranties, and acceptance tests.
 - Ask for an itemized installed price and a tariff replay showing monthly demand, dispatch, curtailment, and the assumed usable capacity.
 
 ## Frequently Asked Questions
@@ -99,7 +102,7 @@ The meter must see 150 kWh of discharge over the event. At an 80% usable window 
 
 ### Can one CIES-241K deliver 122.88 kW AC for two hours?
 
-The catalog lists 122.88 kW rated DC discharge and 241 kWh nominal energy. Two hours at 122.88 kW would require 245.76 kWh AC. Set the promised AC output from the actual voltage curve, operating window, and losses.
+The catalog lists 122.88 kW nominal DC discharge and 241 kWh nominal energy. Two hours at 122.88 kW would require 245.76 kWh AC. Set the promised AC output from the actual voltage curve, operating window, and losses.
 
 ### How many CIES cabinets can run in parallel?
 

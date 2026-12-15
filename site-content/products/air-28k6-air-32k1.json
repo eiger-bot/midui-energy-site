@@ -1,6 +1,7 @@
 {
   "slug": "air-28k6-air-32k1",
   "order": 12,
+  "updatedDate": "2026-12-15",
   "category": "low-voltage-ess",
   "categoryLabel": "48V / 51.2V Home ESS",
   "model": "AIR 28K6 & AIR 32K1",
@@ -8,7 +9,7 @@
   "image": "/images/products/air-28k6-air-32k1.png",
   "imageAlt": "AIR 28K6 and AIR 32K1 51.2V 28.6-32.1kWh Floor-Standing Energy Storage Battery",
   "imageCaption": "Shared frontal illustration for AIR 28K6 (28.6 kWh) and AIR 32K1 (32.1 kWh).",
-  "seoTitle": "AIR 28K6 & AIR 32K1 | 51.2V LiFePO4 Home ESS",
+  "seoTitle": "AIR 28K6 & AIR 32K1 51.2V LiFePO4 Home ESS | MIDUI ENERGY",
   "seoDescription": "Compare AIR 28K6 and AIR 32K1 floor-standing 51.2V LiFePO4 systems for home solar. Choose 28.6 or 32.1 kWh, with 8,000 cycles and up to 63 units in parallel.",
   "highlights": [
     "Massive 28.6 kWh (560 Ah) and 32.1 kWh (628 Ah) energy capacity inside one compact rolling cabinet.",
@@ -16,7 +17,7 @@
     "150 A (7.68 kW) charge and 200 A (10.24 kW) continuous discharge with 540 A short-circuit rating.",
     "Smart color touchscreen monitoring plus CAN, RS485, and RS232 communication protocols.",
     "Supports up to 63 cabinets in parallel for larger low-voltage installations.",
-    "CE and UN38.3 compliant; supplied complete with power and communication cables."
+    "Power and communication cables are included. Verify the floor loading and access route for each 240 kg cabinet."
   ],
   "variants": {
     "headers": ["Model", "Nominal Voltage", "Nominal Capacity", "Battery Energy"],
@@ -40,7 +41,13 @@
     { "label": "Ingress Protection", "value": "IP20" },
     { "label": "Cycle Life", "value": "8,000 Cycles (80% DoD, 25 °C, 0.5C, 60% EOL)" },
     { "label": "Scalability", "value": "Max. 63 Units in Parallel" },
-    { "label": "Compliance", "value": "CE, UN38.3" },
+    { "label": "Compliance references (verify by model)", "value": "CE, UN38.3" },
     { "label": "Ordering & Delivery", "value": "AIR 28K6 Battery / AIR 32K1 Battery (incl. Cables)" }
-  ]
+  ],
+  "datasheetUrl": "/datasheets/midui-48v-51-2v-residential-ess-datasheet.pdf",
+  "datasheetLabel": "48V / 51.2V Residential ESS Datasheet (PDF)",
+  "relatedProductSlugs": ["lite-14k3-air-16k", "air-5220-s-series", "air-5220-h-series"],
+  "relatedArticleSlugs": ["51-2v-home-lifepo4-battery-sizing-guide", "solar-inverter-lifepo4-bms-communication-guide", "ci-bess-peak-shaving-sizing-roi-guide"],
+  "relatedCaseSlugs": [],
+  "showCalculatorLink": true
 }

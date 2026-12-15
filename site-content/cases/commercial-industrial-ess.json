@@ -3,17 +3,20 @@
   "order": 2,
   "title": "C&I Peak Shaving & Microgrids",
   "shortTitle": "C&I Microgrids",
-  "location": "Bavaria, Germany — 1.2 MWh Factory Park",
+  "location": "Industrial park — 1.205 MWh sizing example",
   "image": "/images/cases/case-commercial-storage.jpg",
-  "imageAlt": "MIDUI ENERGY CIES 128K–241K outdoor commercial BESS cabinets at an industrial solar park",
-  "summary": "Parallel CIES-241K outdoor BESS cabinets (241 kWh each, 8,000 cycles) paired with rooftop solar cut peak electricity demand charges by 38% and ensured zero-downtime backup for precision manufacturing.",
-  "challenge": "Rising peak-tariff utility costs and intermittent grid voltage dips were disrupting CNC production lines and inflating monthly energy bills at a mid-sized European manufacturing campus.",
-  "solution": "Deployed 5 × CIES-241K (768V / 241 kWh) outdoor IP54 BESS cabinets via Level 3 Parallel Box coupled with an existing 600 kWp PV rooftop array.",
+  "imageAlt": "Illustration of outdoor battery cabinets at an industrial solar park",
+  "summary": "A five-cabinet CIES-241K design illustrates how a factory can evaluate solar shifting and peak demand reduction. A tariff and load study is needed to quantify savings.",
+  "challenge": "A facility with rooftop solar wants to reduce billed demand without interfering with production. Meter intervals, peak duration and critical loads determine the dispatch plan.",
+  "solution": "Model five 241 kWh CIES cabinets with the specified parallel equipment. Match the PCS voltage window and AC rating to the dispatch plan. Include controls, cooling, fire protection and any backup transfer equipment in the RFQ.",
   "results": [
-    "38% reduction in monthly peak demand electricity charges",
-    "1.2 MWh total storage capacity with 314Ah 8,000-cycle LiFePO₄ cells",
-    "Seamless backup switching protecting sensitive factory machinery",
-    "Reliable IP54 outdoor operation from -20°C to 55°C"
+    "5 × 241 kWh gives 1,205 kWh nominal DC capacity.",
+    "An illustrative 80% discharge window gives 964 kWh before losses and auxiliary loads.",
+    "Check each cabinet’s 122.88 kW nominal DC limit against the PCS, site connection and temperature derating.",
+    "Replay metered demand against the tariff and test transfer time separately before assigning savings or backup targets."
   ],
-  "relatedProductSlug": "cies-128k-241k"
+  "relatedProductSlug": "cies-128k-241k",
+  "updatedDate": "2026-12-15",
+  "evidenceType": "representative-application",
+  "resultsHeading": "Illustrative Design Calculations"
 }

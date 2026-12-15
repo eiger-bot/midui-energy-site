@@ -1,6 +1,7 @@
 {
   "slug": "subsea-md-sub5740",
   "order": 21,
+  "updatedDate": "2026-12-15",
   "category": "marine-subsea",
   "categoryLabel": "Marine & Subsea ESS",
   "model": "MD-SUB5740 · Lightweight Conformal UUV Pack",
@@ -10,14 +11,14 @@
   "image": "/images/products/subsea-md-sub5740.png",
   "imageAlt": "MIDUI ENERGY MD-SUB5740 Lightweight Conformal UUV/AUV Battery Pack",
   "imageCaption": "Conformal lightweight twin-module architecture (~217 Wh/kg) maximizing underwater vehicle endurance.",
-  "seoTitle": "MD-SUB5740 | 57.6V 2.32kWh Conformal AUV Battery Pack",
+  "seoTitle": "MD-SUB5740 57.6V 2.32 kWh Conformal AUV Pack | MIDUI ENERGY",
   "seoDescription": "The 57.6V MD-SUB5740 conformal AUV battery combines two modules for 2.32 kWh at 10.7 kg, with about 217 Wh/kg pack energy density and RS485 monitoring.",
   "highlights": [
     "Ultra-light ~217 Wh/kg pack-level energy density (10.7 kg total) engineered to maximize AUV/ROV/UUV mission endurance.",
     "Dual conformal 57.6V module architecture (1.16 kWh × 2 = 2.32 kWh total, 16S6P × 2) fitting curved hull geometries.",
     "Integrated marine-grade smart BMS with RS485 communication for cell balancing, SOC reporting, and fault protection.",
     "Compact conformal geometry (Ø180 × 123 × 415 mm) optimized for streamlined autonomous underwater vehicles.",
-    "Customizable across MIDUI ENERGY's 12V–520V marine & subsea OEM engineering platform."
+    "Confirm the vehicle pressure boundary, module mounting points and connector arrangement for each hull design."
   ],
   "parameters": [
     { "label": "Model", "value": "MD-SUB5740" },
@@ -29,5 +30,11 @@
     { "label": "Total Weight", "value": "10.7 kg" },
     { "label": "Housing & Integration", "value": "Conformal Lightweight Marine Housing · Integrated Cell + BMS" }
   ],
-  "notes": "Supports custom hull-conformal CAD shaping, buoyancy trim targets, and dual-redundant BMS telemetry for autonomous subsea vehicles."
+  "notes": "Submit hull CAD, target buoyancy, external pressure and required telemetry redundancy for engineering review. Confirm whether a separate pressure vessel is required before deployment.",
+  "datasheetUrl": "/datasheets/midui-md-sub-marine-subsea-battery-datasheet.pdf",
+  "datasheetLabel": "MD-SUB Marine & Subsea Battery Datasheet (PDF)",
+  "relatedProductSlugs": ["subsea-md-sub1493", "subsea-md-sub295", "cell-35-5ah-md-uav35-5"],
+  "relatedArticleSlugs": ["subsea-auv-rov-pressure-tolerant-battery-guide", "lithium-bess-export-compliance-un38-3-msds-guide"],
+  "relatedCaseSlugs": ["subsea-marine-exploration"],
+  "showCalculatorLink": false
 }

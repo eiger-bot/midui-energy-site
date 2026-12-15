@@ -1,5 +1,6 @@
 ---
 title: "Solar Inverter and LiFePO4 BMS Communication Setup Guide"
+seoTitle: "Solar Inverter and LiFePO4 BMS Communication | MIDUI ENERGY"
 slug: "solar-inverter-lifepo4-bms-communication-guide"
 date: "2026-12-11"
 updatedDate: "2026-12-11"

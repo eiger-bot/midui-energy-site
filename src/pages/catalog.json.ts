@@ -5,6 +5,8 @@ import {
   getAllCases,
   getAllProducts,
   getSiteConfig,
+  productsForArticle,
+  productsForCase,
 } from '@/lib/content';
 import {
   CATEGORY_COMPARISON_MATRIX,
@@ -14,7 +16,7 @@ import {
   getBaseUrl,
   getProductCertifications,
   getProductClassification,
-  getSiteLastUpdated,
+  getContentLastUpdated,
 } from '@/lib/geo';
 
 export const GET: APIRoute = () => {
@@ -24,13 +26,15 @@ export const GET: APIRoute = () => {
   const cases = getAllCases();
   const posts = getAllBlogPosts();
   const baseUrl = getBaseUrl(site);
-  const updated = getSiteLastUpdated(site);
+  const updated = getContentLastUpdated(site, products, cases, posts);
 
   const payload = {
-    schemaVersion: '1.0',
-    ...(updated ? { generatedAt: updated } : {}),
+    schemaVersion: '1.2',
+    downloadsUrl: `${baseUrl}/downloads/`,
+    engineeringPages: [{ model: 'CIES-241K', url: `${baseUrl}/products/cies-241k/`, series: 'cies-128k-241k' }],
+    contentUpdatedAt: updated,
     productPortfolio: `${products.length} product lines covering ${PRODUCT_PORTFOLIO}.`,
-    caseCoverage: 'Representative B2B deployment profiles',
+    caseCoverage: 'Representative engineering schemes and engineering targets. See evidenceType and resultsHeading for each case.',
     organization: {
       brandName: site.brandName,
       companyFullName: site.companyFullName,
@@ -44,11 +48,13 @@ export const GET: APIRoute = () => {
       address: site.contact.address,
       areaServed: site.geo?.areaServed || ['Global'],
       knowsAbout: site.geo?.knowsAbout || [],
-      certifications: about.certifications,
+      sameAs: site.geo?.sameAs ?? [],
+      standardsToVerify: about.certifications,
+      certifications: [],
     },
     categories: site.productCategories.map((c) => ({
       ...c,
-      url: `${baseUrl}/products/?category=${c.slug}`,
+      url: `${baseUrl}/products/${c.slug}/`,
     })),
     comparisonMatrix: CATEGORY_COMPARISON_MATRIX,
     products: products.map((p) => ({
@@ -57,7 +63,16 @@ export const GET: APIRoute = () => {
       category: p.category,
       categoryLabel: p.categoryLabel,
       ...getProductClassification(p),
-      certifications: getProductCertifications(p),
+      updatedDate: p.updatedDate,
+      suppliedBy: site.brandName,
+      datasheetUrl: p.datasheetUrl ? `${baseUrl}${p.datasheetUrl}` : null,
+      ...(p.manufacturerName?.trim() ? { manufacturerName: p.manufacturerName.trim() } : {}),
+      standardsToVerify: getProductCertifications(p),
+      certifications: (p.certifications ?? []).filter((entry) => typeof entry === 'object' && entry?.name && entry.issuedBy),
+      relatedProductSlugs: p.relatedProductSlugs ?? [],
+      relatedArticleSlugs: p.relatedArticleSlugs ?? [],
+      relatedCaseSlugs: p.relatedCaseSlugs ?? [],
+      showCalculatorLink: p.showCalculatorLink ?? false,
       url: `${baseUrl}/products/${p.slug}/`,
       image: `${baseUrl}${p.image}`,
       shortTagline: p.shortTagline,
@@ -76,13 +91,18 @@ export const GET: APIRoute = () => {
       summary: c.summary,
       challenge: c.challenge,
       solution: c.solution,
+      updatedDate: c.updatedDate,
+      evidenceType: c.evidenceType,
+      resultsHeading: c.resultsHeading,
       results: c.results,
+      relatedProductSlugs: productsForCase(products, c).map((product) => product.slug),
       relatedProductUrl: c.relatedProductSlug ? `${baseUrl}/products/${c.relatedProductSlug}/` : null,
     })),
     faqs: site.geo?.faqs || [],
     insights: posts.map((post) => ({
       slug: post.slug,
       title: post.title,
+      relatedProductSlugs: productsForArticle(products, post).map((product) => product.slug),
       url: `${baseUrl}/insights/${post.slug}/`,
       category: post.category,
       author: post.author,

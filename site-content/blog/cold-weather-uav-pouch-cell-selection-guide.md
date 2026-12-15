@@ -1,21 +1,22 @@
 ---
 title: "Cold-Weather UAV Pouch Cell Selection for Industrial Drones"
+seoTitle: "Cold-Weather UAV Pouch Cell Selection Guide | MIDUI ENERGY"
 slug: "cold-weather-uav-pouch-cell-selection-guide"
 date: "2026-12-11"
-updatedDate: "2026-12-11"
+updatedDate: "2026-12-15"
 category: "UAV & Extreme Cold"
 author: "MIDUI Engineering Team"
 image: "/images/products/cell-35-5ah-md-uav35-5.png"
 imageAlt: "MIDUI ENERGY MD-UAV35.5 35.5 Ah lithium pouch cell for industrial drones"
 excerpt: "Select a cold-weather UAV pouch cell using loaded voltage, measured DC resistance, thermal limits, and flight profiles for low-temperature industrial missions."
 takeaways:
-  - "MD-UAV35.5 lists 35.5 Ah, 126.7 Wh, and at least 320 Wh/kg at cell level. Request measured energy and mass for the finished pack."
+  - "MD-UAV35.5 is a 35.5 Ah, 126.7 Wh pouch cell in the ≥320 Wh/kg gravimetric class. Request measured energy and mass for the finished pack."
   - "The cell lists at least 70% discharge capacity retention at -40°C. Verify the test current, cutoff, and loaded Wh before assigning a flight reserve."
   - "At a hypothetical 60 A pulse, 4 mΩ of measured DC resistance produces 0.24 V of sag per series group. Catalog ACR uses a different measurement."
   - "MD-LFP100 lists 3C continuous and 10C pulse discharge. The 48 V, 165 F MD-SC48165 lists a 1,990 A one-second peak and weighs up to 15 kg."
 ---
 
-Choose a cold-weather UAV pouch cell that keeps the propulsion bus above its minimum voltage during a cold, low-charge landing or climb. Verify that margin with measured direct-current internal resistance (DCIR) and a representative flight profile. The MD-UAV35.5 lists at least 320 Wh/kg and at least 70% discharge capacity retention at -40°C.
+Choose a cold-weather UAV pouch cell that keeps the propulsion bus above its minimum voltage during a cold, low-charge landing or climb. Verify that margin with measured direct-current internal resistance (DCIR) and a representative flight profile. The MD-UAV35.5 catalog lists ≥70% discharge capacity retention at −40°C. Ask for the reference temperature, soak time, current, cutoff voltage, and test report before applying that figure to a mission.
 
 ## Shortlist by mission, mass, and measured limits
 
@@ -26,7 +27,7 @@ Start with the [MD-UAV35.5 35.5 Ah industrial UAV pouch cell](/products/cell-35-
 | Format | Lithium pouch cell | Prismatic LiFePO4 cell | EDLC supercapacitor module |
 | Nominal voltage and storage | 3.57 V, 35.5 Ah, 126.7 Wh | 3.2 V, 100 Ah, 320 Wh | 48 V DC, 165 F |
 | Cell or module mass | 400 ± 10 g | 1,940 ± 100 g | Up to 15 kg |
-| Published resistance metric | ACR ≤1 mΩ | ACR ≤0.3 mΩ | DC ESR ≤6 mΩ for the module |
+| Published resistance metric | ACR ≤1 mΩ at 1 kHz | ACR ≤0.3 mΩ | DC ESR ≤6 mΩ for the module |
 | Published current capability | 2C charge, 3C discharge | 2C charge, 3C continuous discharge, 10C pulse | 1,990 A one-second peak |
 | Cold specification | ≥70% discharge capacity retention at -40°C | -30°C to +60°C discharge | -40°C to +65°C operation, altitude ≤4,000 m |
 | Catalog cycle count | 1,000 | 4,000 | 1,000,000 |
@@ -36,6 +37,8 @@ The catalog entries describe three different storage devices and test metrics. T
 ### Turn a battery mass target into a pack energy budget
 
 Use recorded bus power from a comparable airframe to build a mission profile. Integrate power over time for takeoff, climb, survey, return, and landing, with separate entries for payload electronics and heaters. Include a diversion or go-around reserve based on your operator's acceptance criteria. Log wind and payload during each test so you can reproduce the load case.
+
+MD-UAV35.5 lists 126.7 Wh nominal at 3.57 V and 35.5 Ah with a cell mass of 400 ± 10 g. At the midpoint, 126.7 Wh ÷ 0.400 kg gives about 316.8 Wh/kg. The ≥320 Wh/kg gravimetric class needs a measured energy and mass pair from the same cell under stated conditions. The nominal values alone cannot guarantee that minimum across the mass tolerance.
 
 Cell energy density excludes the enclosure, busbars, BMS, harness, insulation, and mechanical support. For example, twelve cells at the catalog's 126.7 Wh and nominal 400 g each give 1,520.4 Wh and 4.8 kg before pack hardware. Adding an illustrative 1.2 kg of hardware gives about 253 Wh/kg based on catalog nominal energy. Use measured cold pack energy and actual finished mass for the flight calculation.
 
@@ -49,7 +52,7 @@ Estimate apparent DCIR as the change in terminal voltage divided by the change i
 
 For an illustrative 60 A current step and 4 mΩ of measured series-group DCIR, the resulting drop is 0.24 V per group. Twelve identical groups would drop 2.88 V before external conductor or switching losses. This calculation uses assumed resistance and current. Measure the production-intent assembly and repeat near the return reserve, where the weakest group may set the limit.
 
-Start with a four-wire measurement at the cell or module and repeat at the propulsion bus to isolate harness, connector, busbar, fuse, and contactor drops. Use catalog ACR for its stated alternating-current test conditions and measure cold sag separately during representative sustained propulsion pulses.
+Start with a four-wire measurement at the cell or module and repeat at the propulsion bus to isolate harness, connector, busbar, fuse, and contactor drops. The MD-UAV35.5 specification gives ACR ≤1 mΩ at 1 kHz AC impedance. Pulse DCIR curves are available upon engineering request. Ask for curves at the relevant temperature and state of charge, then measure cold sag during the intended propulsion pulses.
 
 ### Check both ends of the operating window
 
@@ -97,7 +100,7 @@ MD-UAV35.5 lists 3C discharge and at least 70% capacity retention at -40°C as s
 
 ### Is 320 Wh/kg a completed UAV battery specification?
 
-The catalog lists at least 320 Wh/kg at the cell level. Calculate installed energy density from the finished mass, including pack hardware, and the watt-hours available to the aircraft at its cutoff.
+The ≥320 Wh/kg figure describes a cell-level class. Confirm it with matched mass and energy measurements. Calculate installed energy density from the finished mass, including pack hardware, and the watt-hours available to the aircraft at its cutoff.
 
 ### What does 4 mΩ of measured DCIR mean for a 60 A pulse?
 

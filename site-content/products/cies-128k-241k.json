@@ -1,25 +1,26 @@
 {
   "slug": "cies-128k-241k",
   "order": 14,
+  "updatedDate": "2026-12-15",
   "category": "high-voltage-ci-ess",
   "categoryLabel": "High-Voltage & C&I BESS",
   "model": "CIES 128K to 241K Series",
-  "shortTagline": "Outdoor IP54 Commercial & Industrial High-Voltage BESS Cabinets (128–241 kWh, 314Ah Cells, 8,000 Cycles, Up to 16 Cabinets Parallel).",
+  "shortTagline": "Outdoor IP54 C&I battery cabinets with 128–241 kWh and 64–122.88 kW nominal DC discharge power. AC output depends on PCS selection.",
   "image": "/images/products/cies-128k-241k.png",
   "imageAlt": "CIES 128K to 241K Commercial and Industrial Outdoor Battery Energy Storage Cabinet",
   "imageCaption": "Standardized outdoor C&I cabinet housing across all 8 capacity models (CIES-128K through CIES-241K).",
-  "seoTitle": "CIES 128K–241K | Outdoor Commercial & Industrial BESS",
-  "seoDescription": "CIES 128K–241K outdoor commercial BESS cabinets use 314Ah LiFePO4 cells and offer 8,000 cycles, IP54 protection, and expansion to 16 cabinets in parallel.",
+  "seoTitle": "CIES 128K–241K Outdoor C&I BESS Cabinets | MIDUI ENERGY",
+  "seoDescription": "Compare CIES 128K–241K IP54 cabinets with 128–241 kWh and 64–122.88 kW nominal DC discharge power. Specify PCS, cooling and fire protection by project.",
   "highlights": [
     "Eight standardized commercial capacity tiers from 128 kWh (409.6V) up to 241 kWh (768V) in a single cabinet.",
-    "Built with next-gen 314 Ah LiFePO₄ cells rated for 8,000 deep cycles (80% DoD, 25°C, 0.5C, 60% EOL).",
-    "Up to 122.88 kW power output per cabinet with 120 A charge / 160 A discharge current capability.",
-    "Scalable up to 16 cabinets in parallel (up to 3.85 MWh) via Level 3 Parallel Box for factories and solar parks.",
-    "Outdoor IP54 climate-controlled steel enclosure (1,260 × 1,160 × 2,325 mm) with 7-inch (16:9) touchscreen & CAN.",
-    "Certified to CE and UN38.3 for global commercial & industrial EPC projects."
+    "314 Ah LiFePO₄ cells rated for 8,000 cycles at 80% DoD, 25 °C and 0.5C to 60% end-of-life capacity.",
+    "Nominal DC discharge power spans 64–122.88 kW per cabinet, with 120 A charge and 160 A discharge current ratings.",
+    "Connect up to 16 cabinets in parallel using the Level 3 Parallel Box. Sixteen 241 kWh units provide 3.856 MWh of nominal storage.",
+    "Outdoor IP54 steel enclosure (1,260 × 1,160 × 2,325 mm) with a 7-inch touchscreen and CAN communication.",
+    "Confirm the external or integrated power conversion system (PCS), thermal management and fire protection scope in the project RFQ."
   ],
   "variants": {
-    "headers": ["Model", "Nominal Vdc", "Operating Vdc", "Energy (kWh)", "Rated Discharge Power (kW)", "Weight (kg)"],
+    "headers": ["Model", "Nominal Vdc", "Operating Vdc", "Energy (kWh)", "DC Reference Power (kW)", "Weight (kg)"],
     "rows": [
       ["CIES-128K", "409.6 V", "332.8–454.4 V", "128 kWh", "65.54 kW", "1,314 kg"],
       ["CIES-144K", "460.8 V", "374.4–511.2 V", "144 kWh", "73.73 kW", "1,432 kg"],
@@ -34,7 +35,9 @@
   "parameters": [
     { "label": "Nominal Cell Capacity", "value": "314 Ah" },
     { "label": "Charge / Discharge Current", "value": "120 A / 160 A" },
-    { "label": "Rated Discharge Power", "value": "65.54–122.88 kW (by cabinet model)" },
+    { "label": "Nominal DC Discharge Power", "value": "64 – 122.88 kW DC" },
+    { "label": "PCS / AC Output", "value": "External or integrated PCS by project RFQ. Example AC classes of 100 kW or 125 kW require system-level matching." },
+    { "label": "Thermal Management & Fire Protection", "value": "Confirm temperature control, fire detection and suppression options, integration and scope of supply in the project RFQ." },
     { "label": "Cell Chemistry", "value": "LiFePO₄ (Lithium Iron Phosphate)" },
     { "label": "Display", "value": "7-inch Color Touchscreen (16:9)" },
     { "label": "Communication", "value": "CAN" },
@@ -45,7 +48,14 @@
     { "label": "Ingress Protection", "value": "IP54" },
     { "label": "Cycle Life", "value": "8,000 Cycles (80% DoD, 25 °C, 0.5C, 60% EOL)" },
     { "label": "Scalability", "value": "Max. 16 Cabinets in Parallel (requires Level 3 Parallel Box)" },
-    { "label": "Compliance", "value": "CE, UN38.3" },
+    { "label": "Compliance references (verify by model)", "value": "CE, UN38.3" },
     { "label": "Ordering & Delivery", "value": "CIES-128K to CIES-241K Cabinets / Level 3 Parallel Box" }
-  ]
+  ],
+  "notes": "The series starts at 64 kW nominal DC discharge. The table shows reference power calculated from nominal voltage × 160 A. For the CIES-128K, 409.6 V × 160 A gives approximately 65.54 kW. Confirm the model-specific continuous rating and derating curve in the RFQ. Available AC output also depends on battery limits, conversion losses, auxiliary loads and PCS sizing. A 125 kW PCS nameplate alone does not establish 125 kW AC output from one cabinet.",
+  "datasheetUrl": "/datasheets/midui-hv-and-cies-ci-bess-datasheet.pdf",
+  "datasheetLabel": "High-Voltage ESS & CIES C&I BESS Datasheet (PDF)",
+  "relatedProductSlugs": ["air-5220-h-series", "cell-314ah-md-lfp314", "supercapacitor-48v-165f"],
+  "relatedArticleSlugs": ["ci-bess-peak-shaving-sizing-roi-guide", "how-to-choose-commercial-bess-supplier", "supercapacitor-vs-lifepo4-hybrid-bess-guide"],
+  "relatedCaseSlugs": ["commercial-industrial-ess"],
+  "showCalculatorLink": true
 }

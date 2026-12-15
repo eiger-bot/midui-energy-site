@@ -6,6 +6,16 @@ export function contentSlug(slug, fileStem) {
   return slug || fileStem;
 }
 
+/** Validate an editorial date without accepting normalized dates such as February 31.
+ * @param {unknown} value
+ * @returns {value is string}
+ */
+export function isContentDate(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const time = Date.parse(value);
+  return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === value;
+}
+
 /** @param {string} value */
 function stripQuotes(value) {
   const trimmed = value.trim();

@@ -50,6 +50,15 @@ async function loadSitemap(sitemapUrl, dryRun) {
   return response.text();
 }
 
+function validateUrl(value) {
+  const url = new URL(value);
+  if (!['http:', 'https:'].includes(url.protocol) || url.host !== HOST || url.username || url.password) {
+    throw new Error(`URL must use HTTP or HTTPS and belong to ${HOST}: ${url.href}`);
+  }
+  url.hash = '';
+  return url.href;
+}
+
 function getSitemapUrls(xml) {
   if (!/<urlset(?:\s|>)/.test(xml)) {
     throw new Error('Expected a sitemap URL set (such as sitemap-0.xml).');
@@ -57,12 +66,7 @@ function getSitemapUrls(xml) {
 
   const urls = new Set();
   for (const [, cdata, text] of xml.matchAll(/<loc\s*>\s*(?:<!\[CDATA\[([\s\S]*?)\]\]>|([^<]*?))\s*<\/loc\s*>/g)) {
-    const url = new URL((cdata ?? decodeXmlEntities(text)).trim());
-    if ((url.protocol !== 'https:' && url.protocol !== 'http:') ||
-        url.host !== HOST || url.username || url.password) {
-      throw new Error(`Sitemap URL must use HTTP or HTTPS and belong to ${HOST}: ${url.href}`);
-    }
-    urls.add(url.href);
+    urls.add(validateUrl((cdata ?? decodeXmlEntities(text)).trim()));
   }
 
   if (urls.size === 0) throw new Error('No <loc> URLs found in the sitemap.');
@@ -71,15 +75,24 @@ function getSitemapUrls(xml) {
 
 async function main() {
   const { values, positionals } = parseArgs({
-    options: { 'dry-run': { type: 'boolean' } },
+    options: {
+      'dry-run': { type: 'boolean' },
+      url: { type: 'string', multiple: true },
+      filter: { type: 'string' },
+    },
     allowPositionals: true,
   });
-  if (positionals.length > 1) {
-    throw new Error('Usage: node scripts/submit-indexnow.mjs [--dry-run] [sitemap-url]');
+  if (positionals.length > 1 || (values.url && (positionals.length || values.filter !== undefined))) {
+    throw new Error('Usage: node scripts/submit-indexnow.mjs [--dry-run] [--url <url> ... | [--filter <substring>] [sitemap-url]]');
   }
 
   const dryRun = values['dry-run'];
-  const urls = getSitemapUrls(await loadSitemap(positionals[0], dryRun));
+  const filter = values.filter?.trim();
+  if (filter === '') throw new Error('--filter requires a non-empty substring.');
+  const urls = values.url
+    ? [...new Set(values.url.map(validateUrl))]
+    : getSitemapUrls(await loadSitemap(positionals[0], dryRun)).filter((url) => !filter || url.includes(filter));
+  if (!urls.length) throw new Error('The filter matched no URLs. Nothing submitted.');
   if (dryRun) console.log(`IndexNow dry run: ${urls.length} URL(s)`);
 
   for (let offset = 0; offset < urls.length; offset += MAX_URLS_PER_REQUEST) {
@@ -97,8 +110,13 @@ async function main() {
       body: JSON.stringify(payload),
       signal: AbortSignal.timeout(15_000),
     });
-    console.log(`IndexNow: HTTP ${response.status} for ${urlList.length} submitted URL(s)`);
-    if (!response.ok) throw new Error(`IndexNow submission failed: HTTP ${response.status}`);
+    if (response.status === 200) {
+      console.log(`IndexNow HTTP 200: ${urlList.length} URL(s) accepted, key verified.`);
+    } else if (response.status === 202) {
+      console.log(`IndexNow HTTP 202: ${urlList.length} URL(s) received, key validation pending.`);
+    } else {
+      throw new Error(`Unexpected IndexNow response: HTTP ${response.status}`);
+    }
   }
 }
 

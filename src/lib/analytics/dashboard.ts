@@ -63,13 +63,7 @@ async function ensureWorldMapRegistered(): Promise<void> {
     import('world-atlas/countries-110m.json'),
   ]);
   if (worldMapRegistered) return;
-  const topology = worldAtlas as unknown as Parameters<typeof feature>[0] & {
-    objects: { countries: Parameters<typeof feature>[1] };
-  };
-  const geoJson = feature(topology, topology.objects.countries) as unknown as {
-    type: string;
-    features: Array<{ properties?: { name?: string } }>;
-  };
+  const geoJson = feature(worldAtlas, worldAtlas.objects.countries);
 
   // Remove Antarctica for a cleaner Google Analytics style framing
   geoJson.features = geoJson.features.filter(
@@ -1175,6 +1169,14 @@ export function initAnalyticsDashboard(config: DashboardConfig): void {
                 ? '<span class="px-1.5 py-0.5 text-[11px] font-semibold rounded bg-emerald-50 text-emerald-700">WhatsApp 询盘</span>'
                 : ev.eventType === 'email_click'
                 ? '<span class="px-1.5 py-0.5 text-[11px] font-semibold rounded bg-blue-50 text-blue-700">邮件点击</span>'
+                : ev.eventType === 'inquiry_submit_success' || ev.eventType === 'inquiry_submit'
+                ? '<span class="px-1.5 py-0.5 text-[11px] font-semibold rounded bg-emerald-50 text-emerald-700">表单提交成功</span>'
+                : ev.eventType === 'inquiry_submit_attempt'
+                ? '<span class="px-1.5 py-0.5 text-[11px] font-semibold rounded bg-amber-50 text-amber-700">尝试提交表单</span>'
+                : ev.eventType === 'calculator_used'
+                ? '<span class="px-1.5 py-0.5 text-[11px] font-medium rounded bg-slate-100 text-slate-600">使用计算器</span>'
+                : ev.eventType === 'datasheet_download'
+                ? '<span class="px-1.5 py-0.5 text-[11px] font-medium rounded bg-sky-50 text-sky-700">规格书下载</span>'
                 : '<span class="px-1.5 py-0.5 text-[11px] font-medium rounded bg-slate-100 text-slate-600">页面浏览</span>';
             const deviceText =
               ev.device === 'mobile' ? '手机' : ev.device === 'tablet' ? '平板' : '桌面';

@@ -1,33 +1,40 @@
 {
   "slug": "subsea-md-sub1493",
   "order": 20,
+  "updatedDate": "2026-12-15",
   "category": "marine-subsea",
   "categoryLabel": "Marine & Subsea ESS",
-  "model": "MD-SUB1493 · Deep-Sea Pressure-Tolerant Battery",
+  "model": "MD-SUB1493 · Deep-Sea Pressure-Hull Battery",
   "chemistry": "Lithium-based (exact cell chemistry unspecified)",
   "productTypeLabel": "marine/subsea lithium battery pack",
   "shortTagline": "Hermetically Sealed Stainless-Steel Pressure-Hull Subsea Battery Pack (14.4V · 1.35 kWh · 4S19P · RS485 · Ø128 × 523 mm).",
   "image": "/images/products/subsea-md-sub1493.png",
-  "imageAlt": "MIDUI ENERGY MD-SUB1493 Deep-Sea Stainless-Steel Pressure-Tolerant Battery Pack",
+  "imageAlt": "MIDUI ENERGY MD-SUB1493 subsea battery in a cylindrical stainless-steel pressure hull",
   "imageCaption": "Hermetically sealed cylindrical stainless-steel pressure hull engineered for deep-sea exploration and subsea sensors.",
-  "seoTitle": "MD-SUB1493 | 14.4V 1.35kWh Pressure-Tolerant Subsea Pack",
+  "seoTitle": "MD-SUB1493 14.4V 1.35 kWh Sealed Subsea Battery | MIDUI ENERGY",
   "seoDescription": "The 14.4V 1.35 kWh MD-SUB1493 subsea battery uses a sealed stainless-steel pressure hull, 4S19P cell configuration, and RS485 BMS for sensors and exploration.",
   "highlights": [
-    "Hermetically sealed cylindrical stainless-steel pressure hull built for harsh deep-sea hydrostatic pressure.",
+    "A sealed stainless-steel pressure hull encloses the battery assembly. Confirm the pressure test and depth rating for the selected configuration.",
     "Integrated cell assembly + intelligent BMS with RS485 telemetry and real-time subsea health diagnostics.",
-    "Compact torpedo-cylinder envelope (Ø128 × 523 mm, 18 kg) delivering 1.35 kWh at 14.4V nominal (4S19P).",
+    "Cylindrical enclosure (Ø128 × 523 mm, 18 kg) with 1.35 kWh at 14.4V nominal (4S19P).",
     "Engineered for deep-sea oceanography, subsea observatories, seabed sensors, and autonomous benthic landers.",
-    "Part of MIDUI ENERGY's custom 12V–520V marine & subsea power platform with full OEM mechanical integration."
+    "For custom marine systems, review the voltage, pressure housing and mechanical interfaces with the engineering team."
   ],
   "parameters": [
     { "label": "Model", "value": "MD-SUB1493" },
-    { "label": "Application Tier", "value": "Deep-Sea · Stainless Sealed Pressure-Tolerant" },
+    { "label": "Application Tier", "value": "Subsea instrumentation in a sealed stainless-steel pressure hull" },
     { "label": "Nominal Voltage / Energy", "value": "14.4 V · 1.35 kWh" },
     { "label": "Cell Configuration", "value": "4S19P" },
     { "label": "Communication Interface", "value": "RS485 Smart BMS" },
     { "label": "Dimensions (Dia × Length)", "value": "Ø128 × 523 mm" },
     { "label": "Weight", "value": "18 kg" },
-    { "label": "Enclosure & Platform", "value": "Hermetically Sealed Stainless-Steel Pressure Hull · 12V–520V Custom Platform" }
+    { "label": "Enclosure & Platform", "value": "Hermetically sealed stainless-steel pressure hull" }
   ],
-  "notes": "Custom pressure ratings, wet-mateable subsea connectors, and titanium/stainless pressure housings available upon OEM project specification."
+  "notes": "Specify operating depth, proof pressure, deployment duration and connector type in the RFQ. Evaluate wet-mate connectors or alternative housing materials separately. No specific depth rating is implied by the housing material.",
+  "datasheetUrl": "/datasheets/midui-md-sub-marine-subsea-battery-datasheet.pdf",
+  "datasheetLabel": "MD-SUB Marine & Subsea Battery Datasheet (PDF)",
+  "relatedProductSlugs": ["subsea-md-sub5740", "subsea-md-sub295", "cell-35-5ah-md-uav35-5"],
+  "relatedArticleSlugs": ["subsea-auv-rov-pressure-tolerant-battery-guide", "lithium-bess-export-compliance-un38-3-msds-guide"],
+  "relatedCaseSlugs": ["subsea-marine-exploration"],
+  "showCalculatorLink": false
 }

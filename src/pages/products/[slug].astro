@@ -3,7 +3,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageBanner from '@/components/PageBanner.astro';
 import FaqSection from '@/components/FaqSection.astro';
 import OptimizedImage from '@/components/OptimizedImage.astro';
-import { getAllProducts, getSiteConfig, type ProductItem } from '@/lib/content';
+import EngineeringResources from '@/components/EngineeringResources.astro';
+import { getAllBlogPosts, getAllCases, getAllProducts, getSiteConfig, resolveRelated, type ProductItem, type BlogPost, type CaseItem } from '@/lib/content';
 import {
   buildProductFaqs,
   buildProductSchemas,
@@ -13,31 +14,38 @@ import {
 
 export function getStaticPaths() {
   const products = getAllProducts();
+  const articles = getAllBlogPosts();
+  const cases = getAllCases();
   return products.map((product) => ({
     params: { slug: product.slug },
-    props: { product },
+    props: {
+      product,
+      related: resolveRelated(products, product.relatedProductSlugs),
+      guides: resolveRelated(articles, product.relatedArticleSlugs),
+      applications: resolveRelated(cases, product.relatedCaseSlugs),
+    },
   }));
 }
 
 interface Props {
   product: ProductItem;
+  related: ProductItem[];
+  guides: BlogPost[];
+  applications: CaseItem[];
 }
 
-const { product } = Astro.props;
+const { product, related, guides, applications } = Astro.props;
 const site = getSiteConfig();
-const allProducts = getAllProducts();
-const sameCategory = allProducts.filter((p) => p.slug !== product.slug && p.category === product.category);
-const otherProducts = allProducts.filter((p) => p.slug !== product.slug && p.category !== product.category);
-const related = [...sameCategory, ...otherProducts].slice(0, 3);
 
 const waUrl = `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(
-  `Hello, I would like the datasheet and quotation for ${product.model}.`
+  `Hello, I would like to discuss my application and request a quotation for ${product.model}.`
 )}`;
 
+const categoryUrl = `/products/${product.category}/`;
 const breadcrumbs = [
   { name: 'Home', url: '/' },
   { name: 'Battery & BESS', url: '/products/' },
-  { name: product.categoryLabel, url: `/products/?category=${product.category}` },
+  { name: product.categoryLabel, url: categoryUrl },
   { name: product.model, url: `/products/${product.slug}/` },
 ];
 
@@ -54,18 +62,34 @@ const socialImage = { ogImage: product.image, ogImageAlt: product.imageAlt };
   {...socialImage}
   ogType="product"
   pageType="ItemPage"
+  dateModified={product.updatedDate}
   speakableSelectors={['h1', '[data-geo-summary]', '[data-geo-faq]']}
   breadcrumbs={breadcrumbs}
   jsonLd={productJsonLd}
 >
-  <PageBanner title={product.model} subtitle={product.shortTagline} breadcrumbs={breadcrumbs} />
+  <PageBanner title={product.model} subtitle={product.shortTagline} breadcrumbs={breadcrumbs} priority={false}>
+    <div slot="actions" class="mt-6 flex flex-wrap items-center justify-center gap-3">
+      {product.datasheetUrl && (
+        <a href={product.datasheetUrl} download class="inline-flex items-center justify-center gap-2 rounded-md bg-white px-5 py-3.5 text-sm font-bold text-brand-dark hover:bg-brand-light">
+          <svg class="size-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+          </svg>
+          Download Datasheet (PDF)
+        </a>
+      )}
+      <a href={`/contact/?product=${encodeURIComponent(product.model)}`} class="inline-flex items-center gap-2 rounded-md border border-sky-100 bg-glacier-navy/60 px-5 py-3.5 text-sm font-bold text-white hover:bg-brand-dark">
+        Request a Quote <span aria-hidden="true">→</span>
+      </a>
+      <a href="/downloads/" class="px-2 py-3 text-sm font-bold text-sky-100 underline underline-offset-4 hover:text-white">Datasheets &amp; Docs</a>
+    </div>
+  </PageBanner>
 
   <!-- Top 2-Column Product Overview -->
-  <section class="py-16 lg:py-20 bg-white">
+  <section class="py-10 lg:py-14 bg-white">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-7 lg:gap-x-14 items-start">
         <!-- Studio Product Image -->
-        <div class="lg:col-span-5">
+        <div class="order-2 lg:order-1 lg:col-span-5 lg:row-span-2">
           <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-sm aspect-[4/3] flex items-center justify-center">
             <OptimizedImage
               src={product.image}
@@ -83,7 +107,8 @@ const socialImage = { ogImage: product.image, ogImageAlt: product.imageAlt };
             </p>
           )}
           {complianceBadges.length > 0 && (
-            <ul aria-label="Model compliance" class="mt-4 flex flex-wrap gap-2 justify-center">
+            <ul aria-label="Standards to verify" class="mt-4 flex flex-wrap gap-2 justify-center">
+              <li class="w-full text-center text-xs text-ink-muted">Documentation to confirm for this model</li>
               {complianceBadges.map((item) => (
                 <li class="px-2.5 py-1 rounded bg-slate-100 text-slate-600 text-xs font-semibold">{item}</li>
               ))}
@@ -92,10 +117,10 @@ const socialImage = { ogImage: product.image, ogImageAlt: product.imageAlt };
         </div>
 
         <!-- Selling Points & B2B CTA -->
-        <div class="lg:col-span-7">
-          <span class="inline-block px-3 py-1 rounded-full bg-brand-light text-brand-dark text-xs font-bold uppercase tracking-wider">
-            {product.categoryLabel}
-          </span>
+        <div class="order-1 lg:order-2 lg:col-span-7">
+          <a href={categoryUrl} class="inline-block px-3 py-1 rounded-full bg-brand-light text-brand-dark text-xs font-bold uppercase tracking-wider hover:underline">
+            {product.categoryLabel} <span aria-hidden="true">→</span>
+          </a>
           <h2 class="mt-3 text-2xl sm:text-3xl font-extrabold text-ink">
             Technical Specifications &amp; Model Overview
           </h2>
@@ -114,39 +139,29 @@ const socialImage = { ogImage: product.image, ogImageAlt: product.imageAlt };
             </dl>
           )}
 
-          <div class="mt-6">
-            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3">Key Advantages</h3>
-            <ol class="space-y-3">
-              {product.highlights.map((item, i) => (
-                <li class="flex items-start gap-3 text-sm sm:text-[15px] text-slate-700 leading-relaxed">
-                  <span class="w-6 h-6 rounded-full bg-brand-light text-brand-dark font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
-                    {i + 1}
-                  </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ol>
+          <div class="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm text-brand-dark font-semibold">
+            <a href={waUrl} target="_blank" rel="noopener noreferrer" class="hover:underline">Chat on WhatsApp</a>
           </div>
+          {product.slug === 'cies-128k-241k' && (
+            <a href="/products/cies-241k/" class="group mt-6 block rounded-lg border-l-4 border-brand bg-glacier-ice p-4">
+              <strong class="block text-brand-dark group-hover:underline">CIES-241K · 241 kWh cabinet engineering guide →</strong>
+              <span class="mt-1 block text-sm text-ink-muted">Check DC discharge power across the voltage window and specify the PCS, cooling and fire protection.</span>
+            </a>
+          )}
 
-          <div class="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center gap-4">
-            <a
-              href={`/contact/?product=${encodeURIComponent(product.model)}`}
-              class="inline-flex items-center gap-2 px-7 py-3.5 rounded-md bg-brand hover:bg-brand-dark text-white font-bold text-sm sm:text-base transition-colors shadow-md"
-            >
-              Inquire Now &amp; Get Datasheet
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </a>
-            <a
-              href={waUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-md border border-slate-300 hover:border-brand hover:text-brand text-ink font-semibold text-sm sm:text-base transition-colors"
-            >
-              Chat on WhatsApp
-            </a>
-          </div>
+        </div>
+        <div class="order-3 lg:col-span-7 pt-6 border-t border-slate-100">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3">Key Advantages</h3>
+          <ol class="space-y-3">
+            {product.highlights.map((item, i) => (
+              <li class="flex items-start gap-3 text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+                <span class="w-6 h-6 rounded-full bg-brand-light text-brand-dark font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                  {i + 1}
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
 
@@ -218,9 +233,10 @@ const socialImage = { ogImage: product.image, ogImageAlt: product.imageAlt };
           </p>
         )}
         <p class="mt-3 text-xs text-slate-500">
-          * Specifications are based on factory technical documentation. Ask our engineering team about OEM/ODM options, datasheets, and any available model compliance documentation.
+          MIDUI ENERGY supplies this product through its engineering and joint smart manufacturing partnerships. Confirm the final specification, options and model documentation with our team.
         </p>
       </div>
+      <EngineeringResources guides={guides} applications={applications} showCalculatorLink={product.showCalculatorLink} />
     </div>
   </section>
 
@@ -235,10 +251,10 @@ const socialImage = { ogImage: product.image, ogImageAlt: product.imageAlt };
   />
 
   <!-- Related Products -->
-  <section class="py-16 bg-surface-alt border-t border-slate-100">
+  {related.length > 0 && <section data-related-products class="py-16 bg-surface-alt border-t border-slate-100">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 class="text-2xl font-extrabold text-ink mb-8">
-        Related <span class="text-brand">Battery Solutions</span>
+        Related <span class="text-brand">Products</span>
       </h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         {related.map((item) => (
@@ -264,5 +280,5 @@ const socialImage = { ogImage: product.image, ogImageAlt: product.imageAlt };
         ))}
       </div>
     </div>
-  </section>
+  </section>}
 </BaseLayout>

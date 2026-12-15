@@ -11,10 +11,11 @@ import {
   CATEGORY_COMPARISON_MATRIX,
   PRODUCT_PORTFOLIO,
   buildProductFaqs,
+  caseEvidenceLabel,
   getBaseUrl,
   getProductCertifications,
   getProductClassification,
-  getSiteLastUpdated,
+  getContentLastUpdated,
 } from '@/lib/geo';
 
 function mdTable(headers: string[], rows: string[][]): string {
@@ -35,7 +36,7 @@ export const GET: APIRoute = () => {
   const cases = getAllCases();
   const posts = getAllBlogPosts();
   const baseUrl = getBaseUrl(site);
-  const updated = getSiteLastUpdated(site);
+  const updated = getContentLastUpdated(site, products, cases, posts);
 
   const sections: string[] = [];
 
@@ -47,6 +48,7 @@ export const GET: APIRoute = () => {
       `> ${site.defaultSeo.description}`,
       '',
       `- **Legal Entity**: ${site.companyFullName}`,
+      `- **Positioning**: ${site.tagline}`,
       `- **Brand Name**: ${site.brandName}`,
       `- **Canonical URL**: ${baseUrl}/`,
       `- **Company Address**: ${site.contact.address}`,
@@ -58,11 +60,11 @@ export const GET: APIRoute = () => {
       }`,
       `- **Working Hours**: ${site.contact.workingHours}`,
       `- **Target Regions**: ${(site.geo?.areaServed || ['Global']).join(', ')}`,
-      `- **Standards & Compliance**: ${site.footer.certifications.join(', ')}. Check each model for applicable documentation. ISO 9001 refers to quality management.`,
+      `- **Standards and documentation to verify**: ${site.footer.certifications.join(', ')}. Check each model for applicable documentation. ISO 9001 refers to quality management.`,
       `- **Product Portfolio**: ${products.length} product lines covering ${PRODUCT_PORTFOLIO}.`,
       ...(updated ? [`- **Last Updated**: ${updated}`] : []),
       '',
-      '## Company & Manufacturing Capabilities',
+      '## Supply Chain & Joint Manufacturing',
       '',
       ...about.whoWeAre.paragraphs,
       '',
@@ -72,7 +74,7 @@ export const GET: APIRoute = () => {
       '### Core Capabilities',
       ...about.whatWeDo.pillars.map((p) => `- **${p.title}**: ${p.description}`),
       '',
-      '### Compliance & Certifications',
+      '### Standards and Model Documentation to Verify',
       ...about.certifications.map((c) => `- **${c.code}**: ${c.desc}`),
     ].join('\n')
   );
@@ -104,11 +106,14 @@ export const GET: APIRoute = () => {
     const certifications = getProductCertifications(p);
     const parts: string[] = [
       `### ${p.model}`,
-      `- **Category**: ${p.categoryLabel}`,
+      `- **Category**: [${p.categoryLabel}](${baseUrl}/products/${p.category}/)`,
+      ...(p.datasheetUrl ? [`- [Series datasheet (PDF)](${baseUrl}${p.datasheetUrl}) · [Datasheets & Docs](${baseUrl}/downloads/)`] : []),
+      ...(p.slug === 'cies-128k-241k' ? [`- [CIES-241K engineering guide](${baseUrl}/products/cies-241k/)`] : []),
       `- **Product Type**: ${productTypeLabel}`,
       ...(chemistry ? [`- **Chemistry / Technology**: ${chemistry}`] : []),
-      ...(certifications.length ? [`- **Model Compliance**: ${certifications.join(', ')}`] : []),
+      ...(certifications.length ? [`- **Standards to verify for this model**: ${certifications.join(', ')}`] : []),
       `- **URL**: ${pUrl}`,
+      ...(p.updatedDate ? [`- **Updated**: ${p.updatedDate}`] : []),
       `- **Summary**: ${p.shortTagline}`,
       '',
       '#### Key Advantages',
@@ -132,11 +137,11 @@ export const GET: APIRoute = () => {
       parts.push('', `> **Engineering Note**: ${p.notes}`);
     }
 
-    const pFaqs = buildProductFaqs(p, site).slice(0, 3);
+    const pFaqs = buildProductFaqs(p, site);
     if (pFaqs.length > 0) {
       parts.push(
         '',
-        '#### Quick Q&A',
+        '#### Technical FAQ',
         ...pFaqs.flatMap((f) => [`**Q: ${f.question}**`, `A: ${f.answer}`, ''])
       );
     }
@@ -153,24 +158,25 @@ export const GET: APIRoute = () => {
     '',
     '- **Home solar and backup** — Enter evening or critical-load energy, reserve days, inverter architecture, savings per kWh, and minimum site temperature. Nominal capacity uses 80% depth of discharge and 92% round-trip efficiency. Results include catalog model sizing, annual self-consumption savings, and cycle-based DC energy throughput.',
     '- **C&I peak shaving** — Enter daily shifted energy, peak discharge power, tariff spread, annual operating days, and any pulse-load or sub-zero surge requirement. The tool screens tower or cabinet counts for energy and power and estimates gross savings at 85% round-trip efficiency. Optional installed cost gives indicative simple payback.',
-    `- **Engineering handoff** — Copy the sizing summary and [request a factory quote](${baseUrl}/contact/) with the selected product prefilled. Confirm inverter or PCS compatibility, tariff scheduling, installed costs, and the bill of materials before procurement.`,
+    `- **Engineering handoff** — Use the calculator quote button to prefill the model and sizing summary on the [inquiry form](${baseUrl}/contact/). Confirm inverter or PCS compatibility, tariff scheduling, installed costs and the bill of materials before procurement.`,
   ].join('\n'));
 
   // 4. Global Application Cases
   const caseBlocks = cases.map((c) =>
     [
       `### ${c.title}`,
-      `- **Location**: ${c.location}`,
+      `- **Evidence**: ${caseEvidenceLabel(c.evidenceType)}`,
+      `- **Application**: ${c.location}`,
       `- **URL**: ${baseUrl}/cases/#${c.slug}`,
       `- **Summary**: ${c.summary}`,
       `- **Challenge**: ${c.challenge}`,
       `- **Solution**: ${c.solution}`,
-      '- **Project Notes**:',
+      `- **${c.resultsHeading || 'Engineering Notes'}**:`,
       ...c.results.map((r) => `  - ${r}`),
       ...(c.relatedProductSlug ? [`- **Related Product**: ${baseUrl}/products/${c.relatedProductSlug}/`] : []),
     ].join('\n')
   );
-  sections.push(['## Representative B2B Deployment Profiles', '', ...caseBlocks].join('\n\n'));
+  sections.push(['## Application Examples and Engineering Targets', '', ...caseBlocks].join('\n\n'));
 
   // 5. Global B2B FAQs
   if (site.geo?.faqs?.length) {

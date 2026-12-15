@@ -1,6 +1,7 @@
 {
   "slug": "lar-2560-25-6v",
   "order": 3,
+  "updatedDate": "2026-12-15",
   "category": "12v-24v-lifepo4",
   "categoryLabel": "12V / 24V LiFePO4",
   "model": "LAR 2560-25.6V",
@@ -8,15 +9,15 @@
   "image": "/images/products/lar-2560-25-6v.png",
   "imageAlt": "LAR 2560-25.6V 25.6V 100Ah 2.56kWh LiFePO4 Battery",
   "imageCaption": "Single-model frontal view of LAR 2560-25.6V.",
-  "seoTitle": "LAR 2560-25.6V | 25.6V 100Ah 2.56kWh IP54 LiFePO4 Battery",
-  "seoDescription": "LAR 2560-25.6V native 25.6Vdc 100Ah (2.56 kWh) LiFePO4 battery with 50A charge, 100A discharge, IP54 protection, 6,000 cycles, and CE / UN38.3 compliance.",
+  "seoTitle": "LAR 2560-25.6V 100Ah IP54 LiFePO4 Battery | MIDUI ENERGY",
+  "seoDescription": "The 25.6V LAR 2560 offers 100 Ah and 2.56 kWh nominal storage for 24V loads, with IP54 protection, 50 A charging and 100 A discharge.",
   "highlights": [
-    "Native 25.6 Vdc / 100 Ah (2.56 kWh) LiFePO₄ pack eliminates cell balancing issues of series-wired 12V banks.",
+    "A single 25.6 Vdc, 100 Ah pack provides 2.56 kWh without connecting two 12.8 V batteries in series.",
     "50 A charge and 100 A continuous discharge current with 28 V bulk / 27.6 V float charging.",
     "6,000 cycles (80% DoD, 25°C, 0.5C, 60% EOL) in a compact 19.6 kg IP54 enclosure.",
     "Supports -20°C to 55°C discharging and altitudes up to 2,000 m.",
     "Expandable up to 2 units in series (48V/51.2V) and 4 units in parallel.",
-    "Certified to CE and UN38.3 for reliable international shipment."
+    "For winter service, keep cells within the 0–55 °C charging range and allow for any external heating load."
   ],
   "variants": {
     "headers": ["Model", "Nominal Voltage", "Nominal Capacity", "Battery Energy"],
@@ -37,7 +38,13 @@
     { "label": "Ingress Protection", "value": "IP54" },
     { "label": "Cycle Life", "value": "6,000 Cycles (80% DoD, 25 °C, 0.5C, 60% EOL)" },
     { "label": "Scalability", "value": "Max. 2 in Series, 4 in Parallel" },
-    { "label": "Compliance", "value": "CE, UN38.3" },
+    { "label": "Compliance references (verify by model)", "value": "CE, UN38.3" },
     { "label": "Ordering & Delivery", "value": "LAR 2560-25.6V Battery" }
-  ]
+  ],
+  "datasheetUrl": "/datasheets/midui-12v-24v-and-portable-power-datasheet.pdf",
+  "datasheetLabel": "12V / 24V LiFePO₄ & Portable Power Datasheet (PDF)",
+  "relatedProductSlugs": ["lite-2560-air-2610-25-6v", "lar-1280-12-8v", "lar-2620-2940-12-8v"],
+  "relatedArticleSlugs": ["low-temperature-lithium-battery-winter-guide", "lithium-bess-export-compliance-un38-3-msds-guide"],
+  "relatedCaseSlugs": ["electric-heavy-trucks"],
+  "showCalculatorLink": true
 }

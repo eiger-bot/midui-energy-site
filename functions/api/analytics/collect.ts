@@ -154,8 +154,9 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     return new Response(null, { status: 204 });
   }
 
-  const allowedEvents = new Set(['pageview', 'whatsapp_click', 'email_click', 'inquiry_submit', 'calculator_used']);
-  const eventType = allowedEvents.has(String(body.eventType)) ? String(body.eventType) : 'pageview';
+  const allowedEvents = new Set(['pageview', 'whatsapp_click', 'email_click', 'inquiry_submit_success', 'inquiry_submit_attempt', 'calculator_used', 'datasheet_download']);
+  const event = body.eventType === 'inquiry_submit' ? 'inquiry_submit_success' : String(body.eventType);
+  const eventType = allowedEvents.has(event) ? event : 'pageview';
   const title = sanitizeText(body.title, 160);
   const source = sanitizeText(body.source, 80, 'Direct');
   const referrer = sanitizeText(body.referrer, 300);

@@ -93,6 +93,21 @@
   border: 1px solid #DCE8F2;
 }
 
+@media (max-width: 48rem) {
+  .prose-article {
+    overflow-wrap: anywhere;
+  }
+  .prose-article table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  .prose-article :is(th, td) {
+    min-width: 9rem;
+  }
+}
+
 .prose-article th {
   background-color: #F0F9FF;
   color: #0B1F33;

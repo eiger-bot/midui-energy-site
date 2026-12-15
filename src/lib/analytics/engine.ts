@@ -271,7 +271,7 @@ const DEMO_PAGES = [
   { path: '/products/subsea-md-sub295/', title: 'MD-SUB295 533mm Deep-Sea Subsea Power Pack (55.37 kWh)', weight: 7 },
   { path: '/products/cell-314ah-md-lfp314/', title: 'MD-LFP314 314Ah Utility Grade-A LiFePO4 Cell', weight: 6 },
   { path: '/contact/', title: 'Contact Us | MIDUI ENERGY OEM/ODM Quote', weight: 5 },
-  { path: '/manufacturer/', title: 'Manufacturer | Joint Smart Manufacturing Plant', weight: 4.5 },
+  { path: '/manufacturer/', title: 'Supply Chain & Joint Manufacturing | MIDUI ENERGY', weight: 4.5 },
   { path: '/cases/', title: 'Global Project Cases | Alpine, C&I & Subsea', weight: 3.5 },
 ];
 
@@ -368,7 +368,10 @@ export function buildLocalPreviewPayload(range: TimeRange, includeDemo: boolean)
   const since = now - rangeMsMap[range];
   const localInRange = localRecords.filter((r) => r.ts >= since);
   const localPageviews = localInRange.filter((r) => (r.eventType || 'pageview') === 'pageview');
-  const localClicks = localInRange.filter((r) => (r.eventType || 'pageview') !== 'pageview');
+  const inquiryEvents = new Set(['inquiry_submit_success', 'inquiry_submit_attempt', 'email_click', 'whatsapp_click']);
+  const localClicks = localInRange.filter((r) =>
+    inquiryEvents.has(r.eventType === 'inquiry_submit' ? 'inquiry_submit_success' : r.eventType || '')
+  );
 
   const trend = buildPreviewTrend(range, now, includeDemo);
 

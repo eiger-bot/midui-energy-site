@@ -88,7 +88,7 @@ const engineeringArticle = Astro.url.pathname.replace(/\/$/, '') === '/manufactu
           <li><a href="/bess-calculator/" class="hover:text-brand transition-colors">BESS Calculator</a></li>
           {site.productCategories.map((cat) => (
             <li>
-              <a href={`/products/?category=${cat.slug}`} class="hover:text-brand transition-colors">
+              <a href={`/products/${cat.slug}/`} class="hover:text-brand transition-colors">
                 {cat.name}
               </a>
             </li>
@@ -116,7 +116,8 @@ const engineeringArticle = Astro.url.pathname.replace(/\/$/, '') === '/manufactu
         <ul class="space-y-2.5 text-sm">
           <li><a href="/manufacturer/#who-we-are" class="hover:text-brand transition-colors">Who We Are</a></li>
           <li><a href="/manufacturer/#what-we-do" class="hover:text-brand transition-colors">What We Do</a></li>
-          <li><a href="/manufacturer/#certifications" class="hover:text-brand transition-colors">Certifications</a></li>
+          <li><a href="/manufacturer/#certifications" class="hover:text-brand transition-colors">Standards &amp; Documentation</a></li>
+          <li><a href="/downloads/" class="hover:text-brand transition-colors">Datasheets &amp; Docs</a></li>
           <li><a href="/insights/" class="hover:text-brand transition-colors">Industry Insights</a></li>
           <li><a href="/contact/" class="hover:text-brand transition-colors">Contact Us</a></li>
           <li><a href="/llms.txt" class="hover:text-brand transition-colors">AI Index (llms.txt)</a></li>

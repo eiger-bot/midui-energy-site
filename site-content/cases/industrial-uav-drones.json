@@ -3,17 +3,20 @@
   "order": 6,
   "title": "Industrial UAV & Mapping Drones",
   "shortTitle": "UAV & Mapping Drones",
-  "location": "Queensland, Australia — Powerline Inspection Fleet",
+  "location": "Inspection and mapping aircraft",
   "image": "/images/cases/case-uav-drone.jpg",
-  "imageAlt": "Heavy-lift industrial inspection UAV drone flying over green hills",
-  "summary": "320 Wh/kg solid-state battery packs extended autonomous powerline mapping flight time from 42 minutes to 61 minutes per sortie.",
-  "challenge": "Conventional LiPo drone batteries limited heavy-payload LiDAR inspection aircraft to short flight windows, suffered puffing in hot climates, and posed air-cargo transport hazards.",
-  "solution": "Custom-engineered 14S VS-320X solid-state smart battery packs featuring carbon-reinforced casings and real-time CAN bus flight controller telemetry.",
+  "imageAlt": "Industrial inspection drone flying over green hills",
+  "summary": "This representative mapping UAV design evaluates MD-UAV35.5 high-energy lithium pouch cells for cold-weather discharge, payload constraints and landing reserve.",
+  "challenge": "A mapping aircraft needs sufficient energy for the survey and return flight. Payload, wind, peak current and cell temperature affect the usable flight window.",
+  "solution": "Begin with 35.5 Ah, 3.57 V and 126.7 Wh nominal energy per cell. Size the series count to the controller voltage window and parallel count to the load profile. Include the BMS, wiring, supports and insulation in mass and thermal checks.",
   "results": [
-    "45% increase in single-flight mapping coverage per charge",
-    "Zero swelling or thermal incidents across 400+ field sorties",
-    "1.5C rapid field turnaround charging from mobile solar trailers",
-    "Passed strict client aviation safety and nail-penetration audits"
+    "Validate the ≥320 Wh/kg cell class using energy and mass from the same sample. Include all hardware in the pack-level figure.",
+    "Review the ≥70% capacity retention specification at −40°C against the actual discharge rate, soak and cutoff conditions.",
+    "Use pulse DCIR curves to check voltage sag under takeoff load. The 1 kHz ACR value alone cannot predict it.",
+    "Confirm landing reserve, flight time and charging temperature through pack and aircraft tests."
   ],
-  "relatedProductSlug": "cell-35-5ah-md-uav35-5"
+  "relatedProductSlug": "cell-35-5ah-md-uav35-5",
+  "updatedDate": "2026-12-15",
+  "evidenceType": "representative-application",
+  "resultsHeading": "Target Engineering Outcomes"
 }

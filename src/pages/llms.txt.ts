@@ -6,7 +6,7 @@ import {
   getAllProducts,
   getSiteConfig,
 } from '@/lib/content';
-import { PRODUCT_PORTFOLIO, getBaseUrl, getSiteLastUpdated } from '@/lib/geo';
+import { PRODUCT_PORTFOLIO, caseEvidenceLabel, getBaseUrl, getContentLastUpdated } from '@/lib/geo';
 
 export const GET: APIRoute = () => {
   const site = getSiteConfig();
@@ -15,7 +15,7 @@ export const GET: APIRoute = () => {
   const cases = getAllCases();
   const posts = getAllBlogPosts();
   const baseUrl = getBaseUrl(site);
-  const updated = getSiteLastUpdated(site);
+  const updated = getContentLastUpdated(site, products, cases, posts);
 
   const lines: string[] = [
     `# ${site.brandName} (${site.companyFullName})`,
@@ -23,7 +23,7 @@ export const GET: APIRoute = () => {
     `> ${site.defaultSeo.description}`,
     '',
     `- **Website**: ${baseUrl}/`,
-    `- **Positioning**: Energy Storage Product Supply Chain Service Provider (${site.companyFullName}, backed by Joint Smart Manufacturing Plant)`,
+    `- **Positioning**: ${site.tagline}`,
     `- **Company Address**: ${site.contact.address}`,
     `- **Sales Email**: ${site.contact.email}${site.contact.secondaryEmail ? ` / ${site.contact.secondaryEmail}` : ''}`,
     `- **Phone / WhatsApp**: ${
@@ -31,24 +31,26 @@ export const GET: APIRoute = () => {
         ? site.contact.teamContacts.map((p) => `${p.role} (${p.name}): ${p.phone}`).join(' | ')
         : site.contact.phone
     }`,
-    `- **Standards & Compliance**: ${site.footer.certifications.join(', ')}. Check each model for applicable documentation. ISO 9001 refers to quality management.`,
+    `- **Standards and documentation to verify**: ${site.footer.certifications.join(', ')}. Check each model for applicable documentation. ISO 9001 refers to quality management.`,
     `- **Product Portfolio**: ${products.length} product lines covering ${PRODUCT_PORTFOLIO}.`,
     ...(updated ? [`- **Last Updated**: ${updated}`] : []),
     '',
     '## Core Pages',
     '',
-    `- [Home](${baseUrl}/): Overview of the ${site.brandName} energy storage portfolio, manufacturing, and B2B FAQs.`,
+    `- [Datasheets & Docs](${baseUrl}/downloads/): Public PDF specifications, communication interfaces and model documentation.`,
+    `- [CIES-241K engineering guide](${baseUrl}/products/cies-241k/): 241 kWh DC cabinet limits and project-specific PCS sizing.`,
+    `- [Home](${baseUrl}/): Overview of the ${site.brandName} energy storage portfolio, joint manufacturing partnerships and B2B FAQs.`,
     `- [All Battery & Energy Storage Products](${baseUrl}/products/): Complete catalog of ${products.length} product lines across ${site.productCategories.length} categories with a comparison matrix.`,
     `- [BESS Sizing & ROI Calculator](${baseUrl}/bess-calculator/): Estimate home battery capacity, C&I peak-shaving configurations, tariff savings, and indicative payback using MIDUI product specifications.`,
-    `- [Manufacturer & Certifications](${baseUrl}/manufacturer/): ${about.seoDescription}`,
-    `- [Global Application Cases](${baseUrl}/cases/): ${cases.length} representative B2B deployment profiles across C&I BESS, alpine off-grid storage, residential solar, UAVs, and EV fleets.`,
+    `- [Supply Chain & Joint Manufacturing](${baseUrl}/manufacturer/): ${about.seoDescription}`,
+    `- [Global Application Cases](${baseUrl}/cases/): ${cases.length} engineering examples and design targets for residential, subsea, commercial, remote, mobile and UAV applications.`,
     `- [Industry Insights & Engineering Guides](${baseUrl}/insights/): Technical guides on commercial BESS procurement, solid-state vs. LiFePO4 chemistry, and -40°C cold-climate batteries.`,
-    `- [Contact & Request a Quote](${baseUrl}/contact/): Direct factory datasheets, FOB pricing, sample orders, and OEM/ODM inquiries.`,
+    `- [Contact & Request a Quote](${baseUrl}/contact/): Model datasheets, project quotations, sample requests and OEM/ODM inquiries.`,
     '',
     '## Product Categories',
     '',
     ...site.productCategories.map(
-      (cat) => `- [${cat.name}](${baseUrl}/products/?category=${cat.slug}): ${cat.description}`
+      (cat) => `- [${cat.name}](${baseUrl}/products/${cat.slug}/): ${cat.description}`
     ),
     '',
     `## All Product Lines (${products.length})`,
@@ -63,11 +65,11 @@ export const GET: APIRoute = () => {
     '',
     '## Global Application Cases',
     '',
-    ...cases.map((c) => `- [${c.title}](${baseUrl}/cases/#${c.slug}): (${c.location}) ${c.summary}`),
+    ...cases.map((c) => `- [${c.title}](${baseUrl}/cases/#${c.slug}): ${caseEvidenceLabel(c.evidenceType)} · ${c.location}. ${c.summary}`),
     '',
     '## Technical Guides & Insights',
     '',
-    ...posts.map((post) => `- [${post.title}](${baseUrl}/insights/${post.slug}/): (${post.date}) ${post.excerpt}`),
+    ...posts.map((post) => `- [${post.title}](${baseUrl}/insights/${post.slug}/): (Updated ${post.updatedDate || post.date}) ${post.excerpt}`),
     '',
     '## Machine-Readable Knowledge Endpoints',
     '',

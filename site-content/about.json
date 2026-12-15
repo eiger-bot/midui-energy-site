@@ -1,47 +1,66 @@
 {
   "seoTitle": "Energy Storage Supply Chain & OEM Manufacturing | MIDUI ENERGY",
-  "seoDescription": "MIDUI ENERGY delivers BESS supply chain services via joint smart manufacturing, -40°C to +65°C safety testing, OEM/ODM engineering, and export compliance.",
-  "bannerTitle": "Product Supply Chain & Joint Manufacturing",
-  "bannerSubtitle": "Product Supply Chain Service Provider · Joint Smart Manufacturing Plant · Global OEM/ODM Delivery",
+  "seoDescription": "MIDUI ENERGY coordinates battery selection, engineering, joint smart manufacturing and documentation for energy storage projects and OEM customers.",
+  "bannerTitle": "Supply Chain & Joint Manufacturing",
+  "bannerSubtitle": "Energy Storage Product Supply Chain Service Provider & Joint Smart Manufacturing Partner",
   "bannerImage": "/images/banners/midui-glacier-cta.jpg",
   "whoWeAre": {
     "titlePrefix": "Who",
     "titleHighlight": "We Are",
     "paragraphs": [
-      "Named after Tibet's iconic maritime Midui Glacier, Midui Energy Technology Co., Ltd. (MIDUI ENERGY) is an energy storage product supply chain service provider specializing in glacier-grade LiFePO₄ battery energy storage systems (12.8V to 768V), Grade-A 100Ah and 314Ah prismatic cells, the 35.5Ah MD-UAV35.5 UAV pouch cell, 1,000,000-cycle supercapacitor modules, and deep-sea marine battery packs.",
-      "Backed by our joint smart manufacturing plant, we deliver end-to-end product supply chain services—integrating automated cell grading, precision laser welding, smart BMS calibration, full-load aging tests, and global export compliance to guarantee unwavering reliability for solar distributors, EPC contractors, and OEM/ODM brands."
+      "Midui Energy Technology Co., Ltd. (MIDUI ENERGY) is an Energy Storage Product Supply Chain Service Provider & Joint Smart Manufacturing Partner based in Tianjin, China. We help distributors, installers, EPCs and OEM teams select systems and components for their operating conditions.",
+      "We coordinate engineering specifications, sample evaluation and order documentation. Joint manufacturing partners handle agreed production steps such as cell grading, assembly and BMS configuration. The quotation defines the production scope, tests and records for each configuration."
     ],
     "factoryImage": "/images/hero/hero-2.jpg",
-    "factoryImageAlt": "MIDUI ENERGY alpine solar and high-voltage BESS installation"
+    "factoryImageAlt": "Alpine solar and battery energy storage application reference supported by MIDUI ENERGY supply chain"
   },
   "whatWeDo": {
     "titlePrefix": "Joint Smart Manufacturing &",
     "titleHighlight": "OEM / ODM Capabilities",
     "pillars": [
       {
-        "title": "Full-Stack OEM & ODM Engineering",
-        "description": "Tailored 12V–1500V DC platforms, IP54–IP67 enclosures, CAN / RS485 / Modbus protocol mapping, conformal & pressure-tolerant marine housings, and private labeling."
+        "title": "OEM and ODM engineering",
+        "description": "Share your load profile, voltage limits, communications protocol and enclosure requirements. We review options with the engineering team before freezing the design."
       },
       {
-        "title": "Joint Smart Manufacturing Plant",
-        "description": "Dedicated co-manufacturing production lines with automated cell grading, precision laser welding, smart BMS calibration, and 100% full-load aging verification before shipment."
+        "title": "Joint smart manufacturing",
+        "description": "We coordinate cell selection, assembly, traceability and BMS settings with the production partner. The agreed specification identifies the build and inspection criteria."
       },
       {
-        "title": "Integrated Safety Testing Lab",
-        "description": "Nail penetration, −40°C to +65°C extreme thermal chambers, mechanical vibration, salt-spray corrosion, and short-circuit 100% batch verification."
+        "title": "Verification planning",
+        "description": "Define temperature, vibration, ingress and duty-cycle checks for the selected configuration. Agree on sample counts, test conditions and acceptance limits before production."
       },
       {
-        "title": "One-Stop Global Export Delivery",
-        "description": "Complete UN38.3, MSDS, dangerous-goods sea/air packing plus CE, IEC 62619, UL 9540A, RoHS / REACH, and ISO 9001 compliance documentation."
+        "title": "Export documentation",
+        "description": "Request the available model-specific reports, transport test summary, safety data sheet and packing details. Confirm destination and carrier requirements for the planned shipment."
       }
     ]
   },
   "certifications": [
-    { "code": "IEC 62619", "desc": "Industrial Battery Safety" },
-    { "code": "UL 9540A", "desc": "Thermal Runaway Test" },
-    { "code": "UN 38.3", "desc": "Global Transport Certified" },
-    { "code": "CE / EMC", "desc": "EU Safety & Compliance" },
-    { "code": "ISO 9001", "desc": "Quality Management" },
-    { "code": "RoHS / REACH", "desc": "Environmental Compliance" }
-  ]
+    {
+      "code": "IEC 62619",
+      "desc": "Industrial battery safety requirements"
+    },
+    {
+      "code": "UL 9540A",
+      "desc": "Thermal runaway fire propagation test method"
+    },
+    {
+      "code": "UN 38.3",
+      "desc": "Lithium battery transport tests and test summary"
+    },
+    {
+      "code": "CE / EMC",
+      "desc": "Applicable EU conformity and EMC documentation"
+    },
+    {
+      "code": "ISO 9001",
+      "desc": "Quality management system scope and site"
+    },
+    {
+      "code": "RoHS / REACH",
+      "desc": "Applicable substance restrictions and declarations"
+    }
+  ],
+  "updatedDate": "2026-12-15"
 }

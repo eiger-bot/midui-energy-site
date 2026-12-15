@@ -3,18 +3,20 @@
   "order": 3,
   "title": "Outdoor Telecom & Polar Backup",
   "shortTitle": "Telecom & Polar Backup",
-  "location": "High-Altitude & Polar Sites — Up to 1 MWh Stackable HV",
+  "location": "High-altitude telecom and weather stations",
   "image": "/images/cases/case-alpine-storage.jpg",
-  "imageAlt": "MIDUI ENERGY IP65 high-voltage AIR 5220 H storage station in snowy alpine mountains",
-  "summary": "Representative off-grid profile for remote alpine telecom and weather stations using AIR 5220 H as the high-voltage platform for a custom extreme-cold storage system.",
-  "challenge": "Conventional lead-acid and standard indoor batteries struggled with sub-zero discharge and snow/moisture exposure, leaving unattended high-altitude stations offline during winter storms.",
-  "solution": "The custom AIR 5220 H configuration uses self-heating and thermal insulation for extreme cold, with snow-shedding bifacial solar arrays. The standard AIR 5220 H is specified for discharge from −20°C to +55°C and charging from 0°C to +55°C. Sub-zero ambient charging in the custom configuration depends on preheating the cells into their permitted charging range.",
-  "resultsHeading": "Project Objectives & Sizing Notes",
+  "imageAlt": "Remote alpine solar and battery storage application in snowy mountains",
+  "summary": "An off-grid telecom concept pairs AIR 5220 H high-voltage storage with a custom insulated enclosure and controlled heating. Winter availability is a design target.",
+  "challenge": "An unattended site needs overnight power and enough solar energy for the next charge. Cell temperature can fall below the permitted operating window during storms.",
+  "solution": "The standard AIR 5220 H discharge window is −20°C to +55°C. Charging requires 0°C to +55°C at the cells. Specify insulation, heater power, temperature sensors and a charge interlock for the site. Confirm cold-start power separately when the cells are below their discharge limit.",
+  "resultsHeading": "Winter Operation Targets",
   "results": [
-    "Operating objective: maintain remote-site availability during extended cold spells.",
-    "Charging strategy: preheat cells before solar charging when ambient temperatures fall below freezing.",
-    "Maintenance objective: reduce battery replacement trips to remote stations.",
-    "Confirm the custom system temperature limits and heater energy budget during project sizing."
+    "Include heater consumption and standby losses in the worst-month energy budget.",
+    "Keep charging disabled until all monitored cells are inside the permitted range.",
+    "Check inverter startup and the control power supply after a prolonged cold soak.",
+    "Verify enclosure drainage, snow clearance and remote alarm recovery during acceptance."
   ],
-  "relatedProductSlug": "air-5220-h-series"
+  "relatedProductSlug": "air-5220-h-series",
+  "updatedDate": "2026-12-15",
+  "evidenceType": "engineering-target"
 }

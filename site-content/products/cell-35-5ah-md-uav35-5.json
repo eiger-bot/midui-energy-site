@@ -1,36 +1,44 @@
 {
   "slug": "cell-35-5ah-md-uav35-5",
   "order": 18,
+  "updatedDate": "2026-12-15",
   "category": "core-cells",
   "categoryLabel": "Grade-A Core Cells",
   "model": "35.5Ah UAV Pouch Cell (MD-UAV35.5)",
   "chemistry": "Lithium-based (exact cell chemistry unspecified)",
   "productTypeLabel": "high-energy-density lithium pouch cell for industrial UAVs",
-  "shortTagline": "High-energy-density lithium pouch cell for industrial UAVs with ≥320 Wh/kg and ≥70% discharge capacity retention at −40°C.",
+  "shortTagline": "Industrial UAV pouch cell with 35.5 Ah, 126.7 Wh nominal energy and a ≥320 Wh/kg gravimetric class. The −40°C rating applies to discharge only.",
   "image": "/images/products/cell-35-5ah-md-uav35-5.png",
   "imageAlt": "MIDUI ENERGY MD-UAV35.5 35.5Ah lithium pouch cell for industrial UAVs and drones",
   "imageCaption": "MD-UAV35.5 high-energy-density UAV pouch cell.",
-  "seoTitle": "MD-UAV35.5 | 35.5Ah Lithium Pouch Cell for Industrial UAVs",
-  "seoDescription": "MD-UAV35.5 industrial UAV pouch cell with 3.57 V, 35.5 Ah, 126.7 Wh, ≥320 Wh/kg, 2C charge, 3C discharge, and ≥70% discharge capacity retention at −40°C.",
+  "seoTitle": "MD-UAV35.5 35.5Ah Cold-Weather UAV Pouch Cell | MIDUI ENERGY",
+  "seoDescription": "MD-UAV35.5 lithium pouch cell for UAVs. Compare 3.57 V, 35.5 Ah, 126.7 Wh, 2C charge, 3C discharge and the ≥70% discharge capacity rating at −40°C.",
   "highlights": [
-    "Delivers 126.7 Wh (3.57 V, 35.5 Ah) at ≥320 Wh/kg in a 400 ± 10 g pouch cell.",
-    "Retains ≥70% of discharge capacity at −40°C for cold-weather UAV missions.",
-    "Supports 2C charging and 3C discharge with ≤1 mΩ AC internal resistance.",
-    "Rated for 1,000 cycles in a low-profile 188 × 88 × 10.7 mm pouch format.",
-    "Matched cell grading and UN38.3 and MSDS documentation for industrial UAV and drone OEMs."
+    "126.7 Wh nominal at 3.57 V / 35.5 Ah, 400±10 g cell mass tolerance; ≥320 Wh/kg gravimetric class.",
+    "The catalog specifies ≥70% discharge capacity retention at −40°C. Verify the test protocol against the intended mission.",
+    "2C charge and 3C discharge ratings require separate checks of allowable temperature, current duration and cut-off voltage.",
+    "The 188 × 88 × 10.7 mm pouch has a listed 1,000-cycle rating. Request the cycling protocol and end-of-life criterion.",
+    "Request matched cell grading and check the UN38.3 test summary and safety data sheet for the exact cell or assembled pack."
   ],
   "parameters": [
     { "label": "Cell Model", "value": "MD-UAV35.5" },
     { "label": "Cell Format / Chemistry", "value": "High-Energy-Density Lithium Pouch Cell (UAV Grade)" },
     { "label": "Nominal Voltage / Capacity", "value": "3.57 V · 35.5 Ah · 126.7 Wh" },
-    { "label": "Energy Density", "value": "≥ 320 Wh/kg" },
+    { "label": "Energy Density", "value": "≥320 Wh/kg gravimetric class" },
     { "label": "Cell Weight", "value": "400 ± 10 g" },
     { "label": "C-Rate Capability", "value": "2C Charge / 3C Discharge" },
-    { "label": "Internal Resistance (ACR)", "value": "≤ 1 mΩ" },
-    { "label": "Extreme-Cold Performance", "value": "−40°C Discharge ≥ 70% Capacity Retention" },
+    { "label": "Internal Resistance", "value": "ACR ≤1 mΩ (1 kHz AC impedance); pulse DCIR curves available upon engineering request" },
+    { "label": "Extreme-Cold Performance", "value": "≥70% discharge capacity retention at −40°C" },
+    { "label": "Cold Discharge Test Conditions", "value": "Request the reference capacity, soak temperature and duration, discharge rate, cut-off voltage and cell temperature trace. Confirm charging limits separately." },
     { "label": "Cycle Life", "value": "1,000 Cycles" },
     { "label": "Dimensions (L × W × T)", "value": "188 × 88 × 10.7 mm" },
-    { "label": "Compliance & Supply", "value": "UN38.3, MSDS / Matched Cell Grading for Industrial UAV & Drone OEMs" }
+    { "label": "Documentation & Supply", "value": "Request matched-cell grading and verify transport documentation for the exact configuration." }
   ],
-  "notes": "The −40°C rating applies to discharge capacity retention. Request the cell datasheet for charge limits and pack qualification conditions."
+  "notes": "At the nominal mass, 126.7 Wh divided by 0.400 kg gives about 316.8 Wh/kg. The ≥320 Wh/kg class does not guarantee that value for every cell across the mass tolerance. Use measured energy and mass from the same cell for acceptance, and include enclosure, BMS and wiring mass for pack calculations. The −40°C discharge figure does not establish charge acceptance, 3C capability at that temperature or flight time.",
+  "datasheetUrl": "/datasheets/midui-core-lfp-and-uav-cells-datasheet.pdf",
+  "datasheetLabel": "Core LFP & UAV Pouch Cell Datasheet (PDF)",
+  "relatedProductSlugs": ["cell-100ah-md-lfp100", "subsea-md-sub5740", "subsea-md-sub295"],
+  "relatedArticleSlugs": ["cold-weather-uav-pouch-cell-selection-guide", "low-temperature-lithium-battery-winter-guide", "solid-state-vs-lifepo4-batteries-guide"],
+  "relatedCaseSlugs": ["industrial-uav-drones"],
+  "showCalculatorLink": false
 }

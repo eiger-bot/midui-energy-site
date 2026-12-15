@@ -3,17 +3,20 @@
   "order": 5,
   "title": "Deep-Sea Subsea & Offshore Propulsion",
   "shortTitle": "Deep-Sea Subsea Power",
-  "location": "Offshore Oceanography — AUV / ROV / 533mm Hull Platforms",
+  "location": "Oceanographic surveys and underwater instruments",
   "image": "/images/products/subsea-md-sub295.png",
-  "imageAlt": "MIDUI ENERGY MD-SUB295 533mm High-Voltage Subsea Power Pack",
-  "summary": "Hermetically sealed stainless pressure-tolerant packs, ~217 Wh/kg conformal UUV modules, and flagship 55.37 kWh 533mm subsea propulsion packs delivering reliable offshore endurance.",
-  "challenge": "Autonomous underwater vehicles (AUVs), ROVs, and deep-sea seabed observatories require high gravimetric energy density, strict hydrostatic pressure integrity, and fail-safe BMS telemetry.",
-  "solution": "Engineered integrated cell + smart BMS (CAN + RS485) + custom stainless pressure hulls and conformal marine housings spanning 12V to 520V platforms.",
+  "imageAlt": "MD-SUB295 battery pack for a 533 mm marine hull",
+  "summary": "Three MD-SUB designs illustrate different ways to package energy for instruments and underwater vehicles. The pressure boundary and mission depth need separate verification.",
+  "challenge": "The vehicle team must balance energy, buoyancy, available hull space and telemetry. A capacity figure or housing material alone cannot establish a depth rating.",
+  "solution": "Compare an MD-SUB1493 stainless pressure hull with a conformal MD-SUB5740 pair or an MD-SUB295 rigid frame. Review hull drawings, cable penetrations and the agreed pressure test with the integrator.",
   "results": [
-    "Flagship MD-SUB295 delivers 55.37 kWh (~181 Wh/kg) in a standard 533mm hull envelope",
-    "Conformal MD-SUB5740 achieves ~217 Wh/kg (10.7 kg) for extended AUV/ROV endurance",
-    "MD-SUB1493 stainless-steel pressure hull protects deep-sea sensors under extreme pressure",
-    "Full OEM engineering support across 12V–520V marine & subsea projects"
+    "MD-SUB1493 offers 14.4 V, 1.35 kWh and RS485 for compact instrument designs.",
+    "The 57.6 V MD-SUB5740 pair provides 2.32 kWh in two conformal modules with RS485.",
+    "MD-SUB295 provides 55.37 kWh at 297.66 V with CAN and RS485 for a 533 mm hull envelope.",
+    "Verify connector sealing, pressure cycling, fault isolation and reserve energy against the mission profile."
   ],
-  "relatedProductSlug": "subsea-md-sub295"
+  "relatedProductSlug": "subsea-md-sub295",
+  "updatedDate": "2026-12-15",
+  "evidenceType": "representative-application",
+  "resultsHeading": "Model Selection and Verification"
 }

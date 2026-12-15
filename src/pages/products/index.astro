@@ -30,8 +30,25 @@ const breadcrumbs = [
     breadcrumbs={breadcrumbs}
   />
 
-  <!-- Category Filter Tabs -->
-  <section class="bg-white border-b border-slate-200 sticky top-20 z-30">
+  <nav aria-label="Engineering selection by category" class="bg-surface-alt border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex items-center justify-between gap-4">
+        <h2 class="font-bold text-ink">Compare models by category</h2>
+        <a class="text-sm font-bold text-brand-dark whitespace-nowrap hover:underline" href="/downloads/">Datasheets &amp; Docs →</a>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 mt-4">
+        {categories.map((cat) => (
+          <a href={`/products/${cat.slug}/`} class="flex justify-between items-center gap-2 px-3 py-3 rounded-lg border border-slate-200 bg-white text-sm font-semibold text-ink hover:border-brand hover:text-brand-dark">
+            {cat.shortName}<span class="text-brand-dark" aria-hidden="true">→</span>
+          </a>
+        ))}
+        <a href="/products/cies-241k/" class="px-3 py-3 rounded-lg bg-glacier-navy text-sm font-bold text-white hover:bg-brand-dark">CIES-241K engineering guide →</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Keep in-page filtering, including links bookmarked before the category pages existed. -->
+  <section class="bg-white border-b border-slate-200 md:sticky md:top-20 z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-wrap items-center justify-center gap-2 py-3.5">
         <button
@@ -155,7 +172,7 @@ const breadcrumbs = [
             {CATEGORY_COMPARISON_MATRIX.map((row, idx) => (
               <tr class={idx % 2 === 0 ? 'bg-white' : 'bg-surface-alt'}>
                 <td class="py-3.5 px-4 font-bold text-ink whitespace-nowrap">
-                  <a href={`/products/?category=${row.categorySlug}`} class="hover:text-brand transition-colors">
+                  <a href={`/products/${row.categorySlug}/`} class="hover:text-brand transition-colors">
                     {row.series}
                   </a>
                 </td>
@@ -220,8 +237,8 @@ const breadcrumbs = [
 
     if (updateUrl) {
       const url = new URL(window.location.href);
-      if (cat === 'all') url.searchParams.delete('category');
-      else url.searchParams.set('category', cat);
+      url.searchParams.delete('category');
+      url.hash = cat === 'all' ? '' : 'filter-' + cat;
       window.history.replaceState({}, '', url.toString());
     }
   };
@@ -233,7 +250,8 @@ const breadcrumbs = [
     });
   });
 
-  const initialCat = new URLSearchParams(window.location.search).get('category');
+  const initialCat = new URLSearchParams(window.location.search).get('category')
+    ?? window.location.hash.match(/^#filter-([\w-]+)$/)?.[1];
   if (initialCat && tabs.some((t) => t.getAttribute('data-category') === initialCat)) {
     setCategory(initialCat, false);
   }

@@ -1,6 +1,7 @@
 {
   "slug": "air-5220-s-series",
   "order": 9,
+  "updatedDate": "2026-12-15",
   "category": "low-voltage-ess",
   "categoryLabel": "48V / 51.2V Home ESS",
   "model": "AIR 5220 S Series (S1–S5)",
@@ -8,15 +9,15 @@
   "image": "/images/products/air-5220-s-series.png",
   "imageAlt": "AIR 5220 S Series IP66 Stackable 51.2V Residential Solar Battery System",
   "imageCaption": "Modular stackable configuration view (S1 through S5 stacks from 5.22 kWh to 26.1 kWh).",
-  "seoTitle": "AIR 5220 S | IP66 Stackable 51.2V LiFePO4 Battery",
-  "seoDescription": "AIR 5220-S1 to S5 IP66 outdoor-ready stackable 51.2V LiFePO4 battery system (5.22–26.1 kWh per stack, up to 15 units parallel) with IEC 62619, CE, UN38.3, and RoHS.",
+  "seoTitle": "AIR 5220 S IP66 Stackable 51.2V Home Battery | MIDUI ENERGY",
+  "seoDescription": "AIR 5220-S1 to S5 IP66 stackable 51.2V LiFePO4 batteries offer 5.22–26.1 kWh per tower, up to 10 kW discharge and up to 15 parallel modules.",
   "highlights": [
     "Weatherproof IP66 enclosure ideal for both indoor utility rooms and exposed outdoor installations.",
     "Modular 5.22 kWh stackable blocks (S1 to S5: 5.22 / 10.44 / 15.66 / 20.88 / 26.1 kWh per tower).",
     "Supports up to 15 battery modules in parallel (total scalable capacity up to 78.3 kWh).",
     "Up to 200 A / 10 kW symmetrical charge and discharge power on S4 and S5 configurations.",
     "Full RS232, RS485, and CAN inverter communication with front SOC & LED indicators.",
-    "Certified to CE, IEC 61000, IEC 62619, IEC 62040, UN38.3, and RoHS with 6,000-cycle durability."
+    "The 6,000-cycle rating assumes 80% depth of discharge at 25 °C and 0.5C, with a 60% end-of-life capacity threshold."
   ],
   "variants": {
     "headers": ["Model", "Capacity (Ah)", "Energy (kWh)", "Charge / Discharge (A / kW)", "Dimensions W×D×H (mm)", "Weight (kg)"],
@@ -32,6 +33,7 @@
     { "label": "Nominal Voltage", "value": "51.2 Vdc" },
     { "label": "Short-Circuit Current", "value": "350 A" },
     { "label": "Charge / Discharge Rating", "value": "Current and power ratings in table apply symmetrically to both charge and discharge" },
+    { "label": "Nominal DC Discharge Power", "value": "2.5–10 kW DC per stack (S1–S5)" },
     { "label": "Cell Chemistry", "value": "LiFePO₄ (Lithium Iron Phosphate)" },
     { "label": "Display", "value": "SOC Status Indicator, LED Indicator" },
     { "label": "Communication", "value": "RS232, RS485, CAN" },
@@ -41,8 +43,14 @@
     { "label": "Ingress Protection", "value": "IP66" },
     { "label": "Cycle Life", "value": "6,000 Cycles (80% DoD, 25 °C, 0.5C, 60% EOL)" },
     { "label": "Scalability", "value": "Max. 15 Units in Parallel (5.22–26.1 kWh single stack; up to 78.3 kWh parallel)" },
-    { "label": "Compliance", "value": "CE, IEC 61000, IEC 62619, IEC 62040, UN38.3, RoHS" },
+    { "label": "Compliance references (verify by model)", "value": "CE, IEC 61000, IEC 62619, IEC 62040, UN38.3, RoHS" },
     { "label": "Ordering & Delivery", "value": "AIR 5220-S Battery + Parallel Cable / AIR 5220-S Base + Power Cable" }
   ],
-  "notes": "Single stack covers S1–S5 (5.22–26.1 kWh); system expands up to 78.3 kWh with up to 15 parallel modules."
+  "notes": "Single stack covers S1–S5 (5.22–26.1 kWh); system expands up to 78.3 kWh with up to 15 parallel modules.",
+  "datasheetUrl": "/datasheets/midui-48v-51-2v-residential-ess-datasheet.pdf",
+  "datasheetLabel": "48V / 51.2V Residential ESS Datasheet (PDF)",
+  "relatedProductSlugs": ["lite-5220-air-5220", "lite-10k5-air-11k7", "air-5220-h-series"],
+  "relatedArticleSlugs": ["51-2v-home-lifepo4-battery-sizing-guide", "solar-inverter-lifepo4-bms-communication-guide", "low-temperature-lithium-battery-winter-guide"],
+  "relatedCaseSlugs": ["residential-solar-backup"],
+  "showCalculatorLink": true
 }

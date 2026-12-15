@@ -1,6 +1,7 @@
 {
   "slug": "cell-100ah-md-lfp100",
   "order": 16,
+  "updatedDate": "2026-12-09",
   "category": "core-cells",
   "categoryLabel": "Grade-A Core Cells",
   "model": "100Ah High-Rate LFP Cell (MD-LFP100)",
@@ -10,7 +11,7 @@
   "image": "/images/products/cell-100ah-md-lfp100.png",
   "imageAlt": "MIDUI ENERGY MD-LFP100 3.2V 100Ah High-Rate Prismatic LiFePO4 Core Cell",
   "imageCaption": "MD-LFP100 Grade-A prismatic LiFePO₄ cell.",
-  "seoTitle": "MD-LFP100 | 3.2V 100Ah Prismatic LiFePO4 Cell (3C/10C)",
+  "seoTitle": "MD-LFP100 3.2V 100Ah High-Rate LiFePO4 Cell | MIDUI ENERGY",
   "seoDescription": "The MD-LFP100 is a 3.2V 100Ah prismatic LiFePO4 cell with 3C continuous and 10C pulse discharge, 2C charging, 4,000 cycles, and discharge down to −30°C.",
   "highlights": [
     "Supports 2C charging, 3C continuous discharging, and up to 10C pulse discharge.",
@@ -31,5 +32,11 @@
     { "label": "Dimensions (W × T × H)", "value": "160 × 50 × 118.6 mm" },
     { "label": "Documentation & Supply", "value": "Contact MIDUI ENERGY for documentation and matched cell grading" }
   ],
-  "notes": "For OEM pack integration, request the cell datasheet for pulse duration, charging limits, and cycle-life test conditions."
+  "notes": "For OEM pack integration, request the cell datasheet for pulse duration, charging limits, and cycle-life test conditions.",
+  "datasheetUrl": "/datasheets/midui-core-lfp-and-uav-cells-datasheet.pdf",
+  "datasheetLabel": "Core LFP & UAV Pouch Cell Datasheet (PDF)",
+  "relatedProductSlugs": ["cell-314ah-md-lfp314", "supercapacitor-48v-165f", "cell-35-5ah-md-uav35-5"],
+  "relatedArticleSlugs": ["supercapacitor-vs-lifepo4-hybrid-bess-guide", "low-temperature-lithium-battery-winter-guide", "solid-state-vs-lifepo4-batteries-guide"],
+  "relatedCaseSlugs": [],
+  "showCalculatorLink": false
 }

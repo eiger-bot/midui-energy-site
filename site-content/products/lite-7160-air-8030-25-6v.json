@@ -1,6 +1,7 @@
 {
   "slug": "lite-7160-air-8030-25-6v",
   "order": 6,
+  "updatedDate": "2026-12-15",
   "category": "12v-24v-lifepo4",
   "categoryLabel": "12V / 24V LiFePO4",
   "model": "lite 7160-25.6V & AIR 8030-25.6V",
@@ -8,15 +9,15 @@
   "image": "/images/products/lite-7160-air-8030-25-6v.png",
   "imageAlt": "lite 7160-25.6V and AIR 8030-25.6V 25.6V 8000-Cycle LiFePO4 Batteries",
   "imageCaption": "Left: lite 7160-25.6V (Voltmeter) · Right: AIR 8030-25.6V (Color Touchscreen).",
-  "seoTitle": "lite 7160 & AIR 8030 | 25.6V Wall-Mount LiFePO4 Batteries",
-  "seoDescription": "Compare lite 7160 and AIR 8030 wall-mounted 25.6V LiFePO4 solar batteries with 7.16–8.0 kWh, 8,000 cycles, 200A discharge, and CE / UN38.3 compliance.",
+  "seoTitle": "lite 7160 & AIR 8030 25.6V LiFePO4 Wall Batteries | MIDUI ENERGY",
+  "seoDescription": "Compare lite 7160 and AIR 8030 wall-mounted 25.6V LiFePO4 solar batteries with 7.16–8.0 kWh, 8,000 rated cycles and 200 A discharge.",
   "highlights": [
     "280 Ah (7.16 kWh) and 314 Ah (8.0 kWh) Grade-A LiFePO₄ batteries rated for 8,000 cycles.",
     "High 100 A charge / 200 A discharge current supporting heavy 24V home and off-grid loads.",
     "Clean wall-mount footprint (580 × 430 × 230 mm, 62 kg) with RS485 inverter communication.",
     "Choose between digital voltmeter (lite 7160) or smart color touchscreen (AIR 8030).",
     "Expandable up to 2 units in series and 4 units in parallel (up to 32 kWh in 4P).",
-    "Certified to CE and UN38.3 for safe residential and commercial deployment."
+    "Check available wall support for the 62 kg IP20 enclosure and match the charger to the 28 V bulk setpoint."
   ],
   "variants": {
     "headers": ["Model", "Nominal Voltage", "Nominal Capacity", "Battery Energy", "Display"],
@@ -40,7 +41,13 @@
     { "label": "Ingress Protection", "value": "IP20" },
     { "label": "Cycle Life", "value": "8,000 Cycles (80% DoD, 25 °C, 0.5C, 60% EOL)" },
     { "label": "Scalability", "value": "Max. 2 in Series, 4 in Parallel" },
-    { "label": "Compliance", "value": "CE, UN38.3" },
+    { "label": "Compliance references (verify by model)", "value": "CE, UN38.3" },
     { "label": "Ordering & Delivery", "value": "lite 7160-25.6V Battery / AIR 8030-25.6V Battery" }
-  ]
+  ],
+  "datasheetUrl": "/datasheets/midui-12v-24v-and-portable-power-datasheet.pdf",
+  "datasheetLabel": "12V / 24V LiFePO₄ & Portable Power Datasheet (PDF)",
+  "relatedProductSlugs": ["lite-5240-air-5888-25-6v", "lite-2560-air-2610-25-6v", "lite-14k3-air-16k"],
+  "relatedArticleSlugs": ["solar-inverter-lifepo4-bms-communication-guide", "low-temperature-lithium-battery-winter-guide"],
+  "relatedCaseSlugs": [],
+  "showCalculatorLink": true
 }

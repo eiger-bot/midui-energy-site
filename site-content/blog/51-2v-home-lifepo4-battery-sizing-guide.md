@@ -1,5 +1,6 @@
 ---
 title: "51.2V Home LiFePO4 Battery Sizing Guide from 5 to 30 kWh"
+seoTitle: "51.2V Home Battery Sizing from 5 to 30 kWh | MIDUI ENERGY"
 slug: "51-2v-home-lifepo4-battery-sizing-guide"
 date: "2026-12-11"
 updatedDate: "2026-12-11"

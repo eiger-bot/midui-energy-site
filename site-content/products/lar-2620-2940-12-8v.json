@@ -1,6 +1,7 @@
 {
   "slug": "lar-2620-2940-12-8v",
   "order": 2,
+  "updatedDate": "2026-12-15",
   "category": "12v-24v-lifepo4",
   "categoryLabel": "12V / 24V LiFePO4",
   "model": "LAR 2620-12.8V & LAR 2940-12.8V",
@@ -8,15 +9,15 @@
   "image": "/images/products/lar-2620-2940-12-8v.png",
   "imageAlt": "LAR 2940-12.8V and LAR 2620-12.8V 12.8V LiFePO4 Batteries",
   "imageCaption": "Top: LAR 2940-12.8V (230 Ah / 2.94 kWh) · Bottom: LAR 2620-12.8V (205 Ah / 2.62 kWh).",
-  "seoTitle": "LAR 2620 & 2940 | 12.8V 205–230Ah LiFePO4 Batteries",
-  "seoDescription": "Compare LAR 2620 and LAR 2940 12.8V LiFePO4 batteries with 2.62–2.94 kWh, 100A charge and 200A discharge, IP54 housings, 6,000 cycles, and CE / UN38.3.",
+  "seoTitle": "LAR 2620 & 2940 12.8V 205–230Ah LiFePO4 Batteries | MIDUI ENERGY",
+  "seoDescription": "Compare LAR 2620 and 2940 12.8V LiFePO4 batteries with 2.62 or 2.94 kWh, 100 A charging, 200 A discharge and IP54 enclosures for auxiliary power.",
   "highlights": [
     "Available in 205 Ah (2.62 kWh) and 230 Ah (2.94 kWh) 12.8 Vdc configurations at only 19.6 kg.",
     "High-output 100 A charge and 200 A continuous discharge current for RVs, marine, and off-grid inverters.",
     "6,000-cycle LiFePO₄ longevity (80% DoD, 25°C, 0.5C, 60% EOL).",
     "Durable IP54 enclosure with dual carry straps and -20°C to 55°C discharge operating window.",
     "Scalable up to 2 units in series and 4 units in parallel for 24V banks or higher capacity.",
-    "Fully compliant with CE and UN38.3 international safety and transport standards."
+    "Check the 14 V bulk and 13.8 V float setpoints against the vehicle or solar charger before installation."
   ],
   "variants": {
     "headers": ["Model", "Nominal Voltage", "Nominal Capacity", "Battery Energy"],
@@ -38,7 +39,13 @@
     { "label": "Ingress Protection", "value": "IP54" },
     { "label": "Cycle Life", "value": "6,000 Cycles (80% DoD, 25 °C, 0.5C, 60% EOL)" },
     { "label": "Scalability", "value": "Max. 2 in Series, 4 in Parallel" },
-    { "label": "Compliance", "value": "CE, UN38.3" },
+    { "label": "Compliance references (verify by model)", "value": "CE, UN38.3" },
     { "label": "Ordering & Delivery", "value": "LAR 2620-12.8V Battery / LAR 2940-12.8V Battery" }
-  ]
+  ],
+  "datasheetUrl": "/datasheets/midui-12v-24v-and-portable-power-datasheet.pdf",
+  "datasheetLabel": "12V / 24V LiFePO₄ & Portable Power Datasheet (PDF)",
+  "relatedProductSlugs": ["lar-1280-12-8v", "lar-2560-25-6v", "pps-5000"],
+  "relatedArticleSlugs": ["low-temperature-lithium-battery-winter-guide", "lithium-bess-export-compliance-un38-3-msds-guide"],
+  "relatedCaseSlugs": ["electric-heavy-trucks"],
+  "showCalculatorLink": true
 }

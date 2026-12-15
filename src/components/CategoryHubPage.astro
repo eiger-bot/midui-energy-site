@@ -1,0 +1,89 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SelectionHero from '@/components/SelectionHero.astro';
+import EngineeringTable from '@/components/EngineeringTable.astro';
+import EngineeringResources from '@/components/EngineeringResources.astro';
+import OptimizedImage from '@/components/OptimizedImage.astro';
+import FaqSection from '@/components/FaqSection.astro';
+import { categoryHubs, type HubSlug } from '@/data/category-hubs';
+import { getAllBlogPosts, getAllCases, getAllProducts, getSiteConfig, resolveRelated } from '@/lib/content';
+import { buildFaqSchema, buildProductCatalogSchema, getBaseUrl } from '@/lib/geo';
+
+interface Props { slug: HubSlug }
+const { slug } = Astro.props;
+const site = getSiteConfig();
+const category = site.productCategories.find(c => c.slug === slug)!;
+const hub = categoryHubs[slug];
+const products = getAllProducts().filter(p => p.category === slug);
+const [featured] = resolveRelated(products, [hub.featured]);
+const guides = resolveRelated(getAllBlogPosts(), hub.guides);
+const applications = resolveRelated(getAllCases(), hub.cases);
+const path = '/products/' + slug + '/';
+const url = getBaseUrl(site) + path;
+const breadcrumbs = [
+  { name: 'Home', url: '/' }, { name: 'Battery & BESS', url: '/products/' }, { name: category.name, url: path },
+];
+const rows = products.flatMap(p => hub.rows(p).map(cells => ({
+  cells, href: cells[0] === 'CIES-241K' ? '/products/cies-241k/' : '/products/' + p.slug + '/',
+})));
+const itemList = { ...buildProductCatalogSchema(products, site), '@id': url + '#itemlist', name: hub.title };
+const dateModified = products.map(p => p.updatedDate).filter(Boolean).sort().at(-1);
+const heading = 'text-2xl sm:text-3xl tracking-tight font-extrabold text-glacier-navy';
+const container = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
+---
+<BaseLayout title={hub.title + ' | ' + site.brandName} description={category.description}
+  solidHeader pageType="CollectionPage" breadcrumbs={breadcrumbs} dateModified={dateModified}
+  jsonLd={[itemList, buildFaqSchema(hub.faqs, url)]} ogImage={featured.image} ogImageAlt={featured.imageAlt}
+  speakableSelectors={['h1', '[data-overview]']}>
+  <SelectionHero breadcrumbs={breadcrumbs} title={hub.title} overview={hub.overview} product={featured} eyebrow="Engineering selection guide" />
+  <div class={container}>
+    {slug === 'high-voltage-ci-ess' && (
+      <a href="/products/cies-241k/" class="mt-8 flex flex-wrap gap-3 items-center justify-between rounded-xl bg-glacier-navy px-6 py-5 text-white hover:bg-brand-dark">
+        <span><strong class="block text-lg">CIES-241K · 241 kWh commercial BESS cabinet</strong>
+          <span class="text-sm text-sky-100">Check 122.88 kW at nominal voltage and 99.84 kW at the bottom of the DC window.</span>
+        </span>
+        <span class="font-bold text-sm">Review PCS sizing &amp; RFQ scope →</span>
+      </a>
+    )}
+    <section id="compare" class="scroll-mt-20 py-12 lg:py-16">
+      <h2 class={heading}>{hub.comparison}</h2>
+      <p class="my-4 text-sm text-ink-muted">Select a row to open its specifications. <span class="md:hidden">Scroll sideways for all columns.</span></p>
+      <EngineeringTable caption={hub.comparison} columns={hub.columns} rows={rows} />
+      <p class="mt-4 text-sm leading-relaxed text-ink-muted">{hub.note}</p>
+    </section>
+    <section class="pb-14" aria-labelledby="models">
+      <h2 id="models" class={heading}>Explore the {category.shortName} range</h2>
+      <div class:list={['mt-6 grid gap-5', products.length > 1 && 'sm:grid-cols-2', products.length >= 3 && 'lg:grid-cols-3']} data-product-cards>
+        {products.map(p => (
+          <a href={'/products/' + p.slug + '/'} class:list={['group grid rounded-xl bg-white p-5 border border-slate-200 hover:border-brand hover:shadow-md transition', products.length === 1 && 'sm:grid-cols-[1fr_2fr] items-center gap-6']}>
+            <OptimizedImage src={p.image} alt={p.imageAlt} class="h-44 w-full object-contain" sizes="(min-width:1024px) 350px, (min-width:640px) 45vw, 90vw" loading="lazy" />
+            <div class="mt-4 flex flex-col">
+              <h3 class="text-lg font-bold text-ink group-hover:text-brand-dark">{p.model}</h3>
+              <p class="mt-2 text-sm text-ink-muted leading-relaxed">{p.shortTagline}</p>
+              <span class="mt-auto pt-5 font-bold text-sm text-brand-dark">View specifications →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+  <section class="bg-glacier-navy text-white py-12">
+    <div class={container + ' grid md:grid-cols-2 gap-8 lg:gap-16'}>
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">Standard supply</h2>
+        <p class="mt-4 leading-relaxed text-slate-200">{hub.standard}</p>
+        <a href={'/contact/?product=' + encodeURIComponent(category.name)} class="inline-block mt-6 rounded-md bg-white px-5 py-3 text-sm font-bold text-brand-dark hover:bg-brand-light">Request an engineering review →</a>
+      </div>
+      <div>
+        <h2 class="text-2xl font-bold">OEM / ODM &amp; RFQ checklist</h2>
+        <ul class="mt-4 grid gap-3">
+          {hub.rfq.map(point => <li class="flex gap-3 text-sm leading-relaxed text-slate-100"><span class="text-glacier-sky" aria-hidden="true">✓</span>{point}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+  <div class={container + ' pb-14'}>
+    <EngineeringResources guides={guides} applications={applications} showCalculatorLink calculatorNote={hub.tool} />
+  </div>
+  <FaqSection compact faqs={hub.faqs} titlePrefix={category.shortName} titleHighlight="FAQ" bgClass="bg-surface-alt" />
+</BaseLayout>

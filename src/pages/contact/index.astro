@@ -27,13 +27,13 @@ const breadcrumbs = [
 
 <BaseLayout
   title={`Contact Us & Request a Quote | ${site.brandName}`}
-  description={`Contact ${site.companyFullName} for commercial BESS quotations, solid-state & low-temperature battery samples, and OEM/ODM partnerships.`}
+  description={`Contact ${site.companyFullName} for storage system quotations, cold-weather UAV cell data and joint manufacturing or OEM/ODM project reviews.`}
   pageType="ContactPage"
   breadcrumbs={breadcrumbs}
 >
   <PageBanner
     title="Contact Us"
-    subtitle="Request Factory Pricing, Technical Datasheets, or OEM/ODM Customization"
+    subtitle="Request a Project Quote, Technical Datasheets or an OEM/ODM Review"
     breadcrumbs={breadcrumbs}
   />
 
@@ -46,7 +46,7 @@ const breadcrumbs = [
             Send an <span class="text-brand">Inquiry</span>
           </h2>
           <p class="mt-2 text-sm text-ink-muted">
-            Fill out your requirements below and our export sales engineers will reply within 24 business hours.
+            Share your requirements so our export sales engineers can review the model, technical scope and delivery terms.
           </p>
 
           <form
@@ -175,7 +175,7 @@ const breadcrumbs = [
         <!-- Right: Signature Glacier Navy Direct Contact Card -->
         <div class="lg:col-span-5 space-y-6">
           <div class="rounded-2xl bg-[#0B1F33] text-white p-7 sm:p-8 shadow-lg border border-sky-900/50">
-            <span class="text-xs font-bold uppercase tracking-widest text-[#38BDF8]">Direct Factory Contact</span>
+            <span class="text-xs font-bold uppercase tracking-widest text-[#38BDF8]">Supply Chain &amp; Engineering Team</span>
             <h3 class="mt-2 text-2xl font-extrabold">{site.companyFullName}</h3>
 
             <!-- Direct Executive / Sales Contacts (GSD & MD) -->
@@ -285,11 +285,13 @@ const breadcrumbs = [
   const statusBox = document.getElementById('inquiry-status');
   const submitBtn = document.getElementById('inquiry-submit-btn') as HTMLButtonElement | null;
 
-  // Pre-fill product model when clicking "Inquire Now" from a product page
-  const prefillProduct = new URLSearchParams(window.location.search).get('product');
-  if (prefillProduct && productInput) {
-    productInput.value = prefillProduct;
-  }
+  // Preserve drafts restored by the browser. URL values are plain text only.
+  const params = new URLSearchParams(window.location.search);
+  const prefillProduct = params.get('product');
+  const summary = params.get('summary');
+  const messageInput = document.getElementById('f-message') as HTMLTextAreaElement | null;
+  if (prefillProduct && productInput && !productInput.value) productInput.value = prefillProduct;
+  if (summary && messageInput && !messageInput.value) messageInput.value = summary;
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -309,6 +311,7 @@ const breadcrumbs = [
 
     // If Web3Forms key is not configured yet, open pre-filled email client and notify cleanly
     if (accessKeys.length === 0) {
+      window.dispatchEvent(new CustomEvent('midui:inquiry-unsent'));
       const subject = encodeURIComponent(
         `[Website Inquiry] ${formData.get('product') || 'Battery / Energy Storage'}`
       );
@@ -344,13 +347,14 @@ const breadcrumbs = [
       }
       if (delivered) {
         statusBox.className = 'rounded-lg p-4 text-sm font-medium bg-brand-light text-brand-dark border border-brand/30';
-        statusBox.textContent = 'Thank you! Your inquiry has been received. Our engineering sales team will respond within 24 hours.';
+        statusBox.textContent = 'Thank you! Your inquiry has been received by our engineering sales team.';
         statusBox.classList.remove('hidden');
         form.reset();
       } else {
         throw new Error('Submission failed');
       }
     } catch {
+      window.dispatchEvent(new CustomEvent('midui:inquiry-unsent'));
       statusBox.className = 'rounded-lg p-4 text-sm font-medium bg-red-50 text-red-700 border border-red-200';
       statusBox.innerHTML = `Could not submit automatically. Please email us directly at <a href="mailto:${allFallbackEmails}" class="underline font-bold">${fallbackEmail}</a>.`;
       statusBox.classList.remove('hidden');

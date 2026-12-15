@@ -18,7 +18,9 @@ const collectEndpoint = analytics.collectEndpoint || '/api/analytics/collect';
       }
       window.gtag = gtag;
       gtag('js', new Date());
-      gtag('config', gaId, { anonymize_ip: true });
+      const gaLocation = new URL(window.location.href);
+      gaLocation.searchParams.delete('summary');
+      gtag('config', gaId, { anonymize_ip: true, page_location: gaLocation.href });
     </script>
   </>
 )}
@@ -32,6 +34,7 @@ const collectEndpoint = analytics.collectEndpoint || '/api/analytics/collect';
 
         var STORAGE_VID = 've_analytics_vid';
         var STORAGE_LOCAL_VISITS = 've_local_visits_v1';
+        var STORAGE_FIRST_SOURCE = 've_first_source_v1';
 
         function getVisitorId() {
           try {
@@ -90,8 +93,8 @@ const collectEndpoint = analytics.collectEndpoint || '/api/analytics/collect';
           if (!rawRef) return 'Direct';
           try {
             var u = new URL(rawRef);
-            if (u.hostname === window.location.hostname) return 'Internal';
             var host = u.hostname.replace(/^www\./, '').toLowerCase();
+            if (host === window.location.hostname.replace(/^www\./, '')) return 'Internal';
             var path = (u.pathname || '').toLowerCase();
 
             // GEO: Generative AI Search Engines (check before general google/bing)
@@ -135,6 +138,31 @@ const collectEndpoint = analytics.collectEndpoint || '/api/analytics/collect';
             return 'Direct';
           }
         }
+
+        function pageAttribution() {
+          var referrer = '';
+          try {
+            var url = new URL(document.referrer);
+            // Keep passwords, queries and fragments out of storage and telemetry.
+            if (/^https?:$/.test(url.protocol)) referrer = (url.origin + url.pathname).slice(0, 300);
+          } catch (e) {}
+          var source = normalizeReferrer(referrer, window.location.search);
+          var current = { referrer: referrer, source: source };
+          try {
+            var first = JSON.parse(sessionStorage.getItem(STORAGE_FIRST_SOURCE) || 'null');
+            if (source === 'Internal' || source === 'Direct') {
+              if (first && typeof first.source === 'string' && typeof first.referrer === 'string') return first;
+            } else if (!first) {
+              // Also retain known utm_source campaigns when a browser withholds Referer.
+              sessionStorage.setItem(STORAGE_FIRST_SOURCE, JSON.stringify(current));
+            }
+          } catch (e) {
+            // Disabled storage must not block analytics for this page.
+          }
+          return current;
+        }
+
+        var attribution = enableSelfHosted ? pageAttribution() : null;
 
         function guessLocalGeo() {
           var tz = '';
@@ -191,8 +219,8 @@ const collectEndpoint = analytics.collectEndpoint || '/api/analytics/collect';
             eventType: eventType || 'pageview',
             path: extraPath || pathname,
             title: (document.title || '').slice(0, 140),
-            referrer: (document.referrer || '').slice(0, 300),
-            source: normalizeReferrer(document.referrer, window.location.search),
+            referrer: attribution.referrer,
+            source: attribution.source,
             device: detectDevice(),
             vid: getVisitorId(),
             lang: (navigator.language || '').slice(0, 20),
@@ -239,12 +267,21 @@ const collectEndpoint = analytics.collectEndpoint || '/api/analytics/collect';
         // Send initial pageview
         sendTelemetry('pageview');
 
-        // Track key B2B inquiry interactions (WhatsApp, Email & Inquiry Form Submit)
+        // Record datasheet clicks separately from inquiries and pageviews.
         document.addEventListener('click', function (ev) {
           var target = ev.target && ev.target.closest ? ev.target.closest('a') : null;
           if (!target) return;
           var href = target.getAttribute('href') || '';
-          if (href.indexOf('mailto:') === 0) {
+          if (/^\/datasheets\/[^/?#]+\.pdf(?:[?#]|$)/i.test(href)) {
+            var filePath = href.split(/[?#]/)[0];
+            sendTelemetry('datasheet_download', filePath);
+            if (gaId && typeof window.gtag === 'function') {
+              window.gtag('event', 'datasheet_download', {
+                page_path: pathname,
+                file_name: filePath.split('/').pop(),
+              });
+            }
+          } else if (href.indexOf('mailto:') === 0) {
             sendTelemetry('email_click', pathname);
             if (gaId && typeof window.gtag === 'function') {
               window.gtag('event', 'email_click', { page_path: pathname });
@@ -258,21 +295,25 @@ const collectEndpoint = analytics.collectEndpoint || '/api/analytics/collect';
         });
 
         window.addEventListener('midui:inquiry-attempt', function () {
-          // The collector treats unknown event names as pageviews.
           if (gaId && typeof window.gtag === 'function') {
             window.gtag('event', 'inquiry_attempt', { page_path: pathname });
           }
         });
 
+        // Record one outcome per submission. A success already includes the initial attempt.
+        window.addEventListener('midui:inquiry-unsent', function () {
+          sendTelemetry('inquiry_submit_attempt', pathname);
+        });
+
         window.addEventListener('midui:inquiry-success', function () {
-          sendTelemetry('inquiry_submit', pathname);
+          sendTelemetry('inquiry_submit_success', pathname);
           if (gaId && typeof window.gtag === 'function') {
             window.gtag('event', 'generate_lead', { page_path: pathname });
           }
         });
 
         window.addEventListener('midui:calculator-used', function (ev) {
-          // Track calculator engagement in GA4 only so D1 inquiryClicks (all non-pageview events) stays strictly for inquiries.
+          // Calculator engagement remains a separate GA4 event.
           if (gaId && typeof window.gtag === 'function') {
             var detail = ev && ev.detail ? ev.detail : {};
             window.gtag('event', 'bess_calculator_used', {

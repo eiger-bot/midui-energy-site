@@ -18,6 +18,7 @@ export const GET: APIRoute = () => {
     'Google-Extended',
     'Googlebot',
     'Bingbot',
+    'Applebot',
     'Applebot-Extended',
     'Amazonbot',
     'CCBot',

@@ -3,7 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import FaqSection from '@/components/FaqSection.astro';
 import OptimizedImage from '@/components/OptimizedImage.astro';
 import { getAllBlogPosts, getAllCases, getHomeContent, getSiteConfig } from '@/lib/content';
-import { buildFaqSchema, getBaseUrl } from '@/lib/geo';
+import { buildFaqSchema, caseEvidenceLabel, getBaseUrl } from '@/lib/geo';
 
 const site = getSiteConfig();
 const home = getHomeContent();
@@ -16,13 +16,12 @@ const homeFaqJsonLd = homeFaqs.length > 0 ? buildFaqSchema(homeFaqs, `${getBaseU
 <BaseLayout
   title={site.defaultSeo.title}
   description={site.defaultSeo.description}
-  keywords={site.defaultSeo.keywords}
   ogImage={site.defaultSeo.ogImage}
   speakableSelectors={['h1', '[data-geo-summary]', '[data-geo-faq]']}
   jsonLd={homeFaqJsonLd}
 >
   <!-- 1. Full-Bleed Hero Carousel -->
-  <section class="relative h-[86vh] min-h-[580px] max-h-[820px] w-full overflow-hidden bg-[#071626]">
+  <section class="relative h-[calc(100svh-60px)] min-h-[500px] sm:h-[86vh] sm:min-h-[580px] max-h-[820px] w-full overflow-hidden bg-[#071626]">
     {home.heroSlides.map((slide, index) => (
       <div
         class:list={[
@@ -40,31 +39,31 @@ const homeFaqJsonLd = homeFaqs.length > 0 ? buildFaqSchema(homeFaqs, `${getBaseU
           fetchpriority={index === 0 ? 'high' : 'low'}
           decoding="async"
         />
-        <div class="absolute inset-0 bg-gradient-to-r from-[#071626]/88 via-[#0B1F33]/55 to-transparent"></div>
+        <div class="absolute inset-0 bg-[#071626]/30 sm:bg-transparent bg-gradient-to-r from-[#071626]/88 via-[#0B1F33]/55 to-transparent"></div>
 
-        <div class="absolute inset-0 flex items-center">
-          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-12">
+        <div class="absolute inset-x-0 top-20 bottom-[4.5rem] sm:inset-y-0 flex items-center">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full sm:pt-12">
             <div class="max-w-2xl text-white">
-              <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-500/20 border border-sky-400/55 text-[#7DD3FC] text-xs font-bold tracking-widest uppercase mb-5 backdrop-blur-xs">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-500/20 border border-sky-400/55 text-[#7DD3FC] text-[10px] sm:text-xs font-bold tracking-widest uppercase mb-3 sm:mb-5 backdrop-blur-xs">
                 <span class="w-1.5 h-1.5 rounded-full bg-[#38BDF8]"></span>
                 {slide.eyebrow}
               </span>
               {index === 0 ? (
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
+                <h1 class="text-[clamp(1.625rem,8vw,2.25rem)] sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
                   {slide.title}
                 </h1>
               ) : (
-                <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
+                <h2 class="text-[clamp(1.625rem,8vw,2.25rem)] sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
                   {slide.title}
                 </h2>
               )}
-              <p class="mt-5 text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl">
+              <p class="mt-4 sm:mt-5 text-sm sm:text-lg text-slate-100 leading-relaxed max-w-xl">
                 {slide.subtitle}
               </p>
-              <div class="mt-8 flex flex-wrap items-center gap-4">
+              <div class="mt-5 sm:mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
                 <a
                   href={slide.ctaLink}
-                  class="inline-flex items-center gap-2 px-7 py-3.5 rounded-md bg-brand hover:bg-brand-dark text-white font-semibold text-sm sm:text-base transition-all shadow-lg shadow-brand/25"
+                  class="inline-flex items-center gap-2 px-5 py-3 sm:px-7 sm:py-3.5 rounded-md bg-brand hover:bg-brand-dark text-white font-semibold text-sm sm:text-base transition-all shadow-lg shadow-brand/25"
                 >
                   {slide.ctaText}
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -73,7 +72,7 @@ const homeFaqJsonLd = homeFaqs.length > 0 ? buildFaqSchema(homeFaqs, `${getBaseU
                 </a>
                 <a
                   href="/contact/"
-                  class="inline-flex items-center px-7 py-3.5 rounded-md bg-white/12 hover:bg-white/20 backdrop-blur-sm border border-white/30 text-white font-semibold text-sm sm:text-base transition-all"
+                  class="inline-flex items-center px-5 py-3 sm:px-7 sm:py-3.5 rounded-md bg-white/12 hover:bg-white/20 backdrop-blur-sm border border-white/30 text-white font-semibold text-sm sm:text-base transition-all"
                 >
                   Request Datasheet
                 </a>
@@ -147,20 +146,26 @@ const homeFaqJsonLd = homeFaqs.length > 0 ? buildFaqSchema(homeFaqs, `${getBaseU
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {home.featuredSection.cards.map((card) => (
-          <article class="group bg-white rounded-xl border border-[#DCE8F2] shadow-[0_8px_30px_rgba(11,31,51,0.06)] hover:shadow-[0_14px_40px_rgba(2,132,199,0.16)] hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
+      <div class="grid grid-cols-1 sm:grid-cols-4 lg:grid-cols-12 gap-6">
+        {home.featuredSection.cards.map((card, index) => (
+          <article class:list={[
+            'group sm:col-span-2 bg-white rounded-xl border border-[#DCE8F2] shadow-[0_8px_30px_rgba(11,31,51,0.06)] hover:shadow-[0_14px_40px_rgba(2,132,199,0.16)] hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col',
+            index < 3 ? 'lg:col-span-4' : 'lg:col-span-3',
+            index === 6 && 'sm:col-start-2 lg:col-start-auto',
+          ]}>
             <a href={card.link} class="block bg-white p-6 aspect-[4/3] overflow-hidden border-b border-slate-100">
               <OptimizedImage
                 src={card.image}
                 alt={card.imageAlt}
                 class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
-                sizes="(min-width: 1280px) 340px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                sizes={index < 3
+                  ? '(min-width: 1280px) 340px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw'
+                  : '(min-width: 1280px) 240px, (min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw'}
                 loading="lazy"
               />
             </a>
-            <div class="p-7 pt-2 flex-1 flex flex-col">
-              <h3 class="text-xl font-bold text-ink group-hover:text-brand transition-colors">
+            <div class="p-5 pt-4 flex-1 flex flex-col">
+              <h3 class="text-xl font-bold text-ink group-hover:text-brand transition-colors [overflow-wrap:anywhere]">
                 <a href={card.link}>{card.title}</a>
               </h3>
               <p class="mt-3 text-sm text-ink-muted leading-relaxed flex-1">
@@ -216,7 +221,7 @@ const homeFaqJsonLd = homeFaqs.length > 0 ? buildFaqSchema(homeFaqs, `${getBaseU
           <span>INSPIRED BY MIDUI GLACIER, TIBET</span>
         </div>
         <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-          Named after China's iconic maritime glacier — symbolizing pure clean energy and unwavering reliability from sub-zero alpine peaks to homes, commercial microgrids, and deep-sea platforms worldwide.
+          The Midui Glacier gave our company its name. Our engineering reviews start with the conditions each system will face, from winter temperatures to underwater pressure.
         </p>
       </div>
     </div>
@@ -311,7 +316,7 @@ const homeFaqJsonLd = homeFaqs.length > 0 ? buildFaqSchema(homeFaqs, `${getBaseU
                 />
               </div>
               <div class="p-5">
-                <p class="text-[11px] font-bold uppercase tracking-wider text-brand">{c.location.split('—')[0].trim()}</p>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-brand">{caseEvidenceLabel(c.evidenceType)}</p>
                 <h3 class="mt-1.5 text-lg font-bold text-ink group-hover:text-brand transition-colors">
                   {c.shortTitle}
                 </h3>

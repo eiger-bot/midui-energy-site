@@ -1,0 +1,119 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SelectionHero from '@/components/SelectionHero.astro';
+import EngineeringTable from '@/components/EngineeringTable.astro';
+import { getAllProducts, getSiteConfig, resolveRelated } from '@/lib/content';
+import { getBaseUrl, requiredParam } from '@/lib/geo';
+
+const site = getSiteConfig();
+const [series] = resolveRelated(getAllProducts(), ['cies-128k-241k']);
+const variant = series.variants?.rows.find(row => row[0] === 'CIES-241K');
+if (!variant) throw new Error('CIES-241K missing from the CIES series');
+const [model, nominal, windowDC, energy, ratedPower, weight] = variant;
+const param = (label: RegExp) => requiredParam(series, label);
+const current = param(/^Charge \/ Discharge Current/);
+const discharge = parseFloat(current.split('/')[1]);
+const volts = parseFloat(nominal);
+const [low, high] = windowDC.split('–').map(v => parseFloat(v));
+const lowPower = (low * discharge / 1000).toFixed(2);
+const parallel = param(/^Scalability/);
+const count = Number(parallel.match(/\d+/)?.[0]);
+const bankMWh = count * parseFloat(energy) / 1000;
+if (!bankMWh || !low || !high || volts * discharge / 1000 !== parseFloat(ratedPower)) {
+  throw new Error('Review CIES-241K operating data before publishing');
+}
+const title = 'CIES-241K · 241 kWh LiFePO4 Commercial BESS Cabinet';
+const description = 'Review the 768 Vdc CIES-241K cabinet, 624–852 Vdc window, 122.88 kW DC rating and PCS limits. Download specifications and request an AC integration review.';
+const overview = 'For commercial peak shaving and solar shifting, start with the ' + energy + ' outdoor DC battery cabinet. MIDUI ENERGY coordinates supply chain services and joint smart manufacturing for the selected cabinet and project integration. Check the DC power available at low state of charge before committing to an AC dispatch target.';
+const path = '/products/cies-241k/';
+const pageUrl = getBaseUrl(site) + path;
+const parent = '/products/' + series.slug + '/';
+const breadcrumbs = [
+  { name: 'Home', url: '/' }, { name: 'Battery & BESS', url: '/products/' },
+  { name: 'HV & C&I BESS', url: '/products/high-voltage-ci-ess/' }, { name: model, url: path },
+];
+const inquiry = '/contact/?' + new URLSearchParams({
+  product: model,
+  summary: 'Please quote the ' + model + ' (' + energy + ', ' + volts + ' Vdc, ' + low + '–' + high +
+    ' Vdc) with a separate scope for PCS, cooling, fire protection and grid documentation.\nSite / grid voltage, target AC kW, duration and cabinet count to confirm.',
+});
+const specifications = [
+  ['Nominal energy', energy], ['Nominal voltage', volts + ' Vdc'], ['Operating window', low + '–' + high + ' Vdc'],
+  ['Nominal DC discharge', ratedPower], ['At minimum voltage', lowPower + ' kW DC at ' + discharge + ' A'],
+  ['Cell capacity', param(/^Nominal Cell/) + ' LiFePO₄'], ['Charge / discharge', current],
+  ['Enclosure / communication', param(/^Ingress/) + ' · ' + param(/^Communication/)],
+  ['Cabinet weight', weight], ['Width × depth × height', param(/^Dimensions/)],
+  ['Cycle conditions', param(/^Cycle Life/)], ['Parallel equipment', parallel],
+];
+const jsonLd = {
+  '@type': 'Product', '@id': pageUrl + '#product', name: title, sku: model, mpn: model,
+  description, url: pageUrl, image: getBaseUrl(site) + series.image,
+  brand: { '@type': 'Brand', name: site.brandName },
+  isVariantOf: { '@id': getBaseUrl(site) + parent + '#product' },
+  mainEntityOfPage: { '@id': pageUrl + '#webpage' },
+  additionalProperty: specifications.map(([name, value]) => ({ '@type': 'PropertyValue', name, value })),
+};
+const scope = [
+  ['Conversion', 'DC battery cabinet with a 120 A charge and 160 A discharge rating.', 'Specify an external or integrated PCS. Compare 100 kW and 125 kW classes against the entire DC window, efficiency and auxiliary loads.'],
+  ['Controls', 'CAN communication and a 7-inch touchscreen.', 'Match the PCS and EMS message map, firmware, setpoints and response to communication loss.'],
+  ['Thermal management', 'IP54 outdoor enclosure. Listed charge range 0–55°C and discharge range −20–55°C.', 'Review ambient extremes, altitude and duty cycle. Agree air or liquid cooling, heating, auxiliary consumption and derating.'],
+  ['Fire protection', 'The cabinet specification defines the battery and enclosure. The fire package requires a separate scope.', 'Agree detection, suppression options, alarms, shutdown interfaces and site acceptance tests.'],
+  ['Documentation', 'Catalog references include CE and UN38.3. Request evidence for the quoted model.', 'Confirm the grid code, PCS certificates, utility studies and installation approvals required at the destination.'],
+].map(cells => ({ cells }));
+const resources = [
+  [parent, 'Compare all eight CIES cabinets'],
+  ['/insights/ci-bess-peak-shaving-sizing-roi-guide/', 'Calculate peak-shaving ROI'],
+  ['/bess-calculator/', 'Size a bank with the BESS Calculator'],
+  ['/cases/#commercial-industrial-ess', 'Review a five-cabinet design example'],
+];
+---
+<BaseLayout title="CIES-241K 241 kWh LiFePO4 BESS Cabinet | MIDUI ENERGY" {description} solidHeader
+  pageType="ItemPage" ogType="product" ogImage={series.image} ogImageAlt={series.imageAlt} dateModified={series.updatedDate}
+  jsonLd={jsonLd} breadcrumbs={breadcrumbs} speakableSelectors={['h1', '[data-overview]']}>
+  <SelectionHero {breadcrumbs} {overview} {title} product={series} {inquiry} eyebrow="Commercial storage · Procurement guide" />
+  <div class="max-w-7xl px-4 sm:px-6 lg:px-8 mx-auto py-12 lg:py-16 space-y-14">
+    <section>
+      <h2 class="text-2xl sm:text-3xl font-extrabold">How much power reaches the PCS?</h2>
+      <p class="text-ink-muted max-w-3xl mt-3 leading-relaxed">At a fixed discharge current, DC power falls as the battery voltage drops. Both figures below assume the BMS permits {discharge} A at the operating point.</p>
+      <div class="mt-6 grid md:grid-cols-2 gap-4">
+        {[[volts, ratedPower, 'Nominal voltage'], [low, lowPower + ' kW', 'Minimum operating voltage']].map(([voltage, power, label]) => (
+          <div class="rounded-xl bg-glacier-navy p-6 text-white">
+            <h3 class="font-semibold text-sky-200">{label}</h3>
+            <p class="mt-3 text-3xl sm:text-4xl font-extrabold tabular-nums">{power} DC</p>
+            <p class="mt-3 text-sm text-slate-200">{voltage} V × {discharge} A ÷ 1,000</p>
+          </div>
+        ))}
+      </div>
+      <p class="mt-5 rounded-lg border-l-4 border-brand bg-glacier-ice p-5 text-sm leading-relaxed">
+        <strong>Check the lowest DC voltage first.</strong> At {low} V, the cabinet is already below 100 kW before conversion losses. A single cabinet cannot guarantee 100 kW AC across this window. A 125 kW PCS nameplate also exceeds the cabinet’s nominal DC power. Request a dispatch curve with temperature, auxiliary loads and inverter efficiency included.
+      </p>
+    </section>
+    <section>
+      <h2 class="text-2xl sm:text-3xl font-extrabold">CIES-241K cabinet specifications</h2>
+      <dl class="grid mt-6 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 border-b border-slate-200">
+        {specifications.map(([label, value]) => (
+          <div class="border-t border-slate-200 py-4">
+            <dt class="text-sm text-ink-muted">{label}</dt>
+            <dd class="mt-1 font-bold text-glacier-navy">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="mt-5 text-ink-muted leading-relaxed">
+        <strong class="text-ink">3.85 MWh class.</strong> {count} × {energy} gives {bankMWh.toFixed(3)} MWh nominal DC storage with the Level 3 Parallel Box. Apply the usable state-of-charge window and conversion losses to estimate delivered AC energy.
+        <a class="font-bold text-brand-dark hover:underline" href={parent}>Compare the CIES 128K–241K series →</a>
+      </p>
+    </section>
+    <section>
+      <h2 class="text-2xl sm:text-3xl font-extrabold mb-6">DC Battery Cabinet Scope vs Project-Configured AC BESS Integration</h2>
+      <EngineeringTable caption="Cabinet and site integration responsibilities" columns={['Scope', 'Standard DC battery cabinet', 'Confirm in the project RFQ']} rows={scope} />
+    </section>
+    <section class="bg-surface-alt rounded-xl p-6 lg:p-8">
+      <h2 class="text-2xl font-extrabold">Prepare a cabinet or integrated BESS quotation</h2>
+      <p class="mt-3 text-ink-muted leading-relaxed">Include interval demand data, target AC power and duration, grid voltage, connection rules, site conditions and a single-line diagram. Specify who supplies the PCS, controls, commissioning and test reports.</p>
+      <a class="inline-block mt-5 rounded-md bg-brand-dark text-white text-sm font-bold py-3 px-5 hover:bg-glacier-navy" href={inquiry}>Request a CIES-241K Quote →</a>
+      <nav aria-label="CIES engineering resources" class="mt-6 pt-5 border-t border-slate-200 grid sm:grid-cols-2 gap-4">
+        {resources.map(([href, text]) => <a class="font-semibold text-sm text-brand-dark hover:underline" href={href}>{text} →</a>)}
+      </nav>
+    </section>
+  </div>
+</BaseLayout>

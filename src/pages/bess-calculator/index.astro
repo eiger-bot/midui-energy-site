@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageBanner from '@/components/PageBanner.astro';
-import { getAllProducts, getSiteConfig, type ProductItem } from '@/lib/content';
-import { findParamValue, getBaseUrl } from '@/lib/geo';
+import { getAllProducts, getSiteConfig, resolveRelated, type ProductItem } from '@/lib/content';
+import { getBaseUrl } from '@/lib/geo';
+import { benchmarks, buildSizingCatalog, formatTarget, readNumber, sizeSystem, spec } from '@/lib/bess-sizing';
 
 const site = getSiteConfig();
 const title = 'BESS Sizing & ROI Calculator';
@@ -12,7 +13,7 @@ const pageUrl = `${getBaseUrl(site)}${pagePath}`;
 const breadcrumbs = [{ name: 'Home', url: '/' }, { name: 'BESS Calculator', url: pagePath }];
 const application = {
   '@type': 'WebApplication',
-  '@id': `${pageUrl}#calculator`,
+  '@id': `${pageUrl}#webapp`,
   name: title,
   url: pageUrl,
   description,
@@ -26,87 +27,14 @@ const application = {
 };
 
 const products = getAllProducts();
-const getProduct = (slug: string) => {
-  const product = products.find((item) => item.slug === slug);
-  if (!product) throw new Error(`Missing calculator product ${slug}`);
-  return product;
-};
 const productHref = (product: ProductItem) => `/products/${product.slug}/`;
-const spec = (product: ProductItem, label: RegExp) => {
-  const value = findParamValue(product, [label]);
-  if (!value) throw new Error(`Missing ${label} for ${product.slug}`);
-  return value;
-};
-const readNumber = (value: string | undefined, pattern: RegExp) => {
-  const number = value?.match(pattern)?.[1];
-  if (number === undefined) throw new Error(`Cannot read ${pattern} from ${value}`);
-  return Number(number.replaceAll(',', ''));
-};
-
-function getVariants(slug: string, kind: 'unit' | 'tower' | 'cabinet') {
-  const product = getProduct(slug);
-  const variants = product.variants;
-  if (!variants?.rows.length) throw new Error(`Missing calculator variants for ${slug}`);
-  const parallel = spec(product, /^Scalability$/);
-  const maxParallel = readNumber(parallel, /Max\.\s*(\d+)/i);
-  const cycleLife = spec(product, /^Cycle Life$/);
-  const protection = spec(product, /^Ingress Protection$/);
-  const temperature = spec(product, /^Operating Temperature$/);
-  const chargeMin = readNumber(temperature, /Charge: (-?\d+)/);
-  const dischargeMin = readNumber(temperature, /Discharge: (-?\d+)/);
-  const stackedLv = slug === 'air-5220-s-series';
-  const energyColumn = variants.headers.findIndex((label) => /^(?:Battery Energy|Energy \(kWh\))$/.test(label));
-  const energyPattern = /([\d.]+) kWh/;
-  const baseEnergy = readNumber(variants.rows[0][energyColumn], energyPattern);
-
-  return variants.rows.map((row) => {
-    const column = (header: RegExp) => row[variants.headers.findIndex((label) => header.test(label))];
-    const energy = readNumber(row[energyColumn], energyPattern);
-    const powerSpec = column(/^(?:Rated Discharge Power|Charge \/ Discharge) \((?:A \/ )?kW\)$/)
-      ?? spec(product, /^(Charge \/ Discharge Power|Rated Discharge Power|Discharge Current & Power)$/);
-    return {
-      model: row[0],
-      href: productHref(product),
-      kind,
-      energy,
-      power: readNumber(powerSpec, /([\d.]+)\s*kW(?!.*kW)/),
-      voltage: column(/^Nominal (?:Voltage|Vdc)$/) ?? spec(product, /^Nominal Voltage$/),
-      operatingVoltage: column(/^Operating Vdc$/),
-      protection,
-      temperature,
-      chargeMin,
-      dischargeMin,
-      cycleLife,
-      cycles: readNumber(cycleLife, /([\d,]+) Cycles/),
-      maxCount: stackedLv
-        ? Math.floor(maxParallel / Math.round(energy / baseEnergy))
-        : maxParallel,
-      parallelBox: parallel.includes('Level 3 Parallel Box') && 'Level 3 Parallel Box',
-    };
-  });
-}
-
-const hv = getProduct('air-5220-h-series');
-const supercap = getProduct('supercapacitor-48v-165f');
-const cell = getProduct('cell-314ah-md-lfp314');
+const [hv, supercap, cell] = resolveRelated(products, ['air-5220-h-series', 'supercapacitor-48v-165f', 'cell-314ah-md-lfp314']);
 const temperature = spec(hv, /^Operating Temperature$/);
 const dischargeMin = readNumber(temperature, /Discharge: (-?\d+)/);
 const hybridGuide = '/insights/supercapacitor-vs-lifepo4-hybrid-bess-guide/';
-const catalog = {
-  lv: [
-    ...getVariants('lite-5220-air-5220', 'unit'),
-    ...getVariants('lite-10k5-air-11k7', 'unit'),
-    ...getVariants('lite-14k3-air-16k', 'unit'),
-    ...getVariants('air-5220-s-series', 'tower'),
-    ...getVariants('air-28k6-air-32k1', 'cabinet'),
-  ],
-  hv: getVariants(hv.slug, 'tower'),
-  ci: getVariants('cies-128k-241k', 'cabinet'),
-  supercapModel: supercap.model,
-  dod: 0.8,
-  homeEfficiency: 0.92,
-  ciEfficiency: 0.85,
-};
+const catalog = buildSizingCatalog(products);
+const referenceRows = benchmarks.map((input) => ({ input, ...sizeSystem(catalog, input) }));
+const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
 const homeFields = [
   { id: 'home-load', label: 'Daily evening or backup load (kWh/day)', min: 3, max: 60, step: 0.5, initial: 12 },
   { id: 'home-reserve', label: 'Backup autonomy (days)', min: 0.5, max: 3, step: 0.5, initial: 1 },
@@ -131,12 +59,13 @@ const numberClass = 'w-full min-w-0 rounded-lg border border-slate-300 bg-white 
 <BaseLayout title={`${title} | ${site.brandName}`} description={description} breadcrumbs={breadcrumbs} jsonLd={application}>
   <PageBanner
     title={title}
-    subtitle="Estimate residential backup capacity, commercial peak-shaving power, and tariff savings before requesting a factory quote."
+    subtitle="Estimate residential backup capacity, commercial peak-shaving power and tariff savings before requesting a project quote."
     breadcrumbs={breadcrumbs}
   />
 
   <section class="bg-surface-alt py-10 sm:py-14" aria-label="Battery sizing and savings estimator">
     <div id="bess-calculator" data-catalog={JSON.stringify(catalog)} class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <p class="mb-4 text-right text-sm"><a href="#benchmarks" class={linkClass}>Compare six reference configurations ↓</a></p>
       <div class="grid gap-2 rounded-xl border border-slate-200 bg-white p-2 shadow-sm sm:grid-cols-2" role="tablist" aria-label="Calculator mode">
         {modes.map((mode, index) => (
           <button
@@ -230,7 +159,7 @@ const numberClass = 'w-full min-w-0 rounded-lg border border-slate-300 bg-white 
                   <div class={resultClass}>
                     <h3 class="text-sm font-semibold text-ink-muted">Indicative simple payback</h3>
                     <p data-result="payback" class="mt-1 text-sm font-bold">Enter installed project cost to estimate.</p>
-                    <p class="mt-2 text-sm leading-relaxed text-ink-muted">Indicative Engineering Estimate — Request Factory Quote for Exact Project BOM &amp; Payback.</p>
+                    <p class="mt-2 text-sm leading-relaxed text-ink-muted">Confirm the equipment list, PCS rating and installed cost before assessing payback.</p>
                   </div>
                   <div data-result="hybrid" hidden class="rounded-xl border border-brand/20 bg-brand-light/60 p-4 text-sm leading-relaxed sm:p-5">
                     <h3 class="font-bold text-brand-dark">Hybrid architecture for short transients</h3>
@@ -240,7 +169,7 @@ const numberClass = 'w-full min-w-0 rounded-lg border border-slate-300 bg-white 
               )}
 
               <div class="flex flex-wrap items-start gap-3 pt-2">
-                <a data-result="quote" href="/contact/" class="inline-flex justify-center rounded-lg bg-brand-dark px-4 py-3 text-center text-sm font-bold text-white hover:bg-glacier-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-dark">Request Datasheets &amp; Factory Quote for This Sizing</a>
+                <a data-result="quote" href="/contact/" class="inline-flex justify-center rounded-lg bg-brand-dark px-4 py-3 text-center text-sm font-bold text-white hover:bg-glacier-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-dark">Request a Quote for This Configuration</a>
                 <button data-copy type="button" class="cursor-pointer rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-brand-dark hover:bg-brand-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-dark">Copy sizing summary</button>
               </div>
               <p data-copy-status role="status" class="text-sm text-ink-muted"></p>
@@ -250,6 +179,44 @@ const numberClass = 'w-full min-w-0 rounded-lg border border-slate-300 bg-white 
         </div>
       ))}
       <noscript><p class="mt-5 text-sm text-ink-muted">Enable JavaScript to calculate a configuration, or <a href="/contact/" class={linkClass}>send your requirements to engineering</a>.</p></noscript>
+    </div>
+  </section>
+
+  <section id="benchmarks" class="mx-auto max-w-6xl scroll-mt-24 px-4 pt-12 sm:px-6 sm:pt-16 lg:px-8" aria-labelledby="benchmarks-heading">
+    <h2 id="benchmarks-heading" class="text-2xl font-extrabold sm:text-3xl">Pre-Calculated Reference Sizing Benchmarks</h2>
+    <p class="mt-3 max-w-3xl text-sm leading-relaxed text-ink-muted">
+      Each example starts with energy needed at the load. The calculator selects the fewest units that meet the target, then the smallest installed capacity for that unit count.
+    </p>
+    <div class="mt-5 overflow-x-auto rounded-xl border border-slate-200" tabindex="0" role="region" aria-labelledby="benchmarks-heading">
+      <table class="w-full min-w-[720px] text-left text-sm tabular-nums" aria-describedby="benchmarks-notes">
+        <caption class="sr-only">Three home backup and three commercial peak-shaving examples at 80% depth of discharge</caption>
+        <thead class="bg-glacier-navy text-white">
+          <tr>
+            <th scope="col" class="px-4 py-3">Application</th>
+            <th scope="col" class="px-4 py-3">Daily energy</th>
+            <th scope="col" class="px-4 py-3">Backup or AC peak</th>
+            <th scope="col" class="px-4 py-3 text-right">Nominal target</th>
+            <th scope="col" class="px-4 py-3">Units × model</th>
+            <th scope="col" class="px-4 py-3 text-right">Installed</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200">
+          {referenceRows.map(({ input, need, variant, count, energy }) => (
+            <tr class="even:bg-surface-alt">
+              <th scope="row" class="px-4 py-4 font-semibold">{input.mode === 'home' ? `Home · ${input.architecture.toUpperCase()}` : 'C&I · Peak shaving'}</th>
+              <td class="whitespace-nowrap px-4 py-4">{input.mode === 'home' ? input.load : input.daily} kWh</td>
+              <td class="px-4 py-4">{input.mode === 'home' ? `${input.reserve} ${input.reserve === 1 ? 'day' : 'days'}` : `${input.peak} kW`}</td>
+              <td class="whitespace-nowrap px-4 py-4 text-right">{formatTarget(need)} kWh</td>
+              <td class="whitespace-nowrap px-4 py-4">{count} × <a href={variant.href} class={linkClass}>{variant.model}</a></td>
+              <td class="whitespace-nowrap px-4 py-4 text-right font-bold">{number.format(energy)} kWh</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <div id="benchmarks-notes" class="mt-4 space-y-2 text-sm leading-relaxed text-ink-muted">
+      <p>These estimates use 80% depth of discharge and conservative round-trip efficiencies of 92% for homes and 85% for C&amp;I. The <a href="/insights/ci-bess-peak-shaving-sizing-roi-guide/" class={linkClass}>peak-shaving ROI guide</a> uses 94% one-way discharge efficiency. That gives a smaller nominal target of about 199.5 kWh for the same 150 kWh dispatch.</p>
+      <p>Confirm AC output with the project PCS, battery voltage limits, conversion losses and auxiliary loads. For example, one <a href="/products/cies-241k/" class={linkClass}>CIES-241K</a> supplies only 99.84 kW DC at 624 V and 160 A. Sustaining 100 kW AC down to that voltage requires a revised configuration. Parallel CIES cabinets require a Level 3 Parallel Box.</p>
     </div>
   </section>
 
@@ -268,6 +235,7 @@ const numberClass = 'w-full min-w-0 rounded-lg border border-slate-300 bg-white 
         <h3 class="text-base font-bold text-ink">C&amp;I peak shaving and simple payback</h3>
         <ul class="mt-2 list-disc space-y-2 pl-5">
           <li>Nominal kWh = daily shift target ÷ (0.80 × 0.85). The model assumes one daily dispatch. It checks battery power using √0.85 as an estimated one-way conversion factor. Verify continuous AC power at the PCS.</li>
+          <li>For CIES-128K, sizing uses the 64 kW nominal DC limit. The cabinet table shows voltage × current reference values. Confirm model-specific continuous limits and derating with engineering.</li>
           <li>Annual gross savings ≈ feasible shifted kWh/day × tariff spread × operating days × 0.85. The model uses the lower end of the 85–90% efficiency assumption to discount spread-based revenue. An exact energy bill model needs both tariff prices and metered charging energy.</li>
           <li>10-year gross savings = annual savings × 10. Simple payback = installed cost ÷ annual gross savings. These estimates assume flat tariffs and dispatch and exclude demand charges, operating costs, degradation, financing and replacements.</li>
         </ul>
@@ -301,34 +269,11 @@ const numberClass = 'w-full min-w-0 rounded-lg border border-slate-300 bg-white 
 </BaseLayout>
 
 <script>
-  type Variant = {
-    model: string;
-    href: string;
-    kind: string;
-    energy: number;
-    power: number;
-    voltage: string;
-    operatingVoltage?: string;
-    protection: string;
-    temperature: string;
-    chargeMin: number;
-    dischargeMin: number;
-    cycleLife: string;
-    cycles: number;
-    maxCount: number;
-    parallelBox: string | false;
-  };
-  type Mode = 'home' | 'ci';
+  import { formatTarget, quoteHref, sizeSystem, type Catalog, type SizingInput } from '@/lib/bess-sizing';
+
+  type Mode = SizingInput['mode'];
   const calculator = document.querySelector<HTMLElement>('#bess-calculator')!;
-  const catalog = JSON.parse(calculator.dataset.catalog!) as {
-    lv: Variant[];
-    hv: Variant[];
-    ci: Variant[];
-    supercapModel: string;
-    dod: number;
-    homeEfficiency: number;
-    ciEfficiency: number;
-  };
+  const catalog = JSON.parse(calculator.dataset.catalog!) as Catalog;
   const { dod, homeEfficiency, ciEfficiency } = catalog;
   const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
   const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
@@ -339,15 +284,9 @@ const numberClass = 'w-full min-w-0 rounded-lg border border-slate-300 bg-white 
   const result = (mode: Mode, key: string) => panel(mode).querySelector<HTMLElement>(`[data-result="${key}"]`)!;
   const summaries: Record<Mode, string> = { home: '', ci: '' };
 
-  function match(variants: Variant[], needEnergy: number, needPower = 0, energyLimit = Infinity) {
-    return variants.map((variant) => {
-      const count = Math.max(Math.ceil(needEnergy / variant.energy), Math.ceil(needPower / variant.power));
-      return { variant, count, energy: variant.energy * count, power: variant.power * count };
-    }).filter(({ variant, count, energy }) => count <= variant.maxCount && energy <= energyLimit)
-      .sort((a, b) => a.count - b.count || a.energy - b.energy)[0];
-  }
-
-  function showConfiguration(mode: Mode, target: number, variant: Variant, count: number, limit = '') {
+  function showConfiguration(request: SizingInput, selection: ReturnType<typeof sizeSystem>, limit = '') {
+    const { mode } = request;
+    const { need, variant, count } = selection;
     const configuration = `${count} ${variant.kind}${count === 1 ? '' : 's in parallel'} × ${number.format(variant.energy)} kWh · ${number.format(count * variant.energy)} kWh installed`;
     const voltage = variant.operatingVoltage ? `${variant.voltage} nominal (${variant.operatingVoltage} operating)` : variant.voltage;
     const parallel = count > 1 && variant.parallelBox ? ` · Requires ${variant.parallelBox}` : '';
@@ -355,12 +294,12 @@ const numberClass = 'w-full min-w-0 rounded-lg border border-slate-300 bg-white 
     const product = result(mode, 'model') as HTMLAnchorElement;
     product.textContent = variant.model;
     product.href = variant.href;
-    result(mode, 'capacity').textContent = number.format(Math.ceil(target * 100) / 100);
+    result(mode, 'capacity').textContent = formatTarget(need);
     result(mode, 'configuration').textContent = details;
     result(mode, 'limit').textContent = limit;
     result(mode, 'limit').hidden = !limit;
     const quote = result(mode, 'quote') as HTMLAnchorElement;
-    quote.href = `/contact/?${new URLSearchParams({ product: variant.model })}`;
+    quote.href = quoteHref(request, selection);
     return `${variant.model} · ${details}`;
   }
 
@@ -370,9 +309,10 @@ const numberClass = 'w-full min-w-0 rounded-lg border border-slate-300 bg-white 
     const rate = value('home-rate');
     const temperature = value('home-temperature');
     const architecture = calculator.querySelector<HTMLSelectElement>('#home-architecture')!;
-    const need = load * reserve / (dod * homeEfficiency);
-    const { variant, count, energy } = match(architecture.value === 'hv' ? catalog.hv : catalog.lv, need)!;
-    const configuration = showConfiguration('home', need, variant, count);
+    const request: SizingInput = { mode: 'home', load, reserve, temperature, architecture: architecture.value === 'hv' ? 'hv' : 'lv' };
+    const selection = sizeSystem(catalog, request);
+    const { variant, need, energy } = selection;
+    const configuration = showConfiguration(request, selection);
     const annual = Math.min(load, energy * dod * homeEfficiency) * 365 * rate;
     const throughput = energy * dod * variant.cycles / 1000;
     result('home', 'annual').textContent = `${usd.format(annual)} / yr`;
@@ -391,7 +331,7 @@ const numberClass = 'w-full min-w-0 rounded-lg border border-slate-300 bg-white 
     summaries.home = [
       'MIDUI ENERGY — Home Solar ESS Sizing',
       `Daily load: ${load} kWh/day · Autonomy: ${reserve} days · Effective savings rate: ${rate} USD/kWh · Minimum ambient: ${temperature} °C`,
-      `Architecture: ${architecture.selectedOptions[0].text} · Nominal target: ${number.format(Math.ceil(need * 100) / 100)} kWh`,
+      `Architecture: ${architecture.selectedOptions[0].text} · Nominal target: ${formatTarget(need)} kWh`,
       configuration,
       `Estimated annual savings: ${usd.format(annual)} · Estimated lifetime DC throughput: ${number.format(throughput)} MWh`,
       coldNote,
@@ -406,21 +346,14 @@ const numberClass = 'w-full min-w-0 rounded-lg border border-slate-300 bg-white 
     const days = value('ci-days');
     const cost = input('ci-cost');
     const hybrid = input('ci-pulse').checked;
-    const need = daily / (dod * ciEfficiency);
+    const request: SizingInput = { mode: 'ci', daily, peak, hybrid };
+    const selection = sizeSystem(catalog, request);
+    const { need, energy, power, limited } = selection;
     const conversion = Math.sqrt(ciEfficiency);
-    const maxCabinet = catalog.ci.reduce((largest, variant) => variant.energy > largest.energy ? variant : largest);
-    const matchAtTarget = (need < 100 ? match(catalog.hv, need, peak / conversion, 100) : undefined)
-      ?? match(catalog.ci, need, peak / conversion);
-    const { variant, count, energy, power } = matchAtTarget ?? {
-      variant: maxCabinet,
-      count: maxCabinet.maxCount,
-      energy: maxCabinet.maxCount * maxCabinet.energy,
-      power: maxCabinet.maxCount * maxCabinet.power,
-    };
     const feasible = Math.min(daily, energy * dod * ciEfficiency);
-    const powerNote = `${number.format(power)} kW rated battery discharge (DC) · ${number.format(power * conversion)} kW estimated AC before PCS limits`;
-    const limit = matchAtTarget ? '' : `Largest single catalog bank shown. Engineering must size additional banks or revise the dispatch target. Estimated one-cycle shift is capped at ${number.format(feasible)} kWh/day.`;
-    const configuration = showConfiguration('ci', need, variant, count, limit);
+    const powerNote = `${number.format(power)} kW DC at nominal voltage · ${number.format(power * conversion)} kW estimated AC before PCS limits. Check power at the lowest operating voltage and include auxiliary loads.`;
+    const limit = !limited ? '' : `Largest single catalog bank shown. Engineering must size additional banks or revise the dispatch target. Estimated one-cycle shift is capped at ${number.format(feasible)} kWh/day.`;
+    const configuration = showConfiguration(request, selection, limit);
     result('ci', 'configuration').textContent += ` · ${powerNote}`;
     const annual = feasible * rate * days * ciEfficiency;
     const payback = !cost.validity.valid ? 'Enter an installed cost from $1 to $1 billion.'
@@ -434,7 +367,7 @@ const numberClass = 'w-full min-w-0 rounded-lg border border-slate-300 bg-white 
     summaries.ci = [
       'MIDUI ENERGY — C&I BESS Peak-Shaving & ROI',
       `Daily shift target: ${daily} kWh/day · Peak discharge: ${peak} kW AC · Tariff spread: ${rate} USD/kWh · ${days} operating days/year`,
-      `Nominal target: ${number.format(Math.ceil(need * 100) / 100)} kWh`,
+      `Nominal target: ${formatTarget(need)} kWh`,
       configuration,
       powerNote,
       limit,

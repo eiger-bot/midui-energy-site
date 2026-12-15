@@ -1,6 +1,7 @@
 {
   "slug": "subsea-md-sub295",
   "order": 22,
+  "updatedDate": "2026-12-15",
   "category": "marine-subsea",
   "categoryLabel": "Marine & Subsea ESS",
   "model": "MD-SUB295 · 533mm Subsea Power Pack",
@@ -10,14 +11,14 @@
   "image": "/images/products/subsea-md-sub295.png",
   "imageAlt": "MIDUI ENERGY MD-SUB295 533mm High-Voltage 55.37kWh Subsea Propulsion Power Pack",
   "imageCaption": "Flagship 533mm hull high-voltage subsea power pack delivering 55.37 kWh with dual CAN + RS485 BMS.",
-  "seoTitle": "MD-SUB295 297.66V 55.37kWh 533mm Subsea Power Pack | MIDUI ENERGY",
+  "seoTitle": "MD-SUB295 297.66V 55.37 kWh Subsea Power Pack | MIDUI ENERGY",
   "seoDescription": "MD-SUB295 is a 297.66V 55.37 kWh propulsion battery for 533 mm subsea hulls, with 82S3P cells, CAN and RS485 BMS, and about 181 Wh/kg pack energy density.",
   "highlights": [
     "Flagship 55.37 kWh high-voltage propulsion battery pack (297.66V nominal, 82S3P) tailored for standard 533mm underwater hulls.",
     "High pack-level energy density (~181 Wh/kg at 305.9 kg) engineered for long-range offshore underwater vehicles and subsea stations.",
     "Dual-protocol industrial smart BMS (CAN + RS485) providing real-time insulation monitoring, thermal telemetry, and fault protection.",
     "Rigid structural marine frame (1,480 × 417 × 320 mm) designed for shock, vibration, and rapid module maintenance.",
-    "Backed by MIDUI ENERGY's full-stack 12V–520V subsea battery engineering and safety validation laboratory."
+    "Review interface drawings, pressure protection and test evidence for the intended vehicle with MIDUI ENERGY and its joint manufacturing partners."
   ],
   "parameters": [
     { "label": "Model", "value": "MD-SUB295" },
@@ -25,9 +26,16 @@
     { "label": "Nominal Voltage / Energy", "value": "297.66 V · 55.37 kWh" },
     { "label": "Cell Configuration", "value": "82S3P" },
     { "label": "Communication Interface", "value": "CAN + RS485 Smart BMS" },
+    { "label": "Housing & Integration", "value": "Rigid marine frame for a 533 mm hull. Confirm the vehicle pressure boundary separately." },
     { "label": "Dimensions (L × W × H)", "value": "1,480 × 417 × 320 mm" },
     { "label": "Weight", "value": "305.9 kg" },
     { "label": "Target Platforms", "value": "Large Offshore UUV / AUV Hulls, Subsea Work-Class Platforms & Underwater Power Modules" }
   ],
-  "notes": "Custom high-voltage subsea strings up to 520V DC, pressure-compensated oil-filled enclosures, and project-specific certification testing available."
+  "notes": "Custom strings up to 520 V DC and pressure-compensated oil-filled enclosures require separate engineering review. Confirm the pressure boundary, test plan, connectors and certification scope in the project RFQ.",
+  "datasheetUrl": "/datasheets/midui-md-sub-marine-subsea-battery-datasheet.pdf",
+  "datasheetLabel": "MD-SUB Marine & Subsea Battery Datasheet (PDF)",
+  "relatedProductSlugs": ["subsea-md-sub5740", "subsea-md-sub1493", "cell-35-5ah-md-uav35-5"],
+  "relatedArticleSlugs": ["subsea-auv-rov-pressure-tolerant-battery-guide", "lithium-bess-export-compliance-un38-3-msds-guide"],
+  "relatedCaseSlugs": ["subsea-marine-exploration"],
+  "showCalculatorLink": false
 }
