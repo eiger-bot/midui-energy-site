@@ -1,18 +1,7 @@
 {
   "version": 1,
-  "include": ["/*"],
-  "exclude": [
-    "/_astro/*",
-    "/images/*",
-    "/datasheets/*",
-    "/vendor/*",
-    "/d9e4a7c2b1f84e30a5c9d2f7e1b4a6c8.txt",
-    "/robots.txt",
-    "/sitemap-index.xml",
-    "/sitemap-*.xml",
-    "/llms.txt",
-    "/llms-full.txt",
-    "/catalog.json",
-    "/search-index.json"
-  ]
+  "include": [
+    "/api/analytics/*"
+  ],
+  "exclude": []
 }
