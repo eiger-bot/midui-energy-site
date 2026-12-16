@@ -12,7 +12,7 @@ const home = JSON.parse(read('site-content/home.json'));
 const { products, cases, insights, categories, comparisonMatrix } = catalog;
 const base = new URL(catalog.organization.website).origin;
 const order = ['low-voltage-ess', 'marine-subsea', 'supercapacitors', 'high-voltage-ci-ess', 'core-cells', '12v-24v-lifepo4', 'portable-power'];
-assert.deepEqual([products.length, cases.length, insights.length], [22, 6, 10]);
+assert.deepEqual([products.length, cases.length, insights.length], [22, 6, 12]);
 assert.deepEqual(categories.map((c) => c.slug), order);
 assert.deepEqual(home.featuredSection.cards.map((c) => c.link), order.map((slug) => '/products/' + slug + '/'));
 assert.deepEqual(categories.map(c => c.url), order.map(slug => base + '/products/' + slug + '/'));
@@ -52,7 +52,7 @@ for (const [, entry] of entries) {
   }
   pages.set(pathname, { url, html, main, lastmod, simulated });
 }
-assert.equal(pages.size, 49);
+assert.equal(pages.size, 51);
 assert.equal(pages.get('/privacy-policy/').simulated.slice(0, 10), '2026-12-09');
 for (const route of ['/', '/contact/', '/manufacturer/']) assert.equal(pages.get(route).main['@id'], base + '/#organization');
 for (const route of ['/products/', '/cases/', '/insights/']) assert.equal(pages.get(route).main['@id'], base + route + '#itemlist');

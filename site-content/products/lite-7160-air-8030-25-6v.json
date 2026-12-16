@@ -1,7 +1,7 @@
 {
   "slug": "lite-7160-air-8030-25-6v",
   "order": 6,
-  "updatedDate": "2026-12-15",
+  "updatedDate": "2026-12-16",
   "category": "12v-24v-lifepo4",
   "categoryLabel": "12V / 24V LiFePO4",
   "model": "lite 7160-25.6V & AIR 8030-25.6V",
@@ -47,7 +47,7 @@
   "datasheetUrl": "/datasheets/midui-12v-24v-and-portable-power-datasheet.pdf",
   "datasheetLabel": "12V / 24V LiFePO₄ & Portable Power Datasheet (PDF)",
   "relatedProductSlugs": ["lite-5240-air-5888-25-6v", "lite-2560-air-2610-25-6v", "lite-14k3-air-16k"],
-  "relatedArticleSlugs": ["solar-inverter-lifepo4-bms-communication-guide", "low-temperature-lithium-battery-winter-guide"],
+  "relatedArticleSlugs": ["12v-24v-lifepo4-lead-acid-replacement-wiring-guide", "solar-inverter-lifepo4-bms-communication-guide", "low-temperature-lithium-battery-winter-guide"],
   "relatedCaseSlugs": [],
   "showCalculatorLink": true
 }

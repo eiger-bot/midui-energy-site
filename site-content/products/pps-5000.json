@@ -1,7 +1,7 @@
 {
   "slug": "pps-5000",
   "order": 15,
-  "updatedDate": "2026-12-15",
+  "updatedDate": "2026-12-16",
   "category": "portable-power",
   "categoryLabel": "Portable Power Station",
   "model": "PPS 5000",
@@ -42,7 +42,7 @@
   "datasheetUrl": "/datasheets/midui-12v-24v-and-portable-power-datasheet.pdf",
   "datasheetLabel": "12V / 24V LiFePO₄ & Portable Power Datasheet (PDF)",
   "relatedProductSlugs": ["lar-1280-12-8v", "lar-2620-2940-12-8v", "lar-2560-25-6v"],
-  "relatedArticleSlugs": ["low-temperature-lithium-battery-winter-guide", "lithium-bess-export-compliance-un38-3-msds-guide"],
+  "relatedArticleSlugs": ["portable-solar-power-station-sizing-pv-string-guide", "low-temperature-lithium-battery-winter-guide", "lithium-bess-export-compliance-un38-3-msds-guide"],
   "relatedCaseSlugs": ["electric-heavy-trucks"],
   "showCalculatorLink": true
 }

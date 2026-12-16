@@ -54,7 +54,7 @@ for (const path of files) {
   documents.set(route, { dom, ids });
 }
 const publicPaths = [...documents.keys()].filter(p => p !== '/404.html' && !p.startsWith('/admin/'));
-assert.equal(publicPaths.length, 49);
+assert.equal(publicPaths.length, 51);
 assert.deepEqual(new Set(publicPaths), new Set(pages.keys()), 'sitemap must match the actual HTML tree');
 const mains = new Map(), graphs = new Map();
 for (const [path, {dom}] of documents) {
