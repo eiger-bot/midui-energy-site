@@ -53,11 +53,12 @@ export const GET: APIRoute = () => {
       `- **Canonical URL**: ${baseUrl}/`,
       `- **Company Address**: ${site.contact.address}`,
       `- **Sales Email**: ${site.contact.email}${site.contact.secondaryEmail ? ` / ${site.contact.secondaryEmail}` : ''}`,
-      `- **Phone / WhatsApp**: ${
+      `- **Phone**: ${
         site.contact.teamContacts?.length
           ? site.contact.teamContacts.map((p) => `${p.role} (${p.name}): ${p.phone}`).join(' | ')
           : site.contact.phone
       }`,
+      `- **WhatsApp**: https://wa.me/${site.contact.whatsapp}`,
       `- **Working Hours**: ${site.contact.workingHours}`,
       `- **Target Regions**: ${(site.geo?.areaServed || ['Global']).join(', ')}`,
       `- **Standards and documentation to verify**: ${site.footer.certifications.join(', ')}. Check each model for applicable documentation. ISO 9001 refers to quality management.`,

@@ -24,10 +24,10 @@ export interface TeamContactItem {
   roleFull: string;
   name: string;
   phone: string;
-  whatsapp: string;
+  whatsapp?: string;
   email: string;
   wechatQr: string;
-  whatsappQr: string;
+  whatsappQr?: string;
 }
 
 export interface SiteConfig {

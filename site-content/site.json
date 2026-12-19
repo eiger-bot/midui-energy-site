@@ -19,7 +19,7 @@
     "phone": "+86-13752791737",
     "secondaryPhone": "+86-13702084429",
     "whatsapp": "8613752791737",
-    "secondaryWhatsapp": "8613702084429",
+    "secondaryWhatsapp": "",
     "whatsappMessage": "Hello MIDUI ENERGY, I would like product datasheets and a quotation for an energy storage project.",
     "wechatId": "GSD Vincent / MD Adam",
     "wechatQrImage": "/images/brand/qr-vincent-wechat.png",
@@ -39,10 +39,8 @@
         "roleFull": "Managing Director",
         "name": "Adam",
         "phone": "+86-13702084429",
-        "whatsapp": "8613702084429",
         "email": "adam@midui-energy.com",
-        "wechatQr": "/images/brand/qr-adam-wechat.png",
-        "whatsappQr": "/images/brand/qr-adam-whatsapp.png"
+        "wechatQr": "/images/brand/qr-adam-wechat.png"
       }
     ],
     "address": "Room 725, 7/F, Jianshe Building, No. 76 Dongting Road, TEDA, Tianjin, China",

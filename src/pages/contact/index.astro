@@ -1,12 +1,12 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageBanner from '@/components/PageBanner.astro';
-import { getAllProducts, getSiteConfig } from '@/lib/content';
+import { getAllProducts, getSiteConfig, type TeamContactItem } from '@/lib/content';
 
 const site = getSiteConfig();
 const products = getAllProducts();
 const waMsg = encodeURIComponent(site.contact.whatsappMessage);
-const teamContacts = site.contact.teamContacts || [
+const teamContacts: TeamContactItem[] = site.contact.teamContacts || [
   {
     role: 'GSD',
     roleFull: 'Global Sales Director',
@@ -15,7 +15,6 @@ const teamContacts = site.contact.teamContacts || [
     whatsapp: site.contact.whatsapp,
     email: site.contact.email,
     wechatQr: site.contact.wechatQrImage,
-    whatsappQr: site.contact.wechatQrImage,
   },
 ];
 
@@ -181,7 +180,8 @@ const breadcrumbs = [
             <!-- Direct Executive / Sales Contacts (GSD & MD) -->
             <div class="mt-6 space-y-4">
               {teamContacts.map((person) => {
-                const personWaUrl = `https://wa.me/${person.whatsapp}?text=${waMsg}`;
+                const personWaUrl = person.whatsapp ? `https://wa.me/${person.whatsapp}?text=${waMsg}` : undefined;
+                const hasWhatsAppQr = Boolean(personWaUrl && person.whatsappQr);
                 return (
                   <div class="rounded-xl bg-white/6 border border-white/12 p-4 space-y-3">
                     <div class="flex items-center justify-between gap-2">
@@ -192,19 +192,21 @@ const breadcrumbs = [
                         <span class="font-bold text-white text-sm">{person.name}</span>
                         <span class="text-xs text-slate-300 hidden sm:inline">· {person.roleFull}</span>
                       </div>
-                      <a
-                        href={personWaUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="px-2.5 py-1 rounded bg-brand hover:bg-brand-dark text-white text-[11px] font-bold transition-colors shrink-0"
-                      >
-                        WhatsApp ↗
-                      </a>
+                      {personWaUrl && (
+                        <a
+                          href={personWaUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="px-2.5 py-1 rounded bg-brand hover:bg-brand-dark text-white text-[11px] font-bold transition-colors shrink-0"
+                        >
+                          WhatsApp ↗
+                        </a>
+                      )}
                     </div>
 
                     <div class="space-y-1 text-xs sm:text-sm">
                       <div>
-                        <span class="text-slate-400">Tel / WhatsApp: </span>
+                        <span class="text-slate-400">{personWaUrl ? 'Tel / WhatsApp: ' : 'Tel: '}</span>
                         <a href={`tel:${person.phone.replace(/[^+\d]/g, '')}`} class="font-semibold text-white hover:text-[#7DD3FC]">
                           {person.phone}
                         </a>
@@ -217,23 +219,25 @@ const breadcrumbs = [
                       </div>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-3 pt-1">
-                      <a
-                        href={personWaUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="flex flex-col items-center bg-white rounded-lg p-2.5 text-center hover:ring-2 hover:ring-[#38BDF8] transition-all"
-                      >
-                        <img
-                          src={person.whatsappQr}
-                          alt={`${person.role} ${person.name} WhatsApp QR Code`}
-                          class="w-24 h-24 object-contain"
-                          width="500"
-                          height="500"
-                          loading="lazy"
-                        />
-                        <span class="mt-1.5 text-[11px] font-bold text-slate-800">WhatsApp QR</span>
-                      </a>
+                    <div class:list={['grid gap-3 pt-1', hasWhatsAppQr ? 'grid-cols-2' : 'grid-cols-1 max-w-[150px]']}>
+                      {hasWhatsAppQr && (
+                        <a
+                          href={personWaUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="flex flex-col items-center bg-white rounded-lg p-2.5 text-center hover:ring-2 hover:ring-[#38BDF8] transition-all"
+                        >
+                          <img
+                            src={person.whatsappQr}
+                            alt={`${person.role} ${person.name} WhatsApp QR Code`}
+                            class="w-24 h-24 object-contain"
+                            width="500"
+                            height="500"
+                            loading="lazy"
+                          />
+                          <span class="mt-1.5 text-[11px] font-bold text-slate-800">WhatsApp QR</span>
+                        </a>
+                      )}
                       <div class="flex flex-col items-center bg-white rounded-lg p-2.5 text-center">
                         <img
                           src={person.wechatQr}
