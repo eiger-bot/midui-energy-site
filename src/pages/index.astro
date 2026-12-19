@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import SystemTopologySection from '@/components/SystemTopologySection.astro';
 import FaqSection from '@/components/FaqSection.astro';
 import OptimizedImage from '@/components/OptimizedImage.astro';
 import { getAllBlogPosts, getAllCases, getHomeContent, getSiteConfig } from '@/lib/content';
@@ -11,6 +12,24 @@ const cases = getAllCases();
 const posts = getAllBlogPosts().slice(0, 3);
 const homeFaqs = site.geo?.faqs || [];
 const homeFaqJsonLd = homeFaqs.length > 0 ? buildFaqSchema(homeFaqs, `${getBaseUrl(site)}/`) : undefined;
+const trustItems = [
+  ['IEC 62619 & UN38.3', 'Model-specific safety & transport docs'],
+  ['10-Year Warranty', '6,000–8,000 cycle LiFePO₄ platforms'],
+  ['OEM & Custom Branding', 'Logo, enclosure & BMS engineering'],
+  ['CAN / RS485 / RS232 BMS', 'Deye & Growatt system experience'],
+] as const;
+const categoryGroups = [
+  { id: 'core-bess', filter: 'Solar & BESS Systems', title: 'Core Solar & Energy Storage Systems', columns: 'md:grid-cols-2' },
+  { id: 'specialty', filter: 'Specialty & Core Cells', title: 'Specialty Engineering Power & Core Cells', columns: 'md:grid-cols-3' },
+] as const;
+const caseMetrics: Record<string, string> = {
+  'residential-solar-backup': '15.66 kWh nominal from three 5.22 kWh modules.',
+  'commercial-industrial-ess': 'Illustrative 1,205 kWh nominal DC from five 241 kWh cabinets.',
+  'alpine-offgrid-storage': 'Size for heater draw and verify restart after a cold soak.',
+  'electric-heavy-trucks': 'PPS 5000 delivers 4 kW battery-only AC. Combined PV and battery output is rated at 5 kW.',
+  'subsea-marine-exploration': 'MD-SUB295 offers 55.37 kWh for a 533 mm hull envelope.',
+  'industrial-uav-drones': '≥70% cell capacity retention at −40°C under specified discharge conditions.',
+};
 ---
 
 <BaseLayout
@@ -20,349 +39,211 @@ const homeFaqJsonLd = homeFaqs.length > 0 ? buildFaqSchema(homeFaqs, `${getBaseU
   speakableSelectors={['h1', '[data-geo-summary]', '[data-geo-faq]']}
   jsonLd={homeFaqJsonLd}
 >
-  <!-- 1. Full-Bleed Hero Carousel -->
-  <section class="relative h-[calc(100svh-60px)] min-h-[500px] sm:h-[86vh] sm:min-h-[580px] max-h-[820px] w-full overflow-hidden bg-[#071626]">
-    {home.heroSlides.map((slide, index) => (
-      <div
-        class:list={[
-          'hero-slide absolute inset-0 transition-opacity duration-700',
-          index === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none',
-        ]}
-        data-slide-index={index}
-      >
-        <OptimizedImage
-          src={slide.image}
-          alt={slide.imageAlt}
-          class="w-full h-full object-cover"
-          sizes="100vw"
-          loading={index === 0 ? 'eager' : 'lazy'}
-          fetchpriority={index === 0 ? 'high' : 'low'}
-          decoding="async"
-        />
-        <div class="absolute inset-0 bg-[#071626]/30 sm:bg-transparent bg-gradient-to-r from-[#071626]/88 via-[#0B1F33]/55 to-transparent"></div>
-
-        <div class="absolute inset-x-0 top-20 bottom-[4.5rem] sm:inset-y-0 flex items-center">
-          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full sm:pt-12">
-            <div class="max-w-2xl text-white">
-              <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-500/20 border border-sky-400/55 text-[#7DD3FC] text-[10px] sm:text-xs font-bold tracking-widest uppercase mb-3 sm:mb-5 backdrop-blur-xs">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#38BDF8]"></span>
-                {slide.eyebrow}
-              </span>
-              {index === 0 ? (
-                <h1 class="text-[clamp(1.625rem,8vw,2.25rem)] sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
+  <section id="home-hero" aria-label="Featured energy storage solutions" aria-roledescription="carousel" class="bg-footer text-white">
+    <div class="hero-stage relative grid isolate">
+      {home.heroSlides.map((slide, index) => {
+        const Heading = index === 0 ? 'h1' : 'h2';
+        return (
+          <div data-hero-slide data-active={index === 0 ? '' : undefined} inert={index !== 0}
+            aria-hidden={index !== 0 ? 'true' : undefined} role="group" aria-roledescription="slide"
+            aria-label={(index + 1) + ' of ' + home.heroSlides.length}
+            class="hero-slide relative col-start-1 row-start-1 grid items-center">
+            <OptimizedImage
+              src={slide.image} alt={slide.imageAlt}
+              class="absolute inset-0 size-full object-cover object-[65%_center] xl:object-center"
+              sizes="100vw" loading={index === 0 ? 'eager' : 'lazy'}
+              fetchpriority={index === 0 ? 'high' : 'low'} decoding="async"
+            />
+            <div class="hero-shade absolute inset-0"></div>
+            <div class="relative col-start-1 row-start-1 mx-auto w-full min-w-0 max-w-7xl px-5 pt-31 pb-21 sm:px-8 sm:pt-36 sm:pb-23 lg:px-10">
+              <div class="max-w-2xl">
+                <p class="mb-4 text-xs font-bold tracking-[0.16em] text-sky-200">{slide.eyebrow}</p>
+                <Heading class="max-w-[16ch] text-[clamp(2rem,5.8vw,4.5rem)] font-extrabold leading-[1.05] tracking-tight">
                   {slide.title}
-                </h1>
-              ) : (
-                <h2 class="text-[clamp(1.625rem,8vw,2.25rem)] sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
-                  {slide.title}
-                </h2>
-              )}
-              <p class="mt-4 sm:mt-5 text-sm sm:text-lg text-slate-100 leading-relaxed max-w-xl">
-                {slide.subtitle}
-              </p>
-              <div class="mt-5 sm:mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
-                <a
-                  href={slide.ctaLink}
-                  class="inline-flex items-center gap-2 px-5 py-3 sm:px-7 sm:py-3.5 rounded-md bg-brand hover:bg-brand-dark text-white font-semibold text-sm sm:text-base transition-all shadow-lg shadow-brand/25"
-                >
-                  {slide.ctaText}
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                </a>
-                <a
-                  href="/contact/"
-                  class="inline-flex items-center px-5 py-3 sm:px-7 sm:py-3.5 rounded-md bg-white/12 hover:bg-white/20 backdrop-blur-sm border border-white/30 text-white font-semibold text-sm sm:text-base transition-all"
-                >
-                  Request Datasheet
-                </a>
+                </Heading>
+                <p class="mt-4 max-w-[34rem] text-sm leading-relaxed text-slate-100 sm:mt-5 sm:text-lg">{slide.subtitle}</p>
+                <div class="mt-6 flex flex-wrap items-center gap-2.5 sm:mt-8 sm:gap-3">
+                  <a href={slide.ctaLink} class="button-primary hover:bg-brand-dark/85">
+                    {slide.ctaText} <span aria-hidden="true">→</span>
+                  </a>
+                  <a href={slide.secondaryCtaLink} class="inline-flex min-h-11 items-center rounded-xl border border-white/30 bg-footer/45 px-4 py-2.5 text-sm font-bold backdrop-blur-md transition-colors hover:bg-footer/75">
+                    {slide.secondaryCtaText}
+                  </a>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    ))}
+        );
+      })}
 
-    <!-- Hero Controls (Bottom Bar: Dash Indicators + Prev/Next Arrows, Never Occluding Headline or Floating Dock) -->
-    {home.heroSlides.length > 1 && (
-      <div class="absolute bottom-7 left-0 right-0 z-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            {home.heroSlides.map((_, idx) => (
-              <button
-                type="button"
-                class:list={[
-                  'hero-dot h-1.5 rounded-full transition-all cursor-pointer',
-                  idx === 0 ? 'w-10 bg-brand' : 'w-6 bg-white/45 hover:bg-white/75',
-                ]}
-                data-dot-index={idx}
-                aria-label={`Go to slide ${idx + 1}`}
-              />
-            ))}
+      {home.heroSlides.length > 1 && (
+        <div data-hero-controls hidden class="absolute inset-x-0 bottom-2 z-10">
+          <div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-8 lg:pl-10 lg:pr-[4.75rem] 2xl:pr-10">
+            <div class="flex items-center" role="group" aria-label="Choose slide">
+              {home.heroSlides.map((slide, index) => (
+                <button type="button" data-hero-dot aria-pressed={index === 0 ? 'true' : 'false'}
+                  aria-label={'Show slide ' + (index + 1) + ' — ' + slide.eyebrow}
+                  class="group grid min-h-11 min-w-11 cursor-pointer place-items-center rounded-full">
+                  <span class="h-1.5 w-4 rounded-full bg-white/70 transition-all group-aria-pressed:w-8 group-aria-pressed:bg-sky-300"></span>
+                </button>
+              ))}
+            </div>
+            <div class="flex gap-2">
+              <button type="button" id="hero-rotation" class="hero-icon" aria-label="Pause automatic slides" aria-pressed="false">
+                <svg data-pause aria-hidden="true" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5v14m6-14v14" stroke-linecap="round"/></svg>
+                <svg data-play hidden aria-hidden="true" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 10 7-10 7z" stroke-linejoin="round"/></svg>
+              </button>
+              <button type="button" id="hero-prev" class="hero-icon" aria-label="Previous slide">
+                <svg aria-hidden="true" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 19-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button type="button" id="hero-next" class="hero-icon" aria-label="Next slide">
+                <svg aria-hidden="true" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 5 7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
           </div>
-
-          <div class="flex items-center gap-2.5 lg:mr-14">
-            <button
-              id="hero-prev"
-              type="button"
-              class="w-10 h-10 rounded-full bg-black/45 hover:bg-brand border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
-              aria-label="Previous slide"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-              </svg>
-            </button>
-            <button
-              id="hero-next"
-              type="button"
-              class="w-10 h-10 rounded-full bg-black/45 hover:bg-brand border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
-              aria-label="Next slide"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
-          </div>
+          <p data-hero-status class="sr-only" role="status"></p>
         </div>
+      )}
+      <div class="relative z-[2] col-start-1 row-start-2 border-t border-white/12 bg-footer/72 backdrop-blur-xl">
+        <dl class="mx-auto grid max-w-7xl grid-cols-2 gap-x-4 gap-y-4 px-5 py-5 sm:px-8 lg:grid-cols-4 lg:gap-7 lg:px-10 lg:py-6">
+          {trustItems.map(([title, detail]) => (
+            <div>
+              <dt class="text-[13px] font-bold leading-snug sm:text-sm">{title}</dt>
+              <dd class="mt-1 text-xs leading-snug text-slate-200">{detail}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
-    )}
+    </div>
   </section>
 
-  <!-- 2. Dependable Lithium Battery (Product Categories Grid) -->
-  <section class="py-20 lg:py-24 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
-        <div class="lg:col-span-5">
-          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">
-            {home.featuredSection.titlePrefix}{' '}
-            <span class="text-brand">{home.featuredSection.titleHighlight}</span>
-          </h2>
-          <div class="w-16 h-1 bg-brand mt-4 rounded-full"></div>
-        </div>
-        <div class="lg:col-span-7">
-          <p class="text-ink-muted leading-relaxed text-base">
-            {home.featuredSection.intro}
-          </p>
-        </div>
+  <section class="bg-white py-16 lg:py-24">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <div class="mb-8 grid items-end gap-4 lg:grid-cols-2 lg:gap-12">
+        <h2 class="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          {home.featuredSection.titlePrefix} <span class="text-brand-dark">{home.featuredSection.titleHighlight}</span>
+        </h2>
+        <p class="max-w-2xl leading-relaxed text-ink-muted">{home.featuredSection.intro}</p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-4 lg:grid-cols-12 gap-6">
-        {home.featuredSection.cards.map((card, index) => (
-          <article class:list={[
-            'group sm:col-span-2 bg-white rounded-xl border border-[#DCE8F2] shadow-[0_8px_30px_rgba(11,31,51,0.06)] hover:shadow-[0_14px_40px_rgba(2,132,199,0.16)] hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col',
-            index < 3 ? 'lg:col-span-4' : 'lg:col-span-3',
-            index === 6 && 'sm:col-start-2 lg:col-start-auto',
-          ]}>
-            <a href={card.link} class="block bg-white p-6 aspect-[4/3] overflow-hidden border-b border-slate-100">
-              <OptimizedImage
-                src={card.image}
-                alt={card.imageAlt}
-                class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
-                sizes={index < 3
-                  ? '(min-width: 1280px) 340px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw'
-                  : '(min-width: 1280px) 240px, (min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw'}
-                loading="lazy"
-              />
-            </a>
-            <div class="p-5 pt-4 flex-1 flex flex-col">
-              <h3 class="text-xl font-bold text-ink group-hover:text-brand transition-colors [overflow-wrap:anywhere]">
-                <a href={card.link}>{card.title}</a>
-              </h3>
-              <p class="mt-3 text-sm text-ink-muted leading-relaxed flex-1">
-                {card.description}
-              </p>
-              <div class="mt-6 pt-4 border-t border-slate-100">
-                <a
-                  href={card.link}
-                  class="inline-flex items-center gap-2 text-sm font-bold text-brand hover:text-brand-dark transition-colors"
-                >
-                  Read More
-                  <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                </a>
-              </div>
+      <div data-category-filters hidden role="group" aria-label="Filter product categories" class="mb-9 w-fit max-w-full flex-wrap gap-1 rounded-[1.5rem] bg-surface-alt p-1.5 sm:rounded-full">
+        <button type="button" data-category-filter="all" aria-pressed="true" aria-controls="core-bess specialty" class="category-filter">
+          All Categories ({home.featuredSection.cards.length})
+        </button>
+        {categoryGroups.map(({ id, filter }) => (
+          <button type="button" data-category-filter={id} aria-pressed="false" aria-controls="core-bess specialty" class="category-filter">
+            {filter} ({home.featuredSection.cards.filter(card => card.group === id).length})
+          </button>
+        ))}
+      </div>
+
+      <div class="space-y-10">
+        {categoryGroups.map(({ id, title, columns }) => (
+          <section id={id} data-category-group aria-labelledby={id + '-title'} class="category-group">
+            <h3 id={id + '-title'} class="mb-4 text-xl font-bold tracking-tight text-ink sm:text-2xl">{title}</h3>
+            <div class:list={['grid grid-cols-1 gap-6', columns]}>
+              {home.featuredSection.cards.filter(card => card.group === id).map((card) => (
+                <article class="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200/60 bg-white shadow-surface transition-shadow hover:shadow-lg">
+                  <div class:list={['overflow-hidden bg-white p-5', id === 'core-bess' ? 'aspect-[16/8]' : 'aspect-[16/10]']}>
+                    <OptimizedImage src={card.image} alt={card.imageAlt}
+                      class="size-full object-contain transition-transform group-hover:scale-[1.035]"
+                      sizes={id === 'core-bess' ? '(min-width: 1280px) 558px, (min-width: 768px) 50vw, 100vw' : '(min-width: 1280px) 362px, (min-width: 768px) 33vw, 100vw'}
+                      loading="lazy" />
+                  </div>
+                  <div class="flex flex-1 flex-col items-start px-5 pb-4 sm:px-6">
+                    <span class="rounded-full bg-brand-light px-3 py-1 text-xs font-bold text-brand-dark">{card.badge}</span>
+                    <h4 class="mt-3 text-lg font-extrabold tracking-tight text-ink sm:text-xl">{card.title}</h4>
+                    <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">{card.description}</p>
+                    <a href={card.link} class="mt-2 inline-flex min-h-11 items-center gap-2 rounded-xl text-sm font-bold text-brand-dark hover:underline">
+                      {card.ctaText} <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </article>
+              ))}
             </div>
-          </article>
+          </section>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- 3. Reliable Battery Supplier & Manufacturing Expert -->
-  <section class="py-20 bg-surface-alt border-y border-slate-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">
-          {home.companyOverview.titlePrefix}{' '}
-          <span class="text-brand">{home.companyOverview.titleHighlight}</span>
-        </h2>
-        <div class="w-16 h-1 bg-brand mx-auto mt-4 rounded-full"></div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 text-ink-muted leading-relaxed text-[15.5px]" data-geo-summary>
+  <section class="bg-surface-alt py-16 lg:py-20">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <h2 class="max-w-4xl text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+        {home.companyOverview.titlePrefix} <span class="text-brand-dark">{home.companyOverview.titleHighlight}</span>
+      </h2>
+      <div class="mt-6 grid gap-4 leading-relaxed text-ink-muted md:grid-cols-2 md:gap-10" data-geo-summary>
         <p>{home.companyOverview.leftParagraph}</p>
         <p>{home.companyOverview.rightParagraph}</p>
       </div>
-
-      <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-6">
+      <dl class="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
         {home.companyOverview.stats.map((stat) => (
-          <div class="bg-white rounded-xl p-6 text-center border border-[#DCE8F2] border-t-[3px] border-t-brand shadow-sm">
-            <div class="text-3xl sm:text-4xl font-extrabold text-brand-dark tracking-tight">{stat.value}</div>
-            <div class="mt-2 text-xs sm:text-sm font-semibold text-ink-muted uppercase tracking-wide">{stat.label}</div>
+          <div class="flex flex-col-reverse items-start gap-2 rounded-2xl border border-slate-200/60 bg-white p-4 shadow-surface sm:p-6">
+            <dt class="text-xs font-semibold text-ink-muted sm:text-sm">{stat.label}</dt>
+            <dd class="text-xl font-extrabold tracking-tight text-brand-dark sm:text-3xl">{stat.value}</dd>
           </div>
         ))}
-      </div>
-
-      <!-- Signature MIDUI Glacier Heritage Bar (from 2026 Catalog Cover) -->
-      <div class="mt-8 rounded-xl bg-[#0B1F33] text-white px-6 py-4 sm:px-8 sm:py-5 flex flex-col md:flex-row md:items-center gap-3 md:gap-6 shadow-md border border-sky-900/60">
-        <div class="inline-flex items-center gap-2 text-xs font-extrabold tracking-widest uppercase text-[#38BDF8] shrink-0">
-          <span>◆</span>
-          <span>INSPIRED BY MIDUI GLACIER, TIBET</span>
+      </dl>
+      <div id="midui-glacier" class="mt-8 grid scroll-mt-28 grid-cols-1 overflow-hidden rounded-2xl border border-slate-200/60 bg-white shadow-surface md:grid-cols-[17rem_1fr]">
+        <div class="relative aspect-video overflow-hidden bg-glacier-navy md:aspect-auto md:min-h-[9.5rem]">
+          <OptimizedImage src="/images/banners/midui-glacier-solar-storage.jpg"
+            alt="Concept image of solar panels and battery storage against Midui Glacier in Tibet"
+            class="absolute inset-0 size-full object-cover object-[90%_center]"
+            sizes="(min-width: 768px) 272px, (min-width: 640px) calc(100vw - 66px), calc(100vw - 42px)" loading="lazy" />
+          <details class="absolute bottom-2 left-2 text-white">
+            <summary class="flex size-6 cursor-pointer list-none items-center justify-center rounded-full bg-glacier-navy/75 font-serif text-sm font-bold italic hover:bg-glacier-navy [&::-webkit-details-marker]:hidden"
+              aria-label="About this composite and photo credit" title="About this composite and photo credit">i</summary>
+            <p class="absolute bottom-7 left-0 w-60 rounded-lg bg-glacier-navy/95 px-3 py-2 text-xs leading-relaxed">
+              Equipment composited onto
+              <a class="underline" href="https://commons.wikimedia.org/wiki/File:Tibet_Midui_Glacier,Autumn_colour.jpg">Tibet Midui Glacier, Autumn Colour</a>
+              by Jan Reurink (<a class="whitespace-nowrap underline" href="https://creativecommons.org/licenses/by/2.0/" rel="license">CC BY 2.0</a>).
+            </p>
+          </details>
         </div>
-        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-          The Midui Glacier gave our company its name. Our engineering reviews start with the conditions each system will face, from winter temperatures to underwater pressure.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. Mid-Page Glacier Energy CTA Banner -->
-  <section class="relative py-24 lg:py-28 overflow-hidden bg-[#0B1F33]">
-    <OptimizedImage
-      src={home.midCta.image}
-      alt={home.midCta.imageAlt}
-      class="absolute inset-0 w-full h-full object-cover opacity-65"
-      sizes="100vw"
-      loading="lazy"
-    />
-    <div class="absolute inset-0 bg-gradient-to-b from-[#071626]/65 via-[#0B1F33]/55 to-[#071626]/75"></div>
-    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center text-white">
-      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
-        {home.midCta.title}
-      </h2>
-      <p class="mt-5 text-base sm:text-lg text-slate-200 max-w-2xl mx-auto">
-        {home.midCta.subtitle}
-      </p>
-      <div class="mt-8">
-        <a
-          href={home.midCta.buttonLink}
-          class="inline-flex items-center gap-2 px-8 py-4 rounded-md bg-brand hover:bg-brand-dark text-white font-bold text-base transition-colors shadow-xl"
-        >
-          {home.midCta.buttonText}
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-          </svg>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. Application Areas Horizontal Carousel -->
-  <section class="py-20 lg:py-24 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
-        <div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">
-            {home.applicationSection.titlePrefix}{' '}
-            <span class="text-brand">{home.applicationSection.titleHighlight}</span>
-          </h2>
-          <p class="mt-3 text-ink-muted max-w-xl text-sm sm:text-base">
-            {home.applicationSection.subtitle}
+        <div class="flex flex-col justify-center px-5 py-5 sm:px-7 sm:py-6">
+          <p class="text-xs font-bold tracking-wider text-brand-dark uppercase">Brand Origin · Midui Glacier, Tibet</p>
+          <h3 class="mt-1.5 text-lg font-extrabold tracking-tight text-ink sm:text-xl">Inspired by the Midui Glacier in Tibet</h3>
+          <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink-muted">
+            The Midui Glacier gave our company its name. We supply long-cycle LiFePO₄ for solar storage and review the conditions each system will face, from winter temperatures to underwater pressure.
           </p>
         </div>
-        <div class="flex items-center gap-2.5 shrink-0">
-          <button
-            id="cases-prev"
-            type="button"
-            class="w-10 h-10 rounded-full border border-slate-200 hover:border-brand hover:bg-brand hover:text-white flex items-center justify-center transition-colors cursor-pointer"
-            aria-label="Scroll cases left"
-          >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-          <button
-            id="cases-next"
-            type="button"
-            class="w-10 h-10 rounded-full border border-slate-200 hover:border-brand hover:bg-brand hover:text-white flex items-center justify-center transition-colors cursor-pointer"
-            aria-label="Scroll cases right"
-          >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
+      </div>
+    </div>
+  </section>
+
+  <SystemTopologySection />
+
+  <section class="bg-white py-16 lg:py-24">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 class="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+            {home.applicationSection.titlePrefix} <span class="text-brand-dark">{home.applicationSection.titleHighlight}</span>
+          </h2>
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">{home.applicationSection.subtitle}</p>
         </div>
+        <a href="/cases/" class="inline-flex min-h-11 items-center rounded-xl text-sm font-bold text-brand-dark hover:underline">Explore All Solutions →</a>
       </div>
-
-      <div
-        id="cases-track"
-        class="flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {cases.map((c) => {
-          const isProductImg = c.image.startsWith('/images/products/');
-          return (
-            <a
-              href={`/cases/#${c.slug}`}
-              class="group snap-start shrink-0 w-[280px] sm:w-[300px] lg:w-[295px] bg-white rounded-xl overflow-hidden border border-slate-100 shadow-md hover:shadow-xl transition-all"
-            >
-              <div class:list={['aspect-[4/3] overflow-hidden', isProductImg ? 'bg-white p-4 border-b border-slate-100 flex items-center justify-center' : 'bg-slate-50']}>
-                <OptimizedImage
-                  src={c.image}
-                  alt={c.imageAlt}
-                  class:list={['w-full h-full group-hover:scale-105 transition-transform duration-500', isProductImg ? 'object-contain' : 'object-cover']}
-                  sizes="(min-width: 1024px) 295px, (min-width: 640px) 300px, 280px"
-                  loading="lazy"
-                />
-              </div>
-              <div class="p-5">
-                <p class="text-[11px] font-bold uppercase tracking-wider text-brand">{caseEvidenceLabel(c.evidenceType)}</p>
-                <h3 class="mt-1.5 text-lg font-bold text-ink group-hover:text-brand transition-colors">
-                  {c.shortTitle}
-                </h3>
-                <p class="mt-2 text-xs text-ink-muted line-clamp-2 leading-relaxed">
-                  {c.summary}
-                </p>
-              </div>
-            </a>
-          );
-        })}
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {cases.map((c) => (
+          <a href={'/cases/#' + c.slug} class="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200/60 bg-white shadow-surface transition-shadow hover:shadow-lg">
+            <div class="aspect-[16/9] overflow-hidden bg-surface-alt">
+              <OptimizedImage src={c.image} alt={c.imageAlt}
+                class="size-full object-cover transition-transform group-hover:scale-[1.035]"
+                sizes="(min-width: 1280px) 384px, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" loading="lazy" />
+            </div>
+            <div class="flex flex-1 flex-col items-start p-5">
+              <span class="rounded-full bg-surface-alt px-2.5 py-1 text-xs font-bold text-brand-dark">{caseEvidenceLabel(c.evidenceType)}</span>
+              <h3 class="mt-3 text-lg font-extrabold tracking-tight text-ink group-hover:text-brand-dark">{c.shortTitle}</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">{caseMetrics[c.slug] ?? c.summary}</p>
+              <span class="mt-auto pt-3 text-sm font-bold text-brand-dark">View engineering case <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- 6. Glacier-Grade Sustainability Section -->
-  <section class="relative w-full min-h-[460px] lg:min-h-[520px] flex items-end bg-[#0B1F33] overflow-hidden">
-    <OptimizedImage
-      src={home.sustainability.image}
-      alt={home.sustainability.imageAlt}
-      class="absolute inset-0 w-full h-full object-cover"
-      sizes="100vw"
-      loading="lazy"
-    />
-    <div class="absolute inset-0 bg-gradient-to-t from-[#071626]/70 via-[#0B1F33]/20 to-[#071626]/30"></div>
-
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12 lg:py-16 flex justify-end">
-      <div class="bg-white/95 backdrop-blur-sm rounded-xl p-8 sm:p-10 max-w-xl shadow-2xl border-l-4 border-brand">
-        <span class="text-xs font-bold uppercase tracking-widest text-brand">Glacier-Grade Sustainability</span>
-        <h2 class="mt-2 text-3xl font-extrabold text-ink">{home.sustainability.title}</h2>
-        <p class="mt-4 text-sm sm:text-base text-ink-muted leading-relaxed">
-          {home.sustainability.description}
-        </p>
-        <a
-          href={home.sustainability.ctaLink}
-          class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-brand hover:text-brand-dark transition-colors"
-        >
-          {home.sustainability.ctaText}
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-          </svg>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. Industry Insights (SEO Content Hub) -->
   <section class="py-20 lg:py-24 bg-surface-alt">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
@@ -373,7 +254,7 @@ const homeFaqJsonLd = homeFaqs.length > 0 ? buildFaqSchema(homeFaqs, `${getBaseU
           </h2>
           <p class="mt-3 text-ink-muted text-sm sm:text-base">{home.insightsSection.subtitle}</p>
         </div>
-        <a href="/insights/" class="text-sm font-bold text-brand hover:text-brand-dark inline-flex items-center gap-1.5">
+        <a href="/insights/" class="text-sm font-bold text-brand hover:text-brand-dark inline-flex min-h-11 items-center gap-1.5">
           View All Guides
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
@@ -385,7 +266,7 @@ const homeFaqJsonLd = homeFaqs.length > 0 ? buildFaqSchema(homeFaqs, `${getBaseU
         {posts.map((post) => {
           const isProductImg = post.image.startsWith('/images/products/');
           return (
-            <article class="bg-white rounded-xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-lg transition-shadow flex flex-col">
+            <article class="bg-white rounded-2xl overflow-hidden border border-slate-200/60 shadow-surface hover:shadow-lg transition-shadow flex flex-col">
               <a
                 href={`/insights/${post.slug}/`}
                 class:list={['block aspect-[16/10] overflow-hidden', isProductImg ? 'bg-white p-4 border-b border-slate-100 flex items-center justify-center' : 'bg-slate-50']}
@@ -393,14 +274,14 @@ const homeFaqJsonLd = homeFaqs.length > 0 ? buildFaqSchema(homeFaqs, `${getBaseU
                 <OptimizedImage
                   src={post.image}
                   alt={post.imageAlt}
-                  class:list={['w-full h-full hover:scale-105 transition-transform duration-500', isProductImg ? 'object-contain' : 'object-cover']}
+                  class:list={['w-full h-full hover:scale-105 transition-transform ', isProductImg ? 'object-contain' : 'object-cover']}
                   sizes="(min-width: 1280px) 384px, (min-width: 768px) 33vw, 100vw"
                   loading="lazy"
                 />
               </a>
               <div class="p-6 flex-1 flex flex-col">
                 <div class="flex items-center gap-3 text-xs text-slate-500">
-                  <span class="px-2.5 py-0.5 rounded bg-brand-light text-brand-dark font-bold">{post.category}</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-brand-light text-brand-dark font-bold">{post.category}</span>
                   <time datetime={post.date}>{post.date}</time>
                 </div>
                 <h3 class="mt-3 text-lg font-bold text-ink leading-snug hover:text-brand transition-colors">
@@ -411,7 +292,7 @@ const homeFaqJsonLd = homeFaqs.length > 0 ? buildFaqSchema(homeFaqs, `${getBaseU
                 </p>
                 <a
                   href={`/insights/${post.slug}/`}
-                  class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-brand hover:text-brand-dark"
+                  class="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-brand hover:text-brand-dark"
                 >
                   Read Guide →
                 </a>
@@ -423,7 +304,6 @@ const homeFaqJsonLd = homeFaqs.length > 0 ? buildFaqSchema(homeFaqs, `${getBaseU
     </div>
   </section>
 
-  <!-- 8. B2B Procurement & Technical FAQ (GEO Citability Section) -->
   <FaqSection
     titlePrefix="B2B Procurement &"
     titleHighlight="Technical FAQ"
@@ -433,59 +313,130 @@ const homeFaqJsonLd = homeFaqs.length > 0 ? buildFaqSchema(homeFaqs, `${getBaseU
   />
 </BaseLayout>
 
+<style>
+  .hero-stage { grid-template-rows: minmax(30rem, auto) auto; }
+  .hero-slide {
+    grid-row: 1 / 3;
+    display: grid;
+    grid-template-rows: subgrid;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 240ms var(--ease-standard), visibility 240ms var(--ease-standard);
+  }
+  .hero-slide[data-active] { opacity: 1; visibility: visible; z-index: 1; }
+  .hero-stage > [data-hero-controls] { grid-area: 1 / 1 / 2 / 2; }
+  .hero-shade {
+    background: linear-gradient(90deg, rgb(7 22 38 / 88%), rgb(7 22 38 / 74%) 35%, rgb(7 22 38 / 10%) 100%),
+                linear-gradient(180deg, rgb(7 22 38 / 65%), transparent 30%, rgb(7 22 38 / 28%));
+  }
+  #home-hero :is(a, button):focus-visible { outline-color: #bae6fd; }
+  .hero-icon {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    cursor: pointer;
+    border: 1px solid rgb(255 255 255 / 24%);
+    border-radius: 999px;
+    background: rgb(7 22 38 / 65%);
+    transition: background-color 240ms var(--ease-standard);
+  }
+  .hero-icon:hover { background: var(--color-brand-dark); }
+  .hero-icon[hidden], .hero-icon svg[hidden] { display: none; }
+  .category-filter {
+    min-height: 44px;
+    border-radius: 999px;
+    padding: 0.5rem 0.875rem;
+    color: var(--color-ink-muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 240ms var(--ease-standard), background-color 240ms var(--ease-standard);
+  }
+  .category-filter:hover, .category-filter[aria-pressed="true"] { color: var(--color-brand-dark); }
+  .category-filter[aria-pressed="true"] { background: white; box-shadow: 0 1px 5px rgb(15 23 42 / 12%); }
+  .category-group { animation: group-enter 240ms var(--ease-standard); }
+  @keyframes group-enter { from { opacity: 0; } to { opacity: 1; } }
+  @media (max-width: 639px) {
+    .hero-shade { background: linear-gradient(180deg, rgb(7 22 38 / 85%), rgb(7 22 38 / 66%) 48%, rgb(7 22 38 / 79%)); }
+  }
+</style>
+
 <script>
-  // Hero Carousel Autoplay & Manual Navigation
-  const slides = Array.from(document.querySelectorAll('.hero-slide'));
-  const dots = Array.from(document.querySelectorAll('.hero-dot'));
+  const hero = document.querySelector<HTMLElement>('#home-hero');
+  const slides = Array.from(document.querySelectorAll<HTMLElement>('[data-hero-slide]'));
+  const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-hero-dot]'));
+  const rotation = document.querySelector<HTMLButtonElement>('#hero-rotation');
+  const controls = document.querySelector<HTMLElement>('[data-hero-controls]');
+  const status = document.querySelector<HTMLElement>('[data-hero-status]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
+  let timer: number | undefined;
+  let paused = false;
+  let hovered = false;
 
-  const showSlide = (idx: number) => {
-    if (!slides.length) return;
-    current = (idx + slides.length) % slides.length;
-    slides.forEach((el, i) => {
-      const active = i === current;
-      el.classList.toggle('opacity-100', active);
-      el.classList.toggle('z-10', active);
-      el.classList.toggle('opacity-0', !active);
-      el.classList.toggle('z-0', !active);
-      el.classList.toggle('pointer-events-none', !active);
+  function showSlide(index: number, announce = false) {
+    const next = (index + slides.length) % slides.length;
+    if (current === next) return;
+    current = next;
+    slides.forEach((slide, index) => {
+      const active = index === current;
+      slide.toggleAttribute('data-active', active);
+      slide.inert = !active;
+      slide.setAttribute('aria-hidden', String(!active));
+      dots[index]?.setAttribute('aria-pressed', String(active));
     });
-    dots.forEach((dot, i) => {
-      const active = i === current;
-      dot.classList.toggle('w-10', active);
-      dot.classList.toggle('bg-brand', active);
-      dot.classList.toggle('w-6', !active);
-      dot.classList.toggle('bg-white/45', !active);
+    if (status && announce) status.textContent = 'Slide ' + (current + 1) + ' of ' + slides.length;
+  }
+
+  function updateRotation() {
+    window.clearInterval(timer);
+    if (rotation) {
+      rotation.hidden = reducedMotion.matches;
+      rotation.querySelector('[data-play]')?.toggleAttribute('hidden', !paused);
+      rotation.querySelector('[data-pause]')?.toggleAttribute('hidden', paused);
+      rotation.setAttribute('aria-pressed', String(paused));
+      rotation.setAttribute('aria-label', paused ? 'Play automatic slides' : 'Pause automatic slides');
+    }
+    if (paused || hovered || reducedMotion.matches || document.hidden || hero?.contains(document.activeElement)) return;
+    timer = window.setInterval(() => showSlide(current + 1), 6500);
+  }
+
+  if (hero && controls && slides.length > 1) {
+    controls.hidden = false;
+    hero.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      hovered = true;
+      updateRotation();
     });
-  };
-
-  let timer = slides.length > 1 ? window.setInterval(() => showSlide(current + 1), 6500) : null;
-  const resetTimer = () => {
-    if (timer) window.clearInterval(timer);
-    if (slides.length > 1) timer = window.setInterval(() => showSlide(current + 1), 6500);
-  };
-
-  document.getElementById('hero-prev')?.addEventListener('click', () => {
-    showSlide(current - 1);
-    resetTimer();
-  });
-  document.getElementById('hero-next')?.addEventListener('click', () => {
-    showSlide(current + 1);
-    resetTimer();
-  });
-  dots.forEach((dot, i) => {
-    dot.addEventListener('click', () => {
-      showSlide(i);
-      resetTimer();
+    hero.addEventListener('pointerleave', () => {
+      hovered = false;
+      updateRotation();
     });
-  });
+    hero.addEventListener('focusin', updateRotation);
+    hero.addEventListener('focusout', () => window.setTimeout(updateRotation));
+    reducedMotion.addEventListener('change', updateRotation);
+    document.addEventListener('visibilitychange', updateRotation);
+    rotation?.addEventListener('click', () => {
+      paused = !paused;
+      updateRotation();
+    });
+    document.querySelector('#hero-prev')?.addEventListener('click', () => showSlide(current - 1, true));
+    document.querySelector('#hero-next')?.addEventListener('click', () => showSlide(current + 1, true));
+    dots.forEach((dot, index) => dot.addEventListener('click', () => showSlide(index, true)));
+    updateRotation();
+  }
 
-  // Application Areas Horizontal Carousel
-  const track = document.getElementById('cases-track');
-  document.getElementById('cases-prev')?.addEventListener('click', () => {
-    track?.scrollBy({ left: -330, behavior: 'smooth' });
-  });
-  document.getElementById('cases-next')?.addEventListener('click', () => {
-    track?.scrollBy({ left: 330, behavior: 'smooth' });
-  });
+  const filters = document.querySelector<HTMLElement>('[data-category-filters]');
+  const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-category-group]'));
+  const buttons = Array.from(filters?.querySelectorAll<HTMLButtonElement>('button') ?? []);
+  if (filters) {
+    filters.hidden = false;
+    filters.classList.add('flex');
+  }
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const filter = button.dataset.categoryFilter;
+    buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    groups.forEach(group => { group.hidden = filter !== 'all' && group.id !== filter; });
+  }));
 </script>

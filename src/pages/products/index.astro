@@ -12,7 +12,7 @@ const catalogJsonLd = buildProductCatalogSchema(products, site);
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
-  { name: 'Battery & BESS', url: '/products/' },
+  { name: 'Products', url: '/products/' },
 ];
 ---
 
@@ -30,31 +30,32 @@ const breadcrumbs = [
     breadcrumbs={breadcrumbs}
   />
 
-  <nav aria-label="Engineering selection by category" class="bg-surface-alt border-b border-slate-200">
+  <nav aria-label="Engineering selection by category" class="bg-surface-alt">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-      <div class="flex items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-x-4">
         <h2 class="font-bold text-ink">Compare models by category</h2>
-        <a class="text-sm font-bold text-brand-dark whitespace-nowrap hover:underline" href="/downloads/">Datasheets &amp; Docs →</a>
+        <a class="inline-flex min-h-11 items-center text-sm font-bold text-brand-dark hover:underline" href="/downloads/">Datasheets &amp; Docs →</a>
       </div>
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 mt-4">
         {categories.map((cat) => (
-          <a href={`/products/${cat.slug}/`} class="flex justify-between items-center gap-2 px-3 py-3 rounded-lg border border-slate-200 bg-white text-sm font-semibold text-ink hover:border-brand hover:text-brand-dark">
+          <a href={`/products/${cat.slug}/`} class="flex min-h-11 justify-between items-center gap-2 px-3 py-2 rounded-xl border border-slate-200/60 bg-white text-sm font-semibold text-ink shadow-surface transition-colors hover:text-brand-dark">
             {cat.shortName}<span class="text-brand-dark" aria-hidden="true">→</span>
           </a>
         ))}
-        <a href="/products/cies-241k/" class="px-3 py-3 rounded-lg bg-glacier-navy text-sm font-bold text-white hover:bg-brand-dark">CIES-241K engineering guide →</a>
+        <a href="/products/cies-241k/" class="flex min-h-11 items-center px-3 py-2 rounded-xl bg-glacier-navy text-sm font-bold text-white hover:bg-brand-dark">CIES-241K engineering guide →</a>
       </div>
     </div>
   </nav>
 
   <!-- Keep in-page filtering, including links bookmarked before the category pages existed. -->
-  <section class="bg-white border-b border-slate-200 md:sticky md:top-20 z-30">
+  <section class="bg-white/95 shadow-xs backdrop-blur-xl md:sticky md:top-20 z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-wrap items-center justify-center gap-2 py-3.5">
         <button
           type="button"
-          class="cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-colors bg-brand text-white cursor-pointer"
+          class="cat-tab min-h-11 px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-colors bg-brand-dark text-white cursor-pointer"
           data-category="all"
+          aria-pressed="true"
         >
           All Products ({products.length})
         </button>
@@ -63,8 +64,9 @@ const breadcrumbs = [
           return (
             <button
               type="button"
-              class="cat-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors bg-slate-100 text-slate-700 hover:bg-brand-light hover:text-brand-dark cursor-pointer"
+              class="cat-tab min-h-11 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors bg-slate-100 text-slate-700 hover:bg-brand-light hover:text-brand-dark cursor-pointer"
               data-category={cat.slug}
+              aria-pressed="false"
             >
               {cat.slug === 'core-cells' ? cat.shortName : cat.name} ({count})
             </button>
@@ -79,18 +81,18 @@ const breadcrumbs = [
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 lg:space-y-16" id="product-list">
       {products.map((product, index) => (
         <article
-          class="product-row grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center p-6 sm:p-8 rounded-2xl border border-[#DCE8F2] bg-white shadow-[0_8px_30px_rgba(11,31,51,0.05)] hover:shadow-[0_14px_38px_rgba(2,132,199,0.14)] transition-all"
+          class="product-row grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center p-5 sm:p-8 rounded-2xl border border-slate-200/60 bg-white shadow-surface hover:shadow-lg transition-shadow"
           data-product-category={product.category}
         >
           <div class:list={['lg:col-span-5', index % 2 === 1 ? 'lg:order-2' : 'lg:order-1']}>
             <a
               href={`/products/${product.slug}/`}
-              class="block bg-white rounded-xl p-4 sm:p-6 aspect-[4/3] overflow-hidden border border-slate-100"
+              class="block bg-white rounded-2xl p-4 sm:p-6 aspect-[4/3] overflow-hidden"
             >
               <OptimizedImage
                 src={product.image}
                 alt={product.imageAlt}
-                class="w-full h-full object-contain hover:scale-105 transition-transform duration-500"
+                class="w-full h-full object-contain hover:scale-[1.035] transition-transform"
                 sizes="(min-width: 1152px) 313px, (min-width: 1024px) 30vw, (min-width: 640px) calc(100vw - 164px), calc(100vw - 116px)"
                 loading="lazy"
               />
@@ -120,7 +122,7 @@ const breadcrumbs = [
             <div class="pt-4 flex flex-wrap items-center gap-3">
               <a
                 href={`/products/${product.slug}/`}
-                class="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-brand hover:bg-brand-dark text-white text-sm font-bold transition-colors"
+                class="button-primary"
               >
                 Read More &amp; Specs
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -129,7 +131,7 @@ const breadcrumbs = [
               </a>
               <a
                 href={`/contact/?product=${encodeURIComponent(product.model)}`}
-                class="inline-flex items-center px-6 py-3 rounded-md border border-slate-300 hover:border-brand hover:text-brand text-ink text-sm font-semibold transition-colors"
+                class="button-secondary"
               >
                 Inquire Now
               </a>
@@ -141,13 +143,10 @@ const breadcrumbs = [
   </section>
 
   <!-- Quick Series Comparison Matrix (Buyer Selection & GEO Reference Table) -->
-  <section class="py-16 lg:py-20 bg-surface-alt border-t border-slate-100" data-geo-matrix>
+  <section class="py-16 lg:py-20 bg-surface-alt" data-geo-matrix>
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mb-8">
-        <span class="inline-block px-3 py-1 rounded-full bg-brand-light text-brand-dark text-xs font-bold uppercase tracking-wider">
-          Engineering Selection Matrix
-        </span>
-        <h2 class="mt-3 text-2xl sm:text-3xl font-extrabold text-ink">
+      <div class="max-w-3xl mb-6">
+        <h2 id="product-tiers-title" class="text-2xl sm:text-3xl font-extrabold text-ink">
           Compare <span class="text-brand">Energy Storage Product Tiers</span>
         </h2>
         <p class="mt-2 text-sm sm:text-base text-ink-muted leading-relaxed">
@@ -155,27 +154,28 @@ const breadcrumbs = [
         </p>
       </div>
 
-      <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
-        <table class="w-full text-left border-collapse">
+      <p id="tiers-swipe-hint" class="mb-2 text-xs font-medium text-ink-muted lg:hidden">← Swipe sideways to compare all product tiers →</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="product-tiers-title" aria-describedby="tiers-swipe-hint">
+        <table class="sticky-first-column w-full border-separate border-spacing-0 text-left">
           <thead>
             <tr class="bg-[#0B1F33] text-white text-xs sm:text-sm">
-              <th class="py-3.5 px-4 font-bold whitespace-nowrap">Product Tier</th>
-              <th class="py-3.5 px-4 font-bold whitespace-nowrap">Nominal Voltage</th>
-              <th class="py-3.5 px-4 font-bold whitespace-nowrap">Capacity Range</th>
-              <th class="py-3.5 px-4 font-bold whitespace-nowrap">Max Scalability</th>
-              <th class="py-3.5 px-4 font-bold whitespace-nowrap">Cycle Life</th>
-              <th class="py-3.5 px-4 font-bold whitespace-nowrap">Protection</th>
-              <th class="py-3.5 px-4 font-bold">Typical Applications</th>
+              <th scope="col" class="py-3.5 px-4 font-bold whitespace-nowrap">Product Tier</th>
+              <th scope="col" class="py-3.5 px-4 font-bold whitespace-nowrap">Nominal Voltage</th>
+              <th scope="col" class="py-3.5 px-4 font-bold whitespace-nowrap">Capacity Range</th>
+              <th scope="col" class="py-3.5 px-4 font-bold whitespace-nowrap">Max Scalability</th>
+              <th scope="col" class="py-3.5 px-4 font-bold whitespace-nowrap">Cycle Life</th>
+              <th scope="col" class="py-3.5 px-4 font-bold whitespace-nowrap">Protection</th>
+              <th scope="col" class="py-3.5 px-4 font-bold">Typical Applications</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-200 text-xs sm:text-sm">
             {CATEGORY_COMPARISON_MATRIX.map((row, idx) => (
               <tr class={idx % 2 === 0 ? 'bg-white' : 'bg-surface-alt'}>
-                <td class="py-3.5 px-4 font-bold text-ink whitespace-nowrap">
-                  <a href={`/products/${row.categorySlug}/`} class="hover:text-brand transition-colors">
+                <th scope="row" class="min-w-28 max-w-36 px-3 text-left align-middle font-bold text-ink sm:max-w-52 sm:px-4">
+                  <a href={`/products/${row.categorySlug}/`} class="inline-flex min-h-11 items-center rounded-xl py-2.5 hover:text-brand-dark transition-colors">
                     {row.series}
                   </a>
-                </td>
+                </th>
                 <td class="py-3.5 px-4 text-slate-700 whitespace-nowrap">{row.voltage}</td>
                 <td class="py-3.5 px-4 text-slate-700 font-semibold whitespace-nowrap">{row.capacityRange}</td>
                 <td class="py-3.5 px-4 text-slate-700 whitespace-nowrap">{row.scalability}</td>
@@ -190,39 +190,28 @@ const breadcrumbs = [
     </div>
   </section>
 
-  <!-- Glacier Energy Bottom CTA Banner -->
-  <section class="relative py-20 overflow-hidden bg-[#0B1F33]">
-    <OptimizedImage
-      src="/images/banners/midui-glacier-cta.jpg"
-      alt="Midui Glacier energy storage engineering"
-      class="absolute inset-0 w-full h-full object-cover opacity-65"
-      sizes="100vw"
-      loading="lazy"
-    />
-    <div class="absolute inset-0 bg-[#071626]/65"></div>
-    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center text-white">
-      <h2 class="text-2xl sm:text-4xl font-extrabold">Need a Custom Voltage, Capacity, or OEM Enclosure?</h2>
-      <p class="mt-3 text-sm sm:text-base text-slate-100 max-w-2xl mx-auto">
-        Our battery engineers deliver custom BMS protocols, mechanical CAD drawings, and sample packs tailored to your project specifications.
-      </p>
-      <a
-        href="/contact/"
-        class="mt-7 inline-flex items-center gap-2 px-8 py-3.5 rounded-md bg-white text-brand-dark hover:bg-brand-light font-bold text-sm sm:text-base transition-colors shadow-lg"
-      >
-        Contact Engineering Team →
-      </a>
+  <section class="bg-surface-alt px-4 pb-16 sm:px-6 lg:px-8 lg:pb-20">
+    <div class="engineering-backdrop mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 rounded-2xl p-6 shadow-surface sm:p-9">
+      <div class="max-w-2xl">
+        <h2 class="text-2xl font-extrabold tracking-tight sm:text-3xl">Need a Custom Voltage, Capacity, or OEM Enclosure?</h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-200 sm:text-base">
+          Share your project specifications to review BMS protocols, enclosure drawings and sample packs with our engineering team and joint smart manufacturing partners.
+        </p>
+      </div>
+      <a href="/contact/" class="button-secondary">Contact Engineering Team <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </BaseLayout>
 
 <script>
-  const tabs = Array.from(document.querySelectorAll('.cat-tab'));
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.cat-tab'));
   const rows = Array.from(document.querySelectorAll('.product-row'));
 
   const setCategory = (cat: string, updateUrl = false) => {
     tabs.forEach((t) => {
       const active = t.getAttribute('data-category') === cat;
-      t.classList.toggle('bg-brand', active);
+      t.setAttribute('aria-pressed', String(active));
+      t.classList.toggle('bg-brand-dark', active);
       t.classList.toggle('text-white', active);
       t.classList.toggle('font-bold', active);
       t.classList.toggle('bg-slate-100', !active);

@@ -1,0 +1,72 @@
+---
+import { getSiteConfig } from '@/lib/content';
+
+interface Props {
+  model: string;
+}
+
+const { model } = Astro.props;
+const { contact } = getSiteConfig();
+const fullFormUrl = '/contact/?product=' + encodeURIComponent(model);
+const fieldClass = 'w-full min-h-11 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink';
+---
+
+<section id="quick-inquiry" aria-labelledby="quick-inquiry-title" tabindex="-1" class="scroll-mt-24 bg-surface-alt py-12 sm:py-16">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-8 rounded-2xl border border-slate-200/60 bg-white p-5 shadow-surface sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.55fr)] lg:gap-12">
+      <div>
+        <h2 id="quick-inquiry-title" class="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">Request a quote for {model}</h2>
+        <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+          Share your quantity and inverter or PCS requirements so we can check the configuration and prepare a quote.
+        </p>
+        <a href={fullFormUrl} class="mt-3 inline-flex min-h-11 items-center rounded-xl text-sm font-bold text-brand-dark hover:underline">
+          Prefer full RFQ form? Open Contact Page →
+        </a>
+      </div>
+
+      <form id="product-inquiry-form" method="post" class="min-w-0 space-y-4"
+        data-endpoint={contact.formEndpoint}
+        data-access-key={contact.web3formsAccessKey}
+        data-secondary-access-key={contact.secondaryWeb3formsAccessKey || ''}
+        data-fallback-email={contact.email}
+        data-secondary-email={contact.secondaryEmail || ''}
+      >
+        <input type="hidden" name="product" value={model} />
+        <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off" />
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="block text-sm font-semibold text-ink">
+            Business Email <span aria-hidden="true">*</span>
+            <input name="email" type="email" autocomplete="email" required class:list={[fieldClass, 'mt-1.5']} />
+          </label>
+          <label class="block text-sm font-semibold text-ink">
+            Company / Country
+            <input name="company_country" type="text" class:list={[fieldClass, 'mt-1.5']} />
+          </label>
+        </div>
+        <label class="block text-sm font-semibold text-ink">
+          Quantity, Inverter/PCS &amp; Project Notes <span aria-hidden="true">*</span>
+          <textarea name="message" rows="4" required class:list={[fieldClass, 'mt-1.5 block resize-y']}></textarea>
+        </label>
+        <label class="block text-sm font-semibold text-ink sm:max-w-xs">
+          Phone <span class="font-normal text-ink-muted">(optional)</span>
+          <input name="phone" type="tel" autocomplete="tel" class:list={[fieldClass, 'mt-1.5']} />
+        </label>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+          <button type="submit" disabled class="button-primary cursor-pointer disabled:cursor-default disabled:opacity-65">Submit Inquiry</button>
+          <a href="/privacy-policy/" class="inline-flex min-h-11 items-center text-xs font-semibold text-brand-dark underline">Privacy Policy</a>
+        </div>
+        <div role="status" class="empty:sr-only"></div>
+        <noscript>
+          <p class="text-sm text-ink-muted">Email your inquiry to <a class="underline" href={'mailto:' + contact.email}>{contact.email}</a>.</p>
+        </noscript>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { bindInquiryForm } from '@/lib/inquiry-form';
+
+  bindInquiryForm(document.querySelector<HTMLFormElement>('#product-inquiry-form'));
+</script>

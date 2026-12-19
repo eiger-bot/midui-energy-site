@@ -10,8 +10,12 @@
   --color-glacier-navy: #0B1F33;
   --color-ink: #0F172A;
   --color-ink-muted: #475569;
-  --color-surface-alt: #F6FAFD;
+  --color-surface-alt: #F5F8FB;
   --color-footer: #071626;
+  --shadow-surface: 0 2px 8px rgba(15, 23, 42, 0.04), 0 10px 28px rgba(15, 23, 42, 0.06);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --default-transition-duration: 240ms;
+  --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -24,8 +28,64 @@
   }
 
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+
+  picture > source {
+    display: none;
+  }
+}
+
+@layer components {
+  .button-primary,
+  .button-secondary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold transition-colors;
+  }
+
+  .button-primary {
+    @apply bg-brand-dark text-white hover:bg-glacier-navy;
+  }
+
+  .button-secondary {
+    @apply bg-white text-brand-dark inset-ring inset-ring-slate-200/70 hover:bg-brand-light;
+  }
+
+  .engineering-backdrop {
+    color: white;
+    background-color: var(--color-footer);
+    background-image:
+      radial-gradient(ellipse at 82% 12%, rgb(2 132 199 / 24%), transparent 58%),
+      linear-gradient(rgb(186 230 253 / 7%) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(186 230 253 / 7%) 1px, transparent 1px),
+      linear-gradient(135deg, #071626, #0B1F33 65%, #102c46);
+    background-size: auto, 32px 32px, 32px 32px, auto;
+  }
+
+  .table-scroll {
+    @apply overflow-x-auto overscroll-x-contain rounded-2xl border border-slate-200/60 bg-white shadow-surface;
+  }
+
+  .sticky-first-column tr > :first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background-color: inherit;
+    box-shadow: 4px 0 6px -5px rgb(15 23 42 / 38%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
@@ -90,7 +150,7 @@
   border-collapse: collapse;
   margin: 1.75rem 0;
   font-size: 0.95rem;
-  border: 1px solid #DCE8F2;
+  border: 1px solid rgb(226 232 240 / 60%);
 }
 
 @media (max-width: 48rem) {
@@ -114,7 +174,7 @@
   font-weight: 700;
   text-align: left;
   padding: 0.8rem 1rem;
-  border-bottom: 2px solid #0284C7;
+  border-bottom: 1px solid rgb(226 232 240 / 60%);
 }
 
 .prose-article td {
@@ -129,7 +189,7 @@
 
 .prose-article hr {
   margin: 2rem 0;
-  border-color: #DCE8F2;
+  border-color: rgb(226 232 240 / 60%);
 }
 
 /* Smooth fade-in helper */

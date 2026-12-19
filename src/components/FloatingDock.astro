@@ -22,7 +22,7 @@ const singleWhatsAppContact = whatsappContacts.length === 1;
 <!-- Desktop Right-Side Floating Contact Dock (Signature B2B Style) -->
 <aside
   aria-label="Quick Contact Dock"
-  class="hidden lg:flex fixed right-4 top-1/2 -translate-y-1/2 z-40 flex-col bg-[#0B1F33] text-white rounded-lg shadow-2xl border border-white/12 overflow-visible"
+  class="hidden lg:flex fixed right-4 top-1/2 -translate-y-1/2 z-40 flex-col bg-glacier-navy text-white rounded-xl shadow-surface border border-white/12 overflow-visible"
 >
   <!-- Email -->
   <div class="group relative w-12 h-12 flex items-center justify-center hover:bg-brand transition-colors rounded-t-lg border-b border-white/10">
@@ -163,7 +163,7 @@ const singleWhatsAppContact = whatsappContacts.length === 1;
     </svg>
     WhatsApp
   </a>
-  <a href="/contact/" class="flex flex-col items-center justify-center py-2.5 bg-brand text-white font-semibold">
+  <a href="/contact/" class="flex flex-col items-center justify-center py-2.5 bg-brand-dark text-white font-semibold">
     <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
     </svg>
@@ -173,6 +173,6 @@ const singleWhatsAppContact = whatsappContacts.length === 1;
 
 <script>
   document.getElementById('back-to-top-btn')?.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0 });
   });
 </script>

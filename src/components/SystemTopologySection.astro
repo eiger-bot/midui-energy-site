@@ -1,0 +1,103 @@
+---
+import OptimizedImage from '@/components/OptimizedImage.astro';
+
+const steps = [
+  ['Cell Grading & Matching', 'Review cell grades, capacity and internal resistance against the pack design.'],
+  ['BMS & Inverter Protocol Check', 'Confirm the inverter or PCS model, firmware and communication settings.'],
+  ['Pack Aging & Protection Test', 'Agree on charge/discharge checks and protection thresholds for the build.'],
+  ['Model Compliance & OEM Delivery', 'Confirm required test and transport documents, branding and delivery terms.'],
+];
+---
+
+<section aria-labelledby="system-architecture-title" class="bg-surface-alt pb-16 lg:pb-24">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+    <h2 id="system-architecture-title" class="mb-7 max-w-4xl text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+      System Architecture &amp; <span class="text-brand-dark">Joint Smart Manufacturing</span>
+    </h2>
+    <div class="grid gap-6 lg:grid-cols-2">
+      <div class="engineering-backdrop flex min-w-0 flex-col rounded-2xl p-5 shadow-surface sm:p-7">
+        <h3 class="text-xl font-bold tracking-tight sm:text-2xl">PV + Battery System Topology</h3>
+        <figure class="my-5 flex flex-1 flex-col items-center justify-center">
+          <svg role="img" aria-label="PV, inverter or PCS, battery and load connection diagram" aria-describedby="topology-description"
+            class="w-full max-w-[28rem]" viewBox="0 0 360 322" xmlns="http://www.w3.org/2000/svg">
+            <desc id="topology-description">In a representative DC-coupled layout, PV feeds the inverter's MPPT input. The battery bank exchanges power with the inverter or PCS over DC, with separate CAN 2.0 or RS485 BMS communication. The AC side connects to critical loads and the grid.</desc>
+            <defs>
+              <marker id="topology-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse">
+                <path d="M1 1 6 3.5 1 6" fill="none" stroke="#7dd3fc" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+            </defs>
+            <g fill="#102c46" stroke="#7dd3fc" stroke-opacity=".45">
+              <rect x="68" y="3" width="224" height="50" rx="12"/>
+              <rect x="60" y="86" width="240" height="50" rx="12"/>
+              <rect x="6" y="221" width="158" height="78" rx="12"/>
+              <rect x="183" y="221" width="171" height="78" rx="12"/>
+            </g>
+            <g fill="none" stroke="#7dd3fc" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M180 56v26" marker-end="url(#topology-arrow)"/>
+              <path d="M113 141v34H66v41" marker-start="url(#topology-arrow)" marker-end="url(#topology-arrow)"/>
+              <path d="M243 141v34h73v41" marker-start="url(#topology-arrow)" marker-end="url(#topology-arrow)"/>
+              <path d="M138 141v52h-18v24" stroke-dasharray="3 5"/>
+              <path d="m89 20-3 12h23l-3-12zm2 6h14m-9 6v4m-5 0h12"/>
+              <path d="M79 111c4-8 8-8 12 0s8 8 12 0"/>
+              <path d="M73 235h18v11H73zm18 3h3v5h-3m-13-2h7m-3.5-3.5v7"/>
+              <path d="m263 241 7-6 7 6v8h-14zm6 8v-5h3v5"/>
+            </g>
+            <g fill="#f1f5f9" font-family="inherit" font-size="14" font-weight="700">
+              <text x="120" y="33">PV Array (MPPT)</text>
+              <text x="117" y="116">Hybrid Inverter / PCS</text>
+              <text x="85" y="268" text-anchor="middle">MIDUI 48V/51.2V</text>
+              <text x="85" y="286" text-anchor="middle">&amp; HV LiFePO₄ Bank</text>
+              <text x="268.5" y="268" text-anchor="middle">Critical Backup</text>
+              <text x="268.5" y="286" text-anchor="middle">&amp; Grid Peak Shaving</text>
+            </g>
+            <g fill="#bae6fd" font-family="inherit" font-size="12" font-weight="600">
+              <text x="188" y="74">PV DC</text>
+              <text x="52" y="190" text-anchor="end">DC</text>
+              <text x="144" y="207">CAN 2.0 / RS485 BMS Link</text>
+              <text x="325" y="195">AC</text>
+            </g>
+          </svg>
+          <figcaption class="text-center text-xs leading-relaxed text-slate-300">Representative DC-coupled layout</figcaption>
+        </figure>
+        <p class="text-sm leading-relaxed text-slate-200">
+          Share your inverter or PCS model and firmware so we can check the voltage window and CAN 2.0 / RS485 / RS232 BMS protocol for your configuration.
+        </p>
+        <div class="mt-4">
+          <a class="button-secondary" href="/bess-calculator/">Open BESS Sizing Calculator <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div class="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200/60 bg-white shadow-surface">
+        <figure>
+          <div class="aspect-[16/6] overflow-hidden bg-surface-alt">
+            <OptimizedImage src="/images/banners/joint-manufacturing-qc.jpg"
+              alt="Battery module racks and equipment for grading and charge-discharge aging tests"
+              class="size-full object-cover object-center"
+              sizes="(min-width: 1280px) 586px, (min-width: 1024px) 50vw, 100vw"
+              loading="lazy" />
+          </div>
+          <figcaption class="px-5 pt-2.5 text-xs text-ink-muted sm:px-7">Illustration of a battery module aging and test line</figcaption>
+        </figure>
+        <div class="flex flex-1 flex-col p-5 pt-4 sm:p-7 sm:pt-4">
+          <h3 class="text-xl font-bold tracking-tight text-ink sm:text-2xl">Joint Manufacturing &amp; Quality Control</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">We coordinate these checks with joint smart manufacturing partners according to the model and project scope.</p>
+          <ol class="my-4 flex-1 space-y-3">
+            {steps.map(([title, detail], index) => (
+              <li class="flex items-start gap-3">
+                <span aria-hidden="true" class="grid size-8 shrink-0 place-items-center rounded-full bg-brand-light text-xs font-bold tabular-nums text-brand-dark">0{index + 1}</span>
+                <div>
+                  <h4 class="text-sm font-bold text-ink">{title}</h4>
+                  <p class="mt-0.5 text-sm leading-snug text-ink-muted">{detail}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div class="flex flex-wrap gap-2">
+            <a href="/contact/" class="button-primary">Request Datasheets &amp; Quote</a>
+            <a href="/manufacturer/" class="button-secondary">Supply Chain &amp; QC <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -93,6 +93,8 @@ export interface HomeContent {
     imageAlt: string;
     ctaText: string;
     ctaLink: string;
+    secondaryCtaText: string;
+    secondaryCtaLink: string;
   }>;
   featuredSection: {
     titlePrefix: string;
@@ -104,6 +106,9 @@ export interface HomeContent {
       image: string;
       imageAlt: string;
       link: string;
+      group: 'core-bess' | 'specialty';
+      badge: string;
+      ctaText: string;
     }>;
   };
   companyOverview: {
@@ -113,26 +118,10 @@ export interface HomeContent {
     rightParagraph: string;
     stats: Array<{ value: string; label: string }>;
   };
-  midCta: {
-    title: string;
-    subtitle: string;
-    buttonText: string;
-    buttonLink: string;
-    image: string;
-    imageAlt: string;
-  };
   applicationSection: {
     titlePrefix: string;
     titleHighlight: string;
     subtitle: string;
-  };
-  sustainability: {
-    title: string;
-    description: string;
-    ctaText: string;
-    ctaLink: string;
-    image: string;
-    imageAlt: string;
   };
   insightsSection: {
     titlePrefix: string;

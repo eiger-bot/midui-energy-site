@@ -167,7 +167,7 @@ const breadcrumbs = [
             <noscript>
               <p class="text-sm text-ink-muted">Email your inquiry to <a class="underline" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</p>
             </noscript>
-            <div id="inquiry-status" role="status" class="hidden rounded-lg p-4 text-sm font-medium"></div>
+            <div id="inquiry-status" role="status" class="empty:sr-only"></div>
           </form>
         </div>
 
@@ -284,11 +284,9 @@ const breadcrumbs = [
 </BaseLayout>
 
 <script>
-  const form = document.getElementById('inquiry-form') as HTMLFormElement | null;
-  const productInput = document.getElementById('f-product') as HTMLInputElement | null;
-  const statusBox = document.getElementById('inquiry-status');
-  const submitBtn = document.getElementById('inquiry-submit-btn') as HTMLButtonElement | null;
+  import { bindInquiryForm } from '@/lib/inquiry-form';
 
+  const productInput = document.querySelector<HTMLInputElement>('#f-product');
   // Preserve drafts restored by the browser. URL values are plain text only.
   const params = new URLSearchParams(window.location.search);
   const prefillProduct = params.get('product');
@@ -296,75 +294,5 @@ const breadcrumbs = [
   const messageInput = document.getElementById('f-message') as HTMLTextAreaElement | null;
   if (prefillProduct && productInput && !productInput.value) productInput.value = prefillProduct;
   if (summary && messageInput && !messageInput.value) messageInput.value = summary;
-
-  form?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!statusBox || !submitBtn || submitBtn.disabled) return;
-
-    window.dispatchEvent(new CustomEvent('midui:inquiry-attempt'));
-
-    const accessKeys = [...new Set([
-      form.dataset.accessKey?.trim() || '',
-      form.dataset.secondaryAccessKey?.trim() || '',
-    ].filter(Boolean))];
-    const endpoint = form.dataset.endpoint || 'https://api.web3forms.com/submit';
-    const fallbackEmail = form.dataset.fallbackEmail || '';
-    const secondaryEmail = form.dataset.secondaryEmail || '';
-    const allFallbackEmails = [fallbackEmail, secondaryEmail].filter(Boolean).join(',');
-    const formData = new FormData(form);
-
-    // If Web3Forms key is not configured yet, open pre-filled email client and notify cleanly
-    if (accessKeys.length === 0) {
-      window.dispatchEvent(new CustomEvent('midui:inquiry-unsent'));
-      const subject = encodeURIComponent(
-        `[Website Inquiry] ${formData.get('product') || 'Battery / Energy Storage'}`
-      );
-      const body = encodeURIComponent(
-        `Email: ${formData.get('email')}\nPhone/WhatsApp: ${formData.get('phone')}\nCompany: ${formData.get('company')}\nCountry: ${formData.get('country')}\nProduct: ${formData.get('product')}\n\nMessage:\n${formData.get('message')}`
-      );
-      statusBox.className = 'rounded-lg p-4 text-sm font-medium bg-brand-light text-brand-dark border border-brand/30';
-      statusBox.innerHTML = `Your inquiry is ready to <a href="mailto:${allFallbackEmails}?subject=${subject}&body=${body}" class="underline font-bold">send from your email app</a>.`;
-      statusBox.classList.remove('hidden');
-      return;
-    }
-
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Sending...';
-    const subjectLine = `New B2B Inquiry: ${formData.get('product') || 'Website Contact'}`;
-
-    try {
-      let delivered = false;
-      for (const key of accessKeys) {
-        const payload = new FormData(form);
-        payload.append('access_key', key);
-        payload.append('subject', subjectLine);
-        try {
-          const response = await fetch(endpoint, { method: 'POST', body: payload });
-          const result = await response.json();
-          if (response.ok && result?.success === true && !delivered) {
-            delivered = true;
-            window.dispatchEvent(new CustomEvent('midui:inquiry-success'));
-          }
-        } catch {
-          // Continue sequential dispatch to remaining recipient keys
-        }
-      }
-      if (delivered) {
-        statusBox.className = 'rounded-lg p-4 text-sm font-medium bg-brand-light text-brand-dark border border-brand/30';
-        statusBox.textContent = 'Thank you! Your inquiry has been received by our engineering sales team.';
-        statusBox.classList.remove('hidden');
-        form.reset();
-      } else {
-        throw new Error('Submission failed');
-      }
-    } catch {
-      window.dispatchEvent(new CustomEvent('midui:inquiry-unsent'));
-      statusBox.className = 'rounded-lg p-4 text-sm font-medium bg-red-50 text-red-700 border border-red-200';
-      statusBox.innerHTML = `Could not submit automatically. Please email us directly at <a href="mailto:${allFallbackEmails}" class="underline font-bold">${fallbackEmail}</a>.`;
-      statusBox.classList.remove('hidden');
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Submit Inquiry';
-    }
-  });
+  bindInquiryForm(document.querySelector<HTMLFormElement>('#inquiry-form'));
 </script>

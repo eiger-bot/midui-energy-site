@@ -19,7 +19,7 @@
     "The 1P18S module uses 2.7V 3,000F cells and has a maximum system series voltage of 800 V DC, subject to string design review.",
     "Specified for operation from −40°C to +65°C at up to 4,000 m, with IP65 ingress protection. Verify low-temperature ESR and pulse limits.",
     "Integrated 500 mA passive balancing, NTC temperature sensing, and OVP over-voltage protection in a compact ≤15 kg housing.",
-    "Evaluate the load profile for grid frequency response, wind turbine pitch control, regenerative braking and short peak loads."
+    "Evaluate the load profile for semiconductor and automotive line voltage-sag ride-through, grid frequency response, wind pitch control and regenerative braking."
   ],
   "parameters": [
     { "label": "Model", "value": "MD-SC48165" },

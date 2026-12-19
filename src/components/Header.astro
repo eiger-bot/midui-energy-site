@@ -11,6 +11,33 @@ const site = getSiteConfig();
 const cases = getAllCases();
 const calculatorPath = '/bess-calculator/';
 const calculatorActive = currentPath === calculatorPath;
+const productGroups: [string, [string, string, string][]][] = [
+  ["Residential & Off-Grid ESS", [
+    ["/products/low-voltage-ess/","48V / 51.2V Home ESS","4.9–32.1 kWh rack, wall, floor & IP66 stack"],
+    ["/products/12v-24v-lifepo4/","12V / 24V LiFePO₄","1.28–8.0 kWh drop-in & compact wall packs"],
+    ["/products/portable-power/","Portable Power","PPS 5000 · 4.9 kWh solar power station"],
+  ]],
+  ["HV & Commercial BESS", [
+    ["/products/high-voltage-ci-ess/","HV & C&I BESS","10.4–62.6 kWh stacks & 128–241 kWh cabinets"],
+    ["/products/air-5220-h-series/","AIR 5220 H Series","102.4–614.4 V · 10.4–62.6 kWh IP65 HV stack"],
+    ["/products/cies-241k/","CIES-241K Engineering Guide","241 kWh DC window & PCS sizing guide"],
+  ]],
+  ["Specialty Power & Core Cells", [
+    ["/products/marine-subsea/","Marine & Subsea ESS","MD-SUB pressure housings & 533 mm packs"],
+    ["/products/supercapacitors/","Supercapacitors","48V 165F EDLC · 1,990 A peak module"],
+    ["/products/core-cells/","Core LFP & UAV Pouch Cells","100/314Ah LFP & −40°C UAV pouch cell"],
+  ]],
+];
+const casePositions: Record<string, string> = {
+  "residential-solar-backup": "Home solar & backup",
+  "commercial-industrial-ess": "Demand management & peak shaving",
+  "alpine-offgrid-storage": "Remote cold-site backup",
+  "electric-heavy-trucks": "Field and vehicle auxiliary power",
+  "subsea-marine-exploration": "AUV / ROV marine survey",
+  "industrial-uav-drones": "Industrial mapping & cold-weather flight"
+};
+const menuItem = 'flex min-h-11 flex-col justify-center rounded-xl px-3 py-2 text-sm font-semibold text-ink transition-colors hover:bg-surface-alt hover:text-brand-dark';
+const navLink = 'inline-flex min-h-11 items-center px-1 xl:px-3 text-[13px] xl:text-sm font-semibold transition-colors nav-link';
 
 const isActive = (prefix: string) => {
   if (prefix === '/') return currentPath === '/';
@@ -20,176 +47,106 @@ const isActive = (prefix: string) => {
 
 <header
   id="site-header"
-  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 text-white"
+  class="fixed top-0 left-0 right-0 z-50 transition-colors text-white"
   data-solid={solidHeader ? 'true' : undefined}
   data-scrolled="false"
 >
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-4 xl:px-8">
+    <div class="flex items-center justify-between h-20 lg:gap-2">
       <!-- Brand Logo -->
-      <a href="/" class="flex items-center shrink-0 focus:outline-none" aria-label={site.brandName}>
+      <a href="/" class="flex min-h-11 items-center shrink-0 rounded-xl" aria-label={site.brandName}>
         <img
           src={site.logoLight}
           alt={site.brandName}
-          class="h-10 w-auto logo-light block"
+          class="h-8 sm:h-9 lg:h-7 xl:h-10 w-auto logo-light block"
           width="250"
           height="48"
         />
         <img
           src={site.logoDark}
           alt={site.brandName}
-          class="h-10 w-auto logo-dark hidden"
+          class="h-8 sm:h-9 lg:h-7 xl:h-10 w-auto logo-dark hidden"
           width="250"
           height="48"
         />
       </a>
 
-      <!-- Desktop Navigation -->
-      <nav class="hidden lg:flex items-center gap-1 whitespace-nowrap" aria-label="Main navigation">
-        <a
-          href="/"
-          class:list={[
-            'px-4 py-2 text-[15px] font-semibold tracking-wide transition-colors nav-link',
-            isActive('/') ? 'text-brand' : 'hover:text-brand',
-          ]}
-        >
-          Home
-        </a>
-
-        <!-- Products Dropdown -->
-        <div class="relative group">
-          <a
-            href="/products/"
-            class:list={[
-              'px-4 py-2 text-[15px] font-semibold tracking-wide inline-flex items-center gap-1.5 transition-colors nav-link',
-              isActive('/products/') || isActive('/downloads/') || calculatorActive ? 'text-brand' : 'hover:text-brand',
-            ]}
-          >
-            Battery &amp; BESS
-            <svg class="w-3.5 h-3.5 transition-transform group-hover:rotate-180" viewBox="0 0 20 20" fill="currentColor">
-              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
-            </svg>
-          </a>
-          <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-all duration-200 absolute left-0 top-full pt-2 w-64 whitespace-normal">
-            <div class="bg-white text-ink rounded-lg shadow-xl border border-slate-100 py-2 max-h-[calc(100dvh-6rem)] overflow-y-auto">
-              <a href={calculatorPath} aria-current={calculatorActive ? 'page' : undefined} class="block px-4 py-2.5 text-sm font-bold text-brand-dark bg-brand-light/60 hover:bg-brand-light transition-colors border-b border-slate-100">
-                BESS Calculator
-              </a>
-              <a href="/products/" class="block px-4 py-2.5 text-sm font-semibold hover:bg-brand-light hover:text-brand-dark transition-colors border-b border-slate-100">
-                All Products
-              </a>
-              {site.productCategories.map((cat) => (
-                <a
-                  href={`/products/${cat.slug}/`}
-                  class="block px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-light hover:text-brand-dark transition-colors"
-                >
-                  {cat.name}
-                </a>
-              ))}
-              <a href="/downloads/" class="block px-4 py-2.5 text-sm font-bold text-brand-dark hover:bg-brand-light border-t border-slate-100">
-                Datasheets &amp; Docs
-              </a>
+      <nav class="hidden lg:flex shrink-0 items-center gap-px xl:gap-0.5 whitespace-nowrap" aria-label="Main navigation">
+        <a href="/" class:list={[navLink, { "nav-active": isActive("/") }]}>Home</a>
+        <div class="flex h-20 items-center" data-nav-dropdown>
+          <a href="/products/" class:list={[navLink, 'pr-1!', { 'nav-active': isActive("/products/") || isActive("/downloads/") }]}>Products</a>
+          <button type="button" aria-label="Toggle Products menu" aria-expanded="false" aria-controls="product-menu"
+            class="group inline-flex min-h-11 w-7 xl:w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl transition-colors hover:bg-slate-400/15">
+            <svg aria-hidden="true" class="size-3.5 transition-transform group-aria-expanded:rotate-180" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m5 8 5 5 5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <div id="product-menu" class="nav-panel absolute top-full z-10 left-1/2 w-[54rem] max-w-[calc(100vw-2rem)] -translate-x-1/2 whitespace-normal" inert>
+            <div class="max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-2xl border border-slate-200/70 bg-white/98 text-ink shadow-[0_20px_50px_rgba(11,31,51,0.14)] backdrop-blur-xl p-5">
+              <div class="grid grid-cols-3 gap-4">
+                {productGroups.map(([heading, items]) => (
+                  <div class="rounded-2xl bg-surface-alt p-2">
+                    <p class="px-3 py-2 text-xs font-bold text-ink-muted">{heading}</p>
+                    {items.map(([url, title, caption]) => (
+                      <a href={url} aria-current={currentPath === url ? 'page' : undefined} class:list={[menuItem, 'hover:bg-white']}>
+                        {title}
+                        <span class="mt-0.5 text-xs font-normal leading-relaxed text-ink-muted">{caption}</span>
+                      </a>
+                    ))}
+                  </div>
+                ))}
+              </div>
+              <div class="mt-3 flex flex-wrap justify-between gap-x-4">
+                <a href="/products/" class={menuItem}>Explore All 22 Product Lines →</a>
+                <a href="/downloads/" class={menuItem}>Datasheets &amp; Interface Matrix (PDF) →</a>
+              </div>
             </div>
           </div>
         </div>
-
-        <!-- Cases Dropdown -->
-        <div class="relative group">
-          <a
-            href="/cases/"
-            class:list={[
-              'px-4 py-2 text-[15px] font-semibold tracking-wide inline-flex items-center gap-1.5 transition-colors nav-link',
-              isActive('/cases/') ? 'text-brand' : 'hover:text-brand',
-            ]}
-          >
-            Case
-            <svg class="w-3.5 h-3.5 transition-transform group-hover:rotate-180" viewBox="0 0 20 20" fill="currentColor">
-              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
-            </svg>
-          </a>
-          <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 absolute left-0 top-full pt-2 w-64">
-            <div class="bg-white text-ink rounded-lg shadow-xl border border-slate-100 py-2 overflow-hidden">
+        <div class="relative flex h-20 items-center" data-nav-dropdown>
+          <a href="/cases/" class:list={[navLink, 'pr-1!', { 'nav-active': isActive("/cases/") }]}>Solutions</a>
+          <button type="button" aria-label="Toggle Solutions menu" aria-expanded="false" aria-controls="solutions-menu"
+            class="group inline-flex min-h-11 w-7 xl:w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl transition-colors hover:bg-slate-400/15">
+            <svg aria-hidden="true" class="size-3.5 transition-transform group-aria-expanded:rotate-180" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m5 8 5 5 5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <div id="solutions-menu" class="nav-panel absolute top-full z-10 left-0 w-64 whitespace-normal" inert>
+            <div class="max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-2xl border border-slate-200/70 bg-white/98 text-ink shadow-[0_20px_50px_rgba(11,31,51,0.14)] backdrop-blur-xl p-2">
               {cases.map((c) => (
-                <a
-                  href={`/cases/#${c.slug}`}
-                  class="block px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-light hover:text-brand-dark transition-colors"
-                >
+                <a href={'/cases/#' + c.slug} class={menuItem}>
                   {c.shortTitle}
+                  <span class="mt-0.5 text-xs font-normal text-ink-muted">{casePositions[c.slug]}</span>
                 </a>
               ))}
             </div>
           </div>
         </div>
-
-        <!-- Manufacturer Dropdown -->
-        <div class="relative group">
-          <a
-            href="/manufacturer/"
-            class:list={[
-              'px-4 py-2 text-[15px] font-semibold tracking-wide inline-flex items-center gap-1.5 transition-colors nav-link',
-              isActive('/manufacturer/') ? 'text-brand' : 'hover:text-brand',
-            ]}
-          >
-            Supply Chain
-            <svg class="w-3.5 h-3.5 transition-transform group-hover:rotate-180" viewBox="0 0 20 20" fill="currentColor">
-              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
-            </svg>
-          </a>
-          <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-all duration-200 absolute left-0 top-full pt-2 w-60">
-            <div class="bg-white text-ink rounded-lg shadow-xl border border-slate-100 py-2 overflow-hidden">
-              <a href="/manufacturer/#who-we-are" class="block px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-light hover:text-brand-dark transition-colors">
-                Who We Are
-              </a>
-              <a href="/manufacturer/#what-we-do" class="block px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-light hover:text-brand-dark transition-colors">
-                What We Do
-              </a>
-              <a href="/manufacturer/#certifications" class="block px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-light hover:text-brand-dark transition-colors">
-                Standards &amp; Documentation
-              </a>
-              <a href="/downloads/" class="block px-4 py-2.5 text-sm font-bold text-brand-dark hover:bg-brand-light">Datasheets &amp; Docs</a>
+        <div class="relative flex h-20 items-center" data-nav-dropdown>
+          <a href="/manufacturer/" class:list={[navLink, 'pr-1!', { 'nav-active': isActive("/manufacturer/") }]}>Supply Chain</a>
+          <button type="button" aria-label="Toggle Supply Chain menu" aria-expanded="false" aria-controls="supply-menu"
+            class="group inline-flex min-h-11 w-7 xl:w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl transition-colors hover:bg-slate-400/15">
+            <svg aria-hidden="true" class="size-3.5 transition-transform group-aria-expanded:rotate-180" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m5 8 5 5 5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <div id="supply-menu" class="nav-panel absolute top-full z-10 left-0 w-64 whitespace-normal" inert>
+            <div class="max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-2xl border border-slate-200/70 bg-white/98 text-ink shadow-[0_20px_50px_rgba(11,31,51,0.14)] backdrop-blur-xl p-2">
+              <a href="/manufacturer/#who-we-are" class={menuItem}>Who We Are</a>
+              <a href="/manufacturer/#what-we-do" class={menuItem}>What We Do</a>
+              <a href="/manufacturer/#certifications" class={menuItem}>Standards &amp; Documentation</a>
+              <a href="/downloads/" class={menuItem}>Datasheets &amp; Docs</a>
             </div>
           </div>
         </div>
-
-        <a
-          href="/insights/"
-          class:list={[
-            'px-4 py-2 text-[15px] font-semibold tracking-wide transition-colors nav-link',
-            isActive('/insights/') ? 'text-brand' : 'hover:text-brand',
-          ]}
-        >
-          Insights
-        </a>
-
-        <a
-          href={calculatorPath}
-          aria-current={calculatorActive ? 'page' : undefined}
-          class:list={[
-            'hidden xl:block px-3 py-2 text-[15px] font-semibold tracking-wide transition-colors nav-link',
-            calculatorActive ? 'text-brand' : 'hover:text-brand',
-          ]}
-        >
-          BESS Calculator
-        </a>
-
-        <a
-          href="/contact/"
-          class:list={[
-            'px-4 py-2 text-[15px] font-semibold tracking-wide transition-colors nav-link',
-            isActive('/contact/') ? 'text-brand' : 'hover:text-brand',
-          ]}
-        >
-          Contact Us
-        </a>
+        <a href="/insights/" class:list={[navLink, { "nav-active": isActive("/insights/") }]}>Insights</a>
+        <a href={calculatorPath} aria-current={calculatorActive ? "page" : undefined}
+          class:list={[navLink, { "nav-active": calculatorActive }]}>BESS Calculator</a>
+        <a href="/contact/" class:list={[navLink, { "nav-active": isActive("/contact/") }]}>Contact Us</a>
       </nav>
 
       <!-- Right Controls: Search + Quote CTA + Mobile Toggle -->
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-1 sm:gap-2 lg:shrink-0">
         <button
           id="search-toggle-btn"
           type="button"
-          class="p-2 rounded-full hover:bg-white/15 transition-colors cursor-pointer"
+          class="grid size-11 place-items-center rounded-full hover:bg-slate-400/15 transition-colors cursor-pointer"
           aria-label="Search site"
+          aria-controls="search-panel"
           aria-expanded="false"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -199,7 +156,7 @@ const isActive = (prefix: string) => {
 
         <a
           href="/contact/"
-          class="hidden md:inline-flex items-center px-4 py-2 rounded-md bg-brand hover:bg-brand-dark text-white text-sm font-semibold transition-colors shadow-sm"
+          class="button-primary hidden md:inline-flex whitespace-nowrap lg:px-3 xl:px-5"
         >
           Get a Quote
         </a>
@@ -207,8 +164,9 @@ const isActive = (prefix: string) => {
         <button
           id="mobile-menu-btn"
           type="button"
-          class="lg:hidden p-2 rounded-md hover:bg-white/15 transition-colors cursor-pointer"
+          class="lg:hidden grid size-11 place-items-center rounded-xl hover:bg-slate-400/15 transition-colors cursor-pointer"
           aria-label="Open menu"
+          aria-controls="mobile-menu"
           aria-expanded="false"
         >
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -226,14 +184,15 @@ const isActive = (prefix: string) => {
         <input
           id="site-search-input"
           type="text"
+          aria-label="Search products and articles"
           placeholder="Search models (e.g. CIES 241kWh, 314Ah cell, 48V supercapacitor, subsea, AIR 5220)..."
-          class="w-full pl-4 pr-12 py-3 rounded-lg border border-slate-300 focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none text-sm"
+          class="w-full min-h-11 pl-4 pr-12 py-3 rounded-xl border border-slate-300 focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none text-sm"
           autocomplete="off"
         />
         <button
           id="search-close-btn"
           type="button"
-          class="absolute right-3 text-slate-400 hover:text-slate-700 p-1 cursor-pointer"
+          class="absolute right-0 grid size-11 place-items-center rounded-xl text-slate-500 hover:text-slate-700 cursor-pointer"
           aria-label="Close search"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -248,26 +207,36 @@ const isActive = (prefix: string) => {
   <!-- Mobile Navigation Drawer -->
   <div id="mobile-menu" class="hidden lg:hidden max-h-[calc(100dvh_-_5rem)] overflow-y-auto bg-white text-ink border-t border-slate-200 shadow-xl">
     <div class="px-5 py-4 space-y-1">
-      <a href="/" class="block py-2.5 text-base font-semibold border-b border-slate-100 hover:text-brand">Home</a>
-      <a href="/products/" class="block py-2.5 text-base font-semibold border-b border-slate-100 hover:text-brand">Battery &amp; BESS Products</a>
+      <a href="/" class="flex min-h-11 items-center py-2.5 text-base font-semibold border-b border-slate-100 hover:text-brand">Home</a>
+      <a href="/products/" class="flex min-h-11 items-center py-2.5 text-base font-semibold border-b border-slate-100 hover:text-brand">Products</a>
       <div class="pl-4 pb-2 space-y-1">
         {site.productCategories.map((cat) => (
-          <a href={`/products/${cat.slug}/`} class="block py-1.5 text-sm text-slate-600 hover:text-brand">
-            • {cat.name}
+          <a href={`/products/${cat.slug}/`} class="flex min-h-11 items-center py-1.5 text-sm text-slate-600 hover:text-brand">
+            {cat.name}
           </a>
         ))}
       </div>
-      <a href="/cases/" class="block py-2.5 text-base font-semibold border-b border-slate-100 hover:text-brand">Application Cases</a>
-      <a href="/manufacturer/" class="block py-2.5 text-base font-semibold border-b border-slate-100 hover:text-brand">Supply Chain</a>
-      <a href="/downloads/" class="block py-2.5 text-base font-semibold border-b border-slate-100 text-brand-dark">Datasheets &amp; Docs</a>
-      <a href="/insights/" class="block py-2.5 text-base font-semibold border-b border-slate-100 hover:text-brand">Industry Insights</a>
-      <a href={calculatorPath} aria-current={calculatorActive ? 'page' : undefined} class="block px-3 py-2.5 text-base font-bold text-brand-dark bg-brand-light/60 hover:bg-brand-light rounded-md">BESS Calculator</a>
-      <a href="/contact/" class="block py-2.5 text-base font-semibold hover:text-brand">Contact Us</a>
+      <a href="/cases/" class="flex min-h-11 items-center py-2.5 text-base font-semibold border-b border-slate-100 hover:text-brand">Solutions &amp; Cases</a>
+      <a href="/manufacturer/" class="flex min-h-11 items-center py-2.5 text-base font-semibold border-b border-slate-100 hover:text-brand">Supply Chain</a>
+      <a href="/downloads/" class="flex min-h-11 items-center py-2.5 text-base font-semibold border-b border-slate-100 text-brand-dark">Datasheets &amp; Docs</a>
+      <a href="/insights/" class="flex min-h-11 items-center py-2.5 text-base font-semibold border-b border-slate-100 hover:text-brand">Industry Insights</a>
+      <a href={calculatorPath} aria-current={calculatorActive ? 'page' : undefined} class="flex min-h-11 items-center py-2.5 text-base font-semibold border-b border-slate-100 hover:text-brand aria-[current=page]:text-brand-dark">BESS Calculator</a>
+      <a href="/contact/" class="flex min-h-11 items-center py-2.5 text-base font-semibold hover:text-brand">Contact Us</a>
     </div>
   </div>
 </header>
 
 <style>
+  .nav-panel {
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 240ms var(--ease-standard), visibility 240ms var(--ease-standard);
+  }
+  [data-nav-dropdown][data-open] > .nav-panel { visibility: visible; opacity: 1; }
+  .nav-link:hover, .nav-active { color: #bae6fd; }
+  #site-header:is([data-solid="true"], [data-scrolled="true"]) .nav-link { color: var(--color-ink); }
+  #site-header:is([data-solid="true"], [data-scrolled="true"]) :is(.nav-link:hover, .nav-active) { color: var(--color-brand-dark); }
+  #site-header:not([data-solid="true"], [data-scrolled="true"]) :is(.nav-link, button):focus-visible { outline-color: #bae6fd; }
   #site-header:is([data-solid="true"], [data-scrolled="true"]) {
     background-color: rgba(255, 255, 255, 0.97);
     backdrop-filter: blur(10px);
@@ -303,9 +272,53 @@ const isActive = (prefix: string) => {
     if (!header) return;
     const isMenuOpen = mobileMenu && !mobileMenu.classList.contains('hidden');
     const isSearchOpen = searchPanel && !searchPanel.classList.contains('hidden');
+    mobileBtn?.setAttribute('aria-expanded', String(Boolean(isMenuOpen)));
+    mobileBtn?.setAttribute('aria-label', isMenuOpen ? 'Close menu' : 'Open menu');
+    searchBtn?.setAttribute('aria-expanded', String(Boolean(isSearchOpen)));
     const scrolled = window.scrollY > 36 || isMenuOpen || isSearchOpen;
     header.setAttribute('data-scrolled', scrolled ? 'true' : 'false');
   };
+
+  const dropdowns = Array.from(document.querySelectorAll<HTMLElement>('[data-nav-dropdown]'));
+  function setDropdown(group: HTMLElement, open: boolean) {
+    const button = group.querySelector('button');
+    const panel = group.querySelector<HTMLElement>('.nav-panel');
+    group.toggleAttribute('data-open', open);
+    button?.setAttribute('aria-expanded', String(open));
+    if (panel) panel.inert = !open;
+  }
+
+  dropdowns.forEach((group) => {
+    const button = group.querySelector('button');
+    const open = () => dropdowns.forEach(other => setDropdown(other, other === group));
+    let openedByHover = false;
+    group.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse' || dropdowns.some(other => other !== group && other.contains(document.activeElement))) return;
+      if (!group.hasAttribute('data-open')) {
+        openedByHover = true;
+        open();
+      }
+    });
+    group.addEventListener('pointerleave', () => {
+      if (!group.contains(document.activeElement)) setDropdown(group, false);
+    });
+    button?.addEventListener('click', () => {
+      if (openedByHover && group.hasAttribute('data-open')) {
+        openedByHover = false;
+      } else if (group.hasAttribute('data-open')) {
+        setDropdown(group, false);
+      } else {
+        openedByHover = false;
+        open();
+      }
+    });
+    group.addEventListener('focusout', (event) => {
+      if (!(event.relatedTarget instanceof Node && group.contains(event.relatedTarget))) setDropdown(group, false);
+    });
+    document.addEventListener('pointerdown', (event) => {
+      if (event.target instanceof Node && !group.contains(event.target)) setDropdown(group, false);
+    });
+  });
 
   window.addEventListener('scroll', updateHeaderStyle, { passive: true });
   updateHeaderStyle();
@@ -336,8 +349,31 @@ const isActive = (prefix: string) => {
   };
 
   searchBtn?.addEventListener('click', openSearch);
-  searchClose?.addEventListener('click', () => {
+  const closeSearch = () => {
     searchPanel?.classList.add('hidden');
+    updateHeaderStyle();
+    searchBtn?.focus();
+  };
+  searchClose?.addEventListener('click', closeSearch);
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const openDropdown = dropdowns.find(group => group.hasAttribute('data-open'));
+    if (openDropdown) {
+      const restoreFocus = openDropdown.contains(document.activeElement);
+      setDropdown(openDropdown, false);
+      if (restoreFocus) openDropdown.querySelector('button')?.focus();
+    } else if (searchPanel && !searchPanel.classList.contains('hidden')) {
+      closeSearch();
+    } else if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+      mobileMenu.classList.add('hidden');
+      updateHeaderStyle();
+      mobileBtn?.focus();
+    }
+  });
+  window.matchMedia('(min-width: 64rem)').addEventListener('change', () => {
+    mobileMenu?.classList.add('hidden');
+    dropdowns.forEach(group => setDropdown(group, false));
     updateHeaderStyle();
   });
 
@@ -358,7 +394,7 @@ const isActive = (prefix: string) => {
     searchResults.innerHTML = matches
       .map(
         (m) => `
-        <a href="${m.url}" class="block py-3 px-2 hover:bg-brand-light rounded transition-colors">
+        <a href="${m.url}" class="block min-h-11 py-3 px-2 hover:bg-brand-light rounded-xl transition-colors">
           <div class="flex items-center gap-2">
             <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-brand/15 text-brand-dark">${m.type}</span>
             <span class="font-semibold text-sm text-ink">${m.title}</span>

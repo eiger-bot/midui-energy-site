@@ -47,7 +47,7 @@ const blogListJsonLd = {
         {posts.map((post) => {
           const isProductImg = post.image.startsWith('/images/products/');
           return (
-            <article class="bg-white rounded-xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-lg transition-all flex flex-col">
+            <article class="bg-white rounded-2xl overflow-hidden border border-slate-200/60 shadow-surface hover:shadow-lg transition-shadow flex flex-col">
               <a
                 href={`/insights/${post.slug}/`}
                 class:list={['block aspect-[16/10] overflow-hidden', isProductImg ? 'bg-white p-4 border-b border-slate-100 flex items-center justify-center' : 'bg-surface-alt']}

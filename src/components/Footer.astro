@@ -78,14 +78,13 @@ const engineeringArticle = Astro.url.pathname.replace(/\/$/, '') === '/manufactu
         </a>
       </div>
 
-      <!-- Battery & BESS Links -->
+      <!-- Products Links -->
       <div class="lg:col-span-3">
-        <h3 class="text-white font-bold text-base mb-4">Battery &amp; BESS</h3>
+        <h3 class="text-white font-bold text-base mb-4">Products</h3>
         <ul class="space-y-2.5 text-sm">
           <li>
-            <a href="/products/" class="hover:text-brand transition-colors">All Battery Solutions</a>
+            <a href="/products/" class="hover:text-brand transition-colors">All Products</a>
           </li>
-          <li><a href="/bess-calculator/" class="hover:text-brand transition-colors">BESS Calculator</a></li>
           {site.productCategories.map((cat) => (
             <li>
               <a href={`/products/${cat.slug}/`} class="hover:text-brand transition-colors">
@@ -122,6 +121,12 @@ const engineeringArticle = Astro.url.pathname.replace(/\/$/, '') === '/manufactu
           <li><a href="/contact/" class="hover:text-brand transition-colors">Contact Us</a></li>
           <li><a href="/llms.txt" class="hover:text-brand transition-colors">AI Index (llms.txt)</a></li>
         </ul>
+        <section class="mt-6">
+          <h3 class="text-white font-bold text-base mb-4">Tools &amp; Sizing</h3>
+          <ul class="text-sm">
+            <li><a href="/bess-calculator/" class="hover:text-brand transition-colors">BESS Sizing Calculator</a></li>
+          </ul>
+        </section>
       </div>
     </div>
 

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import PageBanner from '@/components/PageBanner.astro';
+import QuickInquiryCard from '@/components/QuickInquiryCard.astro';
 import FaqSection from '@/components/FaqSection.astro';
 import OptimizedImage from '@/components/OptimizedImage.astro';
 import EngineeringResources from '@/components/EngineeringResources.astro';
@@ -44,7 +44,7 @@ const waUrl = `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(
 const categoryUrl = `/products/${product.category}/`;
 const breadcrumbs = [
   { name: 'Home', url: '/' },
-  { name: 'Battery & BESS', url: '/products/' },
+  { name: 'Products', url: '/products/' },
   { name: product.categoryLabel, url: categoryUrl },
   { name: product.model, url: `/products/${product.slug}/` },
 ];
@@ -57,6 +57,7 @@ const socialImage = { ogImage: product.image, ogImageAlt: product.imageAlt };
 ---
 
 <BaseLayout
+  solidHeader={true}
   title={product.seoTitle}
   description={product.seoDescription}
   {...socialImage}
@@ -67,30 +68,28 @@ const socialImage = { ogImage: product.image, ogImageAlt: product.imageAlt };
   breadcrumbs={breadcrumbs}
   jsonLd={productJsonLd}
 >
-  <PageBanner title={product.model} subtitle={product.shortTagline} breadcrumbs={breadcrumbs} priority={false}>
-    <div slot="actions" class="mt-6 flex flex-wrap items-center justify-center gap-3">
-      {product.datasheetUrl && (
-        <a href={product.datasheetUrl} download class="inline-flex items-center justify-center gap-2 rounded-md bg-white px-5 py-3.5 text-sm font-bold text-brand-dark hover:bg-brand-light">
-          <svg class="size-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
-          </svg>
-          Download Datasheet (PDF)
-        </a>
-      )}
-      <a href={`/contact/?product=${encodeURIComponent(product.model)}`} class="inline-flex items-center gap-2 rounded-md border border-sky-100 bg-glacier-navy/60 px-5 py-3.5 text-sm font-bold text-white hover:bg-brand-dark">
-        Request a Quote <span aria-hidden="true">→</span>
-      </a>
-      <a href="/downloads/" class="px-2 py-3 text-sm font-bold text-sky-100 underline underline-offset-4 hover:text-white">Datasheets &amp; Docs</a>
-    </div>
-  </PageBanner>
+  <nav aria-label="Breadcrumb" class="bg-surface-alt">
+    <ol class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 px-4 py-1.5 text-xs text-ink-muted sm:px-6 sm:text-sm lg:px-8">
+      {breadcrumbs.map((crumb, index) => (
+        <li class="inline-flex min-w-0 items-center gap-2">
+          {index > 0 && <span aria-hidden="true" class="text-slate-400">/</span>}
+          {index === breadcrumbs.length - 1 ? (
+            <span aria-current="page" class="py-1 font-semibold text-ink">{crumb.name}</span>
+          ) : (
+            <a href={crumb.url} class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl hover:text-brand-dark hover:underline">{crumb.name}</a>
+          )}
+        </li>
+      ))}
+    </ol>
+  </nav>
 
   <!-- Top 2-Column Product Overview -->
-  <section class="py-10 lg:py-14 bg-white">
+  <section class="bg-white pt-5 pb-10 sm:pt-8 lg:pt-10 lg:pb-14">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-7 lg:gap-x-14 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-6 lg:gap-x-12 items-start">
         <!-- Studio Product Image -->
-        <div class="order-2 lg:order-1 lg:col-span-5 lg:row-span-2">
-          <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-sm aspect-[4/3] flex items-center justify-center">
+        <div class="order-1 min-w-0 lg:col-span-5 lg:sticky lg:top-28">
+          <div class="bg-white rounded-2xl p-4 sm:p-8 border border-slate-200/60 shadow-surface aspect-[4/3] flex items-center justify-center">
             <OptimizedImage
               src={product.image}
               alt={product.imageAlt}
@@ -110,58 +109,70 @@ const socialImage = { ogImage: product.image, ogImageAlt: product.imageAlt };
             <ul aria-label="Standards to verify" class="mt-4 flex flex-wrap gap-2 justify-center">
               <li class="w-full text-center text-xs text-ink-muted">Documentation to confirm for this model</li>
               {complianceBadges.map((item) => (
-                <li class="px-2.5 py-1 rounded bg-slate-100 text-slate-600 text-xs font-semibold">{item}</li>
+                <li class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">{item}</li>
               ))}
             </ul>
           )}
         </div>
 
         <!-- Selling Points & B2B CTA -->
-        <div class="order-1 lg:order-2 lg:col-span-7">
-          <a href={categoryUrl} class="inline-block px-3 py-1 rounded-full bg-brand-light text-brand-dark text-xs font-bold uppercase tracking-wider hover:underline">
+        <div class="order-2 min-w-0 lg:col-span-7">
+          <a href={categoryUrl} class="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-light px-4 py-2 text-xs font-bold text-brand-dark hover:underline">
             {product.categoryLabel} <span aria-hidden="true">→</span>
           </a>
-          <h2 class="mt-3 text-2xl sm:text-3xl font-extrabold text-ink">
-            Technical Specifications &amp; Model Overview
-          </h2>
+          <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl lg:text-5xl">
+            {product.model}
+          </h1>
           <p class="mt-3 text-ink-muted leading-relaxed" data-geo-summary>
             {product.shortTagline}
           </p>
 
           {quickFacts.length > 0 && (
-            <dl class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2.5" data-geo-summary>
+            <dl class="mt-5 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-2.5" data-geo-summary>
               {quickFacts.map((fact) => (
-                <div class="rounded-lg bg-surface-alt border border-slate-200/80 px-3 py-2.5">
-                  <dt class="text-[11px] font-bold uppercase tracking-wider text-slate-500">{fact.label}</dt>
-                  <dd class="mt-0.5 text-xs sm:text-sm font-extrabold text-ink leading-snug">{fact.value}</dd>
+                <div class="rounded-2xl bg-surface-alt px-3 py-3">
+                  <dt class="text-xs font-semibold text-ink-muted">{fact.label}</dt>
+                  <dd class="mt-0.5 text-sm font-extrabold text-ink leading-snug">{fact.value}</dd>
                 </div>
               ))}
             </dl>
           )}
 
-          <div class="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm text-brand-dark font-semibold">
-            <a href={waUrl} target="_blank" rel="noopener noreferrer" class="hover:underline">Chat on WhatsApp</a>
+          <div class="mt-6 flex flex-wrap gap-2.5">
+            <a href="#quick-inquiry" class="button-primary">Request a Quote <span aria-hidden="true">→</span></a>
+            {product.datasheetUrl && (
+              <a href={product.datasheetUrl} download class="button-secondary">
+                <svg class="size-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+                </svg>
+                Download Datasheet (PDF)
+              </a>
+            )}
+          </div>
+          <div class="mt-1 flex flex-wrap gap-x-5 text-sm font-semibold text-brand-dark">
+            <a href="/downloads/" class="inline-flex min-h-11 items-center rounded-xl hover:underline">All Datasheets &amp; Docs</a>
+            <a href={waUrl} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center rounded-xl hover:underline">Chat on WhatsApp</a>
           </div>
           {product.slug === 'cies-128k-241k' && (
-            <a href="/products/cies-241k/" class="group mt-6 block rounded-lg border-l-4 border-brand bg-glacier-ice p-4">
+            <a href="/products/cies-241k/" class="group mt-3 block rounded-2xl border border-slate-200/60 bg-gradient-to-br from-brand-light to-surface-alt p-4">
               <strong class="block text-brand-dark group-hover:underline">CIES-241K · 241 kWh cabinet engineering guide →</strong>
               <span class="mt-1 block text-sm text-ink-muted">Check DC discharge power across the voltage window and specify the PCS, cooling and fire protection.</span>
             </a>
           )}
 
-        </div>
-        <div class="order-3 lg:col-span-7 pt-6 border-t border-slate-100">
-          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3">Key Advantages</h3>
-          <ol class="space-y-3">
-            {product.highlights.map((item, i) => (
-              <li class="flex items-start gap-3 text-sm sm:text-[15px] text-slate-700 leading-relaxed">
-                <span class="w-6 h-6 rounded-full bg-brand-light text-brand-dark font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
-                  {i + 1}
-                </span>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ol>
+          <div class="mt-6 rounded-2xl bg-surface-alt p-4 sm:p-5">
+            <h2 class="mb-3 text-lg font-bold tracking-tight text-ink">Key Advantages</h2>
+            <ul class="space-y-2.5">
+              {product.highlights.map((item) => (
+                <li class="flex items-start gap-3 text-sm leading-relaxed text-ink-muted">
+                  <svg aria-hidden="true" class="mt-0.5 size-4 shrink-0 text-brand-dark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6" />
+                  </svg>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
 
@@ -169,28 +180,27 @@ const socialImage = { ogImage: product.image, ogImageAlt: product.imageAlt };
       {product.variants && product.variants.rows.length > 0 && (
         <div class="mt-16 lg:mt-20">
           <div class="flex items-center gap-3 mb-6">
-            <div class="w-1.5 h-7 bg-brand rounded-full"></div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink">
+            <h2 id="model-configurations-title" class="text-2xl sm:text-3xl font-extrabold text-ink">
               Model <span class="text-brand">Configurations</span>
             </h2>
           </div>
 
-          <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
-            <table class="w-full text-left border-collapse">
+          <p id="variant-swipe-hint" class="mb-2 text-xs font-medium text-ink-muted md:hidden">← Swipe sideways to compare all model columns →</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-labelledby="model-configurations-title" aria-describedby="variant-swipe-hint">
+            <table class="sticky-first-column w-full border-separate border-spacing-0 text-left">
               <thead>
-                <tr class="bg-brand-dark text-white text-sm">
-                  {product.variants.headers.map((header) => (
-                    <th class="py-3.5 px-5 font-bold whitespace-nowrap">{header}</th>
+                <tr class="bg-glacier-navy text-white text-sm">
+                  {product.variants.headers.map((header, index) => (
+                    <th scope="col" class:list={['px-3 py-3.5 font-bold sm:px-5', index > 0 && 'whitespace-nowrap']}>{header}</th>
                   ))}
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-200 text-sm sm:text-[15px]">
                 {product.variants.rows.map((row, idx) => (
                   <tr class={idx % 2 === 0 ? 'bg-white' : 'bg-surface-alt'}>
-                    {row.map((cell, cellIdx) => (
-                      <td class:list={['py-3.5 px-5 whitespace-nowrap', cellIdx === 0 ? 'font-bold text-ink' : 'text-slate-700']}>
-                        {cell}
-                      </td>
+                    <th scope="row" class="min-w-24 max-w-[8rem] break-words px-3 py-3.5 font-bold text-ink sm:max-w-[15rem] sm:px-5">{row[0]}</th>
+                    {row.slice(1).map(cell => (
+                      <td class="whitespace-nowrap px-3 py-3.5 text-slate-700 sm:px-5">{cell}</td>
                     ))}
                   </tr>
                 ))}
@@ -203,32 +213,31 @@ const socialImage = { ogImage: product.image, ogImageAlt: product.imageAlt };
       <!-- Zebra-Striped General Specifications & Ordering Table -->
       <div class="mt-14 lg:mt-16">
         <div class="flex items-center gap-3 mb-6">
-          <div class="w-1.5 h-7 bg-brand rounded-full"></div>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-ink">
             General <span class="text-brand">Specifications</span>
           </h2>
         </div>
 
-        <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
+        <div class="table-scroll">
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="bg-[#0B1F33] text-white text-sm">
-                <th class="py-4 px-6 font-bold w-2/5">Specification Item</th>
-                <th class="py-4 px-6 font-bold">Technical Value ({product.model})</th>
+                <th scope="col" class="w-2/5 px-3 py-4 font-bold sm:px-6">Specification Item</th>
+                <th scope="col" class="px-3 py-4 font-bold sm:px-6">Technical Value ({product.model})</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-200 text-sm sm:text-[15px]">
               {product.parameters.map((param, idx) => (
                 <tr class={idx % 2 === 0 ? 'bg-white' : 'bg-surface-alt'}>
-                  <td class="py-3.5 px-6 font-semibold text-ink">{param.label}</td>
-                  <td class="py-3.5 px-6 text-slate-700">{param.value}</td>
+                  <th scope="row" class="px-3 py-3.5 font-semibold text-ink sm:px-6">{param.label}</th>
+                  <td class="break-words px-3 py-3.5 text-slate-700 sm:px-6">{param.value}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
         {product.notes && (
-          <p class="mt-3 text-xs text-slate-600 bg-surface-alt border border-slate-200 rounded-lg px-4 py-2.5">
+          <p class="mt-3 text-xs text-slate-600 bg-surface-alt rounded-xl px-4 py-2.5">
             <strong>Note:</strong> {product.notes}
           </p>
         )}
@@ -250,8 +259,10 @@ const socialImage = { ogImage: product.image, ogImageAlt: product.imageAlt };
     compact={true}
   />
 
+  <QuickInquiryCard model={product.model} />
+
   <!-- Related Products -->
-  {related.length > 0 && <section data-related-products class="py-16 bg-surface-alt border-t border-slate-100">
+  {related.length > 0 && <section data-related-products class="py-16 bg-white">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 class="text-2xl font-extrabold text-ink mb-8">
         Related <span class="text-brand">Products</span>
@@ -260,13 +271,13 @@ const socialImage = { ogImage: product.image, ogImageAlt: product.imageAlt };
         {related.map((item) => (
           <a
             href={`/products/${item.slug}/`}
-            class="group bg-white rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col"
+            class="group bg-white rounded-2xl border border-slate-200/60 shadow-surface hover:shadow-lg transition-shadow overflow-hidden flex flex-col"
           >
             <div class="p-6 aspect-[4/3] bg-white">
               <OptimizedImage
                 src={item.image}
                 alt={item.imageAlt}
-                class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                class="w-full h-full object-contain group-hover:scale-[1.035] transition-transform"
                 sizes="(min-width: 1152px) 297px, (min-width: 768px) 33vw, 100vw"
                 loading="lazy"
               />

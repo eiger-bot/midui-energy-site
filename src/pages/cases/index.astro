@@ -34,15 +34,15 @@ const breadcrumbs = [
     breadcrumbs={breadcrumbs}
   />
 
-  <section class="py-16 lg:py-24 bg-white">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+  <section class="py-12 lg:py-20 bg-surface-alt">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 lg:space-y-12">
       {cards.map(({ item: c, models, categories }, idx) => (
         <article
           id={c.slug}
-          class="scroll-mt-28 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center p-6 sm:p-8 rounded-2xl border border-slate-100 shadow-[0_8px_30px_rgba(15,23,42,0.05)] bg-white"
+          class="scroll-mt-28 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center p-5 sm:p-8 rounded-2xl border border-slate-200/60 shadow-surface bg-white"
         >
           <div class:list={['lg:col-span-5', idx % 2 === 1 ? 'lg:order-2' : 'lg:order-1']}>
-            <div class:list={['aspect-[4/3] rounded-xl overflow-hidden border border-slate-100', c.image.startsWith('/images/products/') ? 'bg-white p-5 flex items-center justify-center' : 'bg-surface-alt']}>
+            <div class:list={['aspect-[16/10] rounded-2xl overflow-hidden', c.image.startsWith('/images/products/') ? 'bg-white p-5 flex items-center justify-center' : 'bg-surface-alt']}>
               <OptimizedImage
                 src={c.image}
                 alt={c.imageAlt}
@@ -62,11 +62,11 @@ const breadcrumbs = [
             <p class="text-ink-muted leading-relaxed">{c.summary}</p>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              <div class="p-4 rounded-lg bg-surface-alt border border-slate-100">
+              <div class="p-4 rounded-2xl bg-surface-alt">
                 <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Challenge</h3>
                 <p class="mt-1.5 text-sm text-slate-700 leading-relaxed">{c.challenge}</p>
               </div>
-              <div class="p-4 rounded-lg bg-surface-alt border border-slate-100">
+              <div class="p-4 rounded-2xl bg-surface-alt">
                 <h3 class="text-xs font-bold uppercase tracking-wider text-brand-dark">Solution</h3>
                 <p class="mt-1.5 text-sm text-slate-700 leading-relaxed">{c.solution}</p>
               </div>
@@ -90,24 +90,24 @@ const breadcrumbs = [
               {models.map((product) => (
                 <a
                   href={`/products/${product.slug}/`}
-                  class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-brand-light hover:underline text-brand-dark text-sm font-bold"
+                  class="button-secondary"
                 >
                   {product.model} →
                 </a>
               ))}
               <a
                 href={`/contact/?product=${encodeURIComponent(c.title + ' Solution')}`}
-                class="inline-flex items-center px-5 py-2.5 rounded-md border border-slate-300 hover:border-brand hover:text-brand text-ink text-sm font-semibold transition-colors"
+                class="button-primary"
               >
                 Discuss Similar Project
               </a>
             </div>
             <div class="flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold text-brand-dark">
               {categories.map((category) => (
-                <a href={`/products/${category.slug}/`} class="hover:underline">Compare {category.name} →</a>
+                <a href={`/products/${category.slug}/`} class="inline-flex min-h-11 items-center rounded-xl hover:underline">Compare {category.name} →</a>
               ))}
               {c.slug === 'commercial-industrial-ess' && (
-                <a href="/products/cies-241k/" class="hover:underline">CIES-241K engineering guide →</a>
+                <a href="/products/cies-241k/" class="inline-flex min-h-11 items-center rounded-xl hover:underline">CIES-241K engineering guide →</a>
               )}
             </div>
           </div>

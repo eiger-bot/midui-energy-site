@@ -49,9 +49,28 @@
     "width": 1600,
     "height": 540
   },
+  "/images/banners/joint-manufacturing-qc.jpg": {
+    "width": 1344,
+    "height": 756,
+    "webp": "/images/optimized/banners/joint-manufacturing-qc.webp",
+    "variants": [
+      {
+        "width": 640,
+        "src": "/images/optimized/banners/joint-manufacturing-qc-640w.webp"
+      },
+      {
+        "width": 1024,
+        "src": "/images/optimized/banners/joint-manufacturing-qc-1024w.webp"
+      },
+      {
+        "width": 1344,
+        "src": "/images/optimized/banners/joint-manufacturing-qc.webp"
+      }
+    ]
+  },
   "/images/banners/midui-alpine-home.jpg": {
-    "width": 1920,
-    "height": 1080,
+    "width": 1344,
+    "height": 756,
     "webp": "/images/optimized/banners/midui-alpine-home.webp",
     "variants": [
       {
@@ -63,11 +82,7 @@
         "src": "/images/optimized/banners/midui-alpine-home-1024w.webp"
       },
       {
-        "width": 1440,
-        "src": "/images/optimized/banners/midui-alpine-home-1440w.webp"
-      },
-      {
-        "width": 1600,
+        "width": 1344,
         "src": "/images/optimized/banners/midui-alpine-home.webp"
       }
     ]
@@ -92,6 +107,48 @@
       {
         "width": 1600,
         "src": "/images/optimized/banners/midui-glacier-cta.webp"
+      }
+    ]
+  },
+  "/images/banners/midui-glacier-solar-storage.jpg": {
+    "width": 1672,
+    "height": 941,
+    "webp": "/images/optimized/banners/midui-glacier-solar-storage.webp",
+    "variants": [
+      {
+        "width": 640,
+        "src": "/images/optimized/banners/midui-glacier-solar-storage-640w.webp"
+      },
+      {
+        "width": 1024,
+        "src": "/images/optimized/banners/midui-glacier-solar-storage-1024w.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/images/optimized/banners/midui-glacier-solar-storage-1440w.webp"
+      },
+      {
+        "width": 1600,
+        "src": "/images/optimized/banners/midui-glacier-solar-storage.webp"
+      }
+    ]
+  },
+  "/images/banners/supply-chain-engineering.jpg": {
+    "width": 1344,
+    "height": 756,
+    "webp": "/images/optimized/banners/supply-chain-engineering.webp",
+    "variants": [
+      {
+        "width": 640,
+        "src": "/images/optimized/banners/supply-chain-engineering-640w.webp"
+      },
+      {
+        "width": 1024,
+        "src": "/images/optimized/banners/supply-chain-engineering-1024w.webp"
+      },
+      {
+        "width": 1344,
+        "src": "/images/optimized/banners/supply-chain-engineering.webp"
       }
     ]
   },
@@ -172,8 +229,8 @@
     "height": 200
   },
   "/images/cases/case-alpine-storage.jpg": {
-    "width": 1200,
-    "height": 896,
+    "width": 1344,
+    "height": 756,
     "webp": "/images/optimized/cases/case-alpine-storage.webp",
     "variants": [
       {
@@ -186,13 +243,17 @@
       },
       {
         "width": 1200,
+        "src": "/images/optimized/cases/case-alpine-storage-1200w.webp"
+      },
+      {
+        "width": 1344,
         "src": "/images/optimized/cases/case-alpine-storage.webp"
       }
     ]
   },
   "/images/cases/case-commercial-storage.jpg": {
-    "width": 1200,
-    "height": 896,
+    "width": 1344,
+    "height": 756,
     "webp": "/images/optimized/cases/case-commercial-storage.webp",
     "variants": [
       {
@@ -205,45 +266,80 @@
       },
       {
         "width": 1200,
+        "src": "/images/optimized/cases/case-commercial-storage-1200w.webp"
+      },
+      {
+        "width": 1344,
         "src": "/images/optimized/cases/case-commercial-storage.webp"
       }
     ]
   },
-  "/images/cases/case-ev-truck.jpg": {
-    "width": 1200,
-    "height": 1448,
-    "webp": "/images/optimized/cases/case-ev-truck.webp",
+  "/images/cases/case-mobile-power.jpg": {
+    "width": 1344,
+    "height": 756,
+    "webp": "/images/optimized/cases/case-mobile-power.webp",
     "variants": [
       {
         "width": 480,
-        "src": "/images/optimized/cases/case-ev-truck-480w.webp"
+        "src": "/images/optimized/cases/case-mobile-power-480w.webp"
       },
       {
         "width": 800,
-        "src": "/images/optimized/cases/case-ev-truck-800w.webp"
+        "src": "/images/optimized/cases/case-mobile-power-800w.webp"
       },
       {
         "width": 1200,
-        "src": "/images/optimized/cases/case-ev-truck.webp"
+        "src": "/images/optimized/cases/case-mobile-power-1200w.webp"
+      },
+      {
+        "width": 1344,
+        "src": "/images/optimized/cases/case-mobile-power.webp"
       }
     ]
   },
-  "/images/cases/case-uav-drone.jpg": {
-    "width": 1200,
-    "height": 896,
-    "webp": "/images/optimized/cases/case-uav-drone.webp",
+  "/images/cases/case-subsea-exploration.jpg": {
+    "width": 1344,
+    "height": 756,
+    "webp": "/images/optimized/cases/case-subsea-exploration.webp",
     "variants": [
       {
         "width": 480,
-        "src": "/images/optimized/cases/case-uav-drone-480w.webp"
+        "src": "/images/optimized/cases/case-subsea-exploration-480w.webp"
       },
       {
         "width": 800,
-        "src": "/images/optimized/cases/case-uav-drone-800w.webp"
+        "src": "/images/optimized/cases/case-subsea-exploration-800w.webp"
       },
       {
         "width": 1200,
-        "src": "/images/optimized/cases/case-uav-drone.webp"
+        "src": "/images/optimized/cases/case-subsea-exploration-1200w.webp"
+      },
+      {
+        "width": 1344,
+        "src": "/images/optimized/cases/case-subsea-exploration.webp"
+      }
+    ]
+  },
+  "/images/cases/case-uav-cold-mapping.jpg": {
+    "width": 1344,
+    "height": 756,
+    "webp": "/images/optimized/cases/case-uav-cold-mapping.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/cases/case-uav-cold-mapping-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/cases/case-uav-cold-mapping-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/cases/case-uav-cold-mapping-1200w.webp"
+      },
+      {
+        "width": 1344,
+        "src": "/images/optimized/cases/case-uav-cold-mapping.webp"
       }
     ]
   },
@@ -286,6 +382,320 @@
       {
         "width": 1600,
         "src": "/images/optimized/hero/hero-2.webp"
+      }
+    ]
+  },
+  "/images/hero/hero-home-ess.jpg": {
+    "width": 1344,
+    "height": 756,
+    "webp": "/images/optimized/hero/hero-home-ess.webp",
+    "variants": [
+      {
+        "width": 640,
+        "src": "/images/optimized/hero/hero-home-ess-640w.webp"
+      },
+      {
+        "width": 1024,
+        "src": "/images/optimized/hero/hero-home-ess-1024w.webp"
+      },
+      {
+        "width": 1344,
+        "src": "/images/optimized/hero/hero-home-ess.webp"
+      }
+    ]
+  },
+  "/images/hero/hero-subsea-pulse.jpg": {
+    "width": 1152,
+    "height": 864,
+    "webp": "/images/optimized/hero/hero-subsea-pulse.webp",
+    "variants": [
+      {
+        "width": 640,
+        "src": "/images/optimized/hero/hero-subsea-pulse-640w.webp"
+      },
+      {
+        "width": 1024,
+        "src": "/images/optimized/hero/hero-subsea-pulse-1024w.webp"
+      },
+      {
+        "width": 1152,
+        "src": "/images/optimized/hero/hero-subsea-pulse.webp"
+      }
+    ]
+  },
+  "/images/insights/insight-01-12v-24v-wiring.jpg": {
+    "width": 1344,
+    "height": 756,
+    "webp": "/images/optimized/insights/insight-01-12v-24v-wiring.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/insights/insight-01-12v-24v-wiring-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/insights/insight-01-12v-24v-wiring-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/insights/insight-01-12v-24v-wiring-1200w.webp"
+      },
+      {
+        "width": 1344,
+        "src": "/images/optimized/insights/insight-01-12v-24v-wiring.webp"
+      }
+    ]
+  },
+  "/images/insights/insight-02-portable-pv-sizing.jpg": {
+    "width": 1586,
+    "height": 992,
+    "webp": "/images/optimized/insights/insight-02-portable-pv-sizing.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/insights/insight-02-portable-pv-sizing-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/insights/insight-02-portable-pv-sizing-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/insights/insight-02-portable-pv-sizing-1200w.webp"
+      },
+      {
+        "width": 1586,
+        "src": "/images/optimized/insights/insight-02-portable-pv-sizing.webp"
+      }
+    ]
+  },
+  "/images/insights/insight-03-home-51v-sizing.jpg": {
+    "width": 1344,
+    "height": 756,
+    "webp": "/images/optimized/insights/insight-03-home-51v-sizing.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/insights/insight-03-home-51v-sizing-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/insights/insight-03-home-51v-sizing-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/insights/insight-03-home-51v-sizing-1200w.webp"
+      },
+      {
+        "width": 1344,
+        "src": "/images/optimized/insights/insight-03-home-51v-sizing.webp"
+      }
+    ]
+  },
+  "/images/insights/insight-04-ci-peak-shaving.jpg": {
+    "width": 1344,
+    "height": 756,
+    "webp": "/images/optimized/insights/insight-04-ci-peak-shaving.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/insights/insight-04-ci-peak-shaving-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/insights/insight-04-ci-peak-shaving-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/insights/insight-04-ci-peak-shaving-1200w.webp"
+      },
+      {
+        "width": 1344,
+        "src": "/images/optimized/insights/insight-04-ci-peak-shaving.webp"
+      }
+    ]
+  },
+  "/images/insights/insight-05-uav-pouch-cell.jpg": {
+    "width": 1344,
+    "height": 756,
+    "webp": "/images/optimized/insights/insight-05-uav-pouch-cell.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/insights/insight-05-uav-pouch-cell-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/insights/insight-05-uav-pouch-cell-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/insights/insight-05-uav-pouch-cell-1200w.webp"
+      },
+      {
+        "width": 1344,
+        "src": "/images/optimized/insights/insight-05-uav-pouch-cell.webp"
+      }
+    ]
+  },
+  "/images/insights/insight-06-export-compliance.jpg": {
+    "width": 1344,
+    "height": 756,
+    "webp": "/images/optimized/insights/insight-06-export-compliance.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/insights/insight-06-export-compliance-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/insights/insight-06-export-compliance-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/insights/insight-06-export-compliance-1200w.webp"
+      },
+      {
+        "width": 1344,
+        "src": "/images/optimized/insights/insight-06-export-compliance.webp"
+      }
+    ]
+  },
+  "/images/insights/insight-07-inverter-bms-comm.jpg": {
+    "width": 1344,
+    "height": 756,
+    "webp": "/images/optimized/insights/insight-07-inverter-bms-comm.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/insights/insight-07-inverter-bms-comm-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/insights/insight-07-inverter-bms-comm-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/insights/insight-07-inverter-bms-comm-1200w.webp"
+      },
+      {
+        "width": 1344,
+        "src": "/images/optimized/insights/insight-07-inverter-bms-comm.webp"
+      }
+    ]
+  },
+  "/images/insights/insight-08-auv-sub295-integration.jpg": {
+    "width": 1344,
+    "height": 756,
+    "webp": "/images/optimized/insights/insight-08-auv-sub295-integration.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/insights/insight-08-auv-sub295-integration-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/insights/insight-08-auv-sub295-integration-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/insights/insight-08-auv-sub295-integration-1200w.webp"
+      },
+      {
+        "width": 1344,
+        "src": "/images/optimized/insights/insight-08-auv-sub295-integration.webp"
+      }
+    ]
+  },
+  "/images/insights/insight-09-hybrid-supercap-bess.jpg": {
+    "width": 1344,
+    "height": 756,
+    "webp": "/images/optimized/insights/insight-09-hybrid-supercap-bess.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/insights/insight-09-hybrid-supercap-bess-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/insights/insight-09-hybrid-supercap-bess-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/insights/insight-09-hybrid-supercap-bess-1200w.webp"
+      },
+      {
+        "width": 1344,
+        "src": "/images/optimized/insights/insight-09-hybrid-supercap-bess.webp"
+      }
+    ]
+  },
+  "/images/insights/insight-10-choose-bess-supplier.jpg": {
+    "width": 1344,
+    "height": 756,
+    "webp": "/images/optimized/insights/insight-10-choose-bess-supplier.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/insights/insight-10-choose-bess-supplier-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/insights/insight-10-choose-bess-supplier-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/insights/insight-10-choose-bess-supplier-1200w.webp"
+      },
+      {
+        "width": 1344,
+        "src": "/images/optimized/insights/insight-10-choose-bess-supplier.webp"
+      }
+    ]
+  },
+  "/images/insights/insight-11-solid-state-vs-lfp.jpg": {
+    "width": 1344,
+    "height": 756,
+    "webp": "/images/optimized/insights/insight-11-solid-state-vs-lfp.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/insights/insight-11-solid-state-vs-lfp-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/insights/insight-11-solid-state-vs-lfp-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/insights/insight-11-solid-state-vs-lfp-1200w.webp"
+      },
+      {
+        "width": 1344,
+        "src": "/images/optimized/insights/insight-11-solid-state-vs-lfp.webp"
+      }
+    ]
+  },
+  "/images/insights/insight-12-winter-low-temp-battery.jpg": {
+    "width": 1344,
+    "height": 756,
+    "webp": "/images/optimized/insights/insight-12-winter-low-temp-battery.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/insights/insight-12-winter-low-temp-battery-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/insights/insight-12-winter-low-temp-battery-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/insights/insight-12-winter-low-temp-battery-1200w.webp"
+      },
+      {
+        "width": 1344,
+        "src": "/images/optimized/insights/insight-12-winter-low-temp-battery.webp"
       }
     ]
   },

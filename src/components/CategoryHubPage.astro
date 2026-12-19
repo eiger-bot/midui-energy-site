@@ -21,7 +21,7 @@ const applications = resolveRelated(getAllCases(), hub.cases);
 const path = '/products/' + slug + '/';
 const url = getBaseUrl(site) + path;
 const breadcrumbs = [
-  { name: 'Home', url: '/' }, { name: 'Battery & BESS', url: '/products/' }, { name: category.name, url: path },
+  { name: 'Home', url: '/' }, { name: 'Products', url: '/products/' }, { name: category.name, url: path },
 ];
 const rows = products.flatMap(p => hub.rows(p).map(cells => ({
   cells, href: cells[0] === 'CIES-241K' ? '/products/cies-241k/' : '/products/' + p.slug + '/',

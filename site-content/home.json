@@ -4,19 +4,23 @@
       "eyebrow": "RESIDENTIAL SOLAR ESS",
       "title": "48V AND 51.2V HOME BATTERY STORAGE",
       "subtitle": "Compare 4.9–32.1 kWh LiFePO₄ systems for rack, wall-mounted, floor-standing and stackable installations.",
-      "image": "/images/hero/hero-1.jpg",
-      "imageAlt": "Commercial battery energy storage containers surrounded by mountain forest",
+      "image": "/images/hero/hero-home-ess.jpg",
+      "imageAlt": "Modern residence with rooftop solar PV panels and wall-mounted 51.2V LiFePO4 home battery storage",
       "ctaText": "Compare Home Batteries",
-      "ctaLink": "/products/low-voltage-ess/"
+      "ctaLink": "/products/low-voltage-ess/",
+      "secondaryCtaText": "Request Home ESS Quote",
+      "secondaryCtaLink": "/contact/?product=48V%20%2F%2051.2V%20Home%20ESS"
     },
     {
       "eyebrow": "SPECIALTY ENERGY STORAGE",
       "title": "SUBSEA PACKS AND PULSE POWER",
       "subtitle": "Explore MD-SUB batteries for underwater missions and 48V 165F supercapacitors for short power peaks.",
-      "image": "/images/hero/hero-2.jpg",
-      "imageAlt": "High-resolution alpine solar and battery energy storage station in snowy mountains",
+      "image": "/images/hero/hero-subsea-pulse.jpg",
+      "imageAlt": "Autonomous underwater survey vehicle illuminating the deep-sea floor during an offshore mission",
       "ctaText": "Explore Marine Packs",
-      "ctaLink": "/products/marine-subsea/"
+      "ctaLink": "/products/marine-subsea/",
+      "secondaryCtaText": "Subsea & Supercap Docs",
+      "secondaryCtaLink": "/downloads/"
     }
   ],
   "featuredSection": {
@@ -29,49 +33,70 @@
         "description": "Compare 48V and 51.2V residential LiFePO₄ batteries from 4.9 to 32.1 kWh. Choose rack, wall, floor or IP66 stackable formats and check the inverter protocol for each model.",
         "image": "/images/products/air-5220-s-series.png",
         "imageAlt": "MIDUI ENERGY AIR 5220 S Series IP66 Stackable 51.2V ESS",
-        "link": "/products/low-voltage-ess/"
+        "link": "/products/low-voltage-ess/",
+        "group": "core-bess",
+        "badge": "4.9–32.1 kWh",
+        "ctaText": "Compare 6 Home Series"
       },
       {
         "title": "Marine & Deep-Sea Subsea Packs",
         "description": "Compare the MD-SUB1493 stainless pressure housing, MD-SUB5740 conformal pair and MD-SUB295 533 mm pack. Confirm depth, connectors and mission duty for each build.",
         "image": "/images/products/subsea-md-sub295.png",
         "imageAlt": "MIDUI ENERGY MD-SUB295 533mm Deep-Sea Subsea Power Pack",
-        "link": "/products/marine-subsea/"
+        "link": "/products/marine-subsea/",
+        "group": "specialty",
+        "badge": "3 subsea pack builds",
+        "ctaText": "Compare 3 Subsea Pack Builds"
       },
       {
         "title": "48V 165F High-Power Supercapacitors",
-        "description": "The MD-SC48165 48V 165F EDLC module is rated for a 1,990 A one-second peak. Check current, temperature, voltage limits and the DC-DC interface for each application.",
+        "description": "The MD-SC48165 48V 165F EDLC module is rated for a 1,990 A one-second peak for semiconductor and automotive line voltage-sag ride-through, wind pitch and pulse loads.",
         "image": "/images/products/supercap-48v-165f.png",
         "imageAlt": "MIDUI ENERGY MD-SC48165 48V 165F High-Power Supercapacitor Module",
-        "link": "/products/supercapacitors/"
+        "link": "/products/supercapacitors/",
+        "group": "specialty",
+        "badge": "1,990 A one-second peak",
+        "ctaText": "View 48V 165F Module Specs"
       },
       {
         "title": "High-Voltage & C&I BESS (10.4–241 kWh)",
         "description": "AIR 5220 H stacks span 10.44–62.64 kWh. CIES cabinets span 128–241 kWh with 64–122.88 kW nominal DC discharge. Specify PCS AC power, cooling and fire protection in the RFQ.",
         "image": "/images/products/cies-128k-241k.png",
         "imageAlt": "MIDUI ENERGY CIES 128K to 241K Commercial & Industrial BESS Cabinet",
-        "link": "/products/high-voltage-ci-ess/"
+        "link": "/products/high-voltage-ci-ess/",
+        "group": "core-bess",
+        "badge": "10.4–241 kWh",
+        "ctaText": "Compare HV Stacks & Cabinets"
       },
       {
         "image": "/images/products/cell-35-5ah-md-uav35-5.png",
         "imageAlt": "MD-UAV35.5 high-energy lithium pouch cell for cold-weather UAV applications",
         "link": "/products/core-cells/",
         "title": "Core LFP & Cold-Weather UAV Pouch Cells",
-        "description": "Compare MD-LFP100 and MD-LFP314 prismatic cells with the MD-UAV35.5 pouch cell. Its ≥320 Wh/kg class and −40°C discharge specification apply at cell level under specified conditions."
+        "description": "Compare MD-LFP100 and MD-LFP314 prismatic cells with the MD-UAV35.5 pouch cell. Its ≥320 Wh/kg class and −40°C discharge specification apply at cell level under specified conditions.",
+        "group": "specialty",
+        "badge": "−40°C UAV cell discharge",
+        "ctaText": "Compare LFP & −40°C UAV Cells"
       },
       {
         "title": "12V / 24V LiFePO₄ Series",
         "description": "LAR drop-in and wall-mounted lite/AIR LiFePO₄ packs cover 1.28–8.0 kWh. Check the series and parallel limits, charge current and enclosure rating for each model.",
         "image": "/images/products/lar-2620-2940-12-8v.png",
         "imageAlt": "MIDUI ENERGY LAR 2620 and 2940 12.8V LiFePO4 Batteries",
-        "link": "/products/12v-24v-lifepo4/"
+        "link": "/products/12v-24v-lifepo4/",
+        "group": "core-bess",
+        "badge": "1.28–8.0 kWh",
+        "ctaText": "Compare 6 12V/24V Models"
       },
       {
         "title": "Portable Solar Power (PPS 5000)",
         "description": "PPS 5000 provides 4.9 kWh storage, 5 kW combined PV+battery / 4 kW battery-only AC output and a separate 4.8 kW maximum battery discharge rating.",
         "image": "/images/products/pps-5000.png",
         "imageAlt": "MIDUI ENERGY PPS 5000 Portable Solar Power Station",
-        "link": "/products/portable-power/"
+        "link": "/products/portable-power/",
+        "group": "core-bess",
+        "badge": "4.9 kWh portable storage",
+        "ctaText": "View PPS 5000 Technical Specs"
       }
     ]
   },
@@ -99,26 +124,10 @@
       }
     ]
   },
-  "midCta": {
-    "title": "Power Your Home or Business with Glacier-Grade Storage",
-    "subtitle": "Ask for model datasheets, a project quotation or an OEM/ODM review with our engineering and joint manufacturing partners.",
-    "buttonText": "Request Datasheets & Quote",
-    "buttonLink": "/contact/",
-    "image": "/images/banners/midui-glacier-cta.jpg",
-    "imageAlt": "Midui Glacier alpine mountain range representing pure glacier-grade clean energy"
-  },
   "applicationSection": {
     "titlePrefix": "Global Application",
     "titleHighlight": "Areas",
     "subtitle": "Review representative designs and engineering targets for homes, marine platforms, commercial sites, field crews and industrial UAVs."
-  },
-  "sustainability": {
-    "title": "Pure Clean Energy, Built for Extremes",
-    "description": "Inspired by Tibet’s Midui Glacier, our LiFePO₄ systems support long-cycle solar storage. High-cycle supercapacitors handle short power bursts in applications such as grid frequency regulation and wind pitch control.",
-    "ctaText": "Meet Our Supply Chain Team",
-    "ctaLink": "/manufacturer/",
-    "image": "/images/banners/midui-alpine-home.jpg",
-    "imageAlt": "Alpine home illustrating a residential solar and storage application"
   },
   "insightsSection": {
     "titlePrefix": "Industry",
