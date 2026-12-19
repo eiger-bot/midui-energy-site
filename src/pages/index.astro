@@ -13,7 +13,7 @@ const posts = getAllBlogPosts().slice(0, 3);
 const homeFaqs = site.geo?.faqs || [];
 const homeFaqJsonLd = homeFaqs.length > 0 ? buildFaqSchema(homeFaqs, `${getBaseUrl(site)}/`) : undefined;
 const trustItems = [
-  ['IEC 62619 & UN38.3', 'Model-specific safety & transport docs'],
+  ['IEC 62619, UL9540 & UN38.3', 'Model-specific safety & transport docs'],
   ['10-Year Warranty', '6,000–8,000 cycle LiFePO₄ platforms'],
   ['OEM & Custom Branding', 'Logo, enclosure & BMS engineering'],
   ['CAN / RS485 / RS232 BMS', 'Deye & Growatt system experience'],
