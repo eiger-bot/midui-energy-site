@@ -1,0 +1,112 @@
+{
+  "slug": "md-d24-ip65",
+  "order": 4,
+  "updatedDate": "2026-12-20",
+  "category": "12v-24v-lifepo4",
+  "categoryLabel": "12V / 24V LiFePO₄",
+  "model": "MD-D24-100, MD-D24-200 & MD-D24-280",
+  "shortTagline": "Choose a native 25.6 V IP65 battery from 100 to 280 Ah.",
+  "image": "/images/products/md-d24-ip65.png",
+  "imageAlt": "MIDUI ENERGY MD-D24 IP65 25.6V LiFePO4 Batteries for 24V",
+  "imageCaption": "Three IP65 packs provide 2.56 to 7.17 kWh at 25.6 V.",
+  "seoTitle": "MD-D24 IP65 25.6V LiFePO4 Batteries for 24V | MIDUI ENERGY",
+  "seoDescription": "Choose a native 25.6 V IP65 battery from 100 to 280 Ah. Compare Bluetooth availability, case dimensions and the 2S2P expansion limit.",
+  "highlights": [
+    "Three IP65 packs provide 2.56 to 7.17 kWh at 25.6 V.",
+    "The 100 and 200 Ah versions include Bluetooth.",
+    "The 280 Ah version uses a standard BMS without Bluetooth."
+  ],
+  "variants": {
+    "headers": [
+      "Model",
+      "Nominal Voltage",
+      "Capacity",
+      "Energy",
+      "Output",
+      "Dimensions",
+      "Weight",
+      "Monitoring"
+    ],
+    "rows": [
+      [
+        "MD-D24-100",
+        "25.6 V",
+        "100 Ah",
+        "2.56 kWh",
+        "100 A / 100 A",
+        "501.6 × 186.5 × 243.6 mm",
+        "20 kg",
+        "Bluetooth"
+      ],
+      [
+        "MD-D24-200",
+        "25.6 V",
+        "200 Ah",
+        "5.12 kWh",
+        "200 A / 200 A",
+        "520.0 × 267.5 × 221.0 mm",
+        "42 kg",
+        "Bluetooth"
+      ],
+      [
+        "MD-D24-280",
+        "25.6 V",
+        "280 Ah",
+        "7.17 kWh",
+        "200 A / 200 A",
+        "635.2 × 244.0 × 219.4 mm",
+        "50 kg",
+        "Standard BMS (No Bluetooth)"
+      ]
+    ]
+  },
+  "parameters": [
+    {
+      "label": "Charge and Discharge Cutoff",
+      "value": "28.8 V / 21.6 V"
+    },
+    {
+      "label": "Design Life",
+      "value": "5 Years"
+    },
+    {
+      "label": "Ingress Protection",
+      "value": "IP65"
+    },
+    {
+      "label": "Communication",
+      "value": "Bluetooth on MD-D24-100 and MD-D24-200 only"
+    },
+    {
+      "label": "Operating Temperature",
+      "value": "Charge: 0–55 °C | Discharge: -20–60 °C"
+    },
+    {
+      "label": "Cycle Life",
+      "value": "4,000 Cycles"
+    },
+    {
+      "label": "Scalability",
+      "value": "Max. 2 in Series, 2 in Parallel (2S2P)"
+    },
+    {
+      "label": "Compliance references (verify by model)",
+      "value": "CE, UN38.3"
+    }
+  ],
+  "notes": "Output pairs list maximum charge / discharge current. Confirm cable sizing and identical pack revisions for a multi-pack installation.",
+  "datasheetUrl": "/datasheets/midui-12v-24v-and-portable-power-datasheet.pdf",
+  "datasheetLabel": "12V / 24V LiFePO₄ & Portable Power Datasheet (PDF)",
+  "relatedProductSlugs": [
+    "md-lw24-100",
+    "md-d12-deep-cycle",
+    "md-p-wheeled"
+  ],
+  "relatedArticleSlugs": [
+    "12v-24v-lifepo4-lead-acid-replacement-wiring-guide"
+  ],
+  "relatedCaseSlugs": [
+    "electric-heavy-trucks"
+  ],
+  "showCalculatorLink": true
+}

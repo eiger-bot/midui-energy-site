@@ -100,11 +100,18 @@ def page_layout(page):
     intro = lines(page["application"], "Text", 10, span - 186)
     min_hero = max(100, 23 * len(title) + 13 * len(intro) + 24)
     for size in (9.6, 9.3, 9, 8.7, 8.4, 8.1, 7.8, 7.5):
-        lengths = []
+        minimums, preferred = [], []
         for j, heading in enumerate(grid["headers"]):
-            value_length = max(measure(r[j], "Text" if j else "Bold", size) for r in grid["rows"])
-            lengths.append(12 + max(value_length, measure(heading, "Bold", 8.4) * .7))
-        widths = [span * n / sum(lengths) for n in lengths]
+            font = "Text" if j else "Bold"
+            cells = [(heading, "Bold", min(size, 8.4)), *((r[j], font, size) for r in grid["rows"])]
+            # Reserve the widest unbreakable token before distributing spare space.
+            minimums.append(11 + max(measure(word, face, pt) for s, face, pt in cells for word in s.split()))
+            preferred.append(11 + max(measure(s, face, pt) for s, face, pt in cells))
+        spare = span - sum(minimums)
+        if spare < 0:
+            continue
+        flex = [max(1, target - floor) for target, floor in zip(preferred, minimums)]
+        widths = [floor + spare * weight / sum(flex) for floor, weight in zip(minimums, flex)]
         variants = list(table_rows([grid["headers"], *grid["rows"]], widths, size, True))
         specs = list(table_rows(page["specs"], [span * .35, span * .65], size))
         notes = lines(page["notes"], "Text", min(size, 9.4), span - 23)

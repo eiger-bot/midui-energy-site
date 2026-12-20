@@ -1,0 +1,118 @@
+{
+  "slug": "md-lw-touch-ess",
+  "order": 9,
+  "updatedDate": "2026-12-20",
+  "category": "low-voltage-ess",
+  "categoryLabel": "48V / 51.2V Home ESS",
+  "model": "MD-LW05, MD-LW12 & MD-LW16",
+  "shortTagline": "Choose a 5.12, 11.78 or 16.08 kWh metal-clad home battery with a 4.3-inch touchscreen.",
+  "image": "/images/products/md-lw-touch.png",
+  "imageAlt": "MIDUI ENERGY MD-LW Series 51.2V Touchscreen Home Batteries",
+  "imageCaption": "A 4.3-inch color touchscreen displays battery status locally.",
+  "seoTitle": "MD-LW Series 51.2V Touchscreen Home Batteries | MIDUI ENERGY",
+  "seoDescription": "Choose a 5.12, 11.78 or 16.08 kWh metal-clad home battery with a 4.3-inch touchscreen. Compare sustained DC output, pulse duration and terminal sizes.",
+  "highlights": [
+    "A 4.3-inch color touchscreen displays battery status locally.",
+    "The 5, 12 and 16 kWh classes use 100, 230 and 314 Ah cells respectively.",
+    "Select the cable lugs by terminal size and match surge duration to the load."
+  ],
+  "variants": {
+    "headers": [
+      "Model",
+      "Nominal Voltage",
+      "Capacity",
+      "Energy",
+      "Output",
+      "Dimensions",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "MD-LW05",
+        "51.2 Vdc",
+        "100 Ah",
+        "5.12 kWh",
+        "50 A / 100 A (5.12 kW)",
+        "660 × 420 × 170 mm",
+        "52 kg"
+      ],
+      [
+        "MD-LW12",
+        "51.2 Vdc",
+        "230 Ah",
+        "11.78 kWh",
+        "100 A / 150 A (7.68 kW)",
+        "690 × 450 × 250 mm",
+        "90 kg"
+      ],
+      [
+        "MD-LW16",
+        "51.2 Vdc",
+        "314 Ah",
+        "16.08 kWh",
+        "100 A / 200 A (10.24 kW)",
+        "830 × 420 × 250 mm",
+        "115 kg"
+      ]
+    ]
+  },
+  "parameters": [
+    {
+      "label": "Operating Voltage",
+      "value": "40.0–57.6 Vdc"
+    },
+    {
+      "label": "Peak Current",
+      "value": "120 A @ 2s (MD-LW05) / 200 A @ 10s (MD-LW12) / 250 A @ 10s (MD-LW16)"
+    },
+    {
+      "label": "Display",
+      "value": "4.3-inch Color Touchscreen"
+    },
+    {
+      "label": "Terminals",
+      "value": "2 × M6 (MD-LW05) / 4 × M8 (MD-LW12, MD-LW16)"
+    },
+    {
+      "label": "Mounting",
+      "value": "Indoor mobile unit"
+    },
+    {
+      "label": "Ingress Protection",
+      "value": "IP50 metal enclosure"
+    },
+    {
+      "label": "Communication",
+      "value": "RS485, CAN"
+    },
+    {
+      "label": "Operating Temperature",
+      "value": "Charge: 0–45 °C | Discharge: -20–55 °C"
+    },
+    {
+      "label": "Cycle Life",
+      "value": "6,000+ Cycles (25 °C, 70% SOH)"
+    },
+    {
+      "label": "Scalability",
+      "value": "Max. 16 Units in Parallel"
+    },
+    {
+      "label": "Compliance references (verify by model)",
+      "value": "CE, IEC 62619, UN38.3"
+    }
+  ],
+  "notes": "Output pairs show charge / discharge current. The kW values use nominal voltage. Check inverter current at the bottom of the voltage window.",
+  "datasheetUrl": "/datasheets/midui-48v-51-2v-residential-ess-datasheet.pdf",
+  "datasheetLabel": "48V / 51.2V Residential ESS Datasheet (PDF)",
+  "relatedProductSlugs": [
+    "md-wb-ip65-wall",
+    "md-f16r-roller",
+    "md-lw24-100"
+  ],
+  "relatedArticleSlugs": [
+    "solar-inverter-lifepo4-bms-communication-guide"
+  ],
+  "relatedCaseSlugs": [],
+  "showCalculatorLink": true
+}

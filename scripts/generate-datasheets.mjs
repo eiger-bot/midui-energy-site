@@ -1,4 +1,4 @@
-// Offline build. Run with Node, or pass --reportlab to skip browser detection.
+// Offline A4 build. Prefer measured table layout, with a local browser fallback.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -24,7 +24,7 @@ for (const product of products) {
 const header = {
   brand: site.brandName, company: site.companyFullName, tagline: site.tagline,
   title: 'Product Supply Chain & Joint Smart Manufacturing Technical Datasheet',
-  version: '1.0', date: site.geo.lastUpdated, site: site.siteUrl, address: site.contact.address,
+  version: '2.0', date: site.geo.lastUpdated, site: site.siteUrl, address: site.contact.address,
   contacts: site.contact.teamContacts.map(c => [c.email, c.phone]),
 };
 const guidance = {
@@ -60,25 +60,30 @@ const guidance = {
 
 // Application notes describe selection decisions. Numeric limits stay in the catalog tables.
 const applications = {
-  'lite-4900-5220-3u': 'For a rack-mounted solar backup bank, select the inverter voltage first. Check available rack depth, combined module weight and space for the power cables.',
-  'lite-5220-air-5220': 'For shallow indoor installations, check wall loading and cable clearance. Choose the local display and confirm the inverter’s battery current limit.',
-  'air-5220-s-series': 'For a modular solar installation, size each stack by energy and power separately. The largest stack adds storage without raising the maximum discharge rating.',
-  'lite-10k5-air-11k7': 'For whole-home backup, compare the evening load with the usable stored energy. Verify the mounting surface, bracket arrangement and starting current of large appliances.',
-  'lite-14k3-air-16k': 'For floor-standing home storage, compare backup duration at the same inverter load. Check access for moving the cabinet and confirm the floor load limit.',
-  'air-28k6-air-32k1': 'For high daily solar surplus, compare single-cabinet capacity with the available charging window. Check access, floor loading and the inverter’s maximum charging current.',
+  'md-aio-6k16': 'Pair 16.0 kWh of low-voltage storage with a 6 kW three-phase inverter. Review dual MPPT inputs, 380/400 V service and transfer time for backup loads.',
+  'md-ca-air-ci': 'Size an outdoor IP54 solar battery cabinet for 50 or 75 kW AC. Compare 105.47 and 160.77 kWh storage, PV string limits and forced-air cooling.',
+  'md-cl-liquid-ci': 'Compare 215.04 and 261.25 kWh liquid-cooled PV-BESS cabinets. Review 100 or 125 kW AC output, string inputs and battery power at low state of charge.',
+  'md-d12-compact': 'Match a compact 12.8 V LiFePO4 battery to a lead-acid tray. Compare nine sizes from 8 to 76 Ah, terminal styles, current limits and weight.',
+  'md-d12-deep-cycle': 'Compare six 12.8 V deep-cycle packs with M8 terminals, Bluetooth monitoring and 1.28–3.84 kWh of storage for auxiliary loads and solar backup.',
+  'md-d24-ip65': 'Choose a native 25.6 V IP65 battery from 100 to 280 Ah. Compare Bluetooth availability, case dimensions and the 2S2P expansion limit.',
+  'md-f16r-roller': 'Move the 119 kg MD-F16R into position on heavy-duty casters. The 51.2 V, 314 Ah indoor battery supports up to 200 A charge and discharge.',
+  'md-hr-hv-rack': 'Choose a 30.72, 40.96 or 51.20 kWh IP54 high-voltage rack. Match the complete DC voltage window and CAN protocol to the power converter.',
+  'md-hs-hv-stack': 'Select a 153.6–512 V high-voltage tower for a compatible inverter. Compare nominal and usable energy, DC power, floor loading and module count.',
+  'md-ls-e-stack': 'Build a 10.24–30.72 kWh indoor solar bank from 51.2 V, 100 Ah modules. Check base current limits and inverter capability for each MD-LS E tower.',
+  'md-ls-p-stack': 'Compare 10.24–30.72 kWh Pro towers with active balancing and a touchscreen. Plan single-tower output around the 125 A breaker and inverter limits.',
+  'md-lw-touch-ess': 'Choose a 5.12, 11.78 or 16.08 kWh metal-clad home battery with a 4.3-inch touchscreen. Compare sustained DC output, pulse duration and terminal sizes.',
+  'md-lw24-100': 'Review a 2.56 kWh metal-enclosed 24 V battery with CAN, RS485 and a touchscreen. Check the 20.0–28.8 V DC window and 120 A pulse limit.',
+  'md-p-compact': 'Select a hand-carried 384 or 1,152 Wh solar station for lighting and small tools. Check 500 or 1,000 W pure sine AC output and MPPT input limits.',
+  'md-p-wheeled': 'Compare wheeled LiFePO4 power stations for field tools. The MD-P5000 pairs a 5,120 Wh class battery with 3,500 W continuous AC and 2,100 W MPPT input.',
+  'md-r48-rack': 'The MD-R48100 supplies 4.8 kWh nominal and 4.4 kWh usable energy for 48 V telecom racks and hybrid inverters. Check the 54.75 V charge limit.',
+  'md-r51-lv-rack': 'Compare 5.12 and 10.24 kWh IP54 rack batteries for 51.2 V inverter banks. Both deliver up to 100 A, with different charge currents and rack depths.',
+  'md-wb-ip65-wall': 'Compare MD-WB IP65 batteries from 5.12 to 16.08 kWh for outdoor wall or floor mounting. Specify optional heating and verify the inverter protocol.',
   'subsea-md-sub1493': 'For subsea instrumentation, allow for sensor standby and data transmission between service visits. Match the cylindrical housing and feedthroughs to the instrument frame.',
   'subsea-md-sub5740': 'For a weight-sensitive underwater vehicle, allocate space for both conformal packs. Use their combined mass and energy when checking trim and mission endurance.',
   'subsea-md-sub295': 'For large underwater platforms, check propulsion demand and reserve energy across the mission. Verify the mounting frame and vehicle pressure boundary separately.',
-  'air-5220-h-series': 'For a high-voltage solar installation, choose stack height by the inverter’s operating window, available headroom and the required continuous discharge power.',
   'cell-100ah-md-lfp100': 'For a high-current pack, separate the sustained load from starting pulses. Verify heat rejection, interconnect losses and the recovery interval between pulses.',
   'cell-314ah-md-lfp314': 'For stationary storage, compare usable energy per string at the intended power rate. Check cell matching and cycle test conditions before projecting pack service life.',
   'cell-35-5ah-md-uav35-5': 'For cold-weather UAV projects, verify retained capacity at the mission current. Include interconnects, protection and enclosure mass in the flight battery budget.',
-  'lar-1280-12-8v': 'For a compact auxiliary supply, compare the charger’s bulk and float settings with the battery limits. Check the available footprint and terminal access before replacement.',
-  'lar-2620-2940-12-8v': 'For a higher-current auxiliary supply, compare run time across both capacities. Confirm that cable, fuse and terminal ratings cover the intended discharge current.',
-  'lar-2560-25-6v': 'For a native 24 V backup bank, match charger setpoints and low-voltage cutoff to the connected loads. Check equipment access and cable routing.',
-  'lite-2560-air-2610-25-6v': 'For compact wall-mounted storage, choose the local display and confirm the load’s current demand. Check wall fixings and the RS485 interface requirements.',
-  'lite-5240-air-5888-25-6v': 'For higher-current wall-mounted storage, size conductors and protective devices for the actual load. Check installation depth and cable bend space.',
-  'lite-7160-air-8030-25-6v': 'For extended backup on a 24 V bus, compare usable energy against the recharge window. Allow for wall loading, service access and ventilation.',
 };
 
 function comparison(product, group) {
@@ -109,13 +114,13 @@ const documents = [...groups].map(([url, group]) => ({
     const [application, review] = guidance[p.category];
     const table = comparison(p, group);
     const notes = [p.notes, review];
-    if (p.slug === 'cies-128k-241k') {
-      notes[1] = 'At 624 V and 160 A, CIES-241K provides a 99.84 kW DC reference before conversion losses. Confirm the continuous limit at the intended state of charge.';
+    if (p.slug === 'md-cl-liquid-ci') {
+      notes[1] = 'MD-CL125-261 at 157 A delivers 130.62 kW DC at 832 V and 114.30 kW DC at 728 V, before PCS and cooling losses. Check low-SOC dispatch against the 125 kW AC rating.';
     }
     return {
       model: p.model, image: p.image, alt: p.imageAlt, url: site.siteUrl + '/products/' + p.slug + '/',
       application: applications[p.slug] ?? application, table, specs: p.parameters.map(({label, value}) => [label, value]),
-      notes: notes.filter(Boolean).join(' '), compact: table.rows.length >= 5,
+      notes: notes.filter(Boolean).join(' '), compact: table.rows.length >= 5 || p.parameters.length >= 12 || table.headers.length >= 7,
     };
   }),
 }));
@@ -226,12 +231,14 @@ async function reportLabPrint() {
 }
 const browsers = ['C:/Program Files/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'];
-const engine = !process.argv.includes('--reportlab') && browsers.filter(f => fs.existsSync(f)).find(browserPrint);
-if (engine || await reportLabPrint()) {
+const rendered = await reportLabPrint();
+const engine = !rendered && !process.argv.includes('--reportlab') && browsers.filter(f => fs.existsSync(f)).find(browserPrint);
+if (rendered || engine) {
   fs.mkdirSync(output, { recursive: true });
   for (const {file} of documents) fs.copyFileSync(path.join(staging, file), path.join(output, file));
   console.log('A4 PDFs:', documents.length, 'in public/datasheets via', engine ? path.basename(engine) : 'ReportLab');
 } else {
+  process.exitCode = 1;
   console.warn('HTML retained in .datasheet-build/. Re-run node scripts/generate-datasheets.mjs on the host to print.');
 }
 // This unique staging directory contains only this invocation's local profiles and PDFs.

@@ -1,0 +1,108 @@
+{
+  "slug": "md-f16r-roller",
+  "order": 11,
+  "updatedDate": "2026-12-20",
+  "category": "low-voltage-ess",
+  "categoryLabel": "48V / 51.2V Home ESS",
+  "model": "MD-F16R",
+  "shortTagline": "Move the 119 kg MD-F16R into position on heavy-duty casters.",
+  "image": "/images/products/md-f16r-roller.png",
+  "imageAlt": "MIDUI ENERGY MD-F16R 16.08 kWh Rolling Home ESS Battery",
+  "imageCaption": "Heavy-duty casters support indoor positioning of the floor unit.",
+  "seoTitle": "MD-F16R 16.08 kWh Rolling Home ESS Battery | MIDUI ENERGY",
+  "seoDescription": "Move the 119 kg MD-F16R into position on heavy-duty casters. The 51.2 V, 314 Ah indoor battery supports up to 200 A charge and discharge.",
+  "highlights": [
+    "Heavy-duty casters support indoor positioning of the floor unit.",
+    "An LCD provides a local status check alongside CAN, RS485 and RS232.",
+    "At nominal voltage, 200 A corresponds to 10.24 kW DC."
+  ],
+  "variants": {
+    "headers": [
+      "Model",
+      "Nominal Voltage",
+      "Capacity",
+      "Energy",
+      "Output",
+      "Dimensions",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "MD-F16R",
+        "51.2 Vdc",
+        "314 Ah",
+        "16.08 kWh",
+        "200 A / 10.24 kW",
+        "460 × 240 × 837.5 mm",
+        "119 kg"
+      ]
+    ]
+  },
+  "parameters": [
+    {
+      "label": "Operating Voltage",
+      "value": "44.8–57.6 Vdc"
+    },
+    {
+      "label": "Cell Configuration",
+      "value": "16S1P LFP"
+    },
+    {
+      "label": "Maximum Charge and Discharge",
+      "value": "200 A / 200 A (10.24 kW)"
+    },
+    {
+      "label": "Mounting",
+      "value": "Floor unit on heavy-duty casters"
+    },
+    {
+      "label": "Display",
+      "value": "LCD"
+    },
+    {
+      "label": "Altitude",
+      "value": "<4,000 m (>2,000 m derating)"
+    },
+    {
+      "label": "Warranty",
+      "value": "5 Years"
+    },
+    {
+      "label": "Ingress Protection",
+      "value": "IP21"
+    },
+    {
+      "label": "Communication",
+      "value": "CAN, RS485, RS232"
+    },
+    {
+      "label": "Operating Temperature",
+      "value": "Charge: 0–55 °C | Discharge: -20–60 °C"
+    },
+    {
+      "label": "Cycle Life",
+      "value": "6,000 Cycles"
+    },
+    {
+      "label": "Scalability",
+      "value": "Max. 15 Units in Parallel"
+    },
+    {
+      "label": "Compliance references (verify by model)",
+      "value": "IEC 62619, CE, UN38.3"
+    }
+  ],
+  "notes": "Confirm the parallel busbar, branch protection and inverter protocol in the RFQ. Check route clearances and floor loading.",
+  "datasheetUrl": "/datasheets/midui-48v-51-2v-residential-ess-datasheet.pdf",
+  "datasheetLabel": "48V / 51.2V Residential ESS Datasheet (PDF)",
+  "relatedProductSlugs": [
+    "md-lw-touch-ess",
+    "md-wb-ip65-wall",
+    "md-aio-6k16"
+  ],
+  "relatedArticleSlugs": [
+    "51-2v-home-lifepo4-battery-sizing-guide"
+  ],
+  "relatedCaseSlugs": [],
+  "showCalculatorLink": true
+}

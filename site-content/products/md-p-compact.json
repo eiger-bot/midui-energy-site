@@ -1,0 +1,98 @@
+{
+  "slug": "md-p-compact",
+  "order": 5,
+  "updatedDate": "2026-12-20",
+  "category": "portable-power",
+  "categoryLabel": "Portable Power",
+  "model": "MD-P600 & MD-P1200",
+  "shortTagline": "Select a hand-carried 384 or 1,152 Wh solar station for lighting and small tools.",
+  "image": "/images/products/md-p-portable.png",
+  "imageAlt": "MIDUI ENERGY MD-P600 & MD-P1200 Portable Solar Power Stations",
+  "imageCaption": "Two hand-carried formats provide 220 V, 50 Hz pure sine wave output.",
+  "seoTitle": "MD-P600 & MD-P1200 Portable Solar Power Stations | MIDUI ENERGY",
+  "seoDescription": "Select a hand-carried 384 or 1,152 Wh solar station for lighting and small tools. Check 500 or 1,000 W pure sine AC output and MPPT input limits.",
+  "highlights": [
+    "Two hand-carried formats provide 220 V, 50 Hz pure sine wave output.",
+    "Use the top wireless charging pad for compatible 15 W devices.",
+    "Match the solar lead to XT60 on MD-P600 or XT90 on MD-P1200."
+  ],
+  "variants": {
+    "headers": [
+      "Model",
+      "Energy",
+      "Output",
+      "PV Input",
+      "Dimensions",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "MD-P600",
+        "384 Wh (12.8 V / 30 Ah)",
+        "500 W AC",
+        "300 W MPPT (>18 V, 10 A, XT60)",
+        "300 × 210 × 255 mm",
+        "6.98 kg"
+      ],
+      [
+        "MD-P1200",
+        "1,152 Wh (19.2 V / 60 Ah)",
+        "1,000 W AC",
+        "500 W MPPT (20–80 V, 15 A, XT90)",
+        "680 × 300 × 440 mm",
+        "8.0 kg"
+      ]
+    ]
+  },
+  "parameters": [
+    {
+      "label": "Cell Chemistry",
+      "value": "LiFePO₄"
+    },
+    {
+      "label": "BMS",
+      "value": "4S 60 A / 6S 80 A"
+    },
+    {
+      "label": "AC Output",
+      "value": "220 V / 50 Hz pure sine wave"
+    },
+    {
+      "label": "DC Output",
+      "value": "12 V / 60 W, USB-C 65 W, USB 10 W"
+    },
+    {
+      "label": "Wireless Charging",
+      "value": "5 V / 15 W, top pad"
+    },
+    {
+      "label": "Included AC Charger",
+      "value": "14.6 V / 5 A and 22 V / 12 A respectively"
+    },
+    {
+      "label": "Included Lighting",
+      "value": "12 V / 5 W LED lamp with 5 m lead"
+    },
+    {
+      "label": "Warranty",
+      "value": "2 Years"
+    },
+    {
+      "label": "Compliance references (verify by model)",
+      "value": "CE, UN38.3"
+    }
+  ],
+  "notes": "Dimensions refer to the unpacked station. Check the maximum cold PV open-circuit voltage for the selected input before connecting panels.",
+  "datasheetUrl": "/datasheets/midui-12v-24v-and-portable-power-datasheet.pdf",
+  "datasheetLabel": "12V / 24V LiFePO₄ & Portable Power Datasheet (PDF)",
+  "relatedProductSlugs": [
+    "md-p-wheeled",
+    "md-d12-compact",
+    "md-lw24-100"
+  ],
+  "relatedArticleSlugs": [
+    "portable-solar-power-station-sizing-pv-string-guide"
+  ],
+  "relatedCaseSlugs": [],
+  "showCalculatorLink": true
+}

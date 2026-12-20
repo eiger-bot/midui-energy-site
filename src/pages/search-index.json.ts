@@ -23,10 +23,10 @@ export const GET: APIRoute = () => {
       url: `/products/${slug}/`,
     })),
     {
-      type: 'Engineering', title: 'CIES-241K · 241 kWh LiFePO4 Commercial BESS Cabinet',
-      summary: 'Size a 768 Vdc cabinet against the 624–852 Vdc window and check DC limits, PCS integration and RFQ scope.',
-      keywords: ['241 kWh', 'CIES-241K', 'CIES 241 kWh', '122.88 kW', '99.84 kW', 'commercial battery'],
-      url: '/products/cies-241k/',
+      type: 'Engineering', title: 'MD-CL125-261 · 125 kW / 261.25 kWh Liquid-Cooled PV-BESS Cabinet',
+      summary: 'Check the 728–936 Vdc battery window, low-SOC output at 157 A, liquid cooling and 250 kW PV input.',
+      keywords: ['261 kWh', '261.25 kWh', 'MD-CL125-261', 'MD-CL 261 kWh', '125 kW AC', '130.62 kW', '114.30 kW', 'commercial battery'],
+      url: '/products/md-cl125-261/',
     },
     {
       type: 'Downloads', title: 'Datasheets & Docs',

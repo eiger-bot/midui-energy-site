@@ -699,75 +699,6 @@
       }
     ]
   },
-  "/images/products/air-28k6-air-32k1.png": {
-    "width": 1536,
-    "height": 1024,
-    "webp": "/images/optimized/products/air-28k6-air-32k1.webp",
-    "variants": [
-      {
-        "width": 480,
-        "src": "/images/optimized/products/air-28k6-air-32k1-480w.webp"
-      },
-      {
-        "width": 800,
-        "src": "/images/optimized/products/air-28k6-air-32k1-800w.webp"
-      },
-      {
-        "width": 1200,
-        "src": "/images/optimized/products/air-28k6-air-32k1-1200w.webp"
-      },
-      {
-        "width": 1536,
-        "src": "/images/optimized/products/air-28k6-air-32k1.webp"
-      }
-    ]
-  },
-  "/images/products/air-5220-h-series.png": {
-    "width": 1254,
-    "height": 1254,
-    "webp": "/images/optimized/products/air-5220-h-series.webp",
-    "variants": [
-      {
-        "width": 480,
-        "src": "/images/optimized/products/air-5220-h-series-480w.webp"
-      },
-      {
-        "width": 800,
-        "src": "/images/optimized/products/air-5220-h-series-800w.webp"
-      },
-      {
-        "width": 1200,
-        "src": "/images/optimized/products/air-5220-h-series-1200w.webp"
-      },
-      {
-        "width": 1254,
-        "src": "/images/optimized/products/air-5220-h-series.webp"
-      }
-    ]
-  },
-  "/images/products/air-5220-s-series.png": {
-    "width": 1536,
-    "height": 1024,
-    "webp": "/images/optimized/products/air-5220-s-series.webp",
-    "variants": [
-      {
-        "width": 480,
-        "src": "/images/optimized/products/air-5220-s-series-480w.webp"
-      },
-      {
-        "width": 800,
-        "src": "/images/optimized/products/air-5220-s-series-800w.webp"
-      },
-      {
-        "width": 1200,
-        "src": "/images/optimized/products/air-5220-s-series-1200w.webp"
-      },
-      {
-        "width": 1536,
-        "src": "/images/optimized/products/air-5220-s-series.webp"
-      }
-    ]
-  },
   "/images/products/cell-100ah-md-lfp100.png": {
     "width": 1536,
     "height": 1024,
@@ -833,279 +764,417 @@
       }
     ]
   },
-  "/images/products/cies-128k-241k.png": {
+  "/images/products/md-aio-6k16.png": {
     "width": 1536,
     "height": 1024,
-    "webp": "/images/optimized/products/cies-128k-241k.webp",
+    "webp": "/images/optimized/products/md-aio-6k16.webp",
     "variants": [
       {
         "width": 480,
-        "src": "/images/optimized/products/cies-128k-241k-480w.webp"
+        "src": "/images/optimized/products/md-aio-6k16-480w.webp"
       },
       {
         "width": 800,
-        "src": "/images/optimized/products/cies-128k-241k-800w.webp"
+        "src": "/images/optimized/products/md-aio-6k16-800w.webp"
       },
       {
         "width": 1200,
-        "src": "/images/optimized/products/cies-128k-241k-1200w.webp"
+        "src": "/images/optimized/products/md-aio-6k16-1200w.webp"
       },
       {
         "width": 1536,
-        "src": "/images/optimized/products/cies-128k-241k.webp"
+        "src": "/images/optimized/products/md-aio-6k16.webp"
       }
     ]
   },
-  "/images/products/lar-1280-12-8v.png": {
+  "/images/products/md-ca-air-ci.png": {
     "width": 1536,
     "height": 1024,
-    "webp": "/images/optimized/products/lar-1280-12-8v.webp",
+    "webp": "/images/optimized/products/md-ca-air-ci.webp",
     "variants": [
       {
         "width": 480,
-        "src": "/images/optimized/products/lar-1280-12-8v-480w.webp"
+        "src": "/images/optimized/products/md-ca-air-ci-480w.webp"
       },
       {
         "width": 800,
-        "src": "/images/optimized/products/lar-1280-12-8v-800w.webp"
+        "src": "/images/optimized/products/md-ca-air-ci-800w.webp"
       },
       {
         "width": 1200,
-        "src": "/images/optimized/products/lar-1280-12-8v-1200w.webp"
+        "src": "/images/optimized/products/md-ca-air-ci-1200w.webp"
       },
       {
         "width": 1536,
-        "src": "/images/optimized/products/lar-1280-12-8v.webp"
+        "src": "/images/optimized/products/md-ca-air-ci.webp"
       }
     ]
   },
-  "/images/products/lar-2560-25-6v.png": {
-    "width": 1774,
-    "height": 887,
-    "webp": "/images/optimized/products/lar-2560-25-6v.webp",
+  "/images/products/md-cl-liquid-ci.png": {
+    "width": 1536,
+    "height": 1024,
+    "webp": "/images/optimized/products/md-cl-liquid-ci.webp",
     "variants": [
       {
         "width": 480,
-        "src": "/images/optimized/products/lar-2560-25-6v-480w.webp"
+        "src": "/images/optimized/products/md-cl-liquid-ci-480w.webp"
       },
       {
         "width": 800,
-        "src": "/images/optimized/products/lar-2560-25-6v-800w.webp"
+        "src": "/images/optimized/products/md-cl-liquid-ci-800w.webp"
       },
       {
         "width": 1200,
-        "src": "/images/optimized/products/lar-2560-25-6v-1200w.webp"
+        "src": "/images/optimized/products/md-cl-liquid-ci-1200w.webp"
+      },
+      {
+        "width": 1536,
+        "src": "/images/optimized/products/md-cl-liquid-ci.webp"
+      }
+    ]
+  },
+  "/images/products/md-d12-compact.png": {
+    "width": 1536,
+    "height": 1024,
+    "webp": "/images/optimized/products/md-d12-compact.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/md-d12-compact-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/md-d12-compact-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/md-d12-compact-1200w.webp"
+      },
+      {
+        "width": 1536,
+        "src": "/images/optimized/products/md-d12-compact.webp"
+      }
+    ]
+  },
+  "/images/products/md-d12-deep-cycle.png": {
+    "width": 1536,
+    "height": 1024,
+    "webp": "/images/optimized/products/md-d12-deep-cycle.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/md-d12-deep-cycle-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/md-d12-deep-cycle-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/md-d12-deep-cycle-1200w.webp"
+      },
+      {
+        "width": 1536,
+        "src": "/images/optimized/products/md-d12-deep-cycle.webp"
+      }
+    ]
+  },
+  "/images/products/md-d24-ip65.png": {
+    "width": 1536,
+    "height": 1024,
+    "webp": "/images/optimized/products/md-d24-ip65.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/md-d24-ip65-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/md-d24-ip65-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/md-d24-ip65-1200w.webp"
+      },
+      {
+        "width": 1536,
+        "src": "/images/optimized/products/md-d24-ip65.webp"
+      }
+    ]
+  },
+  "/images/products/md-f16r-roller.png": {
+    "width": 1536,
+    "height": 1024,
+    "webp": "/images/optimized/products/md-f16r-roller.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/md-f16r-roller-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/md-f16r-roller-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/md-f16r-roller-1200w.webp"
+      },
+      {
+        "width": 1536,
+        "src": "/images/optimized/products/md-f16r-roller.webp"
+      }
+    ]
+  },
+  "/images/products/md-hr-hv-rack.png": {
+    "width": 1536,
+    "height": 1024,
+    "webp": "/images/optimized/products/md-hr-hv-rack.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/md-hr-hv-rack-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/md-hr-hv-rack-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/md-hr-hv-rack-1200w.webp"
+      },
+      {
+        "width": 1536,
+        "src": "/images/optimized/products/md-hr-hv-rack.webp"
+      }
+    ]
+  },
+  "/images/products/md-hs-hv-stack.png": {
+    "width": 1536,
+    "height": 1024,
+    "webp": "/images/optimized/products/md-hs-hv-stack.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/md-hs-hv-stack-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/md-hs-hv-stack-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/md-hs-hv-stack-1200w.webp"
+      },
+      {
+        "width": 1536,
+        "src": "/images/optimized/products/md-hs-hv-stack.webp"
+      }
+    ]
+  },
+  "/images/products/md-ls-e-stack.png": {
+    "width": 1732,
+    "height": 1188,
+    "webp": "/images/optimized/products/md-ls-e-stack.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/md-ls-e-stack-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/md-ls-e-stack-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/md-ls-e-stack-1200w.webp"
       },
       {
         "width": 1600,
-        "src": "/images/optimized/products/lar-2560-25-6v.webp"
+        "src": "/images/optimized/products/md-ls-e-stack.webp"
       }
     ]
   },
-  "/images/products/lar-2620-2940-12-8v.png": {
+  "/images/products/md-ls-p-stack.png": {
     "width": 1536,
     "height": 1024,
-    "webp": "/images/optimized/products/lar-2620-2940-12-8v.webp",
+    "webp": "/images/optimized/products/md-ls-p-stack.webp",
     "variants": [
       {
         "width": 480,
-        "src": "/images/optimized/products/lar-2620-2940-12-8v-480w.webp"
+        "src": "/images/optimized/products/md-ls-p-stack-480w.webp"
       },
       {
         "width": 800,
-        "src": "/images/optimized/products/lar-2620-2940-12-8v-800w.webp"
+        "src": "/images/optimized/products/md-ls-p-stack-800w.webp"
       },
       {
         "width": 1200,
-        "src": "/images/optimized/products/lar-2620-2940-12-8v-1200w.webp"
+        "src": "/images/optimized/products/md-ls-p-stack-1200w.webp"
       },
       {
         "width": 1536,
-        "src": "/images/optimized/products/lar-2620-2940-12-8v.webp"
+        "src": "/images/optimized/products/md-ls-p-stack.webp"
       }
     ]
   },
-  "/images/products/lite-10k5-air-11k7.png": {
+  "/images/products/md-lw-touch.png": {
     "width": 1536,
     "height": 1024,
-    "webp": "/images/optimized/products/lite-10k5-air-11k7.webp",
+    "webp": "/images/optimized/products/md-lw-touch.webp",
     "variants": [
       {
         "width": 480,
-        "src": "/images/optimized/products/lite-10k5-air-11k7-480w.webp"
+        "src": "/images/optimized/products/md-lw-touch-480w.webp"
       },
       {
         "width": 800,
-        "src": "/images/optimized/products/lite-10k5-air-11k7-800w.webp"
+        "src": "/images/optimized/products/md-lw-touch-800w.webp"
       },
       {
         "width": 1200,
-        "src": "/images/optimized/products/lite-10k5-air-11k7-1200w.webp"
+        "src": "/images/optimized/products/md-lw-touch-1200w.webp"
       },
       {
         "width": 1536,
-        "src": "/images/optimized/products/lite-10k5-air-11k7.webp"
+        "src": "/images/optimized/products/md-lw-touch.webp"
       }
     ]
   },
-  "/images/products/lite-14k3-air-16k.png": {
-    "width": 1254,
-    "height": 1254,
-    "webp": "/images/optimized/products/lite-14k3-air-16k.webp",
-    "variants": [
-      {
-        "width": 480,
-        "src": "/images/optimized/products/lite-14k3-air-16k-480w.webp"
-      },
-      {
-        "width": 800,
-        "src": "/images/optimized/products/lite-14k3-air-16k-800w.webp"
-      },
-      {
-        "width": 1200,
-        "src": "/images/optimized/products/lite-14k3-air-16k-1200w.webp"
-      },
-      {
-        "width": 1254,
-        "src": "/images/optimized/products/lite-14k3-air-16k.webp"
-      }
-    ]
-  },
-  "/images/products/lite-2560-air-2610-25-6v.png": {
+  "/images/products/md-lw24-roller.png": {
     "width": 1536,
     "height": 1024,
-    "webp": "/images/optimized/products/lite-2560-air-2610-25-6v.webp",
+    "webp": "/images/optimized/products/md-lw24-roller.webp",
     "variants": [
       {
         "width": 480,
-        "src": "/images/optimized/products/lite-2560-air-2610-25-6v-480w.webp"
+        "src": "/images/optimized/products/md-lw24-roller-480w.webp"
       },
       {
         "width": 800,
-        "src": "/images/optimized/products/lite-2560-air-2610-25-6v-800w.webp"
+        "src": "/images/optimized/products/md-lw24-roller-800w.webp"
       },
       {
         "width": 1200,
-        "src": "/images/optimized/products/lite-2560-air-2610-25-6v-1200w.webp"
+        "src": "/images/optimized/products/md-lw24-roller-1200w.webp"
       },
       {
         "width": 1536,
-        "src": "/images/optimized/products/lite-2560-air-2610-25-6v.webp"
+        "src": "/images/optimized/products/md-lw24-roller.webp"
       }
     ]
   },
-  "/images/products/lite-4900-5220-3u.png": {
+  "/images/products/md-p-portable.png": {
     "width": 1536,
     "height": 1024,
-    "webp": "/images/optimized/products/lite-4900-5220-3u.webp",
+    "webp": "/images/optimized/products/md-p-portable.webp",
     "variants": [
       {
         "width": 480,
-        "src": "/images/optimized/products/lite-4900-5220-3u-480w.webp"
+        "src": "/images/optimized/products/md-p-portable-480w.webp"
       },
       {
         "width": 800,
-        "src": "/images/optimized/products/lite-4900-5220-3u-800w.webp"
+        "src": "/images/optimized/products/md-p-portable-800w.webp"
       },
       {
         "width": 1200,
-        "src": "/images/optimized/products/lite-4900-5220-3u-1200w.webp"
+        "src": "/images/optimized/products/md-p-portable-1200w.webp"
       },
       {
         "width": 1536,
-        "src": "/images/optimized/products/lite-4900-5220-3u.webp"
+        "src": "/images/optimized/products/md-p-portable.webp"
       }
     ]
   },
-  "/images/products/lite-5220-air-5220.png": {
+  "/images/products/md-p-wheeled.png": {
     "width": 1536,
     "height": 1024,
-    "webp": "/images/optimized/products/lite-5220-air-5220.webp",
+    "webp": "/images/optimized/products/md-p-wheeled.webp",
     "variants": [
       {
         "width": 480,
-        "src": "/images/optimized/products/lite-5220-air-5220-480w.webp"
+        "src": "/images/optimized/products/md-p-wheeled-480w.webp"
       },
       {
         "width": 800,
-        "src": "/images/optimized/products/lite-5220-air-5220-800w.webp"
+        "src": "/images/optimized/products/md-p-wheeled-800w.webp"
       },
       {
         "width": 1200,
-        "src": "/images/optimized/products/lite-5220-air-5220-1200w.webp"
+        "src": "/images/optimized/products/md-p-wheeled-1200w.webp"
       },
       {
         "width": 1536,
-        "src": "/images/optimized/products/lite-5220-air-5220.webp"
+        "src": "/images/optimized/products/md-p-wheeled.webp"
       }
     ]
   },
-  "/images/products/lite-5240-air-5888-25-6v.png": {
+  "/images/products/md-r48-rack.png": {
     "width": 1536,
     "height": 1024,
-    "webp": "/images/optimized/products/lite-5240-air-5888-25-6v.webp",
+    "webp": "/images/optimized/products/md-r48-rack.webp",
     "variants": [
       {
         "width": 480,
-        "src": "/images/optimized/products/lite-5240-air-5888-25-6v-480w.webp"
+        "src": "/images/optimized/products/md-r48-rack-480w.webp"
       },
       {
         "width": 800,
-        "src": "/images/optimized/products/lite-5240-air-5888-25-6v-800w.webp"
+        "src": "/images/optimized/products/md-r48-rack-800w.webp"
       },
       {
         "width": 1200,
-        "src": "/images/optimized/products/lite-5240-air-5888-25-6v-1200w.webp"
+        "src": "/images/optimized/products/md-r48-rack-1200w.webp"
       },
       {
         "width": 1536,
-        "src": "/images/optimized/products/lite-5240-air-5888-25-6v.webp"
+        "src": "/images/optimized/products/md-r48-rack.webp"
       }
     ]
   },
-  "/images/products/lite-7160-air-8030-25-6v.png": {
+  "/images/products/md-r51-lv-rack.png": {
     "width": 1536,
     "height": 1024,
-    "webp": "/images/optimized/products/lite-7160-air-8030-25-6v.webp",
+    "webp": "/images/optimized/products/md-r51-lv-rack.webp",
     "variants": [
       {
         "width": 480,
-        "src": "/images/optimized/products/lite-7160-air-8030-25-6v-480w.webp"
+        "src": "/images/optimized/products/md-r51-lv-rack-480w.webp"
       },
       {
         "width": 800,
-        "src": "/images/optimized/products/lite-7160-air-8030-25-6v-800w.webp"
+        "src": "/images/optimized/products/md-r51-lv-rack-800w.webp"
       },
       {
         "width": 1200,
-        "src": "/images/optimized/products/lite-7160-air-8030-25-6v-1200w.webp"
+        "src": "/images/optimized/products/md-r51-lv-rack-1200w.webp"
       },
       {
         "width": 1536,
-        "src": "/images/optimized/products/lite-7160-air-8030-25-6v.webp"
+        "src": "/images/optimized/products/md-r51-lv-rack.webp"
       }
     ]
   },
-  "/images/products/pps-5000.png": {
+  "/images/products/md-wb-ip65-wall.png": {
     "width": 1536,
     "height": 1024,
-    "webp": "/images/optimized/products/pps-5000.webp",
+    "webp": "/images/optimized/products/md-wb-ip65-wall.webp",
     "variants": [
       {
         "width": 480,
-        "src": "/images/optimized/products/pps-5000-480w.webp"
+        "src": "/images/optimized/products/md-wb-ip65-wall-480w.webp"
       },
       {
         "width": 800,
-        "src": "/images/optimized/products/pps-5000-800w.webp"
+        "src": "/images/optimized/products/md-wb-ip65-wall-800w.webp"
       },
       {
         "width": 1200,
-        "src": "/images/optimized/products/pps-5000-1200w.webp"
+        "src": "/images/optimized/products/md-wb-ip65-wall-1200w.webp"
       },
       {
         "width": 1536,
-        "src": "/images/optimized/products/pps-5000.webp"
+        "src": "/images/optimized/products/md-wb-ip65-wall.webp"
       }
     ]
   },

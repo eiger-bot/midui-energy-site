@@ -1,0 +1,123 @@
+{
+  "slug": "md-hr-hv-rack",
+  "order": 16,
+  "updatedDate": "2026-12-20",
+  "category": "high-voltage-ci-ess",
+  "categoryLabel": "HV & C&I BESS",
+  "model": "MD-HR30, MD-HR40 & MD-HR50",
+  "shortTagline": "Choose a 30.72, 40.96 or 51.20 kWh IP54 high-voltage rack.",
+  "image": "/images/products/md-hr-hv-rack.png",
+  "imageAlt": "MIDUI ENERGY MD-HR 30–50 kWh High-Voltage Battery Racks",
+  "imageCaption": "Six, eight or ten packs form a single high-voltage string.",
+  "seoTitle": "MD-HR 30–50 kWh High-Voltage Battery Racks | MIDUI ENERGY",
+  "seoDescription": "Choose a 30.72, 40.96 or 51.20 kWh IP54 high-voltage rack. Match the complete DC voltage window and CAN protocol to the power converter.",
+  "highlights": [
+    "Six, eight or ten packs form a single high-voltage string.",
+    "Choose a 19-inch rack or cabinet for the 30, 40 or 50 kWh class.",
+    "Allow space for cable access above the selected rack height."
+  ],
+  "variants": {
+    "headers": [
+      "Model",
+      "Nominal Voltage",
+      "Operating Vdc",
+      "Energy",
+      "Output",
+      "Dimensions"
+    ],
+    "rows": [
+      [
+        "MD-HR30",
+        "307.2 V",
+        "240–350 V",
+        "30.72 kWh",
+        "30.72 kW DC",
+        "760 × 700 × 1,550 mm"
+      ],
+      [
+        "MD-HR40",
+        "409.6 V",
+        "320–467 V",
+        "40.96 kWh",
+        "40.96 kW DC",
+        "760 × 700 × 1,870 mm"
+      ],
+      [
+        "MD-HR50",
+        "512.0 V",
+        "400–584 V",
+        "51.20 kWh",
+        "51.20 kW DC",
+        "760 × 700 × 2,190 mm"
+      ]
+    ]
+  },
+  "parameters": [
+    {
+      "label": "Pack",
+      "value": "51.2 V 100 Ah (16S1P, 530 × 445 × 160 mm)"
+    },
+    {
+      "label": "Series Packs",
+      "value": "6 / 8 / 10 respectively"
+    },
+    {
+      "label": "Recommended Charge",
+      "value": "50 A"
+    },
+    {
+      "label": "Maximum Charge and Discharge",
+      "value": "100 A / 100 A"
+    },
+    {
+      "label": "Noise",
+      "value": "<40 dB"
+    },
+    {
+      "label": "Altitude",
+      "value": "<3,000 m"
+    },
+    {
+      "label": "Mounting",
+      "value": "19-inch rack or cabinet"
+    },
+    {
+      "label": "Ingress Protection",
+      "value": "IP54"
+    },
+    {
+      "label": "Communication",
+      "value": "CAN"
+    },
+    {
+      "label": "Operating Temperature",
+      "value": "Charge: 0–55 °C | Discharge: -20–55 °C"
+    },
+    {
+      "label": "Cycle Life",
+      "value": "6,000 Cycles (90% DoD)"
+    },
+    {
+      "label": "Scalability",
+      "value": "Max. 1 Rack per String (confirm multi-string parallel cabinet in RFQ)"
+    },
+    {
+      "label": "Compliance references (verify by model)",
+      "value": "CE, IEC 62619, UN38.3"
+    }
+  ],
+  "notes": "DC output uses nominal voltage at 100 A. Confirm usable energy, converter current limits and protection for the full string.",
+  "datasheetUrl": "/datasheets/midui-hv-and-cies-ci-bess-datasheet.pdf",
+  "datasheetLabel": "HV & C&I BESS Datasheet (PDF)",
+  "relatedProductSlugs": [
+    "md-hs-hv-stack",
+    "md-ca-air-ci",
+    "md-cl-liquid-ci"
+  ],
+  "relatedArticleSlugs": [
+    "how-to-choose-commercial-bess-supplier",
+    "solar-inverter-lifepo4-bms-communication-guide"
+  ],
+  "relatedCaseSlugs": [],
+  "showCalculatorLink": true
+}

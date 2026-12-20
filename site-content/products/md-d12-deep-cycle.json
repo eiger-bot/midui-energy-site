@@ -1,0 +1,138 @@
+{
+  "slug": "md-d12-deep-cycle",
+  "order": 2,
+  "updatedDate": "2026-12-20",
+  "category": "12v-24v-lifepo4",
+  "categoryLabel": "12V / 24V LiFePO₄",
+  "model": "MD-D12-100 to MD-D12-300 Series",
+  "shortTagline": "Compare six 12.8 V deep-cycle packs with M8 terminals, Bluetooth monitoring and 1.28–3.84 kWh of storage for auxiliary loads and solar backup.",
+  "image": "/images/products/md-d12-deep-cycle.png",
+  "imageAlt": "MIDUI ENERGY MD-D12 100–300 Ah Deep-Cycle LiFePO4 Packs",
+  "imageCaption": "M8 terminals serve all six deep-cycle battery sizes.",
+  "seoTitle": "MD-D12 100–300 Ah Deep-Cycle LiFePO4 Packs | MIDUI ENERGY",
+  "seoDescription": "Compare six 12.8 V deep-cycle packs with M8 terminals, Bluetooth monitoring and 1.28–3.84 kWh of storage for auxiliary loads and solar backup.",
+  "highlights": [
+    "M8 terminals serve all six deep-cycle battery sizes.",
+    "Bluetooth monitoring supports local battery checks.",
+    "Check cable ratings for discharge currents up to 200 A."
+  ],
+  "variants": {
+    "headers": [
+      "Model",
+      "Nominal Voltage",
+      "Capacity",
+      "Energy",
+      "Output",
+      "Dimensions",
+      "Weight",
+      "Terminal"
+    ],
+    "rows": [
+      [
+        "MD-D12-100",
+        "12.8 V",
+        "100 Ah",
+        "1.28 kWh",
+        "100 A / 1,200 W",
+        "307 × 169 × 208 mm",
+        "11.2 kg",
+        "M8"
+      ],
+      [
+        "MD-D12-120",
+        "12.8 V",
+        "120 Ah",
+        "1.54 kWh",
+        "100 A / 1,200 W",
+        "330 × 172 × 215 mm",
+        "12.5 kg",
+        "M8"
+      ],
+      [
+        "MD-D12-180",
+        "12.8 V",
+        "180 Ah",
+        "2.30 kWh",
+        "150 A / 1,800 W",
+        "483 × 170 × 240 mm",
+        "19.0 kg",
+        "M8"
+      ],
+      [
+        "MD-D12-236",
+        "12.8 V",
+        "236 Ah",
+        "3.02 kWh",
+        "200 A / 2,400 W",
+        "532 × 207 × 215 mm",
+        "25.0 kg",
+        "M8"
+      ],
+      [
+        "MD-D12-250",
+        "12.8 V",
+        "250 Ah",
+        "3.20 kWh",
+        "200 A / 2,400 W",
+        "522 × 240 × 218 mm",
+        "30.0 kg",
+        "M8"
+      ],
+      [
+        "MD-D12-300",
+        "12.8 V",
+        "300 Ah",
+        "3.84 kWh",
+        "200 A / 2,400 W",
+        "520 × 269 × 220 mm",
+        "35.0 kg",
+        "M8"
+      ]
+    ]
+  },
+  "parameters": [
+    {
+      "label": "Charge and Discharge Cutoff",
+      "value": "14.4 V / 10.8 V"
+    },
+    {
+      "label": "Fast Charging",
+      "value": "Supported, confirm the model-specific charging current"
+    },
+    {
+      "label": "Output Basis",
+      "value": "BMS current / reference load at 12 V"
+    },
+    {
+      "label": "Communication",
+      "value": "Bluetooth monitoring"
+    },
+    {
+      "label": "Cycle Life",
+      "value": "4,000+ Cycles"
+    },
+    {
+      "label": "Scalability",
+      "value": "Up to 4S4P subject to same-batch matching and BMS approval on the order"
+    },
+    {
+      "label": "Compliance references (verify by model)",
+      "value": "CE, RoHS, UN38.3"
+    }
+  ],
+  "notes": "Check charger settings, tray clearance and branch protection. Confirm the complete series and parallel layout before connecting matched packs.",
+  "datasheetUrl": "/datasheets/midui-12v-24v-and-portable-power-datasheet.pdf",
+  "datasheetLabel": "12V / 24V LiFePO₄ & Portable Power Datasheet (PDF)",
+  "relatedProductSlugs": [
+    "md-d12-compact",
+    "md-d24-ip65",
+    "md-p-wheeled"
+  ],
+  "relatedArticleSlugs": [
+    "12v-24v-lifepo4-lead-acid-replacement-wiring-guide"
+  ],
+  "relatedCaseSlugs": [
+    "electric-heavy-trucks"
+  ],
+  "showCalculatorLink": true
+}

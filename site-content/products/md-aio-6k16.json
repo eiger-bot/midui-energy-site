@@ -1,0 +1,114 @@
+{
+  "slug": "md-aio-6k16",
+  "order": 14,
+  "updatedDate": "2026-12-20",
+  "category": "low-voltage-ess",
+  "categoryLabel": "48V / 51.2V Home ESS",
+  "model": "MD-AIO-6K16",
+  "shortTagline": "Pair 16.0 kWh of low-voltage storage with a 6 kW three-phase inverter.",
+  "image": "/images/products/md-aio-6k16.png",
+  "imageAlt": "MIDUI ENERGY MD-AIO-6K16 6 kW Three-Phase Solar Storage",
+  "imageCaption": "A 6 kW three-phase inverter shares a floor unit with the 314 Ah battery.",
+  "seoTitle": "MD-AIO-6K16 6 kW Three-Phase Solar Storage | MIDUI ENERGY",
+  "seoDescription": "Pair 16.0 kWh of low-voltage storage with a 6 kW three-phase inverter. Review dual MPPT inputs, 380/400 V service and transfer time for backup loads.",
+  "highlights": [
+    "A 6 kW three-phase inverter shares a floor unit with the 314 Ah battery.",
+    "Two MPPT channels accept up to 12,000 W of PV input in total.",
+    "Check the ≤20 ms transfer time against the tolerance of sensitive loads."
+  ],
+  "variants": {
+    "headers": [
+      "Model",
+      "Nominal Voltage",
+      "Capacity",
+      "Energy",
+      "Output",
+      "AC Connection"
+    ],
+    "rows": [
+      [
+        "MD-AIO-6K16",
+        "51.2 Vdc",
+        "314 Ah",
+        "16.0 kWh",
+        "6.0 kW 3-Phase AC",
+        "380 / 400 Vac 3P4W"
+      ]
+    ]
+  },
+  "parameters": [
+    {
+      "label": "Operating Voltage",
+      "value": "40.0–57.6 Vdc"
+    },
+    {
+      "label": "Mounting",
+      "value": "Indoor floor unit"
+    },
+    {
+      "label": "Maximum Charge and Discharge",
+      "value": "150 A / 150 A"
+    },
+    {
+      "label": "Grid Connection",
+      "value": "3P4W 380/400 Vac"
+    },
+    {
+      "label": "Transfer Time",
+      "value": "≤20 ms"
+    },
+    {
+      "label": "Maximum PV Input",
+      "value": "12,000 W, 800 Vdc maximum, 160 V startup"
+    },
+    {
+      "label": "MPPT",
+      "value": "2 MPPT, 200–650 Vdc, 550 Vdc rated"
+    },
+    {
+      "label": "PV Current",
+      "value": "13 A + 13 A, short-circuit 19.5 A + 19.5 A"
+    },
+    {
+      "label": "Cooling",
+      "value": "Natural inverter cooling + smart air-cooled battery bay"
+    },
+    {
+      "label": "Ingress Protection",
+      "value": "IP20 (indoor planning assumption, verify enclosure rating)"
+    },
+    {
+      "label": "Communication",
+      "value": "CAN, RS485, Optional WiFi/4G"
+    },
+    {
+      "label": "Operating Temperature",
+      "value": "Charge: 0–45 °C | Discharge: -20–55 °C"
+    },
+    {
+      "label": "Cycle Life",
+      "value": "6,000 Cycles (80% DoD, 25 °C, 0.5C)"
+    },
+    {
+      "label": "Scalability",
+      "value": "Max. 1 Unit (review multi-unit grid connection per project)"
+    },
+    {
+      "label": "Compliance references (verify by model)",
+      "value": "CE, IEC 62619, UN38.3"
+    }
+  ],
+  "notes": "Verify enclosure protection and local grid requirements. Check the cold open-circuit voltage and current of each PV string.",
+  "datasheetUrl": "/datasheets/midui-48v-51-2v-residential-ess-datasheet.pdf",
+  "datasheetLabel": "48V / 51.2V Residential ESS Datasheet (PDF)",
+  "relatedProductSlugs": [
+    "md-f16r-roller",
+    "md-ls-p-stack",
+    "md-hs-hv-stack"
+  ],
+  "relatedArticleSlugs": [
+    "51-2v-home-lifepo4-battery-sizing-guide"
+  ],
+  "relatedCaseSlugs": [],
+  "showCalculatorLink": true
+}

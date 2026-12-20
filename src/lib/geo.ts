@@ -28,11 +28,11 @@ export const CATEGORY_COMPARISON_MATRIX: CategoryComparisonRow[] = [
     series: '48V / 51.2V Home ESS',
     categorySlug: 'low-voltage-ess',
     voltage: '48 V / 51.2 Vdc',
-    capacityRange: '4.9 – 32.1 kWh',
-    scalability: '15–63 parallel units by model',
-    cycleLife: '6,000 – 8,000 Cycles',
-    protection: 'IP20 – IP66 (Stackable)',
-    idealUse: 'Residential solar self-consumption, 3U racks & whole-home backup',
+    capacityRange: '4.8 – 30.72 kWh',
+    scalability: 'Single unit to 32 modules by model',
+    cycleLife: '6,000 cycles or more by model',
+    protection: 'IP20 – IP65 by model, confirm enclosure',
+    idealUse: 'Home solar, telecom racks and three-phase backup',
   },
   {
     series: 'MD-SUB Series · Marine & Deep-Sea Packs',
@@ -55,24 +55,24 @@ export const CATEGORY_COMPARISON_MATRIX: CategoryComparisonRow[] = [
     idealUse: 'Grid frequency regulation, wind pitch control, rail & heavy-duty peak power',
   },
   {
-    series: 'High-Voltage Stackable ESS (AIR 5220 H)',
+    series: 'MD-HS towers & MD-HR racks',
     categorySlug: 'high-voltage-ci-ess',
-    voltage: '102.4 – 614.4 Vdc',
-    capacityRange: '10.44 – 62.64 kWh / stack',
-    scalability: 'Up to 16 Stacks (1,002.24 kWh)',
-    cycleLife: '6,000 Cycles',
-    protection: 'IP65 Outdoor/Indoor',
-    idealUse: 'Three-phase HV inverters, villas, farms & small commercial sites',
+    voltage: '153.6 – 512 Vdc',
+    capacityRange: '15.36 – 51.20 kWh',
+    scalability: 'One stack or rack per string, review parallel designs',
+    cycleLife: '6,000 cycles or more by model',
+    protection: 'Indoor tower (verify IP20) or IP54 rack',
+    idealUse: 'High-voltage inverters and commercial DC storage',
   },
   {
-    series: 'C&I BESS Cabinets (CIES 128K–241K)',
+    series: 'MD-CA & MD-CL PV-BESS cabinets',
     categorySlug: 'high-voltage-ci-ess',
-    voltage: '409.6 – 768 Vdc',
-    capacityRange: '128 – 241 kWh / cabinet',
-    scalability: 'Up to 16 Cabinets (3.856 MWh)',
-    cycleLife: '8,000 Cycles (314 Ah cells)',
-    protection: 'IP54 Outdoor Cabinet',
-    idealUse: 'Factories, industrial parks, peak shaving & microgrid EPCs',
+    voltage: '512 – 832 Vdc',
+    capacityRange: '105.47 – 261.25 kWh',
+    scalability: 'Up to 4 air-cooled or 5 liquid-cooled cabinets with EMS approval',
+    cycleLife: '6,000 – 8,000 cycle references, verify test scope',
+    protection: 'IP54 outdoor',
+    idealUse: '50 – 125 kW AC for commercial solar and peak shaving',
   },
   {
     series: '100Ah / 314Ah Prismatic & 35.5Ah UAV Pouch',
@@ -88,21 +88,21 @@ export const CATEGORY_COMPARISON_MATRIX: CategoryComparisonRow[] = [
     series: '12V / 24V LiFePO₄ Series',
     categorySlug: '12v-24v-lifepo4',
     voltage: '12.8 V / 25.6 V',
-    capacityRange: '1.28 – 8.0 kWh',
-    scalability: 'Series / Parallel (up to 2S4P)',
-    cycleLife: '6,000 – 8,000 Cycles',
-    protection: 'IP20 – IP54',
-    idealUse: 'Lead-acid replacement, RV/marine, telecom & small off-grid solar',
+    capacityRange: '102.4 Wh – 7.17 kWh',
+    scalability: 'MD-D24 up to 2S2P, verify each BMS',
+    cycleLife: '4,000 – 6,000+ where specified',
+    protection: 'MD-LW24 IP50, MD-D24 IP65',
+    idealUse: 'Vehicle auxiliary power, lead-acid replacement and remote loads',
   },
   {
-    series: 'Portable Power Station (PPS 5000)',
+    series: 'MD-P portable stations',
     categorySlug: 'portable-power',
-    voltage: '220 Vac (50 Hz) / 120–450 Vdc MPPT',
-    capacityRange: '4.9 kWh · 5 kW PV + battery / 4 kW battery-only AC',
-    scalability: 'All-in-One Mobile Unit (EU/UK/AU)',
-    cycleLife: '3,000 Cycles',
-    protection: 'Rugged Portable Case',
-    idealUse: 'Emergency rescue, mobile job sites & off-grid solar generation',
+    voltage: '220 Vac / 50 Hz',
+    capacityRange: '384 – 5,120 Wh class',
+    scalability: 'Individual hand-carried or wheeled unit',
+    cycleLife: 'Request duty-specific data',
+    protection: 'Confirm site exposure before use',
+    idealUse: '500 – 3,500 W AC for lighting, tools and mobile backup',
   },
 ];
 
@@ -196,22 +196,29 @@ export function extractProductQuickFacts(product: ProductItem): ProductQuickFact
     }
     case 'portable-power':
       facts.push(
-        ['Battery Energy', energy],
-        ['AC Output', param(/^rated ac output/i)],
-        ['Max Battery Discharge', param(/^maximum battery discharge power/i)],
-        ['PV Input', param(/^pv solar input/i)],
+        ['Battery Energy', energy?.replace(/ \([^)]*\)/g, '')],
+        ['Continuous AC', getVariantRange(product, /^Output$/)],
+        ['PV Input', getVariantRange(product, /^PV Input$/)?.replace(/ \([^)]*\)/g, '')],
+        ['Warranty', param(/^Warranty$/)],
+      );
+      break;
+    case '12v-24v-lifepo4':
+      facts.push(
+        ['Nominal Voltage', getVariantRange(product, /^Nominal Voltage$/)],
+        ['Capacity', getVariantRange(product, /^Capacity$/)],
+        ['Energy', energy],
+        ['Protection', protection],
+        ['Terminals', getVariantRange(product, /^Terminal$/)],
       );
       break;
     default: {
-      const discharge = param(/^nominal (?:dc )?discharge power/i, /^rated discharge power/i, /^discharge power/i)
-        ?? param(/^charge \/ discharge power/i, /^discharge current & power/i)?.split('/').at(-1)?.trim();
+      const output = getVariantRange(product, /^Output$/)?.replace(/ \(.*?kVA max\)/g, '');
+      const ac = output?.includes('AC');
       facts.push(
         ['Nominal Voltage', param(NOMINAL_VOLTAGE) ?? getVariantRange(product, /^nominal v/i)],
-        ['Energy Capacity', energy],
-        ['Nominal Discharge Power', discharge],
-        ['Cycle Life', cycleLife?.match(/(?:≥\s*)?[\d,]+\s*Cycles/i)?.[0] ?? cycleLife],
-        ['Protection', protection],
-        ['Communication', param(/^communication/i)],
+        ['Nominal Energy', energy],
+        [ac ? 'Rated AC Output' : product.slug === 'md-hs-hv-stack' ? 'DC Charge / Discharge' : 'DC Ratings', output],
+        ['Protection', param(/^ingress protection/i)],
       );
     }
   }
@@ -238,7 +245,7 @@ export function getProductClassification(product: ProductItem) {
 }
 
 const STANDARD_NAMES = new Map([
-  'CE', 'RoHS', 'REACH', 'UN38.3', 'IEC 62619', 'IEC 61000', 'IEC 62040', 'UL 9540A',
+  'CE', 'RoHS', 'REACH', 'UN38.3', 'IEC 62619', 'IEC 61000', 'UL 1973', 'UL 9540A',
 ].map((name) => [name.toUpperCase(), name]));
 
 export function getProductCertifications(product: ProductItem): string[] {
@@ -267,7 +274,7 @@ export function buildProductFaqs(product: ProductItem, site: SiteConfig): FaqIte
   const communication = findParamValue(product, [/communication/i]);
   const temp = findParamValue(product, [/^operating temperature/i]);
   const coldPerformance = findParamValue(product, [/^extreme-cold performance$/i]);
-  const ip = findParamValue(product, [/^ingress protection/i])?.match(/\bIP\d{2}\b/i)?.[0];
+  const ip = findParamValue(product, [/^ingress protection/i]);
   const compliance = findParamValue(product, [/compliance/i]);
   const certifications = getProductCertifications(product);
   // Q1: Core specs & models
@@ -288,7 +295,7 @@ export function buildProductFaqs(product: ProductItem, site: SiteConfig): FaqIte
         temp && 'operating temperature',
         coldPerformance && 'cold-weather discharge',
       ].filter(Boolean).join(' and ')}?`,
-      answer: `${cycleLife ? `The ${product.model} is rated for ${cycleLife}. ` : ''}${temp ? `Operating temperature is ${temp}. ` : ''}${coldPerformance ? `Cold-weather discharge rating is ${coldPerformance}. ` : ''}${ip ? `The enclosure is rated ${ip}.` : ''}`.trim(),
+      answer: `${cycleLife ? `The ${product.model} is rated for ${cycleLife}. ` : ''}${temp ? `Operating temperature is ${temp}. ` : ''}${coldPerformance ? `Cold-weather discharge rating is ${coldPerformance}. ` : ''}${ip ? `Enclosure specification: ${ip}.` : ''}`.trim(),
     });
   }
 
@@ -296,7 +303,7 @@ export function buildProductFaqs(product: ProductItem, site: SiteConfig): FaqIte
   if (scalability) {
     faqs.push({
       question: `Can the ${product.model} be expanded in parallel or series for larger capacity?`,
-      answer: `The joint manufacturing specification for ${product.model} lists the following expansion limits: ${scalability}.${product.notes ? ` ${product.notes}` : ''}`,
+      answer: `Expansion guidance for ${product.model}: ${scalability}.${product.notes ? ` ${product.notes}` : ''}`,
     });
   }
 
@@ -444,6 +451,12 @@ export function buildProductSchemas(product: ProductItem, site: SiteConfig): Arr
   }
 
   const hasMultipleVariants = Boolean(product.variants && product.variants.rows.length > 1);
+  if (product.variants?.rows.length === 1) {
+    const { headers, rows } = product.variants;
+    headers.slice(1).forEach((name, i) => additionalProperty.push({
+      '@type': 'PropertyValue', name, value: rows[0][i + 1],
+    }));
+  }
   const manufacturerName = product.manufacturerName?.trim();
   const manufacturer = manufacturerName
     ? { manufacturer: { '@type': 'Organization', name: manufacturerName } }
@@ -473,9 +486,9 @@ export function buildProductSchemas(product: ProductItem, site: SiteConfig): Arr
     // Current variants differ by electrical and engineering specs, not retail attributes.
     primaryNode.hasVariant = product.variants.rows.map((row) => ({
       '@type': 'Product',
-      ...(product.slug === 'cies-128k-241k' && row[0] === 'CIES-241K' ? {
-        '@id': `${baseUrl}/products/cies-241k/#product`,
-        url: `${baseUrl}/products/cies-241k/`,
+      ...(product.slug === 'md-cl-liquid-ci' && row[0] === 'MD-CL125-261' ? {
+        '@id': `${baseUrl}/products/md-cl125-261/#product`,
+        url: `${baseUrl}/products/md-cl125-261/`,
       } : {}),
       name: row[0],
       sku: row[0].replace(/\s+/g, '-').toUpperCase(),

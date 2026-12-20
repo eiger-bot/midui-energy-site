@@ -1,0 +1,127 @@
+{
+  "slug": "md-ls-e-stack",
+  "order": 12,
+  "updatedDate": "2026-12-20",
+  "category": "low-voltage-ess",
+  "categoryLabel": "48V / 51.2V Home ESS",
+  "model": "MD-LS10E to MD-LS30E Series",
+  "shortTagline": "Build a 10.24–30.72 kWh indoor solar bank from 51.2 V, 100 Ah modules.",
+  "image": "/images/products/md-ls-e-stack.png",
+  "imageAlt": "MIDUI ENERGY MD-LS E 51.2V Modular Home Battery Stacks",
+  "imageCaption": "Each 51.2 V, 100 Ah module adds 5.12 kWh nominal energy.",
+  "seoTitle": "MD-LS E 51.2V Modular Home Battery Stacks | MIDUI ENERGY",
+  "seoDescription": "Build a 10.24–30.72 kWh indoor solar bank from 51.2 V, 100 Ah modules. Check base current limits and inverter capability for each MD-LS E tower.",
+  "highlights": [
+    "Each 51.2 V, 100 Ah module adds 5.12 kWh nominal energy.",
+    "Choose a 10, 20, 25 or 30 kWh class indoor tower.",
+    "Check the 640 × 450 mm footprint and floor loading before adding modules."
+  ],
+  "variants": {
+    "headers": [
+      "Model",
+      "Nominal Voltage",
+      "Modules",
+      "Energy",
+      "Output",
+      "Dimensions",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "MD-LS10E",
+        "51.2 Vdc",
+        "2 Modules",
+        "10.24 kWh",
+        "5.12 kW (100 A/module)",
+        "640 × 450 × 440 mm",
+        "106 kg"
+      ],
+      [
+        "MD-LS20E",
+        "51.2 Vdc",
+        "4 Modules",
+        "20.48 kWh",
+        "10.24 kW",
+        "640 × 450 × 780 mm",
+        "212 kg"
+      ],
+      [
+        "MD-LS25E",
+        "51.2 Vdc",
+        "5 Modules",
+        "25.60 kWh",
+        "10.24 kW",
+        "640 × 450 × 950 mm",
+        "265 kg"
+      ],
+      [
+        "MD-LS30E",
+        "51.2 Vdc",
+        "6 Modules",
+        "30.72 kWh",
+        "10.24 kW",
+        "640 × 450 × 1,120 mm",
+        "318 kg"
+      ]
+    ]
+  },
+  "parameters": [
+    {
+      "label": "Operating Voltage",
+      "value": "40.0–57.6 Vdc"
+    },
+    {
+      "label": "Mounting",
+      "value": "Indoor stack"
+    },
+    {
+      "label": "Module",
+      "value": "51.2 V, 100 Ah"
+    },
+    {
+      "label": "Module Charge and Discharge",
+      "value": "≤50 A / ≤100 A"
+    },
+    {
+      "label": "Peak Current",
+      "value": "1.5C @ 10s per module"
+    },
+    {
+      "label": "Ingress Protection",
+      "value": "IP40 indoor"
+    },
+    {
+      "label": "Communication",
+      "value": "RS485, CAN"
+    },
+    {
+      "label": "Operating Temperature",
+      "value": "Charge: 0–50 °C | Discharge: -20–60 °C"
+    },
+    {
+      "label": "Cycle Life",
+      "value": "6,000+ Cycles (80% DoD)"
+    },
+    {
+      "label": "Scalability",
+      "value": "Max. 32 Units in Parallel (module limit, multi-tower design requires approval)"
+    },
+    {
+      "label": "Compliance references (verify by model)",
+      "value": "CE, IEC 62619, UN38.3"
+    }
+  ],
+  "notes": "Tower output is a planning value. Confirm continuous power against the base busbar, inverter DC limit and battery voltage under load.",
+  "datasheetUrl": "/datasheets/midui-48v-51-2v-residential-ess-datasheet.pdf",
+  "datasheetLabel": "48V / 51.2V Residential ESS Datasheet (PDF)",
+  "relatedProductSlugs": [
+    "md-ls-p-stack",
+    "md-r51-lv-rack",
+    "md-f16r-roller"
+  ],
+  "relatedArticleSlugs": [
+    "51-2v-home-lifepo4-battery-sizing-guide"
+  ],
+  "relatedCaseSlugs": [],
+  "showCalculatorLink": true
+}

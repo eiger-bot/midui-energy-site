@@ -3,19 +3,22 @@ title: "How to Choose a Commercial BESS Supplier in Seven Checks"
 seoTitle: "7 Checks for Choosing a Commercial BESS Supplier | MIDUI ENERGY"
 slug: "how-to-choose-commercial-bess-supplier"
 date: "2026-09-18"
-updatedDate: "2026-12-15"
+updatedDate: "2026-12-20"
 category: "BESS Guide"
 author: "MIDUI Engineering Team"
 image: "/images/insights/insight-10-choose-bess-supplier.jpg"
 imageAlt: "Engineers conducting a factory acceptance test inspection on an open commercial BESS battery cabinet"
 excerpt: "Compare commercial BESS bids using net AC delivery, cabinet power, PCS limits, traceability, fire test evidence, warranty terms and a site acceptance plan."
+relatedProductSlugs:
+  - "md-ca-air-ci"
+  - "md-hr-hv-rack"
 takeaways:
   - "A 75 kW load reduction over two hours requires 150 kWh at the meter. State the meter location, losses and reserve in every bid request."
-  - "CIES 128K–241K cabinets list 64–122.88 kW nominal DC discharge. Confirm the external or integrated PCS and its AC output separately."
+  - "An integrated cabinet has an AC output rating. A high-voltage rack needs a compatible converter. Compare both at the meter over the full dispatch window."
   - "Match the offered configuration to its test records and contract terms. Agree on an acceptance test before comparing installed prices."
 ---
 
-Ask every commercial battery energy storage system (BESS) supplier to price the same job at the same meter. A proposal for a 241 kWh battery cabinet can leave the inverter, local switchgear and installation to the buyer. A second proposal might include them all. A price per nominal kilowatt-hour will hide those differences.
+Ask every commercial battery energy storage system (BESS) supplier to price the same job at the same meter. A proposal for a high-voltage battery rack can leave the inverter, local switchgear and installation to the buyer. A second proposal might include them all. A price per nominal kilowatt-hour will hide those differences.
 
 The following seven checks turn a factory's peak-shaving requirement into a comparable request for quotation (RFQ). The arithmetic uses illustrative operating assumptions. Substitute site records and written supplier commitments before placing an order.
 
@@ -27,15 +30,15 @@ For a flat 75 kW reduction lasting two hours, the meter needs 150 kWh AC. Assume
 
 ## 2. Match cabinet power to the converter
 
-The [CIES 128K–241K series](/products/cies-128k-241k/) lists 64–122.88 kW nominal DC discharge across eight variants. The power conversion system (PCS) determines how much of that power can reach the AC bus. Identify whether the quote includes an integrated PCS, a separate unit or only the battery.
+A [high-voltage rack](/products/md-hr-hv-rack/) supplies DC to a separate power conversion system (PCS). With an integrated cabinet, the converter is already part of the unit. Ask where the supplier measures output and which auxiliary loads the facility must supply.
 
-| Candidate | Nominal energy | Nominal DC discharge | Check against the example |
+| Candidate | Nominal energy | Rated power and measurement point | Check against the example |
 | --- | --- | --- | --- |
-| [AIR 5220-H12 stack](/products/air-5220-h-series/) | 62.64 kWh | 49.15 kW | One stack falls short on both counts |
-| CIES-128K | 128 kWh | 64 kW | One cabinet falls short before losses |
-| CIES-241K | 241 kWh | 122.88 kW | Check power at low charge and retained capacity at the design age |
+| MD-HR50 rack | 51.20 kWh | 51.20 kW DC at nominal voltage | One rack falls short on energy and power |
+| [MD-CA75-161](/products/md-ca-air-ci/) | 160.77 kWh | 75 kW AC | One cabinet falls short on usable energy |
+| [MD-CL125-261](/products/md-cl125-261/) | 261.25 kWh | 125 kW AC | Check low-charge power and retained capacity at design age |
 
-At the CIES-241K lower operating voltage of 624 V, a 160 A discharge limit gives about 99.8 kW DC. A proposed 100 kW or 125 kW AC converter cannot raise that battery limit. Request the combined continuous power curve across the permitted voltage and temperature range. Confirm how the system behaves if one parallel cabinet drops out.
+At the MD-CL125-261 lower operating voltage of 728 V, the rated 157 A gives about 114.30 kW DC before conversion and cooling. Request the continuous battery-only AC power curve across the permitted voltage and temperature range. Confirm how the system behaves if one parallel cabinet drops out.
 
 ## 3. Establish who supplies and warrants each component
 
@@ -45,7 +48,7 @@ MIDUI ENERGY is an [energy storage product supply chain service provider and joi
 
 ## 4. Review the proposed site layout and safety provisions
 
-A CIES cabinet measures 1,260 × 1,160 × 2,325 mm and weighs 1,314–2,140 kg by model. Show lifting access, anchoring, drainage, cable entry and service clearances on the drawing. Check the proposed equipment against flood exposure, corrosion, altitude and seasonal temperature. The IP54 enclosure rating covers only part of that review.
+The MD-CL125-261 measures 1,200 × 1,400 × 2,200 mm and weighs up to 2,800 kg. Show lifting access, anchoring, drainage, cable entry and service clearances on the drawing. Check the proposed equipment against flood exposure, corrosion, altitude and seasonal temperature. The IP54 enclosure rating covers only part of that review.
 
 Have the bidder itemize heating, cooling, detection, alarms and fire protection. Confirm the design temperature range, auxiliary energy, fault response and maintenance schedule for the equipment actually offered. Ask how an operator will identify a failed sensor and who can authorize a restart. Include the local fire authority and insurer early enough to resolve layout changes before procurement.
 
@@ -59,7 +62,7 @@ Record missing documents against a named party and a due date. A catalog referen
 
 ## 6. Turn the warranty into an operating budget
 
-The CIES catalog gives 8,000 cycles at 80% depth of discharge, 25°C and 0.5C with a 60% end-of-life capacity threshold. A project that needs 80% retained capacity has an earlier operational endpoint. Ask for the time limit, energy throughput limit, capacity measurement procedure, exclusions and remedy that apply to your dispatch schedule.
+The MD-CL reference is 8,000 cycles at 0.5P and 25°C to 70% state of health. Confirm the test scope and terms for the ordered configuration. A project that needs 80% retained capacity has an earlier operational endpoint. Ask for the time limit, energy throughput limit, capacity measurement procedure, exclusions and remedy that apply to your dispatch schedule.
 
 Compare installed cost, charging losses, auxiliaries, inspections and replacements over the same period. Use the [peak shaving and ROI guide](/insights/ci-bess-peak-shaving-sizing-roi-guide/) to test how missed peaks and reduced capacity change the result. Put any required augmentation, extra PCS capacity or future site work into the comparison.
 

@@ -1,0 +1,148 @@
+{
+  "slug": "md-ls-p-stack",
+  "order": 13,
+  "updatedDate": "2026-12-20",
+  "category": "low-voltage-ess",
+  "categoryLabel": "48V / 51.2V Home ESS",
+  "model": "MD-LS10P to MD-LS30P Pro Series",
+  "shortTagline": "Compare 10.24–30.72 kWh Pro towers with active balancing and a touchscreen.",
+  "image": "/images/products/md-ls-p-stack.png",
+  "imageAlt": "MIDUI ENERGY MD-LS Pro 51.2V Active Balancing Battery Stacks",
+  "imageCaption": "A 4.3-inch touchscreen and 1 A active balancing serve each Pro tower.",
+  "seoTitle": "MD-LS Pro 51.2V Active Balancing Battery Stacks | MIDUI ENERGY",
+  "seoDescription": "Compare 10.24–30.72 kWh Pro towers with active balancing and a touchscreen. Plan single-tower output around the 125 A breaker and inverter limits.",
+  "highlights": [
+    "A 4.3-inch touchscreen and 1 A active balancing serve each Pro tower.",
+    "Choose a 10, 15, 20, 25 or 30 kWh class tower with two to six modules.",
+    "The built-in 125 A breaker limits planning power to 6.40 kW at nominal voltage."
+  ],
+  "variants": {
+    "headers": [
+      "Model",
+      "Nominal Voltage",
+      "Modules",
+      "Energy",
+      "Output",
+      "Dimensions",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "MD-LS10P",
+        "51.2 Vdc",
+        "2 Modules",
+        "10.24 kWh",
+        "6.14 kW (120 A)",
+        "640 × 450 × 440 mm",
+        "106 kg"
+      ],
+      [
+        "MD-LS15P",
+        "51.2 Vdc",
+        "3 Modules",
+        "15.36 kWh",
+        "6.40 kW (125 A breaker)",
+        "640 × 450 × 610 mm",
+        "159 kg"
+      ],
+      [
+        "MD-LS20P",
+        "51.2 Vdc",
+        "4 Modules",
+        "20.48 kWh",
+        "6.40 kW (125 A breaker)",
+        "640 × 450 × 780 mm",
+        "212 kg"
+      ],
+      [
+        "MD-LS25P",
+        "51.2 Vdc",
+        "5 Modules",
+        "25.60 kWh",
+        "6.40 kW (125 A breaker)",
+        "640 × 450 × 950 mm",
+        "265 kg"
+      ],
+      [
+        "MD-LS30P",
+        "51.2 Vdc",
+        "6 Modules",
+        "30.72 kWh",
+        "6.40 kW (125 A breaker)",
+        "640 × 450 × 1,120 mm",
+        "318 kg"
+      ]
+    ]
+  },
+  "parameters": [
+    {
+      "label": "Operating Voltage",
+      "value": "40.0–57.6 Vdc"
+    },
+    {
+      "label": "Mounting",
+      "value": "Indoor stack"
+    },
+    {
+      "label": "Module",
+      "value": "51.2 V, 100 Ah"
+    },
+    {
+      "label": "Module Charge and Discharge",
+      "value": "≤50 A / ≤120 A"
+    },
+    {
+      "label": "Peak Current",
+      "value": "1.5C @ 10s per module"
+    },
+    {
+      "label": "Protection Hardware",
+      "value": "125 A breaker, 400 A busbar, 500 A fuse"
+    },
+    {
+      "label": "Controls",
+      "value": "1 A active balancing, 4.3-inch touchscreen, optional fire suppression module"
+    },
+    {
+      "label": "Ingress Protection",
+      "value": "IP50 indoor"
+    },
+    {
+      "label": "Communication",
+      "value": "RS485, CAN, RS232"
+    },
+    {
+      "label": "Operating Temperature",
+      "value": "Charge: 0–50 °C | Discharge: -20–60 °C"
+    },
+    {
+      "label": "Cycle Life",
+      "value": "6,000+ Cycles (80% DoD)"
+    },
+    {
+      "label": "Scalability",
+      "value": "Max. 32 Units in Parallel (module limit, multi-tower design requires approval)"
+    },
+    {
+      "label": "Compliance references (verify by model)",
+      "value": "UL 1973, UL 9540A, IEC 62619, UN38.3, CE, RoHS"
+    }
+  ],
+  "notes": "For higher power, request an engineered multi-tower layout or a custom breaker specification. Verify the scope of cell and module reports by model.",
+  "datasheetUrl": "/datasheets/midui-48v-51-2v-residential-ess-datasheet.pdf",
+  "datasheetLabel": "48V / 51.2V Residential ESS Datasheet (PDF)",
+  "relatedProductSlugs": [
+    "md-ls-e-stack",
+    "md-lw-touch-ess",
+    "md-hs-hv-stack"
+  ],
+  "relatedArticleSlugs": [
+    "51-2v-home-lifepo4-battery-sizing-guide",
+    "lithium-bess-export-compliance-un38-3-msds-guide",
+    "solar-inverter-lifepo4-bms-communication-guide"
+  ],
+  "relatedCaseSlugs": [
+    "residential-solar-backup"
+  ],
+  "showCalculatorLink": true
+}

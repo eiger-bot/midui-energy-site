@@ -51,7 +51,7 @@ const pageSources = new Map([
   ['/contact', ['src/pages/contact/index.astro', 'site-content/site.json']],
   ['/privacy-policy', ['src/pages/privacy-policy/index.astro']],
   ['/downloads', ['src/pages/downloads/index.astro', 'scripts/generate-datasheets.mjs', 'site-content/site.json', ...products]],
-  ['/products/cies-241k', ['src/pages/products/cies-241k/index.astro', 'site-content/products/cies-128k-241k.json']],
+  ['/products/md-cl125-261', ['src/pages/products/md-cl125-261/index.astro', 'site-content/products/md-cl-liquid-ci.json']],
 ]);
 for (const { slug } of siteConfig.productCategories) {
   pageSources.set(`/products/${slug}`, [

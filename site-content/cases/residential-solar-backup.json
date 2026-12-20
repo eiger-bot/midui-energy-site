@@ -6,17 +6,17 @@
   "location": "Residential solar and backup loads",
   "image": "/images/banners/midui-alpine-home.jpg",
   "imageAlt": "Alpine home illustrating a residential solar and storage application",
-  "summary": "An AIR 5220-S3 tower provides 15.66 kWh of nominal storage for a home with rooftop solar. Backup coverage depends on the inverter, loads and available charge.",
+  "summary": "A three-module MD-LS15P stores 15.36 kWh for evening use and outages. The protected circuits determine how long that reserve lasts and whether the inverter can start a motor.",
   "challenge": "A household wants evening solar use and outage protection. Heating loads and motor starts can exceed the inverter limit even when the battery has enough stored energy.",
-  "solution": "Compare the measured load profile with a 51.2 V, three-module AIR 5220-S3 and a compatible hybrid inverter. Check the CAN or RS485 protocol, backup transfer behavior and protected circuits before installation.",
+  "solution": "Pair the 51.2 V indoor tower with a hybrid inverter that supports its voltage range and BMS profile. Use measured startup currents to choose which circuits can run together, then test transfer under load.",
   "results": [
-    "Three 5.22 kWh modules give 15.66 kWh nominal energy.",
-    "At 80% depth of discharge, 12.53 kWh is available on the DC side before conversion losses.",
-    "Check the S3 charge and discharge limit of 7.5 kW against continuous loads and startup peaks.",
-    "Assess the IP66 enclosure location, mounting and winter cell temperature before approving the site."
+    "Three 5.12 kWh modules provide 15.36 kWh nominal storage.",
+    "An 80% discharge window leaves 12.29 kWh DC before conversion losses. At an assumed 92% efficiency, this gives about 11.30 kWh AC before standby loads.",
+    "The 125 A tower breaker sets a 6.40 kW DC planning limit at nominal voltage. Check continuous current at the lowest operating voltage.",
+    "Allow for 159 kg on the floor and keep the IP50 tower indoors. Confirm that cells stay within 0–50 °C while charging."
   ],
-  "relatedProductSlug": "air-5220-s-series",
-  "updatedDate": "2026-12-15",
+  "relatedProductSlug": "md-ls-p-stack",
+  "updatedDate": "2026-12-20",
   "evidenceType": "representative-application",
   "resultsHeading": "Sizing and Acceptance Checks"
 }

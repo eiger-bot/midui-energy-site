@@ -1,0 +1,101 @@
+{
+  "slug": "md-p-wheeled",
+  "order": 6,
+  "updatedDate": "2026-12-20",
+  "category": "portable-power",
+  "categoryLabel": "Portable Power",
+  "model": "MD-P3000 & MD-P5000",
+  "shortTagline": "Compare wheeled LiFePO4 power stations for field tools.",
+  "image": "/images/products/md-p-wheeled.png",
+  "imageAlt": "MIDUI ENERGY MD-P3000 & MD-P5000 Wheeled Solar Power Stations",
+  "imageCaption": "Wheels and a pull handle help move the station between work areas.",
+  "seoTitle": "MD-P3000 & MD-P5000 Wheeled Solar Power Stations | MIDUI ENERGY",
+  "seoDescription": "Compare wheeled LiFePO4 power stations for field tools. The MD-P5000 pairs a 5,120 Wh class battery with 3,500 W continuous AC and 2,100 W MPPT input.",
+  "highlights": [
+    "Wheels and a pull handle help move the station between work areas.",
+    "Plan for 2,500 W or 3,500 W continuous AC, depending on model.",
+    "Both models accept 36–90 V MPPT input at up to 40 A."
+  ],
+  "variants": {
+    "headers": [
+      "Model",
+      "Energy",
+      "Output",
+      "PV Input",
+      "Dimensions",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "MD-P3000",
+        "3,072 Wh (25.6 V / 120 Ah)",
+        "2,500 W AC",
+        "1,750 W MPPT (36–90 V, 40 A, XT90)",
+        "590 × 265 × 350 mm",
+        "26.2 kg"
+      ],
+      [
+        "MD-P5000",
+        "5,120 Wh class (25.6 V / 202 Ah)",
+        "3,500 W AC",
+        "2,100 W MPPT (36–90 V, 40 A, XT90 / 2×MC4)",
+        "680 × 280 × 420 mm",
+        "45.0 kg"
+      ]
+    ]
+  },
+  "parameters": [
+    {
+      "label": "Cell Chemistry",
+      "value": "LiFePO₄"
+    },
+    {
+      "label": "BMS",
+      "value": "8S 150 A / 8S 200 A"
+    },
+    {
+      "label": "AC Output",
+      "value": "220 V / 50 Hz"
+    },
+    {
+      "label": "DC Output",
+      "value": "12 V / 60 W, USB-C 65 W, USB 10 W"
+    },
+    {
+      "label": "Wireless Charging",
+      "value": "5 V / 15 W, top pad"
+    },
+    {
+      "label": "Included AC Charger",
+      "value": "29.2 V / 20 A"
+    },
+    {
+      "label": "Included Lighting",
+      "value": "Two 12 V / 5 W LED lamps"
+    },
+    {
+      "label": "Warranty",
+      "value": "2 Years"
+    },
+    {
+      "label": "Compliance references (verify by model)",
+      "value": "CE, UN38.3"
+    }
+  ],
+  "notes": "MD-P5000 uses a 5,120 Wh class rating. Confirm tested usable energy at the intended load, startup surge and connector arrangement.",
+  "datasheetUrl": "/datasheets/midui-12v-24v-and-portable-power-datasheet.pdf",
+  "datasheetLabel": "12V / 24V LiFePO₄ & Portable Power Datasheet (PDF)",
+  "relatedProductSlugs": [
+    "md-p-compact",
+    "md-d24-ip65",
+    "md-d12-deep-cycle"
+  ],
+  "relatedArticleSlugs": [
+    "lithium-bess-export-compliance-un38-3-msds-guide",
+    "portable-solar-power-station-sizing-pv-string-guide"
+  ],
+  "relatedCaseSlugs": [
+    "electric-heavy-trucks"
+  ],
+  "showCalculatorLink": true
+}

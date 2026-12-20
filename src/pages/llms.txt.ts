@@ -39,7 +39,7 @@ export const GET: APIRoute = () => {
     '## Core Pages',
     '',
     `- [Datasheets & Docs](${baseUrl}/downloads/): Public PDF specifications, communication interfaces and model documentation.`,
-    `- [CIES-241K engineering guide](${baseUrl}/products/cies-241k/): 241 kWh DC cabinet limits and project-specific PCS sizing.`,
+    `- [MD-CL125-261 engineering guide](${baseUrl}/products/md-cl125-261/): 125 kW AC / 261.25 kWh liquid-cooled cabinet, low-SOC DC power and 250 kW PV input limits.`,
     `- [Home](${baseUrl}/): Overview of the ${site.brandName} energy storage portfolio, joint manufacturing partnerships and B2B FAQs.`,
     `- [All Battery & Energy Storage Products](${baseUrl}/products/): Complete catalog of ${products.length} product lines across ${site.productCategories.length} categories with a comparison matrix.`,
     `- [BESS Sizing & ROI Calculator](${baseUrl}/bess-calculator/): Estimate home battery capacity, C&I peak-shaving configurations, tariff savings, and indicative payback using MIDUI product specifications.`,

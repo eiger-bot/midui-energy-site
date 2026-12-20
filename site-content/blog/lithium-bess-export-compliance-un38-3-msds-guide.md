@@ -3,12 +3,18 @@ title: "Lithium BESS Export Compliance Guide for UN38.3 and MSDS"
 seoTitle: "Lithium BESS Export Guide to UN38.3 and SDS | MIDUI ENERGY"
 slug: "lithium-bess-export-compliance-un38-3-msds-guide"
 date: "2026-12-11"
-updatedDate: "2026-12-15"
+updatedDate: "2026-12-20"
 category: "Export Compliance"
 author: "MIDUI Engineering Team"
 image: "/images/insights/insight-06-export-compliance.jpg"
 imageAlt: "Wooden export crates and strapped palletized battery modules staged beside an ocean shipping container"
 excerpt: "Prepare lithium battery and BESS exports with a verified UN number, UN38.3 test summary, SDS, shipment-specific packing, and destination compliance evidence."
+relatedProductSlugs:
+  - "md-ls-p-stack"
+  - "md-p-wheeled"
+  - "subsea-md-sub1493"
+  - "subsea-md-sub295"
+  - "subsea-md-sub5740"
 takeaways:
   - "Class 9 shipments typically use UN3480 for standalone lithium-ion batteries and UN3481 for qualifying batteries packed with or contained in equipment."
   - "For air, PI 965 generally requires no more than 30% state of charge and cargo aircraft only. PI 966 and PI 967 have their own conditions."
@@ -67,10 +73,10 @@ Use these catalog references to prepare a document request. Verify the issuer, e
 
 | Published model | Catalog size | References to check | Buyer verification |
 | --- | --- | --- | --- |
-| [AIR 5220 S residential ESS](/products/air-5220-s-series/) | 5.22–26.10 kWh per stack | CE, IEC 61000, IEC 62619, IEC 62040, UN38.3, RoHS | Match the quoted module and configured stack to the applicable declaration and supporting evidence |
-| [CIES 128K–241K industrial cabinet](/products/cies-128k-241k/) | 128–241 kWh per cabinet | CE, UN38.3 | Check cabinet, battery assembly, and PCS boundaries against the quoted scope and installation requirements |
+| [MD-LS Pro residential ESS](/products/md-ls-p-stack/) | 10.24–30.72 kWh per stack | CE, IEC 62619, UN38.3, RoHS, UL 1973, UL 9540A | Confirm which references cover cells, modules or a tested assembly. Match the configured tower to its own documents. |
+| [MD-CL liquid-cooled cabinet](/products/md-cl-liquid-ci/) | 215.04 or 261.25 kWh per cabinet | IEC 62619 | Verify battery and PCS scope, shipping classification and grid approval separately. |
 | [MD-UAV35.5 pouch cell](/products/cell-35-5ah-md-uav35-5/) | 35.5 Ah, 126.7 Wh per cell | UN38.3, MSDS | Check cell model coverage and obtain evidence for a finished pack separately if that pack is offered for transport |
-| [PPS 5000 portable power station](/products/pps-5000/) | 4.9 kWh, 52.5 kg unit weight | CE, UN38.3 | Match outlet version and battery design, and obtain a written classification for the configured unit |
+| [MD-P5000 portable power station](/products/md-p-wheeled/) | 5,120 Wh class, 45 kg unit weight | CE, UN38.3 | Match the outlet version and battery design, and obtain a written classification for the configured unit. |
 
 IEC 62619 addresses safety requirements and tests for industrial lithium cells and batteries, including stationary applications. Ask for the edition, tested model, and report scope. For CE, obtain the EU Declaration of Conformity for the relevant model and identify the applicable legislation, including battery obligations where relevant. When RoHS applies to the delivered electrical or electronic equipment, request the declaration scope and relevant material evidence. [IEC 62619 scope](https://webstore.iec.ch/en/publication/64073), [EU Batteries Regulation](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), [European Commission RoHS overview](https://environment.ec.europa.eu/topics/waste-and-recycling/rohs-directive_en)
 
@@ -96,15 +102,15 @@ The summary provides traceable design test information under subsection 38.3.5. 
 
 ### Should a portable power station be declared as UN3481 automatically?
 
-The PPS 5000 stores 4.9 kWh and supplies power externally. U.S. PHMSA has classified a different backup power station as UN3480 based on its primary function. Request a written determination for the actual model, mode, and route. [PHMSA portable power station interpretation](https://www.phmsa.dot.gov/regulations/title49/interp/19-0129)
+The MD-P5000 carries a 5,120 Wh class battery and supplies power externally. U.S. PHMSA has classified a different backup power station as UN3480 based on its primary function. Request a written determination for the actual model, mode, and route. [PHMSA portable power station interpretation](https://www.phmsa.dot.gov/regulations/title49/interp/19-0129)
 
 ### Can every lithium battery be shipped by air at 30% charge?
 
 For PI 965, 30% is the ordinary maximum state of charge, with cargo-aircraft-only service. Battery condition, mass, packing method, applicable provisions, and operator acceptance still determine whether a shipment can fly.
 
-### Does the CIES catalog list IEC 62619 or UL 9540A?
+### Which test evidence should I request for MD-CL cabinets?
 
-The 128–241 kWh CIES range lists CE and UN38.3. Where the project requires IEC 62619 or UL 9540A evidence, request documents that explicitly cover the proposed configuration.
+IEC 62619 is a reference for this product line. Obtain reports for the quoted configuration and check their scope. If the project requires UL 9540A evidence, request the relevant test report separately.
 
 ### Is an MSDS the same as a dangerous goods packaging certificate?
 

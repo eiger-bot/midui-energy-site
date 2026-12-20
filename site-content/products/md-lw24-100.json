@@ -1,0 +1,98 @@
+{
+  "slug": "md-lw24-100",
+  "order": 3,
+  "updatedDate": "2026-12-20",
+  "category": "12v-24v-lifepo4",
+  "categoryLabel": "12V / 24V LiFePO₄",
+  "model": "MD-LW24-100",
+  "shortTagline": "Review a 2.56 kWh metal-enclosed 24 V battery with CAN, RS485 and a touchscreen.",
+  "image": "/images/products/md-lw24-roller.png",
+  "imageAlt": "MIDUI ENERGY MD-LW24-100 25.6V 100Ah Touchscreen Battery",
+  "imageCaption": "The 4.3-inch touchscreen provides local status on a metal enclosure.",
+  "seoTitle": "MD-LW24-100 25.6V 100Ah Touchscreen Battery | MIDUI ENERGY",
+  "seoDescription": "Review a 2.56 kWh metal-enclosed 24 V battery with CAN, RS485 and a touchscreen. Check the 20.0–28.8 V DC window and 120 A pulse limit.",
+  "highlights": [
+    "The 4.3-inch touchscreen provides local status on a metal enclosure.",
+    "A 2.56 kWh nominal pack lists 2.5 kWh usable.",
+    "Check the CAN or RS485 profile before connecting a controller."
+  ],
+  "variants": {
+    "headers": [
+      "Model",
+      "Nominal Voltage",
+      "Capacity",
+      "Energy",
+      "Output",
+      "Dimensions",
+      "Weight",
+      "Usable"
+    ],
+    "rows": [
+      [
+        "MD-LW24-100",
+        "25.6 Vdc",
+        "100 Ah",
+        "2.56 kWh",
+        "50 A / 100 A",
+        "464 × 420 × 170 mm",
+        "26 kg",
+        "2.5 kWh"
+      ]
+    ]
+  },
+  "parameters": [
+    {
+      "label": "Operating Voltage",
+      "value": "20.0–28.8 Vdc"
+    },
+    {
+      "label": "Peak Current",
+      "value": "120 A @ 2s"
+    },
+    {
+      "label": "Display",
+      "value": "4.3-inch Touchscreen"
+    },
+    {
+      "label": "Terminals",
+      "value": "2 × M6"
+    },
+    {
+      "label": "Ingress Protection",
+      "value": "IP50 metal enclosure"
+    },
+    {
+      "label": "Communication",
+      "value": "RS485, CAN"
+    },
+    {
+      "label": "Operating Temperature",
+      "value": "Charge: 0–45 °C | Discharge: -20–55 °C"
+    },
+    {
+      "label": "Cycle Life",
+      "value": "6,000+ Cycles (25 °C, 70% SOH)"
+    },
+    {
+      "label": "Scalability",
+      "value": "Max. 16 Units in Parallel"
+    },
+    {
+      "label": "Compliance references (verify by model)",
+      "value": "CE, IEC 62619, UN38.3"
+    }
+  ],
+  "notes": "Output pairs list charge / discharge current. Allow for voltage sag and cable losses at the highest continuous load.",
+  "datasheetUrl": "/datasheets/midui-12v-24v-and-portable-power-datasheet.pdf",
+  "datasheetLabel": "12V / 24V LiFePO₄ & Portable Power Datasheet (PDF)",
+  "relatedProductSlugs": [
+    "md-d24-ip65",
+    "md-d12-deep-cycle",
+    "md-lw-touch-ess"
+  ],
+  "relatedArticleSlugs": [
+    "12v-24v-lifepo4-lead-acid-replacement-wiring-guide"
+  ],
+  "relatedCaseSlugs": [],
+  "showCalculatorLink": true
+}

@@ -3,17 +3,23 @@ title: "C&I BESS Peak Shaving Guide for Battery Sizing and ROI Analysis"
 seoTitle: "C&I BESS Peak Shaving, Battery Sizing and ROI | MIDUI ENERGY"
 slug: "ci-bess-peak-shaving-sizing-roi-guide"
 date: "2026-12-11"
-updatedDate: "2026-12-15"
+updatedDate: "2026-12-20"
 category: "C&I BESS"
 author: "MIDUI Engineering Team"
 image: "/images/insights/insight-04-ci-peak-shaving.jpg"
 imageAlt: "Outdoor commercial battery storage cabinets and PCS skid outside a solar-equipped manufacturing plant"
 excerpt: "Size a C&I battery for peak shaving with interval data, two-hour discharge checks, demand-charge savings, and a practical outdoor installation checklist."
+relatedProductSlugs:
+  - "md-ca-air-ci"
+  - "md-cl-liquid-ci"
+  - "md-hs-hv-stack"
+  - "cell-314ah-md-lfp314"
+  - "supercapacitor-48v-165f"
 takeaways:
-  - "CIES cabinets list 128–241 kWh nominal and 64–122.88 kW nominal DC discharge. Up to 16 cabinets through the Level 3 Parallel Box yield about 3.85 MWh."
+  - "MD-CA and MD-CL cabinets span 105.47–261.25 kWh and 50–125 kW AC. Check energy, low-charge power and cooling loads separately."
   - "A flat 75 kW shave for 2 hours requires 150 kWh at the AC meter. An 80% usable window and 94% discharge efficiency imply about 199.5 kWh nominal when new."
   - "At an illustrative demand rate of $15/kW per month, a verified 75 kW billing-demand reduction over 12 months is worth $13,500 per year before other cash flows."
-  - "One IP54 CIES cabinet measures 1,260 × 1,160 × 2,325 mm and weighs 1,314–2,140 kg by variant. Include handling, clearances, and installation loads."
+  - "A four-cabinet MD-CL125-261 example totals 1,045 kWh and 500 kW AC nameplate. Confirm dispatch limits with the EMS and grid protection design."
 ---
 
 Size a C&I BESS for peak shaving from interval meter data and the utility's demand rules. The highest power above the target sets the required AC kilowatts. The area above it between recharge opportunities sets kilowatt-hours. Model the entire billing year, including losses, charging limits, and the battery's capacity at the end of the design period.
@@ -30,28 +36,28 @@ Verify that the EMS can recharge before the next peak at the approved maximum im
 
 Check short equipment starts separately because a seconds-long spike can matter to local equipment and protection even when the utility averages over a longer interval. Use the tariff interval to model the bill and higher-resolution data to check inverter overload, ramp limits, and reliability. For second-scale pulses, see the [hybrid BESS guide to supercapacitors and LiFePO4](/insights/supercapacitor-vs-lifepo4-hybrid-bess-guide/).
 
-## Compare DC cabinet ratings with the actual PCS output
+## Compare cabinet energy and AC output
 
-| Published option | Nominal DC voltage | Nominal energy | Nominal DC discharge | Enclosure |
+| Cabinet | Nominal DC voltage | Nominal energy | Rated AC output | Enclosure |
 | --- | --- | --- | --- | --- |
-| CIES-128K | 409.6 V | 128 kWh | 64 kW | IP54 |
-| CIES-192K | 614.4 V | 192 kWh | 98.30 kW | IP54 |
-| CIES-241K | 768.0 V | 241 kWh | 122.88 kW | IP54 |
-| AIR 5220-H12 | 614.4 V | 62.64 kWh | 49.15 kW | IP65 |
+| [MD-CA50-105](/products/md-ca-air-ci/) | 512 V | 105.47 kWh | 50 kW | IP54 |
+| MD-CA75-161 | 512 V | 160.77 kWh | 75 kW | IP54 |
+| [MD-CL100-215](/products/md-cl-liquid-ci/) | 768 V | 215.04 kWh | 100 kW | IP54 |
+| [MD-CL125-261](/products/md-cl125-261/) | 832 V | 261.25 kWh | 125 kW | IP54 |
 
-For the 128K, multiplying 409.6 V by 160 A gives 65.54 kW after rounding. Use the specified 64 kW nominal DC rating for initial sizing. The voltage-current calculation alone cannot establish a continuous rating. Confirm the power curve and duration on the quoted configuration.
+Air-cooled MD-CA systems support up to four cabinets in a reviewed parallel layout. The limit for liquid-cooled MD-CL systems is five. Verify EMS coordination, grid protection, transformer capacity and export controls before combining cabinets.
 
-The [CIES 128K–241K commercial BESS cabinet](/products/cies-128k-241k/) lists 120 A charge and 160 A discharge and supports up to 16 cabinets with a Level 3 Parallel Box. Sixteen nominal 241 kWh cabinets give 3,856 kWh by multiplication of the rounded catalog values, or approximately 3.85 MWh as described in the site catalog. Check the approved system topology and the aggregate PCS, bus, and transformer capacities for that configuration.
+For example, four MD-CL125-261 units give 1,045 kWh nominal energy and 500 kW combined AC nameplate power. At an assumed 80% discharge window, the bank has 836 kWh available before losses. Even an ideal converter would run short of the 1,000 kWh needed for two full hours at 500 kW.
 
-The [AIR 5220 H modular high-voltage range](/products/air-5220-h-series/) spans 10.44–62.64 kWh per stack, with a published parallel maximum of 1,002.24 kWh using the Level 3 Parallel Box. It provides another way to meet smaller increments of capacity. The [MD-LFP314 utility cell](/products/cell-314ah-md-lfp314/) is specified at 3.2 V, 314 Ah, and 1,004.8 Wh. Its cell-level power and altitude ratings do not set cabinet or PCS limits. Specify the ratings at the delivered system boundary.
+For a smaller load, consider the [MD-HS tower](/products/md-hs-hv-stack/) with 15.36–51.20 kWh nominal per stack. Specify a compatible converter and obtain engineering approval for multiple stacks. The [MD-LFP314 utility cell](/products/cell-314ah-md-lfp314/) is specified at 3.2 V, 314 Ah, and 1,004.8 Wh. Its cell-level power and altitude ratings do not set cabinet or PCS limits. Specify the ratings at the delivered system boundary.
 
 ### Treat two hours as a dispatch target
 
-A nominal energy-to-power ratio of about two hours is a useful starting point. CIES-241K has 241 kWh nominal and 122.88 kW nominal DC discharge, giving a nominal ratio of about 1.96 hours. Net AC delivery depends on the usable state-of-charge window, DC voltage under load, PCS efficiency, and auxiliaries. For a two-hour acceptance test, specify the AC meter point, starting charge, ambient conditions, and minimum end voltage.
+Dividing 261.25 kWh by 125 kW gives 2.09 hours for the MD-CL125-261. This ratio uses the entire nominal battery energy. Net AC delivery depends on the usable state-of-charge window, DC voltage under load, PCS efficiency, and auxiliaries. For a two-hour acceptance test, specify the AC meter point, starting charge, ambient conditions, and minimum end voltage.
 
 Suppose a 75 kW AC reduction must last two hours, requiring 150 kWh AC at the meter. At an assumed 80% usable battery window and 94% discharge-path efficiency, the beginning-of-life nominal requirement is about 199.5 kWh before auxiliary loads. To sustain the same delivery with 80% retained battery capacity, the estimate rises to approximately 249.3 kWh commissioned capacity. Apply those illustrative factors once and replace them with warranted project values.
 
-Check power as a separate constraint. At the CIES-241K minimum listed operating voltage of 624 V, 160 A corresponds to about 99.8 kW DC before conversion. Obtain the continuous current, PCS power curve, and site derating across the permitted window. Add a reserve if backup or a second peak can compete for the same stored energy.
+At 832 V and 157 A, the MD-CL125-261 battery supplies about 130.62 kW DC. At 728 V the same current gives 114.30 kW DC, already below the 125 kW AC rating before PCS losses and liquid cooling. Assess a battery-only evening peak separately from daytime operation with up to 250 kW of PV input. Request the actual dispatch curve.
 
 ## Estimate annual savings and simple payback
 
@@ -76,9 +82,9 @@ In the illustrative case, hitting the full demand reduction in nine months inste
 
 ## Lay out the cabinet and balance of system
 
-A CIES cabinet is 1,260 mm wide, 1,160 mm deep, and 2,325 mm high, or about 1.46 m² of cabinet footprint. That area excludes clearances, cable bends, lifting access, service paths, and the PCS, transformer, switchgear, and parallel assembly. Verify slab loads with the actual anchoring and load distribution. Confirm delivery route, access for replacement, drainage, and environmental exposure.
+The MD-CL125-261 measures 1,200 × 1,400 × 2,200 mm and weighs up to 2,800 kg. Its 1.68 m² footprint excludes working clearance, lifting access, cable bends and adjacent switchgear. Verify slab loads, anchoring and drainage. Plan the route for a replacement cabinet before installing the first one.
 
-IP54 describes the cabinet's ingress rating. Verify site requirements for flood elevation, dust, corrosive exposure, and local equipment separation. The catalog lists 0–55°C charging, -20–55°C discharging, and up to 2,000 m altitude. Ask for actual derating curves and the permitted conditions for the installed enclosure and PCS.
+IP54 describes ingress protection. Check flood elevation, corrosive exposure and equipment spacing. Plan for charging at 0–55°C and discharge at −25–55°C, subject to thermal controls. Request derating curves above 45°C and above 2,000 m altitude. The listed altitude limit is 4,000 m.
 
 ### Define site acceptance at the billing meter
 
@@ -100,13 +106,13 @@ Write down dispatch priorities when backup service is in scope, because a schedu
 
 The meter must see 150 kWh of discharge over the event. At an 80% usable window and 94% discharge efficiency, that corresponds to about 199.5 kWh nominal at beginning of life before auxiliaries.
 
-### Can one CIES-241K deliver 122.88 kW AC for two hours?
+### Can one MD-CL125-261 deliver 125 kW AC for two hours?
 
-The catalog lists 122.88 kW nominal DC discharge and 241 kWh nominal energy. Two hours at 122.88 kW would require 245.76 kWh AC. Set the promised AC output from the actual voltage curve, operating window, and losses.
+Two hours at 125 kW requires 250 kWh AC. An 80% window provides only 209 kWh DC before losses. Check the minimum voltage and the power available without solar generation.
 
-### How many CIES cabinets can run in parallel?
+### How many cabinets can run in parallel?
 
-The catalog lists up to 16 cabinets with the Level 3 Parallel Box, reaching roughly 3.85 MWh with the largest variant. Confirm cabinet compatibility, aggregate current, PCS rating, and protection for the specific layout.
+Screen up to four MD-CA cabinets or five MD-CL cabinets. Have the engineering team confirm the proposed EMS, grid protection and approved topology for each site.
 
 ### Is IP54 sufficient for every outdoor C&I site?
 

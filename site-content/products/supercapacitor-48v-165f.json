@@ -57,7 +57,7 @@
   "notes": "EDLCs store energy differently from lithium-ion cells. High fault current, overheating and overvoltage still require protection. Confirm the duty cycle, thermal design and bidirectional DC-DC converter before coupling the module to a high-voltage DC bus.",
   "datasheetUrl": "/datasheets/midui-md-sc48165-48v-165f-supercapacitor-datasheet.pdf",
   "datasheetLabel": "MD-SC48165 48V 165F Supercapacitor Datasheet (PDF)",
-  "relatedProductSlugs": ["cies-128k-241k", "cell-314ah-md-lfp314", "cell-100ah-md-lfp100"],
+  "relatedProductSlugs": ["md-cl-liquid-ci", "cell-314ah-md-lfp314", "cell-100ah-md-lfp100"],
   "relatedArticleSlugs": ["supercapacitor-vs-lifepo4-hybrid-bess-guide", "ci-bess-peak-shaving-sizing-roi-guide"],
   "relatedCaseSlugs": [],
   "showCalculatorLink": false

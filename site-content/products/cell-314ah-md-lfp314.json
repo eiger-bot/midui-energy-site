@@ -35,7 +35,7 @@
   "notes": "Request the cell datasheet for power-rate conditions and utility-scale pack integration.",
   "datasheetUrl": "/datasheets/midui-core-lfp-and-uav-cells-datasheet.pdf",
   "datasheetLabel": "Core LFP & UAV Pouch Cell Datasheet (PDF)",
-  "relatedProductSlugs": ["cies-128k-241k", "cell-100ah-md-lfp100", "supercapacitor-48v-165f"],
+  "relatedProductSlugs": ["md-cl-liquid-ci", "cell-100ah-md-lfp100", "supercapacitor-48v-165f"],
   "relatedArticleSlugs": ["supercapacitor-vs-lifepo4-hybrid-bess-guide", "ci-bess-peak-shaving-sizing-roi-guide", "solid-state-vs-lifepo4-batteries-guide"],
   "relatedCaseSlugs": [],
   "showCalculatorLink": false

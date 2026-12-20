@@ -24,7 +24,7 @@ const breadcrumbs = [
   { name: 'Home', url: '/' }, { name: 'Products', url: '/products/' }, { name: category.name, url: path },
 ];
 const rows = products.flatMap(p => hub.rows(p).map(cells => ({
-  cells, href: cells[0] === 'CIES-241K' ? '/products/cies-241k/' : '/products/' + p.slug + '/',
+  cells, href: cells[0] === 'MD-CL125-261' ? '/products/md-cl125-261/' : '/products/' + p.slug + '/',
 })));
 const itemList = { ...buildProductCatalogSchema(products, site), '@id': url + '#itemlist', name: hub.title };
 const dateModified = products.map(p => p.updatedDate).filter(Boolean).sort().at(-1);
@@ -38,9 +38,9 @@ const container = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
   <SelectionHero breadcrumbs={breadcrumbs} title={hub.title} overview={hub.overview} product={featured} eyebrow="Engineering selection guide" />
   <div class={container}>
     {slug === 'high-voltage-ci-ess' && (
-      <a href="/products/cies-241k/" class="mt-8 flex flex-wrap gap-3 items-center justify-between rounded-xl bg-glacier-navy px-6 py-5 text-white hover:bg-brand-dark">
-        <span><strong class="block text-lg">CIES-241K · 241 kWh commercial BESS cabinet</strong>
-          <span class="text-sm text-sky-100">Check 122.88 kW at nominal voltage and 99.84 kW at the bottom of the DC window.</span>
+      <a href="/products/md-cl125-261/" class="mt-8 flex flex-wrap gap-3 items-center justify-between rounded-xl bg-glacier-navy px-6 py-5 text-white hover:bg-brand-dark">
+        <span><strong class="block text-lg">MD-CL125-261 · 125 kW / 261.25 kWh liquid-cooled cabinet</strong>
+          <span class="text-sm text-sky-100">At 157 A, DC power falls from 130.62 kW at 832 V to 114.30 kW at 728 V.</span>
         </span>
         <span class="font-bold text-sm">Review PCS sizing &amp; RFQ scope →</span>
       </a>

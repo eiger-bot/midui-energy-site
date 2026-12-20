@@ -3,12 +3,17 @@ title: "Sizing a Hybrid BESS with 48V 165F Supercapacitors and 314Ah LiFePO4 Cel
 seoTitle: "48V 165F Supercapacitors and LiFePO4 Hybrid BESS | MIDUI ENERGY"
 slug: "supercapacitor-vs-lifepo4-hybrid-bess-guide"
 date: "2026-12-03"
-updatedDate: "2026-12-15"
+updatedDate: "2026-12-20"
 category: "Hybrid Energy Storage"
 author: "MIDUI Engineering Team"
 image: "/images/insights/insight-09-hybrid-supercap-bess.jpg"
 imageAlt: "MD-SC48165 48V 165F supercapacitor modules and 314Ah LiFePO4 cells in a cleanroom voltage-sag ride-through cabinet beside a robotic semiconductor production line"
 excerpt: "Calculate usable pulse energy, size a bidirectional DC-DC stage and check current, cold operation and cycle limits for a supercapacitor and LiFePO4 hybrid BESS."
+relatedProductSlugs:
+  - "md-cl-liquid-ci"
+  - "cell-100ah-md-lfp100"
+  - "cell-314ah-md-lfp314"
+  - "supercapacitor-48v-165f"
 takeaways:
   - "The MD-SC48165 stores 52.8 Wh at 48 V in an ideal calculation. A 48 V to 24 V discharge window releases 39.6 Wh before losses."
   - "A 1,990 A one-second peak requires separate checks for temperature, starting voltage, repetition and converter limits."
@@ -22,15 +27,15 @@ Use the load trace to separate these duties. Record peak power, duration, repeti
 
 ## Compare a module, a cell and a cabinet
 
-| Published parameter | [MD-SC48165](/products/supercapacitor-48v-165f/) | [MD-LFP314](/products/cell-314ah-md-lfp314/) | [CIES 128K–241K](/products/cies-128k-241k/) |
+| Published parameter | [MD-SC48165](/products/supercapacitor-48v-165f/) | [MD-LFP314](/products/cell-314ah-md-lfp314/) | [MD-CL liquid-cooled cabinets](/products/md-cl-liquid-ci/) |
 | --- | --- | --- | --- |
 | Product level | Electric double-layer capacitor (EDLC) module | Prismatic LiFePO4 cell | Commercial battery cabinet |
-| Nominal voltage | 48 V DC | 3.2 V DC | 409.6–768 V DC |
-| Storage rating | 165 F | 314 Ah, 1,004.8 Wh | 128–241 kWh nominal |
-| Published power or current | 1,990 A for one second | Standard 0.5P, maximum 1.0P | 64–122.88 kW nominal DC discharge |
+| Nominal voltage | 48 V DC | 3.2 V DC | 768 / 832 V DC |
+| Storage rating | 165 F | 314 Ah, 1,004.8 Wh | 215.04 / 261.25 kWh nominal |
+| Published power or current | 1,990 A for one second | Standard 0.5P, maximum 1.0P | 100 / 125 kW rated AC output |
 | Resistance measurement | DC ESR ≤6 mΩ per module | ACR 0.17 ± 0.05 mΩ per cell | Request system measurements |
-| Catalog cycle figure | 1,000,000 | ≥8,000 | 8,000 at 80% DoD, 25°C, 0.5C and 60% end-of-life capacity |
-| Temperature range | −40°C to +65°C operating | Request separate charge and discharge limits | Charge 0–55°C, discharge −20°C to +55°C |
+| Catalog cycle figure | 1,000,000 | ≥8,000 | 8,000 at 0.5P, 25°C and 70% SOH, subject to model confirmation |
+| Temperature range | −40°C to +65°C operating | Request separate charge and discharge limits | Charge 0–55°C, discharge −25°C to +55°C with derating above 45°C |
 
 The capacitor stores charge at the electrode and electrolyte interface. Its terminal voltage changes substantially as energy moves in or out. The battery provides much more energy for sustained dispatch. The [US Department of Energy supercapacitor assessment](https://www.energy.gov/sites/default/files/2024-02/10_Technology%20Strategy%20Assessment%20-%20%2310%20Supercapacitors_508_rev.pdf) describes the trade-offs between rapid response, cycle capability and energy density.
 
@@ -48,7 +53,7 @@ Check the current profile across the entire discharge, including voltage drop fr
 
 Use a **bidirectional DC-DC converter** between the variable-voltage supercapacitor bank and the high-voltage DC link in this architecture. The converter controls current in both directions and allows the capacitor voltage to vary independently. Specify the converter’s input range, DC bus limits, isolation requirements, precharge, fault response and thermal rating with the integrator.
 
-The MD-SC48165 lists an 800 V DC maximum series system voltage and a 51.3 V module surge rating. Neither figure authorizes direct connection to a particular battery or drive. For example, the CIES-241K battery window reaches 852 V. A design review must cover the entire voltage excursion on both sides of the converter, along with balancing, insulation monitoring, disconnects and protection.
+The MD-SC48165 lists an 800 V DC maximum series system voltage and a 51.3 V module surge rating. Neither figure authorizes direct connection to a particular battery or drive. For example, the MD-CL125-261 battery window reaches 936 V. A design review must cover the entire voltage excursion on both sides of the converter, along with balancing, insulation monitoring, disconnects and protection.
 
 Assign fast power changes to the capacitor only within its live current, temperature and voltage limits. Let the battery carry slower demand and restore the capacitor to its target operating range. Define how the controller responds when the capacitor is full, fully discharged or unavailable. The [C&I peak shaving guide](/insights/ci-bess-peak-shaving-sizing-roi-guide/) covers the separate task of sizing sustained AC delivery.
 

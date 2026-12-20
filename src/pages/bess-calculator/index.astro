@@ -28,7 +28,7 @@ const application = {
 
 const products = getAllProducts();
 const productHref = (product: ProductItem) => `/products/${product.slug}/`;
-const [hv, supercap, cell] = resolveRelated(products, ['air-5220-h-series', 'supercapacitor-48v-165f', 'cell-314ah-md-lfp314']);
+const [hv, supercap, cell] = resolveRelated(products, ['md-hs-hv-stack', 'supercapacitor-48v-165f', 'cell-314ah-md-lfp314']);
 const temperature = spec(hv, /^Operating Temperature$/);
 const dischargeMin = readNumber(temperature, /Discharge: (-?\d+)/);
 const hybridGuide = '/insights/supercapacitor-vs-lifepo4-hybrid-bess-guide/';
@@ -100,7 +100,7 @@ const numberClass = 'w-full min-w-0 rounded-lg border border-slate-300 bg-white 
                     <label for="home-architecture" class="block text-sm font-semibold">Architecture preference</label>
                     <select id="home-architecture" class={`${numberClass} mt-1`}>
                       <option value="lv">48V / 51.2V Low-Voltage</option>
-                      <option value="hv">High-Voltage Stackable (3-Phase)</option>
+                      <option value="hv">High-Voltage Stack or Rack</option>
                     </select>
                   </div>
                 ) : (
@@ -215,8 +215,8 @@ const numberClass = 'w-full min-w-0 rounded-lg border border-slate-300 bg-white 
       </table>
     </div>
     <div id="benchmarks-notes" class="mt-4 space-y-2 text-sm leading-relaxed text-ink-muted">
-      <p>These estimates use 80% depth of discharge and conservative round-trip efficiencies of 92% for homes and 85% for C&amp;I. The <a href="/insights/ci-bess-peak-shaving-sizing-roi-guide/" class={linkClass}>peak-shaving ROI guide</a> uses 94% one-way discharge efficiency. That gives a smaller nominal target of about 199.5 kWh for the same 150 kWh dispatch.</p>
-      <p>Confirm AC output with the project PCS, battery voltage limits, conversion losses and auxiliary loads. For example, one <a href="/products/cies-241k/" class={linkClass}>CIES-241K</a> supplies only 99.84 kW DC at 624 V and 160 A. Sustaining 100 kW AC down to that voltage requires a revised configuration. Parallel CIES cabinets require a Level 3 Parallel Box.</p>
+      <p>These estimates use 80% depth of discharge and round-trip efficiencies of 92% for homes and 85% for C&amp;I. A one-way discharge allowance gives a different nominal target. See the <a href="/insights/ci-bess-peak-shaving-sizing-roi-guide/" class={linkClass}>peak-shaving ROI guide</a> for how to choose the efficiency basis.</p>
+      <p>At 728 V and 157 A, the <a href="/products/md-cl125-261/" class={linkClass}>MD-CL125-261</a> provides 114.30 kW DC before conversion and cooling losses. Verify the usable state-of-charge range for a 125 kW AC dispatch. Check the PCS, solar input and auxiliary loads separately. Multiple cabinets require EMS coordination and grid protection review.</p>
     </div>
   </section>
 
@@ -234,8 +234,8 @@ const numberClass = 'w-full min-w-0 rounded-lg border border-slate-300 bg-white 
       <div class={resultClass}>
         <h3 class="text-base font-bold text-ink">C&amp;I peak shaving and simple payback</h3>
         <ul class="mt-2 list-disc space-y-2 pl-5">
-          <li>Nominal kWh = daily shift target ÷ (0.80 × 0.85). The model assumes one daily dispatch. It checks battery power using √0.85 as an estimated one-way conversion factor. Verify continuous AC power at the PCS.</li>
-          <li>For CIES-128K, sizing uses the 64 kW nominal DC limit. The cabinet table shows voltage × current reference values. Confirm model-specific continuous limits and derating with engineering.</li>
+          <li>Nominal kWh = daily shift target ÷ (0.80 × 0.85). The model assumes one daily dispatch. For a standalone HV battery, it estimates AC output as nominal DC power × √0.85 with an external PCS. Integrated cabinets use their rated AC output directly.</li>
+          <li>One group can include up to four air-cooled or five liquid-cooled cabinets, subject to engineering review. If the group cannot meet the energy or power target, request a project design before estimating payback.</li>
           <li>Annual gross savings ≈ feasible shifted kWh/day × tariff spread × operating days × 0.85. The model uses the lower end of the 85–90% efficiency assumption to discount spread-based revenue. An exact energy bill model needs both tariff prices and metered charging energy.</li>
           <li>10-year gross savings = annual savings × 10. Simple payback = installed cost ÷ annual gross savings. These estimates assume flat tariffs and dispatch and exclude demand charges, operating costs, degradation, financing and replacements.</li>
         </ul>
@@ -289,8 +289,11 @@ const numberClass = 'w-full min-w-0 rounded-lg border border-slate-300 bg-white 
     const { need, variant, count } = selection;
     const configuration = `${count} ${variant.kind}${count === 1 ? '' : 's in parallel'} × ${number.format(variant.energy)} kWh · ${number.format(count * variant.energy)} kWh installed`;
     const voltage = variant.operatingVoltage ? `${variant.voltage} nominal (${variant.operatingVoltage} operating)` : variant.voltage;
-    const parallel = count > 1 && variant.parallelBox ? ` · Requires ${variant.parallelBox}` : '';
-    const details = `${configuration} · ${voltage} · ${variant.protection}${parallel}`;
+    const parallel = count > 1 ? ' Confirm controls, protection and shared bus limits with engineering.' : '';
+    const homePower = mode !== 'home' ? '' : variant.powerType === 'AC'
+      ? ' Check the 6 kW three-phase AC rating against your peak load.'
+      : ` Check the ${number.format(variant.power)} kW DC reference per ${variant.kind} against the inverter limits and peak load.`;
+    const details = `${configuration} · ${voltage} · ${variant.protection} · ${variant.scalability}.${parallel}${homePower}`;
     const product = result(mode, 'model') as HTMLAnchorElement;
     product.textContent = variant.model;
     product.href = variant.href;
@@ -312,7 +315,8 @@ const numberClass = 'w-full min-w-0 rounded-lg border border-slate-300 bg-white 
     const request: SizingInput = { mode: 'home', load, reserve, temperature, architecture: architecture.value === 'hv' ? 'hv' : 'lv' };
     const selection = sizeSystem(catalog, request);
     const { variant, need, energy } = selection;
-    const configuration = showConfiguration(request, selection);
+    const limit = selection.limited ? 'This single group cannot cover the requested backup period. Request an engineering quote for additional groups.' : '';
+    const configuration = showConfiguration(request, selection, limit);
     const annual = Math.min(load, energy * dod * homeEfficiency) * 365 * rate;
     const throughput = energy * dod * variant.cycles / 1000;
     result('home', 'annual').textContent = `${usd.format(annual)} / yr`;
@@ -332,11 +336,11 @@ const numberClass = 'w-full min-w-0 rounded-lg border border-slate-300 bg-white 
       'MIDUI ENERGY — Home Solar ESS Sizing',
       `Daily load: ${load} kWh/day · Autonomy: ${reserve} days · Effective savings rate: ${rate} USD/kWh · Minimum ambient: ${temperature} °C`,
       `Architecture: ${architecture.selectedOptions[0].text} · Nominal target: ${formatTarget(need)} kWh`,
-      configuration,
+      configuration, limit,
       `Estimated annual savings: ${usd.format(annual)} · Estimated lifetime DC throughput: ${number.format(throughput)} MWh`,
       coldNote,
       ...(temperature < variant.dischargeMin ? [`Short-surge option: ${catalog.supercapModel}`] : []),
-    ].join('\n');
+    ].filter(Boolean).join('\n');
   }
 
   function renderCi() {
@@ -348,20 +352,26 @@ const numberClass = 'w-full min-w-0 rounded-lg border border-slate-300 bg-white 
     const hybrid = input('ci-pulse').checked;
     const request: SizingInput = { mode: 'ci', daily, peak, hybrid };
     const selection = sizeSystem(catalog, request);
-    const { need, energy, power, limited } = selection;
+    const { need, energy, power, limited, variant } = selection;
     const conversion = Math.sqrt(ciEfficiency);
-    const feasible = Math.min(daily, energy * dod * ciEfficiency);
-    const powerNote = `${number.format(power)} kW DC at nominal voltage · ${number.format(power * conversion)} kW estimated AC before PCS limits. Check power at the lowest operating voltage and include auxiliary loads.`;
-    const limit = !limited ? '' : `Largest single catalog bank shown. Engineering must size additional banks or revise the dispatch target. Estimated one-cycle shift is capped at ${number.format(feasible)} kWh/day.`;
+    const energyCeiling = energy * dod * ciEfficiency;
+    const feasible = Math.min(daily, energyCeiling);
+    const rating = variant.powerType === 'AC'
+      ? `${number.format(power)} kW AC combined PCS rating`
+      : `${number.format(power)} kW DC at nominal voltage · ${number.format(power * conversion)} kW estimated AC before external PCS limits`;
+    const powerNote = rating + '. Check low-SOC power and auxiliary loads.' +
+      (variant.model === 'MD-CL125-261' ? ' At 728 V and 157 A, each cabinet has 114.30 kW DC available before losses.' : '');
+    const limit = !limited ? '' : `Largest single group shown. Request an engineering quote for additional groups or revise the dispatch target. The energy ceiling is ${number.format(energyCeiling)} kWh/day before power constraints.`;
     const configuration = showConfiguration(request, selection, limit);
     result('ci', 'configuration').textContent += ` · ${powerNote}`;
     const annual = feasible * rate * days * ciEfficiency;
-    const payback = !cost.validity.valid ? 'Enter an installed cost from $1 to $1 billion.'
+    const payback = limited ? 'Confirm the full system design and cost with engineering.'
+      : !cost.validity.valid ? 'Enter an installed cost from $1 to $1 billion.'
       : !cost.value ? 'Enter installed project cost to estimate.'
       : annual > 0 ? `${number.format(cost.valueAsNumber / annual)} years at estimated gross savings`
       : 'Set a positive tariff spread to estimate payback.';
-    result('ci', 'annual').textContent = `${usd.format(annual)} / yr`;
-    result('ci', 'secondary').textContent = usd.format(annual * 10);
+    result('ci', 'annual').textContent = limited ? 'Project review required' : `${usd.format(annual)} / yr`;
+    result('ci', 'secondary').textContent = limited ? 'Project review required' : usd.format(annual * 10);
     result('ci', 'payback').textContent = payback;
     result('ci', 'hybrid').hidden = !hybrid;
     summaries.ci = [
@@ -371,7 +381,7 @@ const numberClass = 'w-full min-w-0 rounded-lg border border-slate-300 bg-white 
       configuration,
       powerNote,
       limit,
-      `Estimated gross savings: ${usd.format(annual)}/yr · ${usd.format(annual * 10)} over 10 years`,
+      !limited && `Estimated gross savings: ${usd.format(annual)}/yr · ${usd.format(annual * 10)} over 10 years`,
       cost.value && cost.validity.valid ? `Installed cost: ${usd.format(cost.valueAsNumber)} · ${payback}` : '',
       hybrid ? `Short-surge option: ${catalog.supercapModel}` : '',
     ].filter(Boolean).join('\n');

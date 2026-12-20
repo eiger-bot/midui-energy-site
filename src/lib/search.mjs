@@ -14,7 +14,7 @@ function compact(value) {
 export function searchItems(items, query) {
   const phrase = compact(query);
   if (!phrase) return [];
-  // Keep quantities together even in a multi-word query like "CIES 241 kWh".
+  // Keep quantities together even in a multi-word query like "MD-CL 261 kWh".
   const terms = query.normalize('NFKC')
     .replace(/(\d)\s+(?=(?:[km]?wh?|v(?:dc|ac)?|ah?|f|hz|kg|mm)\b)/gi, '$1')
     .split(/\s+/).map(compact).filter(Boolean);
@@ -22,7 +22,9 @@ export function searchItems(items, query) {
   return items.map((item) => {
     const title = compact(item.title);
     const fields = [title, compact(item.summary), compact(item.type), ...(item.keywords ?? []).map(compact)];
-    const rank = title.includes(phrase) ? 4
+    // Prefer a dedicated engineering page for an exact variant or capacity alias.
+    const exactVariant = item.type === 'Engineering' && item.keywords?.some(key => compact(key) === phrase);
+    const rank = exactVariant ? 5 : title.includes(phrase) ? 4
       : fields.some((field) => field.includes(phrase)) ? 3
       : fields.some((field) => terms.every((term) => field.includes(term))) ? 2
       : terms.every((term) => fields.some((field) => field.includes(term))) ? 1 : 0;

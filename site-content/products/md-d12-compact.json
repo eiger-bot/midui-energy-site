@@ -1,0 +1,162 @@
+{
+  "slug": "md-d12-compact",
+  "order": 1,
+  "updatedDate": "2026-12-20",
+  "category": "12v-24v-lifepo4",
+  "categoryLabel": "12V / 24V LiFePO₄",
+  "model": "MD-D12-08 to MD-D12-76 Series",
+  "shortTagline": "Match a compact 12.8 V LiFePO4 battery to a lead-acid tray.",
+  "image": "/images/products/md-d12-compact.png",
+  "imageAlt": "MIDUI ENERGY MD-D12 8–76 Ah Compact 12.8V LiFePO4 Packs",
+  "imageCaption": "Nine compact case sizes cover 102.4 to 972.8 Wh.",
+  "seoTitle": "MD-D12 8–76 Ah Compact 12.8V LiFePO4 Packs | MIDUI ENERGY",
+  "seoDescription": "Match a compact 12.8 V LiFePO4 battery to a lead-acid tray. Compare nine sizes from 8 to 76 Ah, terminal styles, current limits and weight.",
+  "highlights": [
+    "Nine compact case sizes cover 102.4 to 972.8 Wh.",
+    "Check the F1, F2, M5 or M6 connection against the existing harness.",
+    "Specify optional Bluetooth monitoring when ordering."
+  ],
+  "variants": {
+    "headers": [
+      "Model",
+      "Nominal Voltage",
+      "Capacity",
+      "Energy",
+      "Output",
+      "Dimensions",
+      "Weight",
+      "Terminal"
+    ],
+    "rows": [
+      [
+        "MD-D12-08",
+        "12.8 V",
+        "8 Ah",
+        "102.4 Wh",
+        "10 A / 120 W",
+        "151 × 65 × 94 mm",
+        "1.1 kg",
+        "F1"
+      ],
+      [
+        "MD-D12-12",
+        "12.8 V",
+        "12 Ah",
+        "153.6 Wh",
+        "15 A / 180 W",
+        "152 × 99 × 94 mm",
+        "1.3 kg",
+        "F2"
+      ],
+      [
+        "MD-D12-20",
+        "12.8 V",
+        "20 Ah",
+        "256.0 Wh",
+        "20 A / 240 W",
+        "181 × 77 × 170 mm",
+        "2.2 kg",
+        "M5"
+      ],
+      [
+        "MD-D12-24",
+        "12.8 V",
+        "24 Ah",
+        "307.2 Wh",
+        "25 A / 300 W",
+        "165 × 126 × 175 mm",
+        "2.7 kg",
+        "M5"
+      ],
+      [
+        "MD-D12-26",
+        "12.8 V",
+        "26 Ah",
+        "332.8 Wh",
+        "30 A / 360 W",
+        "174 × 126 × 125 mm",
+        "3.1 kg",
+        "M5"
+      ],
+      [
+        "MD-D12-30",
+        "12.8 V",
+        "30 Ah",
+        "384.0 Wh",
+        "30 A / 360 W",
+        "195 × 133 × 171 mm",
+        "3.9 kg",
+        "M6"
+      ],
+      [
+        "MD-D12-40",
+        "12.8 V",
+        "40 Ah",
+        "512.0 Wh",
+        "40 A / 480 W",
+        "198 × 166 × 170 mm",
+        "4.8 kg",
+        "M6"
+      ],
+      [
+        "MD-D12-50",
+        "12.8 V",
+        "50 Ah",
+        "640.0 Wh",
+        "50 A / 600 W",
+        "229 × 138 × 208 mm",
+        "6.2 kg",
+        "M6"
+      ],
+      [
+        "MD-D12-76",
+        "12.8 V",
+        "76 Ah",
+        "972.8 Wh",
+        "100 A / 1,200 W",
+        "260 × 168 × 209 mm",
+        "8.6 kg",
+        "M6"
+      ]
+    ]
+  },
+  "parameters": [
+    {
+      "label": "Charge and Discharge Cutoff",
+      "value": "14.4 V / 10.8 V"
+    },
+    {
+      "label": "Fast Charging",
+      "value": "Supported, confirm the model-specific charging current"
+    },
+    {
+      "label": "Output Basis",
+      "value": "BMS current / reference load at 12 V"
+    },
+    {
+      "label": "Communication",
+      "value": "Optional Bluetooth"
+    },
+    {
+      "label": "Scalability",
+      "value": "Series and parallel options subject to the selected BMS limits"
+    },
+    {
+      "label": "Compliance references (verify by model)",
+      "value": "CE, RoHS, UN38.3"
+    }
+  ],
+  "notes": "Check charger settings, tray clearance and branch protection. Confirm the complete series and parallel layout before connecting matched packs.",
+  "datasheetUrl": "/datasheets/midui-12v-24v-and-portable-power-datasheet.pdf",
+  "datasheetLabel": "12V / 24V LiFePO₄ & Portable Power Datasheet (PDF)",
+  "relatedProductSlugs": [
+    "md-d12-deep-cycle",
+    "md-lw24-100",
+    "md-p-compact"
+  ],
+  "relatedArticleSlugs": [
+    "12v-24v-lifepo4-lead-acid-replacement-wiring-guide"
+  ],
+  "relatedCaseSlugs": [],
+  "showCalculatorLink": true
+}

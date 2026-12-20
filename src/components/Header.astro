@@ -1,5 +1,5 @@
 ---
-import { getAllCases, getSiteConfig } from '@/lib/content';
+import { getAllCases, getAllProducts, getSiteConfig } from '@/lib/content';
 
 export interface Props {
   currentPath: string;
@@ -13,14 +13,14 @@ const calculatorPath = '/bess-calculator/';
 const calculatorActive = currentPath === calculatorPath;
 const productGroups: [string, [string, string, string][]][] = [
   ["Residential & Off-Grid ESS", [
-    ["/products/low-voltage-ess/","48V / 51.2V Home ESS","4.9–32.1 kWh rack, wall, floor & IP66 stack"],
-    ["/products/12v-24v-lifepo4/","12V / 24V LiFePO₄","1.28–8.0 kWh drop-in & compact wall packs"],
-    ["/products/portable-power/","Portable Power","PPS 5000 · 4.9 kWh solar power station"],
+    ["/products/low-voltage-ess/","48V / 51.2V Home ESS","4.8–30.72 kWh batteries & integrated systems"],
+    ["/products/12v-24v-lifepo4/","12V / 24V LiFePO₄","102.4 Wh–7.17 kWh packs for 12 V and 24 V"],
+    ["/products/portable-power/","Portable Power","MD-P series · 500–3,500 W AC"],
   ]],
   ["HV & Commercial BESS", [
-    ["/products/high-voltage-ci-ess/","HV & C&I BESS","10.4–62.6 kWh stacks & 128–241 kWh cabinets"],
-    ["/products/air-5220-h-series/","AIR 5220 H Series","102.4–614.4 V · 10.4–62.6 kWh IP65 HV stack"],
-    ["/products/cies-241k/","CIES-241K Engineering Guide","241 kWh DC window & PCS sizing guide"],
+    ["/products/high-voltage-ci-ess/","HV & C&I BESS","15.36–51.20 kWh HV & up to 261.25 kWh C&I"],
+    ["/products/md-hs-hv-stack/","MD-HS High-Voltage Stacks","153.6–512 V · 3–10 modules per stack"],
+    ["/products/md-cl125-261/","MD-CL125-261 Engineering Guide","125 kW AC · 261.25 kWh liquid-cooled BESS"],
   ]],
   ["Specialty Power & Core Cells", [
     ["/products/marine-subsea/","Marine & Subsea ESS","MD-SUB pressure housings & 533 mm packs"],
@@ -95,7 +95,7 @@ const isActive = (prefix: string) => {
                 ))}
               </div>
               <div class="mt-3 flex flex-wrap justify-between gap-x-4">
-                <a href="/products/" class={menuItem}>Explore All 22 Product Lines →</a>
+                <a href="/products/" class={menuItem}>Explore All {getAllProducts().length} Product Lines →</a>
                 <a href="/downloads/" class={menuItem}>Datasheets &amp; Interface Matrix (PDF) →</a>
               </div>
             </div>
@@ -185,7 +185,7 @@ const isActive = (prefix: string) => {
           id="site-search-input"
           type="text"
           aria-label="Search products and articles"
-          placeholder="Search models (e.g. CIES 241kWh, 314Ah cell, 48V supercapacitor, subsea, AIR 5220)..."
+          placeholder="Search models (e.g. MD-CL125-261, 314Ah cell, 48V supercapacitor, subsea, MD-LS15P)..."
           class="w-full min-h-11 pl-4 pr-12 py-3 rounded-xl border border-slate-300 focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none text-sm"
           autocomplete="off"
         />

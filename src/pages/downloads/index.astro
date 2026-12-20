@@ -53,7 +53,7 @@ const matrix = products.map(p => {
 const container = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
 ---
 <BaseLayout title="Battery Datasheets & BMS Interface Matrix | MIDUI ENERGY"
-  description="Download MIDUI ENERGY PDF specifications for home ESS, subsea packs, supercapacitors, CIES cabinets, cells and portable power. Check interfaces and OEM scope."
+  description="Download MIDUI ENERGY PDF specifications for home ESS, subsea packs, supercapacitors, PV-BESS cabinets, cells and portable power. Check interfaces and OEM scope."
   pageType="CollectionPage" solidHeader {breadcrumbs} {jsonLd} dateModified={date}>
   <section class="bg-glacier-navy text-white">
     <div class={container + ' py-9 md:py-12'}>
@@ -86,7 +86,7 @@ const container = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
             <p class="text-ink-muted text-sm leading-relaxed">{summary}</p>
             <ul class="my-5 grid gap-2 text-sm font-semibold">
               {members.map(p => <li><a class="text-brand-dark hover:underline" href={'/products/' + p.slug + '/'}>{p.model} →</a></li>)}
-              {members.some(p => p.slug === 'cies-128k-241k') && <li><a class="text-brand-dark hover:underline" href="/products/cies-241k/">CIES-241K · DC and PCS engineering scope →</a></li>}
+              {members.some(p => p.slug === 'md-cl-liquid-ci') && <li><a class="text-brand-dark hover:underline" href="/products/md-cl125-261/">MD-CL125-261 · battery, PCS and MPPT limits →</a></li>}
             </ul>
             <div class="mt-auto flex flex-wrap gap-3 items-center border-t border-slate-100 pt-5">
               <a href={url} download aria-label={'Download ' + title + ' datasheet (PDF)'} class="rounded-md bg-brand-dark px-4 py-3 text-white hover:bg-glacier-navy font-bold text-sm">↓ Download Datasheet (PDF)</a>

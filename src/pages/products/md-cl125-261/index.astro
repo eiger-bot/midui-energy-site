@@ -1,0 +1,135 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SelectionHero from '@/components/SelectionHero.astro';
+import EngineeringTable from '@/components/EngineeringTable.astro';
+import { getAllProducts, getSiteConfig, resolveRelated } from '@/lib/content';
+import { getBaseUrl, requiredParam } from '@/lib/geo';
+
+const site = getSiteConfig();
+const model = 'MD-CL125-261';
+const [series] = resolveRelated(getAllProducts(), ['md-cl-liquid-ci']);
+const variants = series.variants;
+if (!variants) throw new Error('Missing liquid-cooled cabinet specifications');
+const index = variants.rows.findIndex(row => row[0] === model);
+const row = variants.rows[index];
+if (!row) throw new Error('Missing ' + model + ' configuration');
+const column = (header: string) => row[variants.headers.indexOf(header)];
+const param = (label: RegExp) => requiredParam(series, label);
+const paired = (label: RegExp) => param(label).split(' / ')[index];
+const volts = parseFloat(column('Nominal Voltage'));
+const [low, high] = column('Operating Vdc').split('–').map(parseFloat);
+const discharge = parseFloat(paired(/^Rated DC Current/i));
+const energy = column('Energy');
+const output = column('Output');
+const pv = column('PV Input');
+const weight = column('Weight');
+const parallel = param(/^Scalability/);
+const count = Number(parallel.match(/Max\.\s*(\d+)/)?.[1]);
+const powerAt = (v: number) => (v * discharge / 1000).toFixed(2);
+// The dispatch example and project checks below apply only to this configuration.
+if (volts !== 832 || low !== 728 || high !== 936 || discharge !== 157 ||
+    energy !== '261.25 kWh' || !output?.startsWith('125 kW AC') || !pv?.startsWith('250 kW PV') ||
+    !weight || count !== 5) {
+  throw new Error('Review ' + model + ' engineering guide against the selected variant');
+}
+const title = `${model} · 125 kW / ${energy} Liquid-Cooled PV-BESS Cabinet`;
+const description = 'Check the MD-CL125-261 cabinet’s 125 kW AC rating against low-SOC battery power, 250 kW PV input, cooling loads and local grid requirements.';
+const overview = 'For peak shaving, the key question is how much AC power the cabinet can deliver at the end of a discharge. Use the battery voltage and current below to check your last demand interval, then review PV string limits and grid requirements with the project engineer.';
+const path = '/products/md-cl125-261/';
+const pageUrl = getBaseUrl(site) + path;
+const parent = '/products/' + series.slug + '/';
+const breadcrumbs = [
+  { name: 'Home', url: '/' }, { name: 'Products', url: '/products/' },
+  { name: 'HV & C&I BESS', url: '/products/high-voltage-ci-ess/' }, { name: model, url: path },
+];
+const inquiry = '/contact/?' + new URLSearchParams({
+  product: model,
+  summary: `Please quote the ${model} (${energy}, 125 kW AC, ${low}–${high} Vdc). Include the PCS efficiency curve, low-SOC dispatch limits, cooling loads, PV string plan and grid compliance documents.\nSite, grid voltage, dispatch duration and cabinet count to confirm.`,
+});
+const specifications = [
+  ['Rated battery energy', energy], ['Nominal voltage', volts + ' Vdc'], ['Operating window', low + '–' + high + ' Vdc'],
+  ['Rated DC current', discharge + ' A'], ['Battery configuration', paired(/^LFP Cells/) + ' LiFePO₄'], ['PCS output', output],
+  ['PV input', pv], ['MPPT range and current', paired(/^MPPT/)], ['Maximum PV voltage', param(/^PV Maximum/)],
+  ['Enclosure / cooling', param(/^Ingress/) + ' · ' + param(/^Cooling/)], ['Communication', param(/^Communication/)], ['Altitude', param(/^Altitude/)],
+  ['Cabinet weight', weight], ['Width × depth × height', paired(/^Dimensions/)], ['Cycle conditions', param(/^Cycle Life/)],
+  ['Grid connection', param(/^Grid/)], ['Operating temperature', param(/^Operating Temperature/)], ['Expansion', parallel],
+];
+const jsonLd = {
+  '@type': 'Product', '@id': pageUrl + '#product', name: title, sku: model, mpn: model,
+  description, url: pageUrl, image: getBaseUrl(site) + series.image,
+  brand: { '@type': 'Brand', name: site.brandName },
+  isVariantOf: { '@id': getBaseUrl(site) + parent + '#product' },
+  mainEntityOfPage: { '@id': pageUrl + '#webpage' },
+  additionalProperty: specifications.map(([name, value]) => ({ '@type': 'PropertyValue', name, value })),
+};
+const scope = [
+  ['PCS and grid', '125 kW AC, with a maximum apparent power of 125 kVA.', 'Request the active and reactive power curve at the required power factor. Check transformer capacity, export limits and grid protection settings.'],
+  ['Controls', 'MODBUS TCP, IEC 104 and MQTT.', 'Agree the EMS register map, dispatch priority, alarm handling and response to communication loss. Test coordinated operation across cabinets.'],
+  ['Thermal management', 'Outdoor IP54 liquid-cooled enclosure. Derating applies above 45 °C or 2,000 m altitude.', 'Allow for cooling and standby loads. Verify the site temperature range, low-temperature charge lockout and performance at altitude.'],
+  ['Site safety', 'Cabinet weight up to 2,800 kg. The enclosure measures 1,200 × 1,400 × 2,200 mm.', 'Review foundation loads, access, service clearances, fire detection, suppression, shutdown and site acceptance tests.'],
+  ['Documentation', 'IEC 62619 is a battery safety reference. Request the report for the quoted configuration.', 'Confirm destination-specific grid certification, PCS test reports, utility approval and local installation requirements before ordering.'],
+].map(cells => ({ cells }));
+const resources = [
+  [parent, 'Compare both liquid-cooled cabinets'],
+  ['/insights/ci-bess-peak-shaving-sizing-roi-guide/', 'Estimate peak-shaving ROI'],
+  ['/bess-calculator/', 'Size a bank with the BESS Calculator'],
+  ['/cases/#commercial-industrial-ess', 'Review a four-cabinet design example'],
+];
+---
+<BaseLayout title="MD-CL125-261 Liquid-Cooled 125 kW PV-BESS Cabinet | MIDUI ENERGY" {description} solidHeader
+  pageType="ItemPage" ogType="product" ogImage={series.image} ogImageAlt={series.imageAlt} dateModified={series.updatedDate}
+  jsonLd={jsonLd} breadcrumbs={breadcrumbs} speakableSelectors={['h1', '[data-overview]']}>
+  <SelectionHero {breadcrumbs} {overview} {title} product={series} {inquiry} quoteModel={model} eyebrow="Commercial storage · Engineering guide" />
+  <div class="max-w-7xl px-4 sm:px-6 lg:px-8 mx-auto py-12 lg:py-16 space-y-14">
+    <section>
+      <h2 class="text-2xl sm:text-3xl font-extrabold">Can the battery sustain 125 kW AC at low SOC?</h2>
+      <p class="text-ink-muted max-w-3xl mt-3 leading-relaxed">At a fixed discharge current, DC power falls as battery voltage drops. These two battery-only calculations assume the BMS permits {discharge} A at each operating point.</p>
+      <div class="mt-6 grid md:grid-cols-2 gap-4">
+        {[[volts, 'Nominal voltage'], [low, 'Minimum operating voltage']].map(([voltage, label]) => (
+          <div class="rounded-xl bg-glacier-navy p-6 text-white">
+            <h3 class="font-semibold text-sky-200">{label}</h3>
+            <p class="mt-3 text-3xl sm:text-4xl font-extrabold tabular-nums">{powerAt(Number(voltage))} kW DC</p>
+            <p class="mt-3 text-sm text-slate-200">{voltage} V × {discharge} A ÷ 1,000</p>
+          </div>
+        ))}
+      </div>
+      <p class="mt-5 rounded-lg border-l-4 border-brand bg-glacier-ice p-5 text-sm leading-relaxed">
+        <strong>At {low} V, the battery falls 10.70 kW short of the PCS rating</strong> even before conversion losses and liquid-cooling loads. At {volts} V, the margin is only 5.62 kW. Request a net AC dispatch curve by state of charge (SOC) and temperature. Use the lowest available output during the dispatch interval to size the bank.
+      </p>
+    </section>
+    <section>
+      <h2 class="text-2xl sm:text-3xl font-extrabold">How does the 250 kW PV input affect dispatch?</h2>
+      <div class="grid md:grid-cols-2 gap-6 mt-5 leading-relaxed text-ink-muted">
+        <p><strong class="text-ink">Check each tracker.</strong> Distribute up to 20 strings across 10 MPPT channels rated at 42 A each. Check cold open-circuit voltage against the 1,000 Vdc input ceiling and keep operating voltage within the 150–950 Vdc tracking range across site temperatures.</p>
+        <p><strong class="text-ink">Model simultaneous loads.</strong> The 250 kW PV input shares the system with battery charging and AC dispatch. The PCS remains limited to 125 kW AC. Confirm how the EMS handles surplus generation, battery charge limits and curtailment. Check peak demand again with no solar contribution.</p>
+      </div>
+    </section>
+    <section>
+      <h2 class="text-2xl sm:text-3xl font-extrabold">{model} cabinet specifications</h2>
+      <dl class="grid mt-6 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 border-b border-slate-200">
+        {specifications.map(([label, value]) => (
+          <div class="border-t border-slate-200 py-4">
+            <dt class="text-sm text-ink-muted">{label}</dt>
+            <dd class="mt-1 font-bold text-glacier-navy">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="mt-5 text-ink-muted leading-relaxed">
+        <strong class="text-ink">Example bank.</strong> Four cabinets total 1,045 kWh nominal and 500 kW AC nameplate. The planning limit of {count} cabinets requires an EMS and grid protection review. Apply the usable SOC range, conversion losses and auxiliary consumption before quoting delivered energy.
+        <a class="font-bold text-brand-dark hover:underline" href={parent}>Compare 215.04 and 261.25 kWh cabinets →</a>
+      </p>
+    </section>
+    <section>
+      <h2 class="text-2xl sm:text-3xl font-extrabold mb-6">What to confirm before specifying the cabinet</h2>
+      <EngineeringTable caption="Cabinet and site integration responsibilities" columns={['Scope', 'Cabinet specification', 'Confirm in the project RFQ']} rows={scope} />
+    </section>
+    <section class="bg-surface-alt rounded-xl p-6 lg:p-8">
+      <h2 class="text-2xl font-extrabold">Request a site-specific quotation</h2>
+      <p class="mt-3 text-ink-muted leading-relaxed">Include interval demand data, target AC power and duration, grid voltage, connection rules, PV module data, site conditions and a single-line diagram. Identify who will commission the EMS and verify delivered power at the meter.</p>
+      <a class="inline-block mt-5 rounded-md bg-brand-dark text-white text-sm font-bold py-3 px-5 hover:bg-glacier-navy" href={inquiry}>Request a Quote for {model} →</a>
+      <nav aria-label="Cabinet engineering resources" class="mt-6 pt-5 border-t border-slate-200 grid sm:grid-cols-2 gap-4">
+        {resources.map(([href, text]) => <a class="font-semibold text-sm text-brand-dark hover:underline" href={href}>{text} →</a>)}
+      </nav>
+    </section>
+  </div>
+</BaseLayout>

@@ -3,7 +3,7 @@
     {
       "eyebrow": "RESIDENTIAL SOLAR ESS",
       "title": "48V AND 51.2V HOME BATTERY STORAGE",
-      "subtitle": "Compare 4.9–32.1 kWh LiFePO₄ systems for rack, wall-mounted, floor-standing and stackable installations.",
+      "subtitle": "Compare 4.8–30.7 kWh LiFePO₄ rack, wall-mounted, rolling, stackable and all-in-one systems for home solar and backup.",
       "image": "/images/hero/hero-home-ess.jpg",
       "imageAlt": "Modern residence with rooftop solar PV panels and wall-mounted 51.2V LiFePO4 home battery storage",
       "ctaText": "Compare Home Batteries",
@@ -26,17 +26,17 @@
   "featuredSection": {
     "titlePrefix": "Explore Our",
     "titleHighlight": "Energy Storage Portfolio",
-    "intro": "Compare 22 product lines across seven categories. Start with the load, voltage window and operating environment, then check the model specifications.",
+    "intro": "Compare 25 product lines across seven categories. Start with the load, voltage window and operating environment, then check the model specifications.",
     "cards": [
       {
-        "title": "48V / 51.2V Residential ESS",
-        "description": "Compare 48V and 51.2V residential LiFePO₄ batteries from 4.9 to 32.1 kWh. Choose rack, wall, floor or IP66 stackable formats and check the inverter protocol for each model.",
-        "image": "/images/products/air-5220-s-series.png",
-        "imageAlt": "MIDUI ENERGY AIR 5220 S Series IP66 Stackable 51.2V ESS",
+        "title": "48V & 51.2V Home Battery Systems",
+        "description": "Compare MD-R48100 and MD-R51100 racks, touchscreen and IP65 wall batteries, rolling units, stacks up to MD-LS30P and a 6 kW three-phase all-in-one.",
+        "image": "/images/products/md-ls-p-stack.png",
+        "imageAlt": "MIDUI ENERGY MD-LS Pro 51.2V Active Balancing Battery Stacks",
         "link": "/products/low-voltage-ess/",
         "group": "core-bess",
-        "badge": "4.9–32.1 kWh",
-        "ctaText": "Compare 6 Home Series"
+        "badge": "4.8–30.72 kWh",
+        "ctaText": "Compare 8 Home Series"
       },
       {
         "title": "Marine & Deep-Sea Subsea Packs",
@@ -59,14 +59,14 @@
         "ctaText": "View 48V 165F Module Specs"
       },
       {
-        "title": "High-Voltage & C&I BESS (10.4–241 kWh)",
-        "description": "AIR 5220 H stacks span 10.44–62.64 kWh. CIES cabinets span 128–241 kWh with 64–122.88 kW nominal DC discharge. Specify PCS AC power, cooling and fire protection in the RFQ.",
-        "image": "/images/products/cies-128k-241k.png",
-        "imageAlt": "MIDUI ENERGY CIES 128K to 241K Commercial & Industrial BESS Cabinet",
+        "title": "High-Voltage Storage & PV-BESS Cabinets",
+        "description": "MD-HS and MD-HR battery systems cover 15.36–51.20 kWh. Outdoor MD-CA and MD-CL cabinets combine 50–125 kW AC with 105.47–261.25 kWh storage.",
+        "image": "/images/products/md-cl-liquid-ci.png",
+        "imageAlt": "MIDUI ENERGY MD-CL 100–125 kW Liquid-Cooled PV-BESS Cabinets",
         "link": "/products/high-voltage-ci-ess/",
         "group": "core-bess",
-        "badge": "10.4–241 kWh",
-        "ctaText": "Compare HV Stacks & Cabinets"
+        "badge": "15.36–261.25 kWh",
+        "ctaText": "Compare 4 HV & C&I Series"
       },
       {
         "image": "/images/products/cell-35-5ah-md-uav35-5.png",
@@ -79,24 +79,24 @@
         "ctaText": "Compare LFP & −40°C UAV Cells"
       },
       {
-        "title": "12V / 24V LiFePO₄ Series",
-        "description": "LAR drop-in and wall-mounted lite/AIR LiFePO₄ packs cover 1.28–8.0 kWh. Check the series and parallel limits, charge current and enclosure rating for each model.",
-        "image": "/images/products/lar-2620-2940-12-8v.png",
-        "imageAlt": "MIDUI ENERGY LAR 2620 and 2940 12.8V LiFePO4 Batteries",
+        "title": "12V & 24V LiFePO₄ Batteries",
+        "description": "Choose compact or deep-cycle MD-D12 packs from 8 to 300 Ah, a 25.6 V MD-LW24-100 touchscreen battery or IP65 MD-D24 packs up to 280 Ah.",
+        "image": "/images/products/md-d12-deep-cycle.png",
+        "imageAlt": "MIDUI ENERGY MD-D12 100–300 Ah Deep-Cycle LiFePO4 Packs",
         "link": "/products/12v-24v-lifepo4/",
         "group": "core-bess",
-        "badge": "1.28–8.0 kWh",
-        "ctaText": "Compare 6 12V/24V Models"
+        "badge": "102.4 Wh–7.17 kWh",
+        "ctaText": "Compare 4 Battery Series"
       },
       {
-        "title": "Portable Solar Power (PPS 5000)",
-        "description": "PPS 5000 provides 4.9 kWh storage, 5 kW combined PV+battery / 4 kW battery-only AC output and a separate 4.8 kW maximum battery discharge rating.",
-        "image": "/images/products/pps-5000.png",
-        "imageAlt": "MIDUI ENERGY PPS 5000 Portable Solar Power Station",
+        "title": "Portable Solar Power Stations",
+        "description": "Choose a hand-carried or wheeled station from MD-P600 to MD-P5000. Compare 384–5,120 Wh class storage, continuous AC output and MPPT input limits.",
+        "image": "/images/products/md-p-wheeled.png",
+        "imageAlt": "MIDUI ENERGY MD-P3000 & MD-P5000 Wheeled Solar Power Stations",
         "link": "/products/portable-power/",
         "group": "core-bess",
-        "badge": "4.9 kWh portable storage",
-        "ctaText": "View PPS 5000 Technical Specs"
+        "badge": "500–3,500 W AC",
+        "ctaText": "Compare 4 Portable Models"
       }
     ]
   },
@@ -107,7 +107,7 @@
     "rightParagraph": "Start with your load profile, inverter or PCS and installation conditions. Our team can compare suitable models, document open compatibility questions and agree on acceptance tests with the production partner.",
     "stats": [
       {
-        "value": "22",
+        "value": "25",
         "label": "Product Lines"
       },
       {
@@ -115,12 +115,12 @@
         "label": "Product Categories"
       },
       {
-        "value": "1.28–241 kWh",
-        "label": "LiFePO₄ Unit Energy Range"
+        "value": "0.10–261.2 kWh",
+        "label": "LiFePO₄ System Range"
       },
       {
-        "value": "IP66",
-        "label": "AIR 5220 S Enclosure Rating"
+        "value": "IP65",
+        "label": "MD-WB & MD-D24 Enclosure Rating"
       }
     ]
   },
@@ -134,5 +134,5 @@
     "titleHighlight": "Insights",
     "subtitle": "Technical guides, cold-climate BESS engineering notes, and B2B procurement resources."
   },
-  "updatedDate": "2026-12-15"
+  "updatedDate": "2026-12-20"
 }

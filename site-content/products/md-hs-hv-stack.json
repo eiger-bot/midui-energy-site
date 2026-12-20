@@ -1,0 +1,149 @@
+{
+  "slug": "md-hs-hv-stack",
+  "order": 15,
+  "updatedDate": "2026-12-20",
+  "category": "high-voltage-ci-ess",
+  "categoryLabel": "HV & C&I BESS",
+  "model": "MD-HS15 to MD-HS50 Series",
+  "shortTagline": "Select a 153.6–512 V high-voltage tower for a compatible inverter.",
+  "image": "/images/products/md-hs-hv-stack.png",
+  "imageAlt": "MIDUI ENERGY MD-HS 15.36–51.20 kWh High-Voltage LFP Stacks",
+  "imageCaption": "Three to ten series modules set the nominal voltage of the tower.",
+  "seoTitle": "MD-HS 15.36–51.20 kWh High-Voltage LFP Stacks | MIDUI ENERGY",
+  "seoDescription": "Select a 153.6–512 V high-voltage tower for a compatible inverter. Compare nominal and usable energy, DC power, floor loading and module count.",
+  "highlights": [
+    "Three to ten series modules set the nominal voltage of the tower.",
+    "Usable energy ranges from 15 to 50 kWh across five configurations.",
+    "Check the 100 A discharge limit against the inverter current at low state of charge."
+  ],
+  "variants": {
+    "headers": [
+      "Model",
+      "Nominal Voltage",
+      "Modules",
+      "Energy",
+      "Usable",
+      "Output",
+      "Dimensions",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "MD-HS15",
+        "153.6 V",
+        "3 Modules",
+        "15.36 kWh",
+        "15 kWh",
+        "7.68 / 15.36 kW",
+        "600 × 400 × 790 mm",
+        "155 kg"
+      ],
+      [
+        "MD-HS20",
+        "204.8 V",
+        "4 Modules",
+        "20.48 kWh",
+        "20 kWh",
+        "10.24 / 20.48 kW",
+        "600 × 400 × 950 mm",
+        "200 kg"
+      ],
+      [
+        "MD-HS30",
+        "307.2 V",
+        "6 Modules",
+        "30.72 kWh",
+        "30 kWh",
+        "15.36 / 30.72 kW",
+        "600 × 400 × 1,270 mm",
+        "290 kg"
+      ],
+      [
+        "MD-HS40",
+        "409.6 V",
+        "8 Modules",
+        "40.96 kWh",
+        "40 kWh",
+        "20.48 / 40.96 kW",
+        "600 × 400 × 1,590 mm",
+        "380 kg"
+      ],
+      [
+        "MD-HS50",
+        "512.0 V",
+        "10 Modules",
+        "51.20 kWh",
+        "50 kWh",
+        "25.60 / 51.20 kW",
+        "600 × 400 mm footprint",
+        "470 kg"
+      ]
+    ]
+  },
+  "parameters": [
+    {
+      "label": "Nominal Capacity",
+      "value": "100 Ah LFP"
+    },
+    {
+      "label": "Charge and Discharge Current",
+      "value": "50 A / 100 A"
+    },
+    {
+      "label": "Peak Current",
+      "value": "1.5C @ 10s"
+    },
+    {
+      "label": "Mounting",
+      "value": "Indoor floor tower"
+    },
+    {
+      "label": "Warranty",
+      "value": "10 Years"
+    },
+    {
+      "label": "Protocol Candidates",
+      "value": "GoodWe, Deye, Schneider, Growatt, Pylontech, Sofar"
+    },
+    {
+      "label": "Ingress Protection",
+      "value": "IP20 (indoor planning assumption, verify enclosure rating)"
+    },
+    {
+      "label": "Communication",
+      "value": "CAN, RS485, RS232, TTL, WiFi"
+    },
+    {
+      "label": "Operating Temperature",
+      "value": "Charge: 0–55 °C | Discharge: -20–55 °C"
+    },
+    {
+      "label": "Cycle Life",
+      "value": "6,000+ Cycles (80% DoD)"
+    },
+    {
+      "label": "Scalability",
+      "value": "Max. 1 Stack (3–10 Modules per Stack, confirm multi-rack parallel scope by RFQ)"
+    },
+    {
+      "label": "Compliance references (verify by model)",
+      "value": "CE, IEC 62619, UN38.3"
+    }
+  ],
+  "notes": "Output pairs show DC charge / discharge power. Confirm the 10-module tower height, enclosure rating, inverter model and firmware before ordering.",
+  "datasheetUrl": "/datasheets/midui-hv-and-cies-ci-bess-datasheet.pdf",
+  "datasheetLabel": "HV & C&I BESS Datasheet (PDF)",
+  "relatedProductSlugs": [
+    "md-hr-hv-rack",
+    "md-ls-p-stack",
+    "md-ca-air-ci"
+  ],
+  "relatedArticleSlugs": [
+    "ci-bess-peak-shaving-sizing-roi-guide",
+    "low-temperature-lithium-battery-winter-guide"
+  ],
+  "relatedCaseSlugs": [
+    "alpine-offgrid-storage"
+  ],
+  "showCalculatorLink": true
+}

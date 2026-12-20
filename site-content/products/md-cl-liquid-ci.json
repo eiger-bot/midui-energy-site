@@ -1,0 +1,129 @@
+{
+  "slug": "md-cl-liquid-ci",
+  "order": 18,
+  "updatedDate": "2026-12-20",
+  "category": "high-voltage-ci-ess",
+  "categoryLabel": "HV & C&I BESS",
+  "model": "MD-CL100-215 & MD-CL125-261",
+  "shortTagline": "Compare 215.04 and 261.25 kWh liquid-cooled PV-BESS cabinets.",
+  "image": "/images/products/md-cl-liquid-ci.png",
+  "imageAlt": "MIDUI ENERGY MD-CL 100–125 kW Liquid-Cooled PV-BESS Cabinets",
+  "imageCaption": "Liquid cooling serves the outdoor IP54 battery cabinet.",
+  "seoTitle": "MD-CL 100–125 kW Liquid-Cooled PV-BESS Cabinets | MIDUI ENERGY",
+  "seoDescription": "Compare 215.04 and 261.25 kWh liquid-cooled PV-BESS cabinets. Review 100 or 125 kW AC output, string inputs and battery power at low state of charge.",
+  "highlights": [
+    "Liquid cooling serves the outdoor IP54 battery cabinet.",
+    "Ten MPPT channels accept up to 20 strings on either model.",
+    "At 728 V and 157 A the MD-CL125-261 battery supplies 114.30 kW DC before conversion and cooling losses."
+  ],
+  "variants": {
+    "headers": [
+      "Model",
+      "Nominal Voltage",
+      "Operating Vdc",
+      "Energy",
+      "Output",
+      "PV Input",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "MD-CL100-215",
+        "768 V",
+        "672–864 V",
+        "215.04 kWh",
+        "100 kW AC (110 kVA max)",
+        "200 kW PV (10 MPPT / 20 strings)",
+        "≤2,800 kg"
+      ],
+      [
+        "MD-CL125-261",
+        "832 V",
+        "728–936 V",
+        "261.25 kWh",
+        "125 kW AC (125 kVA max)",
+        "250 kW PV (10 MPPT / 20 strings)",
+        "≤2,800 kg"
+      ]
+    ]
+  },
+  "parameters": [
+    {
+      "label": "LFP Cells",
+      "value": "280 Ah (1P240S) / 314 Ah (1P260S)"
+    },
+    {
+      "label": "Rated DC Current",
+      "value": "140 A / 157 A"
+    },
+    {
+      "label": "Grid",
+      "value": "3/N/PE 220/380 V or 230/400 V, 50/60 Hz"
+    },
+    {
+      "label": "PV Maximum",
+      "value": "1,000 Vdc"
+    },
+    {
+      "label": "MPPT",
+      "value": "150–850 Vdc / 150–950 Vdc, 10 × 42 A"
+    },
+    {
+      "label": "Cooling",
+      "value": "Liquid cooling"
+    },
+    {
+      "label": "Noise",
+      "value": "75 dB @ 1 m"
+    },
+    {
+      "label": "Altitude",
+      "value": "≤4,000 m (>2,000 m derating)"
+    },
+    {
+      "label": "Dimensions",
+      "value": "1,200 × 1,300 × 2,200 mm / 1,200 × 1,400 × 2,200 mm"
+    },
+    {
+      "label": "Ingress Protection",
+      "value": "IP54 outdoor"
+    },
+    {
+      "label": "Communication",
+      "value": "MODBUS TCP, IEC 104, MQTT"
+    },
+    {
+      "label": "Operating Temperature",
+      "value": "Charge: 0–55 °C | Discharge: -25–55 °C (>45 °C derating)"
+    },
+    {
+      "label": "Cycle Life",
+      "value": "8,000 Cycles (0.5P, 25 °C, 70% SOH) for the 314 Ah platform, verify by order"
+    },
+    {
+      "label": "Scalability",
+      "value": "Max. 5 Cabinets in Parallel (planning limit subject to EMS and grid protection review)"
+    },
+    {
+      "label": "Compliance references (verify by model)",
+      "value": "IEC 62619"
+    }
+  ],
+  "notes": "Paired values follow model order. Confirm low-temperature charge interlocks, heating, cycle tests and destination grid approval. Verify auxiliary demand at low state of charge.",
+  "datasheetUrl": "/datasheets/midui-hv-and-cies-ci-bess-datasheet.pdf",
+  "datasheetLabel": "HV & C&I BESS Datasheet (PDF)",
+  "relatedProductSlugs": [
+    "md-ca-air-ci",
+    "md-hr-hv-rack",
+    "md-hs-hv-stack"
+  ],
+  "relatedArticleSlugs": [
+    "ci-bess-peak-shaving-sizing-roi-guide",
+    "solid-state-vs-lifepo4-batteries-guide",
+    "supercapacitor-vs-lifepo4-hybrid-bess-guide"
+  ],
+  "relatedCaseSlugs": [
+    "commercial-industrial-ess"
+  ],
+  "showCalculatorLink": true
+}

@@ -31,7 +31,7 @@ export const GET: APIRoute = () => {
   const payload = {
     schemaVersion: '1.2',
     downloadsUrl: `${baseUrl}/downloads/`,
-    engineeringPages: [{ model: 'CIES-241K', url: `${baseUrl}/products/cies-241k/`, series: 'cies-128k-241k' }],
+    engineeringPages: [{ model: 'MD-CL125-261', url: `${baseUrl}/products/md-cl125-261/`, series: 'md-cl-liquid-ci' }],
     contentUpdatedAt: updated,
     productPortfolio: `${products.length} product lines covering ${PRODUCT_PORTFOLIO}.`,
     caseCoverage: 'Representative engineering schemes and engineering targets. See evidenceType and resultsHeading for each case.',

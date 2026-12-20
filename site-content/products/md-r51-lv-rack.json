@@ -1,0 +1,113 @@
+{
+  "slug": "md-r51-lv-rack",
+  "order": 7,
+  "updatedDate": "2026-12-20",
+  "category": "low-voltage-ess",
+  "categoryLabel": "48V / 51.2V Home ESS",
+  "model": "MD-R51100 & MD-R51200",
+  "shortTagline": "Compare 5.12 and 10.24 kWh IP54 rack batteries for 51.2 V inverter banks.",
+  "image": "/images/products/md-r51-lv-rack.png",
+  "imageAlt": "MIDUI ENERGY MD-R51100 & MD-R51200 51.2V Rack Batteries",
+  "imageCaption": "Two 51.2 V rack formats share a 100 A discharge limit.",
+  "seoTitle": "MD-R51100 & MD-R51200 51.2V Rack Batteries | MIDUI ENERGY",
+  "seoDescription": "Compare 5.12 and 10.24 kWh IP54 rack batteries for 51.2 V inverter banks. Both deliver up to 100 A, with different charge currents and rack depths.",
+  "highlights": [
+    "Two 51.2 V rack formats share a 100 A discharge limit.",
+    "Doubling the energy from 5.12 to 10.24 kWh extends runtime at the same load.",
+    "Check cabinet depth and the recommended charge current before selecting a module."
+  ],
+  "variants": {
+    "headers": [
+      "Model",
+      "Nominal Voltage",
+      "Capacity",
+      "Energy",
+      "Output",
+      "Dimensions",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "MD-R51100",
+        "51.2 Vdc",
+        "100 Ah",
+        "5.12 kWh",
+        "50 A / 100 A (5.12 kW)",
+        "500 × 450 × 133 mm",
+        "48 kg"
+      ],
+      [
+        "MD-R51200",
+        "51.2 Vdc",
+        "200 Ah",
+        "10.24 kWh",
+        "100 A / 100 A (5.12 kW)",
+        "800 × 450 × 177 mm",
+        "78 kg"
+      ]
+    ]
+  },
+  "parameters": [
+    {
+      "label": "Operating Voltage",
+      "value": "40.0–57.6 Vdc"
+    },
+    {
+      "label": "Charge Voltage",
+      "value": "57.6 V"
+    },
+    {
+      "label": "Discharge Cutoff",
+      "value": "40 V"
+    },
+    {
+      "label": "Maximum Discharge Power",
+      "value": "5.12 kW DC (100 A) at nominal voltage"
+    },
+    {
+      "label": "Mounting",
+      "value": "Rack"
+    },
+    {
+      "label": "Protocol Candidates",
+      "value": "Growatt, Pylontech, SMA, GoodWe, Deye, Schneider, Victron, Must, Sofar, INVT, SRNE"
+    },
+    {
+      "label": "Ingress Protection",
+      "value": "IP54"
+    },
+    {
+      "label": "Communication",
+      "value": "CAN, RS485, RS232"
+    },
+    {
+      "label": "Operating Temperature",
+      "value": "Charge: 0–55 °C | Discharge: -20–55 °C"
+    },
+    {
+      "label": "Cycle Life",
+      "value": ">6,000 Cycles (80% DoD, 25 °C, 0.5C)"
+    },
+    {
+      "label": "Scalability",
+      "value": "Max. 15 Modules in Parallel"
+    },
+    {
+      "label": "Compliance references (verify by model)",
+      "value": "CE, IEC 62619, UN38.3"
+    }
+  ],
+  "notes": "Output lists recommended charge and maximum discharge current. Verify the protocol, pinout and firmware with the exact inverter model.",
+  "datasheetUrl": "/datasheets/midui-48v-51-2v-residential-ess-datasheet.pdf",
+  "datasheetLabel": "48V / 51.2V Residential ESS Datasheet (PDF)",
+  "relatedProductSlugs": [
+    "md-r48-rack",
+    "md-lw-touch-ess",
+    "md-ls-e-stack"
+  ],
+  "relatedArticleSlugs": [
+    "solar-inverter-lifepo4-bms-communication-guide"
+  ],
+  "relatedCaseSlugs": [],
+  "showCalculatorLink": true
+}

@@ -3,12 +3,17 @@ title: "Comparing Solid-State and LiFePO4 Batteries for Industrial Projects"
 seoTitle: "Solid-State vs. LiFePO4 for Industrial Batteries | MIDUI ENERGY"
 slug: "solid-state-vs-lifepo4-batteries-guide"
 date: "2026-08-25"
-updatedDate: "2026-12-15"
+updatedDate: "2026-12-20"
 category: "Battery Tech"
 author: "MIDUI Engineering Team"
 image: "/images/insights/insight-11-solid-state-vs-lfp.jpg"
 imageAlt: "Industrial drone pouch-cell module held in a compression fixture inside a stainless steel environmental chamber, with four-wire Kelvin resistance test clips on the cell tabs and thermocouple leads secured to the cell surface with Kapton tape."
 excerpt: "Compare solid-state proposals and LiFePO4 designs using measured pack energy, voltage under load, cycle conditions, integration costs and safety evidence."
+relatedProductSlugs:
+  - "md-cl-liquid-ci"
+  - "cell-100ah-md-lfp100"
+  - "cell-314ah-md-lfp314"
+  - "cell-35-5ah-md-uav35-5"
 takeaways:
   - "Solid-state describes the electrolyte architecture. LiFePO4 identifies a cathode chemistry. Request both details for each proposed cell."
   - "The MD-UAV35.5 catalog describes a lithium pouch cell in the ≥320 Wh/kg class. Its electrolyte and exact chemistry remain unspecified."
@@ -52,7 +57,7 @@ The MD-LFP314 stores 3.2 V × 314 Ah = 1,004.8 Wh nominal per cell. Its catalog 
 
 Consider a hypothetical site that needs 150 kWh AC per event on 250 days each year for ten years. That schedule requires **375,000 kWh at the meter**. At an illustrative installed cost of $120,000, the initial capital contribution is $0.32 per delivered kWh if the system meets every event. Include charging energy, financing, service, downtime, replacements and residual value for a full cost comparison.
 
-Check that each quote can actually deliver the schedule. The [CIES 128K–241K cabinets](/products/cies-128k-241k/) list nominal DC discharge of 64–122.88 kW. Obtain the converter's AC limits, usable charge window and auxiliary consumption. Confirm how the design will maintain delivery as capacity declines. Ask for the same figures from any alternative supplier.
+Check that each quote can actually deliver the schedule. The [MD-CL liquid-cooled cabinets](/products/md-cl-liquid-ci/) list AC ratings of 100 and 125 kW. Obtain the converter's AC limits, usable charge window and auxiliary consumption. Confirm how the design will maintain delivery as capacity declines. Ask for the same figures from any alternative supplier.
 
 When comparing offers, include the downtime needed to replace a module. Ask whether a replacement can operate alongside older modules, which firmware revisions remain compatible and how long a matching part will be available. If the supplier requires replacement of an entire string, include that cost and the lost operating days. A small difference in initial cell price can be outweighed by one lengthy service interruption.
 

@@ -3,14 +3,20 @@ title: "How to Select Lithium Batteries for Winter and −40°C Discharge"
 seoTitle: "Winter Lithium Battery Selection and Cold Charging | MIDUI ENERGY"
 slug: "low-temperature-lithium-battery-winter-guide"
 date: "2026-07-14"
-updatedDate: "2026-12-15"
+updatedDate: "2026-12-20"
 category: "Cold Climate"
 author: "MIDUI Engineering Team"
 image: "/images/insights/insight-12-winter-low-temp-battery.jpg"
 imageAlt: "Thermally insulated outdoor battery storage cabinet operating in a snow-covered alpine microgrid"
 excerpt: "Check cold discharge, charging limits, heater energy and low-voltage cutoffs for winter solar storage, mobile power and industrial UAV batteries."
+relatedProductSlugs:
+  - "md-wb-ip65-wall"
+  - "md-hs-hv-stack"
+  - "md-ca-air-ci"
+  - "cell-100ah-md-lfp100"
+  - "cell-35-5ah-md-uav35-5"
 takeaways:
-  - "AIR 5220 S and CIES list 0–55°C charging and −20°C to +55°C discharging. Verify any heated enclosure as a separate project configuration."
+  - "MD-WB wall batteries offer optional heating. An indoor MD-HS tower at a remote site needs a separate shelter and a tested cold-start plan."
   - "MD-UAV35.5 lists ≥70% discharge capacity retention at −40°C. Confirm the current, soak, cutoff and reference test before using that figure."
   - "A 300 W heater running for 45 minutes draws 0.225 kWh. Include warm-up time, conversion losses and a reserve in the winter energy budget."
 ---
@@ -23,12 +29,12 @@ Start with the minimum **cell temperature** expected during each part of the day
 
 | Product and application | Published cold limit | Evidence to request |
 | --- | --- | --- |
-| [AIR 5220 S home storage](/products/air-5220-s-series/) | Charge 0–55°C, discharge −20°C to +55°C | Approved installation conditions and charging recovery settings |
-| [CIES 128K–241K cabinet](/products/cies-128k-241k/) | Charge 0–55°C, discharge −20°C to +55°C | Thermal options, auxiliary demand and power derating |
+| [MD-WB home storage](/products/md-wb-ip65-wall/) | Charge 0–55°C, discharge −20°C to +60°C | Optional heater supply, controls and charging recovery settings |
+| [MD-CA outdoor cabinet](/products/md-ca-air-ci/) | Charge 0–55°C, discharge −25°C to +55°C | Low-temperature interlocks, auxiliary demand and derating above 45°C |
 | [MD-LFP100 prismatic cell](/products/cell-100ah-md-lfp100/) | Discharge −30°C to +60°C | Permitted charging map and cold pulse duration |
 | [MD-UAV35.5 pouch cell](/products/cell-35-5ah-md-uav35-5/) | ≥70% discharge capacity retention at −40°C | Reference capacity, cold-soak time, load and cutoff voltage |
 
-The first two entries describe complete battery products. The last two describe individual cells. A cold-rated cell still needs compatible electronics, connectors, sensors and mechanical support. Likewise, an IP66 enclosure on a residential stack describes ingress protection. It gives no assurance that the cells will stay warm overnight.
+The first two entries describe complete battery products. The last two describe individual cells. A cold-rated cell still needs compatible electronics, connectors, sensors and mechanical support. Likewise, the IP65 enclosure on an MD-WB wall battery describes ingress protection. It gives no assurance that the cells will stay warm overnight.
 
 ## Why charging and discharging need separate limits
 
@@ -36,7 +42,7 @@ Cold cells can show a larger voltage drop under load. A compressor start or a br
 
 Charging introduces a different concern. In lithium-ion cells with graphite anodes, low temperature and high charging current can promote metallic lithium deposition on the anode. Cell design and charge conditions influence the risk. [NASA’s review of low-temperature battery behavior](https://ntrs.nasa.gov/api/citations/20250008583/downloads/20250008583.pdf#page=50) describes the underlying limits. Obtain a charge-current map for the actual cell and pack before setting the charger.
 
-For a standard AIR 5220 S or CIES installation, plan around the listed 0°C lower charging boundary. Ask the integrator how the BMS inhibits charging from solar, grid and any other source while cells are cold. Specify the recovery threshold and delay that prevent repeated starts near the boundary. A mobile system that accepts regenerative energy also needs an approved response when charging is unavailable.
+For a standard MD-WB or MD-CA installation, plan around the listed 0°C lower charging boundary. Ask the integrator how the BMS inhibits charging from solar, grid and any other source while cells are cold. Specify the recovery threshold and delay that prevent repeated starts near the boundary. A mobile system that accepts regenerative energy also needs an approved response when charging is unavailable.
 
 ## Estimate a winter night's energy demand
 
@@ -55,7 +61,7 @@ Now check recharge time. Replacing 4.57 kWh in two usable hours requires about 2
 
 ## Decide how to handle a cold start
 
-A sheltered indoor battery room may keep a stationary installation within its normal operating range. Where that is impractical, request a separate design for insulation, controlled heating and condensation management. Specify where warm-up power comes from after a long outage and how much energy the system must protect for the next restart. Insulation slows cooling but cannot restore lost heat.
+A sheltered indoor battery room may keep a stationary installation within its normal operating range. Where that is impractical, request a separate design for insulation, controlled heating and condensation management. Specify where warm-up power comes from after a long outage and how much energy the system must protect for the next restart. Insulation slows cooling but cannot restore lost heat. For an [MD-HS high-voltage tower](/products/md-hs-hv-stack/), specify an indoor space or an insulated and heated equipment shelter. Test charging recovery above 0°C and verify an independent heater supply after a cold soak below the −20°C discharge limit.
 
 For mobile equipment, document the period spent parked outdoors and the first load after startup. A custom heated or insulated enclosure needs its own cold-soak and recovery tests. The ambient temperature achieved in a project example cannot expand the standard catalog charging range. Agree on a fallback if a heater or sensor fails.
 

@@ -3,16 +3,22 @@ title: "Solar Inverter and LiFePO4 BMS Communication Setup Guide"
 seoTitle: "Solar Inverter and LiFePO4 BMS Communication | MIDUI ENERGY"
 slug: "solar-inverter-lifepo4-bms-communication-guide"
 date: "2026-12-11"
-updatedDate: "2026-12-11"
+updatedDate: "2026-12-20"
 category: "BMS & Integration"
 author: "MIDUI Engineering Team"
 image: "/images/insights/insight-07-inverter-bms-comm.jpg"
 imageAlt: "Engineer connecting a shielded RJ45 CAN/RS485 cable between a hybrid solar inverter and a rack battery BMS"
 excerpt: "Connect a LiFePO4 BMS to a solar inverter using the correct CAN, RS485, or RS232 profile, and verify DC voltage limits, addressing, and fault response."
+relatedProductSlugs:
+  - "md-r48-rack"
+  - "md-r51-lv-rack"
+  - "md-lw-touch-ess"
+  - "md-hr-hv-rack"
+  - "md-ls-p-stack"
 takeaways:
-  - "LITE 5220 and AIR 5220 are 51.2 V, 5.22 kWh packs with 50 A charge and 100 A discharge ratings. Each lists CAN, RS485, and RS232."
-  - "AIR 5220 S also lists all 3 interfaces. S1 supports 50 A in either direction, and the S4 and S5 variants both list 200 A."
-  - "AIR 5220 H and CIES list CAN. The H12 operating window is 499.2–681.6 V, and the CIES-241K window is 624–852 V."
+  - "MD-R48100 and MD-R51100 both list CAN, RS485 and RS232. Their nominal voltages and charging limits differ."
+  - "MD-LW05 lists 50 A charge and 100 A discharge. Confirm the selected CAN or RS485 profile against inverter firmware."
+  - "MD-HR50 uses CAN and operates at 400–584 V. Confirm the full voltage window, precharge sequence and protection settings."
   - "For a standard high-speed CAN bus with 2 connected 120-ohm end terminations, expect approximately 60 ohms across CAN-H and CAN-L when fully de-energized."
 ---
 
@@ -24,16 +30,16 @@ Use the inverter's dedicated battery port specification to verify the permitted 
 
 | Catalog battery | Nominal battery voltage | Published operating voltage | Communication | Catalog charge and discharge current |
 | --- | --- | --- | --- | --- |
-| LITE 5220 / AIR 5220 | 51.2 V | Request model datasheet | CAN, RS485, RS232 | 50 A charge, 100 A discharge |
-| AIR 5220-S1 / S4 / S5 | 51.2 V | Request model datasheet | RS232, RS485, CAN | 50 A both ways for S1, 200 A both ways for S4 and S5 |
-| AIR 5220-H2 / H12 | 102.4 V / 614.4 V | 83.2–113.6 V / 499.2–681.6 V | CAN | 50 A charge, 80 A discharge |
-| CIES-128K / CIES-241K | 409.6 V / 768.0 V | 332.8–454.4 V / 624.0–852.0 V | CAN | 120 A charge, 160 A discharge |
+| [MD-R48100](/products/md-r48-rack/) | 48 V | 37.5 V cutoff, 54.75 V charge | CAN, RS485, RS232 | Up to 100 A charge, 100 A discharge |
+| [MD-R51100](/products/md-r51-lv-rack/) | 51.2 V | 40.0–57.6 V | CAN, RS485, RS232 | 50 A charge, 100 A discharge |
+| [MD-LW05](/products/md-lw-touch-ess/) | 51.2 V | 40.0–57.6 V | RS485, CAN | 50 A charge, 100 A discharge |
+| [MD-HR50](/products/md-hr-hv-rack/) | 512 V | 400–584 V | CAN | 50 A recommended charge, 100 A maximum charge and discharge |
 
-For low-voltage layouts, compare the [LITE 5220 and AIR 5220 wall or floor packs](/products/lite-5220-air-5220/) with the IP66 AIR 5220 S modular battery. Their 51.2 V nominal labels identify a battery class. Ask for the permitted cutoffs and confirm the inverter's restart and charging behavior at those limits.
+For a [51.2 V MD-LS Pro tower](/products/md-ls-p-stack/), check whether the inverter receives limits for a single module or for the entire tower. The 125 A breaker constrains the tower even when individual modules could collectively supply more. Confirm the exact cable, firmware and profile before commissioning.
 
-For high-voltage equipment, select the exact build of the [AIR 5220 H high-voltage stack](/products/air-5220-h-series/) or [CIES commercial battery cabinet](/products/cies-128k-241k/) before checking the PCS. For example, a hypothetical 500–800 V PCS cannot use the full 624–852 V CIES-241K operating window and must never be exposed to battery voltage above its permitted input. Have both suppliers approve any restricted operating range and its controls before proceeding. Confirm precharge, contactor authority, insulation monitoring, and emergency stop in the interface drawing.
+For high-voltage equipment, compare both ends of the operating window. A hypothetical 450–550 V PCS covers only part of the MD-HR50 range. Have both suppliers approve any restricted operating range and its controls. Confirm precharge, contactor authority, insulation monitoring and emergency stop in the interface drawing.
 
-Check current at the low end of the operating window. For a hypothetical 5 kW AC load, 94% inverter efficiency, and 48 V at the battery terminals, DC current is about 111 A. That exceeds the 100 A discharge figure for one LITE 5220 or AIR 5220. Consider an approved parallel layout or a lower discharge target, then validate the inverter's actual efficiency and surge behavior. Use the [BESS sizing calculator](/bess-calculator/) to screen capacity and compare configurations. The [51.2 V home battery sizing guide](/insights/51-2v-home-lifepo4-battery-sizing-guide/) explains the separate energy and runtime calculation.
+Check current at the low end of the operating window. For a hypothetical 5 kW AC load, 94% inverter efficiency, and 48 V at the battery terminals, DC current is about 111 A. That exceeds the 100 A discharge figure for one MD-R51100 or MD-LW05. Consider an approved parallel layout or a lower discharge target, then validate the inverter's actual efficiency and surge behavior. Use the [BESS sizing calculator](/bess-calculator/) to screen capacity and compare configurations. The [51.2 V home battery sizing guide](/insights/51-2v-home-lifepo4-battery-sizing-guide/) explains the separate energy and runtime calculation.
 
 ## Configure CAN, RS485, or RS232
 
@@ -97,11 +103,11 @@ Agree on the intended response when the battery master loses a follower while th
 
 ### Can any 48 V inverter work with a 51.2 V LiFePO4 battery?
 
-The LITE 5220 and AIR 5220 are 51.2 V nominal. Match the inverter battery input to the pack's actual operating limits and approve the exact communication profile and firmware.
+The MD-R51100 operates at 40.0–57.6 V. Match the inverter battery input to the pack's actual operating limits and approve the exact communication profile and firmware.
 
 ### Should I use CAN or RS485 for closed-loop charging?
 
-LITE 5220, AIR 5220, and AIR 5220 S list both interfaces, while AIR 5220 H and CIES list CAN. Choose the port with a documented, shared control profile and verify that the inverter follows live BMS limits.
+MD-R51100 and MD-LW05 list both interfaces. MD-HR50 specifies CAN. Choose the port with a documented, shared control profile and verify that the inverter follows live BMS limits.
 
 ### What does a normal CAN resistance reading prove?
 

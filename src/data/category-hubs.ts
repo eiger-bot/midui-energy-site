@@ -1,5 +1,5 @@
 import type { FaqItem, ProductItem } from '@/lib/content';
-import { findParamValue, getProductCertifications, requiredParam } from '@/lib/geo';
+import { findParamValue, requiredParam } from '@/lib/geo';
 
 interface Hub {
   title: string;
@@ -22,55 +22,35 @@ function variants(product: ProductItem) {
   return product.variants.rows;
 }
 
-function homePower(p: ProductItem, row: string[], index: number) {
-  const param = (pattern: RegExp) => requiredParam(p, pattern);
-  switch (p.slug) {
-    case 'lite-4900-5220-3u':
-      return [param(/^Charge Power/), param(/^Discharge Power/)].map(pair => pair.split(' / ')[index]).join(' / ');
-    case 'air-5220-s-series':
-      return row[3].split(' / ')[1] + ' each way';
-    case 'lite-10k5-air-11k7': {
-      const charge = param(/^Charge \/ Discharge Current/).split(' / ')[0];
-      const reference = (parseFloat(row[1]) * parseFloat(charge) / 1000).toFixed(2);
-      return reference + ' kW calculated (' + charge + ') / ' + param(/^Rated Discharge Power/);
-    }
-    case 'air-28k6-air-32k1':
-      return [param(/^Charge Current/), param(/^Discharge Current/)].map(pair => pair.split(' / ')[1]).join(' / ');
-    default:
-      return param(/^Charge \/ Discharge Power/);
-  }
+function field(p: ProductItem, row: string[], name: string) {
+  return row[p.variants!.headers.indexOf(name)];
 }
 
 export const categoryHubs = {
   'low-voltage-ess': {
     title: '48V & 51.2V Residential Battery Storage',
-    featured: 'air-5220-s-series',
-    overview: 'Choose a 48 V or 51.2 V LiFePO₄ home battery for solar self-consumption or backup. MIDUI ENERGY supplies 4.9–32.1 kWh rack, wall, stackable and floor systems. Our supply chain team works with joint smart manufacturing partners to confirm inverter firmware, mounting limits and the expansion plan before quotation.',
-    comparison: 'Compare home batteries by installation and load',
-    columns: ['Model', 'Mounting / IP', 'Voltage', 'Capacity / energy', 'Charge / discharge', 'Max. parallel', 'Interfaces', 'Listed references'],
-    rows: p => variants(p).map((row, i) => {
-      const stack = p.slug === 'air-5220-s-series';
-      const format = stack ? 'Stack' : requiredParam(p, /^Mounting/).replace('Floor-Standing or Wall-Mounted', 'Floor or wall').replace('Floor-Standing (with Casters)', 'Floor on casters');
-      return [
-        row[0], format + ' · ' + requiredParam(p, /^Ingress/),
-        stack ? requiredParam(p, /^Nominal Voltage/) : row[1],
-        stack ? row[1] + ' / ' + row[2] : row[2] + ' / ' + row[3],
-        homePower(p, row, i), requiredParam(p, /^Scalability/).split(' ')[1] + (stack ? ' modules' : ' units'),
-        requiredParam(p, /^Communication/), getProductCertifications(p).join(', '),
-      ];
+    featured: 'md-ls-p-stack',
+    overview: 'Start with the inverter voltage and the loads that must run together. Compare eight MIDUI ENERGY lines from 4.8 to 30.72 kWh, including rack batteries, touchscreen units, IP65 wall systems, rolling batteries, modular stacks and a three-phase all-in-one. Check mounting space, charge temperature and firmware before ordering.',
+    comparison: 'Compare energy, current and mounting requirements',
+    columns: ['Model', 'Format / IP', 'Voltage', 'Capacity or modules', 'Energy', 'Current / output', 'Expansion', 'Interface'],
+    rows: p => variants(p).map(row => {
+      const value = (key: string) => field(p, row, key);
+      return [row[0], requiredParam(p, /^Mounting/) + ' · ' + requiredParam(p, /^Ingress/),
+        value('Nominal Voltage'), value('Capacity') ?? value('Modules'), value('Energy'), value('Output'),
+        requiredParam(p, /^Scalability/), requiredParam(p, /^Communication/)];
     }),
-    note: 'The S-series limit counts 5.22 kWh modules across the bank, up to 78.3 kWh. For lite 10K5 and AIR 11K7, 51.2 V × 100 A gives a 5.12 kW charging reference at nominal voltage. Confirm the charging power curve and model-specific reports with your RFQ.',
-    standard: 'Use 3U modules for a 19-inch rack, the 138 mm deep lite or AIR 5220 for a wall, and the IP66 S series for a modular stack. The 28.6 and 32.1 kWh cabinets both discharge at 10.24 kW.',
+    note: 'Current pairs show charge and discharge unless marked standard and maximum. DC power uses nominal voltage. The MD-AIO-6K16 rating is three-phase AC. Both MD-LS families count individual modules toward the 32-module limit.',
+    standard: 'Check rack depth for MD-R51 modules and mounting loads for MD-WB wall units. The MD-F16R rolls into position indoors. For MD-LS Pro towers, a 125 A breaker limits planned output to 6.40 kW or less.',
     rfq: [
-      'Send daily backup energy, simultaneous loads, starting surges and reserve time.',
-      'Identify the inverter model, firmware, DC limits, CAN or RS485 profile and cable pinout.',
-      'Confirm mounting loads, minimum temperature, parallel harnesses and future module matching.',
+      'List simultaneous loads, motor starting currents and required hours of backup.',
+      'Send the inverter model, firmware, DC range and communication pinout.',
+      'Specify floor or wall loading, minimum cell temperature and planned module count.',
     ],
     faqs: [
-      { question: 'Will a 48 V inverter accept a 51.2 V battery?', answer: 'Check its full DC window, charging limits and shutdown thresholds against the selected battery. Request a BMS communication test with the exact inverter firmware and cable.' },
-      { question: 'Does moving from AIR 5220-S4 to S5 raise output power?', answer: 'Both list 10 kW charge and discharge. The fifth module increases nominal energy from 20.88 to 26.10 kWh, which can extend runtime at the same load.' },
-      { question: 'Can I connect 15 complete S5 stacks in parallel?', answer: 'The catalog limit is 15 modules in total. Each S5 contains five modules. Confirm the bank layout, protection and approved parallel cabling before ordering.' },
-      { question: 'What changes for a cold installation?', answer: 'The catalog charge range starts at 0°C. Provide the lowest expected cell temperature and ask for a heating and charge-inhibit review before sizing winter backup.' },
+      { question: 'Will a 48 V rack work on a 51.2 V inverter?', answer: 'Compare the MD-R48100 charge and cutoff settings of 54.75 V and 37.5 V against the inverter limits. Check the exact BMS protocol and firmware.' },
+      { question: 'Does a larger Pro tower increase output?', answer: 'Moving from MD-LS15P to MD-LS30P doubles nominal energy to 30.72 kWh. Both use the same 125 A breaker and 6.40 kW planning limit.' },
+      { question: 'Which option suits an exposed wall?', answer: 'Review the IP65 MD-WB range. Specify optional heating if cells could fall below the minimum charging temperature and check cable entry protection.' },
+      { question: 'How many towers fit within 32 modules?', answer: 'Five six-module towers use 30 modules. A sixth would take the bank to 36. Obtain engineering approval for current sharing, protection and inverter communication.' },
     ],
     guides: ['51-2v-home-lifepo4-battery-sizing-guide', 'solar-inverter-lifepo4-bms-communication-guide'],
     cases: ['residential-solar-backup'],
@@ -133,26 +113,26 @@ export const categoryHubs = {
   },
   'high-voltage-ci-ess': {
     title: 'High-Voltage & Commercial Battery Storage',
-    featured: 'cies-128k-241k',
-    overview: 'MIDUI ENERGY supplies AIR 5220 H high-voltage stacks from 10.44 to 62.64 kWh and outdoor CIES DC cabinets from 128 to 241 kWh. Our supply chain and joint smart manufacturing teams review the operating voltage window, power conversion system, site conditions and parallel equipment with commercial project engineers.',
-    comparison: 'Match DC voltage and power to the PCS',
-    columns: ['Model', 'Format', 'Nominal DC', 'Operating DC', 'Energy', 'DC power', 'Weight', 'BMS'],
+    featured: 'md-cl-liquid-ci',
+    overview: 'Compare MD-HS towers and MD-HR racks for external high-voltage inverters with outdoor MD-CA and MD-CL cabinets that integrate solar inputs and AC conversion. Storage ranges from 15.36 to 261.25 kWh. Match the voltage window, low-charge power and cooling demand to the site load before setting a dispatch target.',
+    comparison: 'Compare DC battery strings and integrated AC cabinets',
+    columns: ['Model', 'Enclosure', 'Nominal DC', 'DC range or modules', 'Energy', 'Output', 'PV or usable energy', 'Controls'],
     rows: p => variants(p).map(row => {
-      const cabinet = p.slug === 'cies-128k-241k';
-      return [row[0], (cabinet ? 'Outdoor cabinet · ' : 'HV stack · ') + requiredParam(p, /^Ingress/), row[1], row[2], row[3],
-        row[4] + (cabinet ? ' reference discharge' : ' charge / discharge'), row.at(-1)!, requiredParam(p, /^Communication/)];
+      const value = (key: string) => field(p, row, key);
+      return [row[0], requiredParam(p, /^Ingress/), value('Nominal Voltage'), value('Operating Vdc') ?? value('Modules'),
+        value('Energy'), value('Output'), value('PV Input') ?? value('Usable') ?? 'External PCS', requiredParam(p, /^Communication/)];
     }),
-    note: 'The CIES catalog range begins at 64 kW DC. The reference column uses nominal voltage × 160 A, giving 65.54 kW for CIES-128K. Verify continuous ratings, derating and AC output for each configuration.',
-    standard: 'AIR stacks use a 102 Ah platform. CIES cabinets use 314 Ah LFP cells. Each series allows up to 16 parallel units with a Level 3 Parallel Box. Compare the full voltage window before choosing a PCS.',
+    note: 'MD-HS power pairs show DC charge and discharge. MD-HR lists DC discharge at nominal voltage. Cabinet AC ratings depend on battery voltage, conversion losses and auxiliary loads. Verify the ten-module MD-HS50 height before planning clearances.',
+    standard: 'Choose a 100 Ah tower or rack for an external inverter. For integrated PV, compare 50 and 75 kW air-cooled cabinets with 100 and 125 kW liquid-cooled cabinets. Both cabinet ranges use IP54 enclosures.',
     rfq: [
-      'Provide the interval load profile, target AC power, dispatch duration, grid voltage and export limits.',
-      'Define external or integrated PCS scope, efficiency curve, auxiliary loads and EMS controls.',
-      'Agree air or liquid cooling, fire detection and suppression, site clearances and destination approvals.',
+      'Supply interval loads, grid voltage, export limits and the required dispatch duration.',
+      'Confirm the PCS efficiency curve, reactive power requirement and cooling consumption.',
+      'Send PV string data, EMS protocol, site altitude and destination grid requirements.',
     ],
     faqs: [
-      { question: 'When should I compare a stack with a cabinet?', answer: 'Start with the PCS voltage window. A 62.64 kWh H12 stack operates at 499.2–681.6 V. A 128 kWh CIES cabinet operates at 332.8–454.4 V. Higher energy alone cannot establish compatibility.' },
-      { question: 'Does a 125 kW PCS guarantee 125 kW AC from one CIES-241K?', answer: 'No. At 768 V and 160 A the cabinet supplies 122.88 kW DC. At 624 V the same current gives 99.84 kW before conversion losses, auxiliaries and derating.' },
-      { question: 'What does a parallel bank require?', answer: 'Specify the Level 3 Parallel Box, matching cabinets or stacks, branch protection, current sharing and EMS coordination. Verify the PCS current envelope and the usable energy per dispatch.' },
+      { question: 'Can one MD-CL125-261 sustain 125 kW AC at minimum battery voltage?', answer: 'At 728 V and 157 A the battery provides 114.30 kW DC before conversion and cooling losses. Request a dispatch curve at the required state of charge.' },
+      { question: 'How many cabinets can operate together?', answer: 'Plan for up to four MD-CA or five MD-CL cabinets. Confirm EMS coordination, grid protection and site approval. Review multiple HV strings separately.' },
+      { question: 'What does the 250 kW PV figure mean?', answer: 'It describes the solar input of MD-CL125-261. Check the ten MPPT channels and 20-string limit separately from the 125 kW AC rating.' },
     ],
     guides: ['ci-bess-peak-shaving-sizing-roi-guide', 'how-to-choose-commercial-bess-supplier'],
     cases: ['commercial-industrial-ess', 'alpine-offgrid-storage'],
@@ -185,60 +165,51 @@ export const categoryHubs = {
     tool: 'Screen stationary BESS capacity only. Use cell test data and a mission energy budget for UAV pack design.',
   },
   '12v-24v-lifepo4': {
-    title: '12V & 24V LiFePO₄ Batteries',
-    featured: 'lar-2620-2940-12-8v',
-    overview: 'Choose 12.8 V or 25.6 V LiFePO₄ packs from 1.28 to 8.0 kWh for vehicle auxiliaries, telecom backup or off-grid solar. MIDUI ENERGY provides supply chain services and joint smart manufacturing support for LAR drop-in and wall-mounted lite or AIR batteries, including charger, enclosure and wiring reviews.',
-    comparison: 'Compare drop-in and wall-mounted packs',
-    columns: ['Model', 'Installation', 'Voltage', 'Capacity', 'Energy', 'Charge / discharge', 'Bulk / float', 'Expansion'],
-    rows: p => variants(p).map(([model, voltage, capacity, energy]) => [model,
-      (findParamValue(p, [/^Mounting/]) ?? 'Drop-in') + ' · ' + requiredParam(p, /^Ingress/),
-      voltage, capacity, energy, requiredParam(p, /^Charge \/ Discharge Current/), requiredParam(p, /^Bulk/), requiredParam(p, /^Scalability/)]),
-    note: 'The listed limits apply to matching units. Check the charger profile, cable rating, protection and approved series or parallel layout before replacing a lead-acid bank.',
-    standard: 'LAR packs have IP54 enclosures. Wall-mounted 25.6 V lite and AIR units list IP20 and RS485. Compare load current alongside stored energy when selecting the physical format.',
+    title: '12V & 24V LiFePO₄ Replacement Batteries',
+    featured: 'md-d12-deep-cycle',
+    overview: 'Start with the existing tray, terminal type and charger settings. MD-D12 compact and deep-cycle batteries cover 8 to 300 Ah at 12.8 V. For a native 25.6 V bus, compare the MD-LW24-100 touchscreen pack with IP65 MD-D24 batteries. Check sustained current, cable routing and expansion limits for the chosen BMS.',
+    comparison: 'Match the pack to the tray and electrical connections',
+    columns: ['Model', 'Voltage', 'Capacity', 'Energy', 'Current / power', 'Dimensions', 'Mass', 'Terminal or monitoring'],
+    rows: p => variants(p).map(row => [...row.slice(0, 7),
+      field(p, row, 'Terminal') ?? field(p, row, 'Monitoring') ?? requiredParam(p, /^Terminals/)]),
+    note: 'MD-D12 lists BMS current and a reference load at 12 V. The 25.6 V current pairs show charging and discharging limits. Verify the actual charger profile and cable protection.',
+    standard: 'The compact 12.8 V range uses F1, F2, M5 or M6 terminals. Deep-cycle packs use M8 terminals. MD-LW24-100 provides a local display and CAN or RS485, while MD-D24 offers IP65 protection.',
     rfq: [
-      'Send the charger or alternator model, voltage settings, running current and starting surge.',
-      'Check terminal position, tray or wall dimensions, ingress exposure and low-temperature charging.',
-      'Confirm the bank layout, wiring and protection for identical models and firmware.',
+      'Send tray dimensions, terminal orientation, sustained current and startup surge.',
+      'Identify the charger, alternator, charge settings and equipment cutoff.',
+      'Confirm battery matching, branch protection and the complete bank layout.',
     ],
     faqs: [
-      { question: 'Can an existing lead-acid charger stay in service?', answer: 'Compare its bulk, float and equalization settings with the exact pack specification. Confirm that the charger can follow the required lithium profile and BMS limits.' },
-      { question: 'What is the listed expansion limit?', answer: 'These series list up to two units in series and four in parallel. Request approval for the combined layout and verify matching requirements before joining packs.' },
-      { question: 'Which models list a communication port?', answer: 'The 25.6 V wall-mounted lite and AIR series list RS485. Confirm the register map and firmware. Ask separately about telemetry for LAR packs.' },
+      { question: 'Can I retain the existing charger?', answer: 'Check every charge stage against the selected battery. The MD-D12 cutoff is 14.4 V. Confirm lithium settings and disable incompatible equalization modes.' },
+      { question: 'Which layouts support series connections?', answer: 'MD-D24 allows up to 2S2P. For deep-cycle MD-D12, request same-batch matching and BMS approval for layouts up to 4S4P. Check compact packs individually.' },
+      { question: 'Which 24 V packs include Bluetooth?', answer: 'MD-D24-100 and MD-D24-200 include Bluetooth. MD-D24-280 has a standard BMS without Bluetooth.' },
     ],
     guides: ['12v-24v-lifepo4-lead-acid-replacement-wiring-guide', 'solar-inverter-lifepo4-bms-communication-guide', 'low-temperature-lithium-battery-winter-guide'],
     cases: ['electric-heavy-trucks'],
     tool: 'Use the home-storage estimator for an initial load budget. Check the 12 V or 24 V pack current and charger separately.',
   },
   'portable-power': {
-    title: 'PPS 5000 Portable Solar Power',
-    featured: 'pps-5000',
-    overview: 'The PPS 5000 combines 4.9 kWh of LiFePO₄ storage with 220 V, 50 Hz AC outlets for field tools and mobile backup. MIDUI ENERGY coordinates supply chain services and joint smart manufacturing reviews for EU, UK and AU versions. Select loads against the available solar input and battery-only output.',
-    comparison: 'Check the power limit at each connection',
-    columns: ['PPS 5000 operating point', 'Catalog rating', 'Selection check'],
-    rows: p => [
-      ['Stored energy', variants(p)[0][1], 'Deduct reserve, conversion losses and auxiliary loads for runtime.'],
-      ['AC output', requiredParam(p, /^Rated AC Output/), 'Use 4 kW for a battery-only load plan. Verify startup surge separately.'],
-      ['Battery discharge', requiredParam(p, /^Maximum Battery Discharge/), 'This is a DC limit upstream of the inverter.'],
-      ['Battery charging', variants(p)[0][2], 'Allow for taper and available input when estimating recharge time.'],
-      ['Solar input', requiredParam(p, /^PV Solar/), 'Check cold open-circuit voltage and string current against the input limits.'],
-      ['Grid charging', requiredParam(p, /^AC Grid/), 'Confirm the site supply, plug and branch protection.'],
-      ['Regional outlets', requiredParam(p, /^AC Outlet/), 'Specify the outlet version and check local requirements.'],
-    ],
-    note: 'The 5.5 kW PV array limit describes the solar input. The 5 kW combined AC rating requires sufficient PV contribution. For battery-only use, plan around 4 kW AC.',
-    standard: 'One 52.5 kg power station integrates storage and conversion. The EU, UK and AU outlet versions share the listed 220 V, 50 Hz output. Confirm the correct version on the order.',
+    title: 'Portable Solar Power Stations for Field Work',
+    featured: 'md-p-wheeled',
+    overview: 'Choose between two hand-carried stations for lights and electronics and two wheeled units for site tools. The MD-P range spans 384 Wh to the 5,120 Wh class, with continuous AC output from 500 to 3,500 W. Match each solar input to the panel voltage, current and connector before planning a recharge.',
+    comparison: 'Compare running loads, solar inputs and transport weight',
+    columns: ['Model', 'Battery', 'Continuous AC', 'MPPT input', 'Net dimensions', 'Mass', 'Charger'],
+    rows: p => variants(p).map((row, i) => [...row, requiredParam(p, /^Included AC Charger/).replace(' respectively', '').split(' and ')[i] ?? requiredParam(p, /^Included AC Charger/)]),
+    note: 'Compare tool startup demand with the surge curve for the selected station. Solar input and stored watt-hours describe different constraints from continuous AC power.',
+    standard: 'All four stations supply 220 V at 50 Hz, USB-C, USB, 12 V DC and wireless charging. The portable kit includes an AC charger and LED lighting. Confirm the outlet and cable set for your destination.',
     rfq: [
-      'List steady loads, simultaneous startup surges, duty cycles and required overnight runtime.',
-      'Provide PV string voltage at the coldest site temperature, current and connector details.',
-      'Confirm outlet type, transport handling, cable kit, labeling and destination documentation.',
+      'List running loads, starting surges and duty cycles for each tool.',
+      'Provide cold open-circuit voltage, operating current and panel connectors.',
+      'Specify outlet type, carrying constraints and destination transport documents.',
     ],
     faqs: [
-      { question: 'Can the station supply a 5 kW AC load after dark?', answer: 'Battery-only AC output is 4 kW. The 5 kW rating requires combined PV and battery input. Check the starting surge of tools and motors separately.' },
-      { question: 'How long could it supply a 1 kW load?', answer: 'Dividing 4.9 kWh by 1 kW gives a theoretical 4.9 hours. Actual runtime is lower once reserve, inverter losses and auxiliary consumption are included.' },
-      { question: 'What solar string limits should I check?', answer: 'The MPPT window is 120–450 V DC. Check the 500 V DC maximum against cold open-circuit voltage and verify the 22 A current and 5.5 kW array limits.' },
+      { question: 'How much AC power does MD-P5000 deliver?', answer: 'Continuous AC output is 3,500 W. The battery is in the 5,120 Wh class. Verify surge capability separately for motors.' },
+      { question: 'How long could MD-P3000 run a 1 kW load?', answer: 'Dividing 3,072 Wh by 1,000 W gives about 3.07 hours before reserve, inverter losses and auxiliary demand.' },
+      { question: 'Can both wheeled stations use the same array?', answer: 'Both list 36–90 V and 40 A MPPT inputs. Check the 1,750 W and 2,100 W limits respectively, plus cold string voltage and connectors.' },
     ],
     guides: ['portable-solar-power-station-sizing-pv-string-guide', 'low-temperature-lithium-battery-winter-guide', 'lithium-bess-export-compliance-un38-3-msds-guide'],
     cases: ['electric-heavy-trucks'],
-    tool: 'Compare a stationary backup alternative in the calculator. Use the operating-point table above to check PPS 5000 loads.',
+    tool: 'Compare a stationary backup alternative in the calculator. Use the model table above to check MD-P running loads.',
   },
 } satisfies Record<string, Hub>;
 

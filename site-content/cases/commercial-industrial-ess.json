@@ -3,20 +3,20 @@
   "order": 2,
   "title": "C&I Peak Shaving & Microgrids",
   "shortTitle": "C&I Microgrids",
-  "location": "Industrial park — 1.205 MWh sizing example",
+  "location": "Industrial park — 1,045 kWh sizing example",
   "image": "/images/cases/case-commercial-storage.jpg",
   "imageAlt": "Illustration of outdoor battery cabinets at an industrial solar park",
-  "summary": "A five-cabinet CIES-241K design illustrates how a factory can evaluate solar shifting and peak demand reduction. A tariff and load study is needed to quantify savings.",
+  "summary": "Four MD-CL125-261 cabinets give a factory a starting point for a peak-shaving study. The meter data will show which production peaks fit the available discharge window.",
   "challenge": "A facility with rooftop solar wants to reduce billed demand without interfering with production. Meter intervals, peak duration and critical loads determine the dispatch plan.",
-  "solution": "Model five 241 kWh CIES cabinets with the specified parallel equipment. Match the PCS voltage window and AC rating to the dispatch plan. Include controls, cooling, fire protection and any backup transfer equipment in the RFQ.",
+  "solution": "Model four liquid-cooled PV-BESS cabinets on a common AC bus. Coordinate the EMS with site export limits, transformer loading and grid protection. Replay the load profile with and without solar generation to check evening peaks.",
   "results": [
-    "5 × 241 kWh gives 1,205 kWh nominal DC capacity.",
-    "An illustrative 80% discharge window gives 964 kWh before losses and auxiliary loads.",
-    "Check each cabinet’s 122.88 kW nominal DC limit against the PCS, site connection and temperature derating.",
-    "Replay metered demand against the tariff and test transfer time separately before assigning savings or backup targets."
+    "4 × 261.25 kWh = 1,045 kWh nominal storage. Four 125 kW converters provide a combined AC nameplate rating of 500 kW.",
+    "At 80% depth of discharge, 836 kWh remains before conversion losses and cooling loads.",
+    "At 728 V and 157 A, one battery supplies about 114.30 kW DC. Verify sustained AC power at low state of charge before setting the dispatch target.",
+    "Obtain project approval for parallel operation and test meter response, cooling demand and recovery after one cabinet trips."
   ],
-  "relatedProductSlug": "cies-128k-241k",
-  "updatedDate": "2026-12-15",
+  "relatedProductSlug": "md-cl-liquid-ci",
+  "updatedDate": "2026-12-20",
   "evidenceType": "representative-application",
   "resultsHeading": "Illustrative Design Calculations"
 }

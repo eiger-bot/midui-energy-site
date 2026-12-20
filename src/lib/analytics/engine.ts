@@ -265,8 +265,8 @@ const DEMO_HUBS: DemoHub[] = [
 const DEMO_PAGES = [
   { path: '/', title: 'Home | MIDUI ENERGY Product Supply Chain Service Provider', weight: 26 },
   { path: '/products/', title: 'Products Center | Full-Line LiFePO4, Core Cells & Subsea Power', weight: 17 },
-  { path: '/products/cies-128k-241k/', title: 'CIES 128K–241K Commercial & Industrial BESS Cabinet', weight: 13 },
-  { path: '/products/lite-14k3-air-16k/', title: '51.2V 14.3–16 kWh Floor-Standing Home ESS', weight: 10 },
+  { path: '/products/md-cl-liquid-ci/', title: 'MD-CL Liquid-Cooled Commercial PV-BESS Cabinets', weight: 13 },
+  { path: '/products/md-f16r-roller/', title: 'MD-F16R 51.2V 16.08 kWh Rolling Home ESS', weight: 10 },
   { path: '/products/supercapacitor-48v-165f/', title: 'MD-SC48165 48V 165F Supercapacitor Module', weight: 8 },
   { path: '/products/subsea-md-sub295/', title: 'MD-SUB295 533mm Deep-Sea Subsea Power Pack (55.37 kWh)', weight: 7 },
   { path: '/products/cell-314ah-md-lfp314/', title: 'MD-LFP314 314Ah Utility Grade-A LiFePO4 Cell', weight: 6 },
@@ -668,10 +668,10 @@ export function buildLocalPreviewPayload(range: TimeRange, includeDemo: boolean)
   const activeLocations: ActiveLocation[] = [];
   if (includeDemo) {
     activeLocations.push(
-      { country: 'DE', city: 'Munich', lat: 48.14, lng: 11.58, count: 4, lastPath: '/products/cies-128k-241k/', secondsAgo: 28 },
-      { country: 'US', city: 'San Jose', lat: 37.34, lng: -121.89, count: 3, lastPath: '/products/lite-14k3-air-16k/', secondsAgo: 64 },
-      { country: 'AU', city: 'Sydney', lat: -33.87, lng: 151.21, count: 2, lastPath: '/products/air-5220-h-series/', secondsAgo: 145 },
-      { country: 'ZA', city: 'Johannesburg', lat: -26.2, lng: 28.05, count: 2, lastPath: '/products/pps-5000/', secondsAgo: 210 },
+      { country: 'DE', city: 'Munich', lat: 48.14, lng: 11.58, count: 4, lastPath: '/products/md-cl-liquid-ci/', secondsAgo: 28 },
+      { country: 'US', city: 'San Jose', lat: 37.34, lng: -121.89, count: 3, lastPath: '/products/md-f16r-roller/', secondsAgo: 64 },
+      { country: 'AU', city: 'Sydney', lat: -33.87, lng: 151.21, count: 2, lastPath: '/products/md-hs-hv-stack/', secondsAgo: 145 },
+      { country: 'ZA', city: 'Johannesburg', lat: -26.2, lng: 28.05, count: 2, lastPath: '/products/md-p-wheeled/', secondsAgo: 210 },
       { country: 'AE', city: 'Dubai', lat: 25.2, lng: 55.27, count: 1, lastPath: '/contact/', secondsAgo: 310 }
     );
   }
@@ -717,11 +717,11 @@ export function buildLocalPreviewPayload(range: TimeRange, includeDemo: boolean)
 
   if (includeDemo) {
     const demoStream: RecentEvent[] = [
-      { ts: now - 35_000, path: '/products/cies-128k-241k/', country: 'DE', city: 'Munich', source: 'Google Search', device: 'desktop', eventType: 'pageview' },
-      { ts: now - 95_000, path: '/products/lite-14k3-air-16k/', country: 'US', city: 'San Jose', source: 'ChatGPT / AI', device: 'desktop', eventType: 'pageview' },
+      { ts: now - 35_000, path: '/products/md-cl-liquid-ci/', country: 'DE', city: 'Munich', source: 'Google Search', device: 'desktop', eventType: 'pageview' },
+      { ts: now - 95_000, path: '/products/md-f16r-roller/', country: 'US', city: 'San Jose', source: 'ChatGPT / AI', device: 'desktop', eventType: 'pageview' },
       { ts: now - 165_000, path: '/contact/', country: 'AU', city: 'Sydney', source: 'Google Search', device: 'mobile', eventType: 'whatsapp_click' },
-      { ts: now - 245_000, path: '/products/air-5220-h-series/', country: 'ZA', city: 'Johannesburg', source: 'LinkedIn', device: 'desktop', eventType: 'pageview' },
-      { ts: now - 390_000, path: '/products/pps-5000/', country: 'GB', city: 'London', source: 'Direct', device: 'mobile', eventType: 'pageview' },
+      { ts: now - 245_000, path: '/products/md-hs-hv-stack/', country: 'ZA', city: 'Johannesburg', source: 'LinkedIn', device: 'desktop', eventType: 'pageview' },
+      { ts: now - 390_000, path: '/products/md-p-wheeled/', country: 'GB', city: 'London', source: 'Direct', device: 'mobile', eventType: 'pageview' },
       { ts: now - 520_000, path: '/', country: 'AE', city: 'Dubai', source: 'Perplexity AI', device: 'desktop', eventType: 'pageview' },
       { ts: now - 710_000, path: '/cases/', country: 'NL', city: 'Rotterdam', source: 'Google Search', device: 'desktop', eventType: 'pageview' },
       { ts: now - 930_000, path: '/manufacturer/', country: 'BR', city: 'São Paulo', source: 'Bing Search', device: 'tablet', eventType: 'pageview' },

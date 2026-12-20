@@ -6,17 +6,17 @@
   "location": "Cold-weather field crews and support vehicles",
   "image": "/images/cases/case-mobile-power.jpg",
   "imageAlt": "Field support van with a rolling portable solar power station and foldable PV panels",
-  "summary": "A winter fleet concept uses LAR 12.8 V or 25.6 V packs for vehicle auxiliaries and a separate PPS 5000 for field tools. Sub-zero sites require a custom heating and insulation review.",
+  "summary": "A service fleet needs two separate supplies. A 12.8 V or 25.6 V battery feeds vehicle auxiliaries, while an MD-P5000 provides up to 3.5 kW AC for field tools.",
   "challenge": "The auxiliary bus and AC tools have different startup currents. Overnight parking can leave the cells too cold to accept a charge on return to the depot.",
-  "solution": "Size the LAR pack for the vehicle bus and use the PPS 5000 as a separate AC source. For cold routes, specify a custom insulated compartment, controlled preheating and temperature interlocks. The standard units list 0°C to +55°C charging and −20°C to +55°C discharge.",
+  "solution": "Match a deep-cycle MD-D12 pack or a native MD-D24 pack to the vehicle’s auxiliary bus and charger. Keep the MD-P5000 independent of the vehicle wiring. Check each tool’s starting current, duty cycle and compatibility with 220 V, 50 Hz output.",
   "results": [
-    "Budget auxiliary loads, heater energy and standby consumption separately.",
-    "Block charging until cell temperature returns to the specified range. Validate any operation below standard limits as a custom configuration.",
-    "Plan for 4 kW battery-only AC from the PPS 5000. Its 5 kW rating requires combined PV and battery input.",
-    "Keep the separate 4.8 kW maximum battery discharge rating distinct from AC output."
+    "Budget auxiliary loads, standby demand and any heater consumption separately from AC tools.",
+    "Verify temperature limits for each pack and inhibit charging outside its approved range.",
+    "Use 3,500 W as the MD-P5000 continuous AC limit. Check outlet ratings and motor starts before operating tools together.",
+    "At an assumed 80% usable window and 90% conversion efficiency, a 5,120 Wh class battery gives about 3.69 hours at a steady 1 kW before standby losses."
   ],
-  "relatedProductSlug": "lar-2620-2940-12-8v",
-  "updatedDate": "2026-12-15",
+  "relatedProductSlug": "md-p-wheeled",
+  "updatedDate": "2026-12-20",
   "evidenceType": "engineering-target",
   "resultsHeading": "Cold-Weather Design Targets"
 }

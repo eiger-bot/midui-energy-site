@@ -7,9 +7,9 @@
   "logoDark": "/images/brand/logo-dark.svg",
   "favicon": "/images/brand/favicon.svg",
   "defaultSeo": {
-    "title": "MIDUI ENERGY | LiFePO₄ BESS, Supercapacitors & Subsea Power",
-    "description": "MIDUI ENERGY supplies residential storage, subsea packs, supercapacitors, C&I batteries and cells through engineering and joint smart manufacturing partnerships.",
-    "keywords": "MIDUI ENERGY, LiFePO4 BESS supply chain, 51.2V home ESS, high-voltage stackable ESS, C&I BESS 241kWh, MD-LFP100, MD-LFP314, MD-UAV35.5, 35.5Ah UAV pouch cell, 320 Wh/kg, −40°C discharge, MD-SC48165, 48V 165F supercapacitor, subsea battery",
+    "title": "MIDUI ENERGY | LiFePO4 BESS, Supercapacitors & Subsea Power",
+    "description": "Compare MD-R51100 racks, MD-LS30P home storage, MD-CL125-261 liquid-cooled 261 kWh C&I systems, supercapacitors, subsea packs and core cells.",
+    "keywords": "MIDUI ENERGY, LiFePO4 BESS supply chain, 51.2V home ESS, high-voltage stackable ESS, 261kWh C&I BESS, MD-R51100, MD-LS30P, MD-CL125-261, MD-LFP100, MD-LFP314, MD-UAV35.5, 35.5Ah UAV pouch cell, 320 Wh/kg, −40°C discharge, MD-SC48165, 48V 165F supercapacitor, subsea battery",
     "ogImage": "/images/hero/hero-home-ess.jpg",
     "ogImageAlt": "Modern residence with rooftop solar PV panels and MIDUI 51.2V stackable and wall-mounted home battery storage"
   },
@@ -62,7 +62,7 @@
       "slug": "low-voltage-ess",
       "name": "48V / 51.2V Home ESS",
       "shortName": "48V / 51.2V ESS",
-      "description": "Compare 48V and 51.2V residential LiFePO₄ batteries from 4.9 to 32.1 kWh. Choose rack, wall, floor or IP66 stackable formats and check the inverter protocol for each model."
+      "description": "Compare MD-R48100 and MD-R51100 racks, touchscreen and IP65 wall batteries, rolling units, stacks up to MD-LS30P and a 6 kW three-phase all-in-one."
     },
     {
       "slug": "marine-subsea",
@@ -80,7 +80,7 @@
       "slug": "high-voltage-ci-ess",
       "name": "HV & C&I BESS",
       "shortName": "HV & C&I BESS",
-      "description": "AIR 5220 H stacks span 10.44–62.64 kWh. CIES cabinets span 128–241 kWh with 64–122.88 kW nominal DC discharge. Specify PCS AC power, cooling and fire protection in the RFQ."
+      "description": "MD-HS and MD-HR battery systems cover 15.36–51.20 kWh. Outdoor MD-CA and MD-CL cabinets combine 50–125 kW AC with 105.47–261.25 kWh storage."
     },
     {
       "slug": "core-cells",
@@ -92,13 +92,13 @@
       "slug": "12v-24v-lifepo4",
       "name": "12V / 24V LiFePO₄",
       "shortName": "12V / 24V Series",
-      "description": "LAR drop-in and wall-mounted lite/AIR LiFePO₄ packs cover 1.28–8.0 kWh. Check the series and parallel limits, charge current and enclosure rating for each model."
+      "description": "Choose compact or deep-cycle MD-D12 packs from 8 to 300 Ah, a 25.6 V MD-LW24-100 touchscreen battery or IP65 MD-D24 packs up to 280 Ah."
     },
     {
       "slug": "portable-power",
       "name": "Portable Power",
       "shortName": "Portable Power",
-      "description": "PPS 5000 provides 4.9 kWh storage, 5 kW combined PV+battery / 4 kW battery-only AC output and a separate 4.8 kW maximum battery discharge rating."
+      "description": "Choose a hand-carried or wheeled station from MD-P600 to MD-P5000. Compare 384–5,120 Wh class storage, continuous AC output and MPPT input limits."
     }
   ],
   "footer": {
@@ -108,7 +108,7 @@
       "UN38.3",
       "IEC 62619",
       "IEC 61000",
-      "IEC 62040",
+      "UL 1973",
       "UL 9540A",
       "RoHS",
       "ISO 9001"
@@ -116,7 +116,7 @@
     "copyright": "Copyright © 2026 Midui Energy Technology Co., Ltd. All Rights Reserved."
   },
   "geo": {
-    "lastUpdated": "2026-12-16",
+    "lastUpdated": "2026-12-20",
     "foundingLocation": "Tianjin, China",
     "areaServed": [
       "Europe",
@@ -127,13 +127,13 @@
       "Africa"
     ],
     "knowsAbout": [
-      "48V and 51.2V residential solar storage",
+      "48V and 51.2V residential storage including MD-R51100 and MD-LS30P",
       "Marine and subsea battery packs (MD-SUB series)",
       "48V 165F EDLC supercapacitors (MD-SC48165)",
-      "High-voltage storage and C&I battery cabinets (AIR 5220 H and CIES)",
+      "MD-HS and MD-HR high-voltage storage, MD-CA and MD-CL commercial PV-BESS cabinets",
       "Prismatic LiFePO₄ cells and cold-weather UAV pouch cells",
       "12V and 24V LiFePO₄ systems",
-      "Portable solar power and OEM/ODM engineering"
+      "MD-P600 to MD-P5000 portable solar power and OEM/ODM engineering"
     ],
     "sameAs": [],
     "faqs": [
@@ -143,11 +143,11 @@
       },
       {
         "question": "What products does MIDUI ENERGY supply?",
-        "answer": "The 22 product lines cover 48V and 51.2V home storage, three MD-SUB marine packs, the MD-SC48165 supercapacitor, AIR 5220 H stacks and CIES cabinets, three LFP and UAV cells, 12V and 24V batteries, and the PPS 5000 portable station."
+        "answer": "Our 25 product lines cover 48V and 51.2V home storage, three MD-SUB marine packs, the MD-SC48165 supercapacitor, MD-HS stacks, MD-HR racks, MD-CA and MD-CL cabinets, three LFP and UAV cells, 12V and 24V batteries and portable stations up to MD-P5000."
       },
       {
         "question": "Can a battery charge and discharge at the same low temperature?",
-        "answer": "The standard AIR 5220 S and H systems specify 0°C to 55°C for charging and −20°C to 55°C for discharge. A cold-site project may require insulation and controlled cell preheating. The separate MD-UAV35.5 cell has a −40°C discharge specification. Confirm its test current, cutoff voltage and temperature conditioning before sizing a pack."
+        "answer": "MD-LS Pro stacks allow charging at 0–50 °C and discharge at -20–60 °C. MD-HS towers specify 0–55 °C for charging and -20–55 °C for discharge. A cold-site project may require insulation and controlled cell preheating. The separate MD-UAV35.5 cell has a −40°C discharge specification. Confirm its test current, cutoff voltage and temperature conditioning before sizing a pack."
       },
       {
         "question": "What compliance documents should I request?",

@@ -6,9 +6,9 @@
   "location": "High-altitude telecom and weather stations",
   "image": "/images/cases/case-alpine-storage.jpg",
   "imageAlt": "Remote alpine solar and battery storage application in snowy mountains",
-  "summary": "An off-grid telecom concept pairs AIR 5220 H high-voltage storage with a custom insulated enclosure and controlled heating. Winter availability is a design target.",
+  "summary": "An alpine telecom station would house an MD-HS high-voltage stack inside an insulated, heated equipment shelter. Winter autonomy depends on heater demand as well as the radio load.",
   "challenge": "An unattended site needs overnight power and enough solar energy for the next charge. Cell temperature can fall below the permitted operating window during storms.",
-  "solution": "The standard AIR 5220 H discharge window is −20°C to +55°C. Charging requires 0°C to +55°C at the cells. Specify insulation, heater power, temperature sensors and a charge interlock for the site. Confirm cold-start power separately when the cells are below their discharge limit.",
+  "solution": "Assess a six-module MD-HS30 tower at 307.2 V and 30.72 kWh nominal. Protect the indoor tower from snow and condensation. Design the heater and charge interlock around cell temperatures of 0–55 °C for charging and −20–55 °C for discharge. Provide a separate cold-start supply if the battery cannot run the heater after a long outage.",
   "resultsHeading": "Winter Operation Targets",
   "results": [
     "Include heater consumption and standby losses in the worst-month energy budget.",
@@ -16,7 +16,7 @@
     "Check inverter startup and the control power supply after a prolonged cold soak.",
     "Verify enclosure drainage, snow clearance and remote alarm recovery during acceptance."
   ],
-  "relatedProductSlug": "air-5220-h-series",
-  "updatedDate": "2026-12-15",
+  "relatedProductSlug": "md-hs-hv-stack",
+  "updatedDate": "2026-12-20",
   "evidenceType": "engineering-target"
 }

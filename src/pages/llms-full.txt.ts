@@ -5,6 +5,7 @@ import {
   getAllCases,
   getAllProducts,
   getHomeContent,
+  productsForCase,
   getSiteConfig,
 } from '@/lib/content';
 import {
@@ -109,7 +110,7 @@ export const GET: APIRoute = () => {
       `### ${p.model}`,
       `- **Category**: [${p.categoryLabel}](${baseUrl}/products/${p.category}/)`,
       ...(p.datasheetUrl ? [`- [Series datasheet (PDF)](${baseUrl}${p.datasheetUrl}) · [Datasheets & Docs](${baseUrl}/downloads/)`] : []),
-      ...(p.slug === 'cies-128k-241k' ? [`- [CIES-241K engineering guide](${baseUrl}/products/cies-241k/)`] : []),
+      ...(p.slug === 'md-cl-liquid-ci' ? [`- [MD-CL125-261 engineering guide](${baseUrl}/products/md-cl125-261/). At 157 A, the battery supplies 130.62 kW DC at 832 V and 114.30 kW DC at 728 V before conversion and auxiliary losses. Verify low-SOC dispatch against the 125 kW AC rating.`] : []),
       `- **Product Type**: ${productTypeLabel}`,
       ...(chemistry ? [`- **Chemistry / Technology**: ${chemistry}`] : []),
       ...(certifications.length ? [`- **Standards to verify for this model**: ${certifications.join(', ')}`] : []),
@@ -174,7 +175,7 @@ export const GET: APIRoute = () => {
       `- **Solution**: ${c.solution}`,
       `- **${c.resultsHeading || 'Engineering Notes'}**:`,
       ...c.results.map((r) => `  - ${r}`),
-      ...(c.relatedProductSlug ? [`- **Related Product**: ${baseUrl}/products/${c.relatedProductSlug}/`] : []),
+      ...productsForCase(products, c).map(p => `- **Related Product**: [${p.model}](${baseUrl}/products/${p.slug}/)`),
     ].join('\n')
   );
   sections.push(['## Application Examples and Engineering Targets', '', ...caseBlocks].join('\n\n'));

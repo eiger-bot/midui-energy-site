@@ -1,6 +1,10 @@
 // Read-only release check. Run after npm run build. The baseline also simulates a shallow checkout.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { parse } from 'parse5';
 import { base, catalog, pages, sheets } from './verify-phase-one.mjs';
 
@@ -40,6 +44,33 @@ const pdfLinks = node => hrefs(node).filter(url => url.startsWith('/datasheets/'
 const products = catalog.products.map(p => JSON.parse(read('site-content/products/' + p.slug + '.json')));
 const files = list('dist');
 const paths = new Set(files.map(path => path.slice(4)));
+// Inspect the markup and decoded text, including the machine-readable feeds.
+const prohibited = [
+  /verdant/i,
+  /\b(?:lite|lar|cies|pps)\b|\bAIR[\s-]*\d|IP66|IEC\s*62040|Level\s*3\s*Parallel\s*Box|63\s*(?:units?\s+)?(?:in\s+)?parallel/i,
+  /\b(?:102|205)\s*Ah\b|\b(?:1,?002\.24|241|62\.64|32\.1|15\.66|5\.22)\s*kWh\b|3\.856\s*MWh|16\s+(?:stacks|cabinets)\s+in\s+parallel/i,
+  /(?:short[- ]circuit.{0,60}\b(?:350|540|1,?000|2,?000)\s*A\b|\b(?:350|540|1,?000|2,?000)\s*A\b.{0,60}short[- ]circuit)/i,
+  ...(process.env.EXTRA_PROHIBITED_REGEX ? [new RegExp(process.env.EXTRA_PROHIBITED_REGEX, 'i')] : []),
+];
+function checkPublicText(value, path) {
+  const normal = value.normalize('NFKC').replace(/[\u2010\u2011\u2012\u2013\u2014]/g, '-')
+    .replaceAll('midui-hv-and-cies-ci-bess-datasheet.pdf', '');
+  for (const pattern of prohibited) {
+    const hit = pattern.exec(normal);
+    assert.ok(!hit, path + ' · prohibited content ' + hit?.[0] + ' at ' + hit?.index);
+  }
+}
+const redirects = read('public/_redirects');
+assert.equal(read('dist/_redirects'), redirects);
+const moved = redirects.trim().split(/\r?\n/).map(line => line.trim().split(/\s+/)).filter(([, to]) => to.startsWith('/products/md-'));
+assert.equal(moved.length, 32);
+assert.equal(new Set(moved.map(([from]) => from)).size, 32);
+for (const [from, to, status] of moved) {
+  assert.equal(status, '301');
+  assert.ok(pages.has(to) && !pages.has(from), from + ' → ' + to);
+  const counterpart = from.endsWith('/') ? from.slice(0, -1) : from + '/';
+  assert.ok(moved.some(([other, dest]) => other === counterpart && to === dest));
+}
 const documents = new Map();
 const titles = new Set(), descriptions = new Set();
 let jsonLdBlocks = 0, anchorCount = 0, internal = 0, publicInternal = 0, fragments = 0, pdfAnchors = 0;
@@ -47,14 +78,43 @@ for (const path of files) {
   const data = bytes(path);
   // Include machine-readable feeds, bundled scripts, PDF metadata and asset files.
   assert.doesNotMatch(data.toString('latin1'), /verdant|[?&]category=/i, path);
+  if (/\.(?:html|txt|json|js|xml)$/i.test(path)) checkPublicText(data.toString('utf8'), path);
   if (!path.endsWith('.html')) continue;
   const route = path.slice(4).replace(/index\.html$/, '');
   const dom = parse(data.toString('utf8'));
+  checkPublicText(text(dom), path + ' decoded');
   const ids = new Set(all(dom, has('id')).map(node => attr(node, 'id')));
   documents.set(route, { dom, ids });
 }
 const publicPaths = [...documents.keys()].filter(p => p !== '/404.html' && !p.startsWith('/admin/'));
-assert.equal(publicPaths.length, 51);
+let feedReferences = 0, imageReferences = 0;
+function checkDestination(link, source) {
+  const dest = new URL(link, base);
+  if (dest.origin !== base) return;
+  const path = decodeURIComponent(dest.pathname);
+  const page = documents.get(path);
+  assert.ok(page || paths.has(path), source + ' → ' + link);
+  if (dest.hash && page) assert.ok(page.ids.has(decodeURIComponent(dest.hash.slice(1))), source + ' → ' + link);
+}
+for (const feed of ['llms.txt', 'llms-full.txt']) {
+  for (const [, link] of read('dist/' + feed).matchAll(/\]\(([^)\s]+)\)/g)) {
+    checkDestination(link, feed);
+    feedReferences++;
+  }
+}
+for (const item of JSON.parse(read('dist/search-index.json'))) {
+  checkDestination(item.url, 'search-index.json');
+  feedReferences++;
+}
+for (const [path, { dom }] of documents) {
+  for (const node of all(dom, has('srcset'))) {
+    for (const candidate of attr(node, 'srcset').split(',')) {
+      checkDestination(candidate.trim().split(/\s+/)[0], path);
+      imageReferences++;
+    }
+  }
+}
+assert.equal(publicPaths.length, 54);
 assert.deepEqual(new Set(publicPaths), new Set(pages.keys()), 'sitemap must match the actual HTML tree');
 const mains = new Map(), graphs = new Map();
 for (const [path, {dom}] of documents) {
@@ -117,10 +177,14 @@ for (const {slug} of catalog.categories) {
   const table = one(main, has('data-engineering-table'), path);
   const rows = all(one(table, 'tbody', path), 'tr');
   assert.ok(rows.length >= 3, path);
+  if (members.every(p => p.slug.startsWith('md-'))) {
+    const variants = members.flatMap(p => p.variants.rows);
+    assert.deepEqual(rows.map(row => text(one(row, 'th', path))), variants.map(row => row[0]), path);
+  }
   if (slug === 'low-voltage-ess') {
-    const rack = rows.find(row => text(row).includes('lite 4900-3U'));
-    assert.ok(rack && text(rack).includes('2.4 kW / 4.8 kW'));
-    assert.ok(text(table).includes('5.12 kW calculated (100 A)'));
+    const rack = rows.find(row => text(row).includes('MD-R48100'));
+    assert.ok(rack && text(rack).includes('4.8 kW DC'));
+    assert.ok(text(table).includes('6.40 kW (125 A breaker)'));
   }
   if (slug === 'core-cells') assert.ok(text(table).includes('≥320 Wh/kg') && text(table).includes('−40°C'));
   const cards = one(main, has('data-product-cards'), path);
@@ -170,11 +234,33 @@ assert.equal(all(library, has('data-datasheet')).length, 6);
 assert.equal(all(one(section(library, 'interfaces'), 'tbody', 'interface matrix'), 'tr').length, products.length);
 assert.ok(hrefs(mains.get('/manufacturer/')).includes('/downloads/'));
 for (const {slug} of products) assert.ok(hrefs(library).includes(productUrl(slug)), slug);
-let pdfBytes = 0, htmlSheets = 0;
+// Read compressed streams, embedded character maps and link annotations.
+const bundled = join(homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe');
+const python = existsSync(bundled) ? bundled : process.platform === 'win32' ? 'python' : 'python3';
+const extraction = spawnSync(python, ['-B', fileURLToPath(file('scripts/read-datasheets.py')),
+  ...pdfUrls.map(url => fileURLToPath(file('dist' + url)))], { encoding: 'utf8', windowsHide: true });
+assert.equal(extraction.status, 0, 'PDF audit needs Python with pypdf. ' + (extraction.error ?? extraction.stderr));
+const pdfDocs = JSON.parse(extraction.stdout);
+let pdfBytes = 0, htmlSheets = 0, pdfPages = 0;
 for (const dir of ['public', 'dist']) {
   assert.deepEqual(list(dir + '/datasheets').map(f => f.slice(dir.length)).filter(f => f.endsWith('.pdf')).sort(), [...pdfUrls].sort());
 }
 for (const url of pdfUrls) {
+  const doc = pdfDocs[pdfUrls.indexOf(url)];
+  const members = products.filter(p => p.datasheetUrl === url);
+  assert.equal(doc.pages.length, sheets.get(url), url);
+  checkPublicText(doc.metadata, url);
+  for (const [i, page] of doc.pages.entries()) {
+    const member = members[i];
+    assert.ok(page.images >= 2 && page.text.length > 500, url + ' page ' + (i + 1));
+    const normalized = page.text.replace(/\s+/g, ' ');
+    checkPublicText(normalized + ' ' + page.links.join(' '), url + ' page ' + (i + 1));
+    assert.ok(page.links.includes(base + productUrl(member.slug)), member.slug);
+    const compact = normalized.replace(/\s+/g, '');
+    const values = [...member.parameters.map(p => p.value), ...(member.variants?.rows.flat() ?? [])];
+    for (const value of values) assert.ok(compact.includes(value.replace(/\s+/g, '')), member.slug + ' → ' + value);
+    pdfPages++;
+  }
   const pdf = bytes('public' + url);
   assert.ok(pdf.length > 10000 && pdf.subarray(0, 5).toString() === '%PDF-' && pdf.subarray(-64).includes('%%EOF'), url);
   assert.ok(bytes('dist' + url).equals(pdf), 'Published PDF differs ' + url);
@@ -190,24 +276,25 @@ for (const url of pdfUrls) {
   htmlSheets++;
 }
 assert.ok(htmlSheets === 0 || htmlSheets === 6);
-const cies = mains.get('/products/cies-241k/');
-const series = pages.get('/products/cies-128k-241k/').main;
-assert.equal(series.hasVariant.find(v => v.mpn === 'CIES-241K')['@id'], pages.get('/products/cies-241k/').main['@id']);
-for (const value of ['241 kWh', '768 Vdc', '624–852 Vdc', '122.88 kW', '99.84 kW', '314 Ah', '8,000', 'IP54', 'CAN', '2,140 kg', '3.856 MWh', 'Level 3 Parallel Box']) {
-  assert.ok(text(cies).includes(value), value);
+const flagship = mains.get('/products/md-cl125-261/');
+const series = pages.get('/products/md-cl-liquid-ci/').main;
+assert.equal(series.hasVariant.find(v => v.mpn === 'MD-CL125-261')['@id'], pages.get('/products/md-cl125-261/').main['@id']);
+assert.equal(pages.get('/products/md-cl125-261/').main.isVariantOf['@id'], series['@id']);
+for (const value of ['261.25 kWh', '832 Vdc', '728–936 Vdc', '157 A', '130.62 kW', '114.30 kW', '314 Ah', '8,000', 'IP54', 'MODBUS TCP', '2,800 kg', '250 kW', '125 kW AC', '10 MPPT', '1,045 kWh', '500 kW AC']) {
+  assert.ok(text(flagship).includes(value), value);
 }
-const ciesLinks = hrefs(cies);
-for (const url of ['/products/cies-128k-241k/', '/bess-calculator/', '/insights/ci-bess-peak-shaving-sizing-roi-guide/']) assert.ok(ciesLinks.includes(url), url);
-const request = new URL(ciesLinks.find(url => url.startsWith('/contact/?')), base);
-assert.equal(request.searchParams.get('product'), 'CIES-241K');
+const flagshipLinks = hrefs(flagship);
+for (const url of ['/products/md-cl-liquid-ci/', '/bess-calculator/', '/insights/ci-bess-peak-shaving-sizing-roi-guide/']) assert.ok(flagshipLinks.includes(url), url);
+const request = new URL(flagshipLinks.find(url => url.startsWith('/contact/?')), base);
+assert.equal(request.searchParams.get('product'), 'MD-CL125-261');
 assert.match(request.searchParams.get('summary'), /PCS/);
-for (const slug of ['high-voltage-ci-ess', 'cies-128k-241k']) assert.ok(hrefs(mains.get(productUrl(slug))).includes('/products/cies-241k/'));
+for (const slug of ['high-voltage-ci-ess', 'md-cl-liquid-ci']) assert.ok(hrefs(mains.get(productUrl(slug))).includes('/products/md-cl125-261/'));
 const benchmarks = section(mains.get('/bess-calculator/'), 'benchmarks');
 const examples = all(one(benchmarks, 'tbody', 'benchmarks'), 'tr').map(text);
 assert.equal(examples.length, 6);
 assert.equal(examples.filter(row => row.startsWith('Home')).length, 3);
 assert.equal(examples.filter(row => row.startsWith('C&I')).length, 3);
-assert.ok(examples[0].includes('lite 4900-3U'));
+assert.ok(examples[0].includes('MD-R48100'));
 for (const term of ['92%', '85%', 'one-way', 'PCS']) assert.ok(text(benchmarks).includes(term), term);
 
 console.table(hubFacts);
@@ -215,7 +302,7 @@ console.log({
   html: documents.size, publicHtml: publicPaths.length, validLastmod: pages.size, jsonLdBlocks,
   singleH1: mains.size, uniqueTitles: titles.size, uniqueDescriptions: descriptions.size,
   allAnchors: anchorCount, internalAnchors: internal, publicInternalAnchors: publicInternal, fragments, pdfAnchors,
-  brokenLinks: 0, categoryQueryLinks: 0, legacyBrandHits: 0, scannedFiles: files.length,
+  pdfPages, feedReferences, imageReferences, movedRoutes: moved.length / 2, prohibitedContentHits: 0, brokenLinks: 0, categoryQueryLinks: 0, legacyBrandHits: 0, scannedFiles: files.length,
   productResourcePages: products.length, productPdfPages: products.length, recommendations,
   configuredCrossCategory, recommendationMismatches: 0, calculatorLinks,
   benchmarkRows: examples.length, sourceHtmlSheets: htmlSheets, publicPdfs: pdfUrls.length, distPdfs: pdfUrls.length, pdfBytes,

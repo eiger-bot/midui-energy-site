@@ -1,0 +1,127 @@
+{
+  "slug": "md-ca-air-ci",
+  "order": 17,
+  "updatedDate": "2026-12-20",
+  "category": "high-voltage-ci-ess",
+  "categoryLabel": "HV & C&I BESS",
+  "model": "MD-CA50-105 & MD-CA75-161",
+  "shortTagline": "Size an outdoor IP54 solar battery cabinet for 50 or 75 kW AC.",
+  "image": "/images/products/md-ca-air-ci.png",
+  "imageAlt": "MIDUI ENERGY MD-CA 50–75 kW Air-Cooled Solar BESS Cabinets",
+  "imageCaption": "Forced-air cooling serves both outdoor IP54 cabinets.",
+  "seoTitle": "MD-CA 50–75 kW Air-Cooled Solar BESS Cabinets | MIDUI ENERGY",
+  "seoDescription": "Size an outdoor IP54 solar battery cabinet for 50 or 75 kW AC. Compare 105.47 and 160.77 kWh storage, PV string limits and forced-air cooling.",
+  "highlights": [
+    "Forced-air cooling serves both outdoor IP54 cabinets.",
+    "Four or six MPPT channels accommodate different rooftop string layouts.",
+    "Check noise limits and allow for thermal derating above 45 °C."
+  ],
+  "variants": {
+    "headers": [
+      "Model",
+      "Nominal Voltage",
+      "Operating Vdc",
+      "Energy",
+      "Output",
+      "PV Input",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "MD-CA50-105",
+        "512 V",
+        "448–576 V",
+        "105.47 kWh",
+        "50 kW AC (55 kVA max)",
+        "100 kW PV (4 MPPT / 8 strings)",
+        "≤1,400 kg"
+      ],
+      [
+        "MD-CA75-161",
+        "512 V",
+        "416–576 V",
+        "160.77 kWh",
+        "75 kW AC (82.5 kVA max)",
+        "150 kW PV (6 MPPT / 12 strings)",
+        "≤1,600 kg"
+      ]
+    ]
+  },
+  "parameters": [
+    {
+      "label": "LFP Cells",
+      "value": "206 Ah (MD-CA50-105) / 314 Ah (MD-CA75-161), 1P160S"
+    },
+    {
+      "label": "Rated DC Current",
+      "value": "103 A / 157 A"
+    },
+    {
+      "label": "Grid",
+      "value": "3/N/PE 220/380 V or 230/400 V, 50/60 Hz"
+    },
+    {
+      "label": "PV Maximum",
+      "value": "1,000 Vdc"
+    },
+    {
+      "label": "MPPT",
+      "value": "150–850 Vdc"
+    },
+    {
+      "label": "Cooling",
+      "value": "Forced air cooling"
+    },
+    {
+      "label": "Noise",
+      "value": "75 dB @ 1 m"
+    },
+    {
+      "label": "Altitude",
+      "value": "≤4,000 m (>2,000 m derating)"
+    },
+    {
+      "label": "Dimensions",
+      "value": "1,200 × 900 × 2,100 mm / 1,200 × 1,000 × 2,100 mm"
+    },
+    {
+      "label": "Ingress Protection",
+      "value": "IP54 outdoor"
+    },
+    {
+      "label": "Communication",
+      "value": "MODBUS TCP, IEC 104, MQTT"
+    },
+    {
+      "label": "Operating Temperature",
+      "value": "Charge: 0–55 °C | Discharge: -25–55 °C (>45 °C derating)"
+    },
+    {
+      "label": "Cycle Life",
+      "value": "6,000 Cycles (verify cell and system test conditions by model)"
+    },
+    {
+      "label": "Scalability",
+      "value": "Max. 4 Cabinets in Parallel (planning limit subject to EMS and grid protection review)"
+    },
+    {
+      "label": "Compliance references (verify by model)",
+      "value": "IEC 62619"
+    }
+  ],
+  "notes": "Paired values follow model order. Confirm low-temperature charge interlocks, heating, cycle tests and destination grid approval. Request the applicable GB/T 36276 test record.",
+  "datasheetUrl": "/datasheets/midui-hv-and-cies-ci-bess-datasheet.pdf",
+  "datasheetLabel": "HV & C&I BESS Datasheet (PDF)",
+  "relatedProductSlugs": [
+    "md-cl-liquid-ci",
+    "md-hr-hv-rack",
+    "md-hs-hv-stack"
+  ],
+  "relatedArticleSlugs": [
+    "ci-bess-peak-shaving-sizing-roi-guide",
+    "how-to-choose-commercial-bess-supplier",
+    "low-temperature-lithium-battery-winter-guide"
+  ],
+  "relatedCaseSlugs": [],
+  "showCalculatorLink": true
+}

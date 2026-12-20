@@ -10,9 +10,10 @@ interface Props {
   product: ProductItem;
   eyebrow: string;
   inquiry?: string;
+  quoteModel?: string;
 }
 
-const { breadcrumbs, title, overview, product, eyebrow, inquiry } = Astro.props;
+const { breadcrumbs, title, overview, product, eyebrow, inquiry, quoteModel } = Astro.props;
 ---
 <section class="relative overflow-hidden border-b border-slate-200 bg-linear-to-br from-white via-glacier-ice to-sky-100">
   <div class="blueprint absolute inset-0 pointer-events-none"></div>
@@ -40,7 +41,7 @@ const { breadcrumbs, title, overview, product, eyebrow, inquiry } = Astro.props;
             Download Datasheet (PDF)
           </a>
           <a href={inquiry || '#compare'} class="rounded-md bg-white border border-sky-300 px-5 py-3.5 font-bold text-sm text-brand-dark hover:border-brand-dark">
-            {inquiry ? 'Request a CIES-241K Quote →' : 'View comparison ↓'}
+            {inquiry ? `Request a Quote for ${quoteModel ?? product.model} →` : 'View comparison ↓'}
           </a>
         </div>
         <a class="mt-5 inline-block text-sm font-bold text-brand-dark hover:underline" href="/downloads/">All datasheets &amp; docs →</a>

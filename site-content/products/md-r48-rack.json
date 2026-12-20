@@ -1,0 +1,102 @@
+{
+  "slug": "md-r48-rack",
+  "order": 8,
+  "updatedDate": "2026-12-20",
+  "category": "low-voltage-ess",
+  "categoryLabel": "48V / 51.2V Home ESS",
+  "model": "MD-R48100",
+  "shortTagline": "The MD-R48100 supplies 4.8 kWh nominal and 4.4 kWh usable energy for 48 V telecom racks and hybrid inverters.",
+  "image": "/images/products/md-r48-rack.png",
+  "imageAlt": "MIDUI ENERGY MD-R48100 48V 100Ah 15S Telecom Rack Battery",
+  "imageCaption": "A 15S rack module for 48 V telecom and hybrid inverter systems.",
+  "seoTitle": "MD-R48100 48V 100Ah 15S Telecom Rack Battery | MIDUI ENERGY",
+  "seoDescription": "The MD-R48100 supplies 4.8 kWh nominal and 4.4 kWh usable energy for 48 V telecom racks and hybrid inverters. Check the 54.75 V charge limit.",
+  "highlights": [
+    "A 15S rack module for 48 V telecom and hybrid inverter systems.",
+    "Allow 4.4 kWh usable energy per module before downstream losses.",
+    "Natural cooling requires clear airflow in the indoor rack."
+  ],
+  "variants": {
+    "headers": [
+      "Model",
+      "Nominal Voltage",
+      "Capacity",
+      "Energy",
+      "Output",
+      "Dimensions",
+      "Weight",
+      "Usable Energy"
+    ],
+    "rows": [
+      [
+        "MD-R48100",
+        "48 Vdc",
+        "100 Ah",
+        "4.8 kWh",
+        "4.8 kW DC",
+        "482 × 410 × 177 mm",
+        "43 kg",
+        "4.4 kWh Usable"
+      ]
+    ]
+  },
+  "parameters": [
+    {
+      "label": "Charge and Discharge Current",
+      "value": "≤100 A / 100 A"
+    },
+    {
+      "label": "Charge and Cutoff Voltage",
+      "value": "54.75 V / 37.5 V"
+    },
+    {
+      "label": "Mounting",
+      "value": "15S rack"
+    },
+    {
+      "label": "Cooling",
+      "value": "Natural cooling"
+    },
+    {
+      "label": "Altitude",
+      "value": "<4,000 m"
+    },
+    {
+      "label": "Ingress Protection",
+      "value": "IP20"
+    },
+    {
+      "label": "Communication",
+      "value": "CAN, RS485, RS232"
+    },
+    {
+      "label": "Operating Temperature",
+      "value": "Charge: 0–55 °C | Discharge: -20–60 °C"
+    },
+    {
+      "label": "Cycle Life",
+      "value": "≥6,000 Cycles (25 °C)"
+    },
+    {
+      "label": "Scalability",
+      "value": "Max. 32 Modules in Parallel"
+    },
+    {
+      "label": "Compliance references (verify by model)",
+      "value": "IEC 62619, UL 1973, UL 9540A, UN38.3"
+    }
+  ],
+  "notes": "Use 0–55 °C as a conservative charging window. Confirm the cell temperature limits and inverter settings before commissioning.",
+  "datasheetUrl": "/datasheets/midui-48v-51-2v-residential-ess-datasheet.pdf",
+  "datasheetLabel": "48V / 51.2V Residential ESS Datasheet (PDF)",
+  "relatedProductSlugs": [
+    "md-r51-lv-rack",
+    "md-ls-e-stack",
+    "md-hr-hv-rack"
+  ],
+  "relatedArticleSlugs": [
+    "solar-inverter-lifepo4-bms-communication-guide"
+  ],
+  "relatedCaseSlugs": [],
+  "showCalculatorLink": true
+}
