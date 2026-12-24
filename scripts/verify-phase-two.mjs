@@ -60,6 +60,23 @@ function checkPublicText(value, path) {
     assert.ok(!hit, path + ' · prohibited content ' + hit?.[0] + ' at ' + hit?.index);
   }
 }
+const headers = bytes('public/_headers');
+assert.ok(bytes('dist/_headers').equals(headers), 'Published _headers differs from source');
+const headerRules = headers.toString('utf8').trim().split(/\r?\n\s*\r?\n/);
+const mirrorHosts = [
+  'midui-energy-site.pages.dev',
+  ':version.midui-energy-site.pages.dev',
+  ':project.pages.dev',
+  ':version.:project.pages.dev',
+];
+for (const host of mirrorHosts) {
+  const route = 'https://' + host + '/*';
+  assert.ok(headerRules.some(block => {
+    const [pattern, ...fields] = block.split(/\r?\n/);
+    return pattern === route && fields.some(field => /^\s+X-Robots-Tag:\s*noindex, nofollow, noarchive\s*$/i.test(field));
+  }), 'Missing mirror indexing rule for ' + route);
+}
+
 const redirects = read('public/_redirects');
 assert.equal(read('dist/_redirects'), redirects);
 const moved = redirects.trim().split(/\r?\n/).map(line => line.trim().split(/\s+/)).filter(([, to]) => to.startsWith('/products/md-'));
@@ -114,7 +131,7 @@ for (const [path, { dom }] of documents) {
     }
   }
 }
-assert.equal(publicPaths.length, 54);
+assert.equal(publicPaths.length, 58);
 assert.deepEqual(new Set(publicPaths), new Set(pages.keys()), 'sitemap must match the actual HTML tree');
 const mains = new Map(), graphs = new Map();
 for (const [path, {dom}] of documents) {

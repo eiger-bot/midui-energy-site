@@ -15,3 +15,15 @@
 
 /datasheets/*
   Cache-Control: public, max-age=3600
+
+https://midui-energy-site.pages.dev/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+https://:version.midui-energy-site.pages.dev/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow, noarchive

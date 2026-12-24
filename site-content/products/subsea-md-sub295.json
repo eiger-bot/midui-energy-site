@@ -35,7 +35,7 @@
   "datasheetUrl": "/datasheets/midui-md-sub-marine-subsea-battery-datasheet.pdf",
   "datasheetLabel": "MD-SUB Marine & Subsea Battery Datasheet (PDF)",
   "relatedProductSlugs": ["subsea-md-sub5740", "subsea-md-sub1493", "cell-35-5ah-md-uav35-5"],
-  "relatedArticleSlugs": ["subsea-auv-rov-pressure-tolerant-battery-guide", "lithium-bess-export-compliance-un38-3-msds-guide"],
+  "relatedArticleSlugs": ["subsea-auv-rov-pressure-tolerant-battery-guide", "lithium-bess-export-compliance-un38-3-msds-guide", "subsea-battery-bms-rs485-can-penetrator-integration-guide"],
   "relatedCaseSlugs": ["subsea-marine-exploration"],
   "showCalculatorLink": false
 }
