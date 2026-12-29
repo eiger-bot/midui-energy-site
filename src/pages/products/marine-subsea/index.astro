@@ -1,4 +1,207 @@
 ---
 import CategoryHubPage from '@/components/CategoryHubPage.astro';
+import EngineeringTable from '@/components/EngineeringTable.astro';
+import OptimizedImage from '@/components/OptimizedImage.astro';
+import { subseaHub as hub } from '@/data/category-hubs';
+import { getAllProducts } from '@/lib/content';
+import { requiredParam } from '@/lib/geo';
+
+const products = getAllProducts().filter(p => p.category === 'marine-subsea');
+const featured = products.find(p => p.slug === hub.featured)!;
+const filters = [
+  ['all', 'All 8 Models'],
+  ['compact', 'Wet Hull & Compact UUV'],
+  ['324', '324mm Hull Series'],
+  ['533', '533mm Hull Series'],
+];
+const cards = products.map(product => ({
+  product,
+  href: '/products/' + product.slug + '/',
+  cells: hub.rows(product)[0],
+  group: hub.lineup[product.slug][0],
+  badge: hub.lineup[product.slug][1],
+  mass: requiredParam(product, /^Mass & Specific Energy$/).split(' (')[0],
+  dimensions: requiredParam(product, /^Dimensions$/),
+  bms: requiredParam(product, /^Communication Interface$/).replace(/ Smart BMS$/, ''),
+}));
+const integrationTitle = '04 Pressure-Boundary Integration Modes & Custom 12 V–520 V Marine Platform';
+const inquiry = '/contact/?product=MD-SUB%20Series%20Subsea%20Battery%20Systems';
+const container = 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8';
+const section = 'scroll-mt-24 py-12 lg:py-16';
+const heading = 'text-2xl font-extrabold tracking-tight text-glacier-navy sm:text-3xl';
+const panel = 'rounded-2xl border border-slate-200/70 bg-white p-5 shadow-surface';
 ---
-<CategoryHubPage slug="marine-subsea" />
+
+<CategoryHubPage slug="marine-subsea">
+  <Fragment slot="hub-content">
+    <section class="border-b border-slate-200/70 bg-surface-alt">
+      <div class:list={[container, 'pb-10 pt-4 lg:pb-14']}>
+        <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-x-3 text-sm text-ink-muted">
+          <a class="inline-flex min-h-11 items-center hover:text-brand-dark hover:underline" href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a class="inline-flex min-h-11 items-center hover:text-brand-dark hover:underline" href="/products/">Products</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" class="font-semibold text-ink">Deep-Sea &amp; Subsea Batteries</span>
+        </nav>
+        <div class="mt-5 grid items-center gap-8 md:grid-cols-[1.4fr_1fr] lg:gap-12">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-brand-dark">DS-MD-SUB-SERIES-EN · Rev 4.0 · 2026-12</p>
+            <h1 class="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-glacier-navy sm:text-4xl lg:text-5xl">{hub.title}</h1>
+            <p data-overview class="mt-4 max-w-2xl leading-relaxed text-ink-muted">{hub.overview}</p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a class="button-primary" href="#compare">Compare 8 models <span aria-hidden="true">↓</span></a>
+              <a class="button-secondary" href={featured.datasheetUrl} download>Download Rev 4.0 PDF</a>
+            </div>
+          </div>
+          <div class:list={[panel, 'flex justify-center sm:p-6']}>
+            <OptimizedImage src={featured.image} alt={featured.imageAlt}
+              class="h-52 w-full object-contain sm:h-64 lg:h-72" sizes="(min-width: 1280px) 440px, (min-width: 768px) 40vw, 90vw"
+              loading="eager" fetchpriority="high" />
+          </div>
+        </div>
+        <dl class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {hub.metrics.map(([label, value, note]) => (
+            <div class={panel}>
+              <dt class="text-xs font-bold uppercase tracking-wide text-ink-muted">{label}</dt>
+              <dd class="mt-2 text-xl font-extrabold tabular-nums tracking-tight text-glacier-navy">{value}</dd>
+              <dd class="mt-1 text-sm text-ink-muted">{note}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section id="compare" class:list={[container, section]} aria-labelledby="subsea-comparison">
+      <h2 id="subsea-comparison" class={heading}>{hub.comparison}</h2>
+      <p class="mb-5 mt-3 text-sm text-ink-muted">Select a row to open its specifications. <span class="lg:hidden">Scroll sideways for all columns.</span></p>
+      <EngineeringTable caption={hub.comparison} columns={hub.columns} rows={cards} />
+      <p class="mt-4 text-sm leading-relaxed text-ink-muted"><strong>*Note on Mass &amp; Geometry.</strong> {hub.note}</p>
+    </section>
+
+    <section id="architecture" class:list={[section, 'bg-surface-alt']} aria-labelledby="subsea-architecture">
+      <div class={container}>
+        <h2 id="subsea-architecture" class={heading}>02 Core Subsea Battery Engineering Architecture</h2>
+        <div class="mt-6 grid gap-5 md:grid-cols-3">
+          {hub.architecture.map(([title, detail]) => (
+            <article class={panel}>
+              <h3 class="font-bold text-glacier-navy">{title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-muted">{detail}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="lineup" class:list={[container, section]} aria-labelledby="subsea-models">
+      <h2 id="subsea-models" class={heading}>03 MD-SUB Complete 8-Model Structural Lineup</h2>
+      <div hidden data-subsea-filters class="mt-5 flex-wrap gap-2" role="group" aria-label="Filter by hull class">
+        {filters.map(([id, label]) => (
+          <button type="button" class="subsea-filter inline-flex min-h-11 cursor-pointer items-center rounded-full bg-surface-alt px-4 text-sm font-bold text-ink-muted hover:text-brand-dark aria-pressed:bg-brand-dark aria-pressed:text-white"
+            data-subsea-filter={id} aria-pressed={id === 'all' ? 'true' : 'false'} aria-controls="subsea-cards">
+            {label}
+          </button>
+        ))}
+      </div>
+      <p class="sr-only" data-lineup-status role="status"></p>
+      <div id="subsea-cards" data-product-cards class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {cards.map(({ product, href, cells: [model, , voltage, energy, config], group, badge, mass, dimensions, bms }) => (
+          <a href={href} data-subsea-card={group} class:list={[panel, 'subsea-card group flex min-w-0 flex-col hover:border-brand']}>
+            <div class="relative pt-6">
+              <span class="absolute right-0 top-0 rounded-full bg-brand-light px-3 py-1 text-xs font-bold text-brand-dark">{badge}</span>
+              <OptimizedImage src={product.image} alt={product.imageAlt} class="h-36 w-full object-contain" loading="lazy"
+                sizes="(min-width: 1280px) 248px, (min-width: 1024px) 21vw, (min-width: 640px) 43vw, 85vw" />
+            </div>
+            <h3 class="mt-4 text-lg font-extrabold text-glacier-navy group-hover:text-brand-dark">{model}</h3>
+            <p class="mt-2 text-sm font-semibold leading-relaxed text-ink">{voltage} · {energy} · {config}</p>
+            <p class="mt-1 text-sm leading-relaxed text-ink-muted">{dimensions} · {mass} · {bms}</p>
+            <span class="mt-auto pt-4 text-sm font-bold text-brand-dark">View specifications <span aria-hidden="true">→</span></span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section id="integration" class:list={[section, 'bg-surface-alt']} aria-labelledby="subsea-integration">
+      <div class={container}>
+        <h2 id="subsea-integration" class={heading}>{integrationTitle}</h2>
+        <div class="table-scroll mt-6" tabindex="0" role="region" aria-labelledby="subsea-integration">
+          <table class="w-full min-w-[42rem] text-left text-sm">
+            <thead class="bg-glacier-navy text-white">
+              <tr>
+                <th scope="col" class="w-1/5 p-4">Integration Architecture</th>
+                <th scope="col" class="w-1/4 p-4">Reference Models</th>
+                <th scope="col" class="p-4">Mechanical Boundary &amp; Electrical Engineering Scope</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200/70">
+              {hub.integration.map(([mode, models, scope]) => (
+                <tr class="align-top even:bg-surface-alt">
+                  <th scope="row" class="p-4 text-ink">{mode}</th>
+                  <td class="p-4 font-semibold text-ink">{models}</td>
+                  <td class="p-4 leading-relaxed text-ink-muted">{scope}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="platforms-rfq" class:list={[container, section, 'pb-0 lg:pb-0']} aria-labelledby="subsea-platforms">
+      <h2 id="subsea-platforms" class={heading}>05 Target Subsea Platforms, Quality Systems &amp; RFQ Engineering Checklist</h2>
+      <div class="mt-6 grid gap-5 md:grid-cols-2">
+        {[...hub.platforms, ['ISO Quality & Class 9 DG Export Delivery', hub.standard]].map(([title, detail]) => (
+          <article class={panel}>
+            <h3 class="text-lg font-bold text-glacier-navy">{title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">{detail}</p>
+          </article>
+        ))}
+        <article class={panel}>
+          <h3 class="text-lg font-bold text-glacier-navy">Subsea Project RFQ Checklist</h3>
+          <ul class="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-muted">
+            {hub.rfq.map(detail => <li>{detail}</li>)}
+          </ul>
+        </article>
+      </div>
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-5 rounded-2xl bg-glacier-navy p-6 text-white sm:p-8">
+        <p class="max-w-xl leading-relaxed">Send your hull dimensions, depth rating and mission load profile for prototype sizing or custom MD-SUB pack design.</p>
+        <div class="flex flex-wrap gap-3">
+          <a class="button-secondary" href={inquiry}>Subsea OEM &amp; Prototype Engineering <span aria-hidden="true">→</span></a>
+          <a class="button-secondary" href={featured.datasheetUrl} download>Download Rev 4.0 PDF</a>
+        </div>
+      </div>
+    </section>
+  </Fragment>
+</CategoryHubPage>
+
+<style>
+  .subsea-filter, .subsea-card { transition: color 240ms var(--ease-standard), background-color 240ms var(--ease-standard), border-color 240ms var(--ease-standard); }
+  [data-subsea-card][hidden] { display: none; }
+  #compare :global(tbody tr) { cursor: pointer; }
+  #compare :global(tbody th a) { display: inline-flex; min-height: 44px; align-items: center; }
+</style>
+
+<script>
+  const filters = document.querySelector<HTMLElement>('[data-subsea-filters]');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-subsea-card]'));
+  const status = document.querySelector('[data-lineup-status]');
+  if (filters) {
+    filters.hidden = false;
+    filters.classList.add('flex');
+    const buttons = filters.querySelectorAll<HTMLButtonElement>('[data-subsea-filter]');
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+        const active = button.dataset.subseaFilter;
+        for (const card of cards) card.hidden = active !== 'all' && card.dataset.subseaCard !== active;
+        if (status) status.textContent = cards.filter(card => !card.hidden).length + ' models shown';
+      });
+    }
+  }
+
+  // Keep the model link as the keyboard and no-JavaScript entry point.
+  document.querySelector('#compare tbody')?.addEventListener('click', event => {
+    if (!(event instanceof MouseEvent) || !(event.target instanceof Element) ||
+        event.target.closest('a') || window.getSelection()?.toString()) return;
+    event.target.closest('tr')?.querySelector<HTMLAnchorElement>('a')?.click();
+  });
+</script>

@@ -26,6 +26,77 @@ function field(p: ProductItem, row: string[], name: string) {
   return row[p.variants!.headers.indexOf(name)];
 }
 
+
+export const subseaHub = {
+  title: 'MD-SUB Series Deep-Sea & Subsea Vehicle Battery Systems',
+  featured: 'subsea-md-sub295',
+  overview: 'MD-SUB batteries serve untethered AUV/UUV platforms, 324 mm and 533 mm hull sections, ocean gliders and seabed instrumentation. Eight models cover 14.4–345.6 V (12–520 V custom) and 1.35–55.37 kWh (74.27 kWh for the 533 mm pair). Conformal packs reach up to 217 Wh/kg, with dual-rail isolation and CAN / RS485 smart BMS options.',
+  comparison: '01 Complete 8-Model Technical Specification Matrix (MD-SUB Series)',
+  columns: ['Model', 'Hull Class & Structural Form', 'Nominal Voltage', 'Rated Energy', 'Config.', 'Mass (Wh/kg)', 'Dimensions (mm) & BMS'],
+  rows: p => {
+    const value = (label: string) => requiredParam(p, new RegExp('^' + label + '$'));
+    return [[
+      value('Model'), value('Hull Class & Structural Form'), value('Nominal Voltage'), value('Rated Energy'),
+      value('Cell Configuration'), value('Mass & Specific Energy').replace(/ Wh\/kg.*\)/, ')'),
+      value('Dimensions').replace(/ mm$/, '') + ' · ' + value('Communication Interface').replace(/ Smart BMS$/, ''),
+    ]];
+  },
+  note: 'MD-SUB1493 mass (18.0 kg) includes its sealed stainless-steel pressure canister; dry-hull conformal modules achieve 173–217 Wh/kg at pack level. Custom voltage builds span 12 V / 24 V / 48 V / 110 V / 330 V / 520 V DC.',
+  standard: 'Produced under ISO 9001 & ISO 14001 certified management systems with 1–2 unit prototype build support. Model-specific UN38.3 test reports, MSDS, and Class 9 dangerous-goods sea/air packaging are arranged per order.',
+  rfq: [
+    'Wet self-pressure depth rating or dry pressure-hull inner diameter × length CAD',
+    'Propulsion bus voltage, continuous / peak kW and hotel load voltage / Wh',
+    'Target mass, center of gravity, buoyancy trim and connector pinout',
+    'Required BMS telemetry (CAN / RS485 / RS232) and export destination port',
+  ],
+  faqs: [
+    { question: 'How does the wet canister differ from a dry-hull conformal module?', answer: 'The sealed MD-SUB1493 canister is the pressure boundary and deploys in seawater. Dry-hull modules rely on the host pressure hull. Confirm proof pressure, seals and connector qualification for the selected assembly.' },
+    { question: 'How do dual-rail packs separate propulsion from avionics?', answer: 'MD-SUB324-345D and MD-SUB533-346D provide separate 345.6 V drive and 28.8 V or 18.0 V control rails, respectively. This architecture isolates thruster PWM transients from sensors and guidance electronics. Review grounding and isolation with the vehicle integrator.' },
+    { question: 'What makes up the 74.27 kWh 533 mm system?', answer: 'The 297.66 V MD-SUB295 supplies 55.37 kWh for propulsion. The 25.41 V MD-SUB533-25C supplies 18.90 kWh for hotel loads, avionics and recovery. Confirm the coordinated power and recovery design against the mission profile.' },
+    { question: 'Which 12–520 V custom builds and prototypes are available?', answer: 'Request 12, 24, 48, 110, 330 or 520 V DC builds for engineering review. Provide hull CAD, depth and mission loads to assess a 1–2 unit prototype, multi-branch outputs, optional polar heating or a pressure-compensated enclosure.' },
+  ],
+  guides: ['subsea-auv-rov-pressure-tolerant-battery-guide', 'subsea-battery-bms-rs485-can-penetrator-integration-guide', 'lithium-bess-export-compliance-un38-3-msds-guide'],
+  cases: ['subsea-marine-exploration'],
+  tool: 'Use the calculator for shore-side stationary storage only. Size subsea mission energy and pressure containment with the marine guide.',
+  metrics: [
+    ['Voltage Platforms', '14.4 – 345.6 V', 'Custom 12 V–520 V DC'],
+    ['Pack Energy Span', '1.35 – 55.37 kWh', '74.27 kWh 533mm Pair'],
+    ['Pack Specific Energy', 'Up to 217 Wh/kg', 'Conformal UUV Lobes'],
+    ['Hull Tiers & Telemetry', 'Ø128 / 324 / 533 mm', 'CAN & RS485 Smart BMS'],
+  ],
+  architecture: [
+    ['Isolated Dual-Rail Power', 'Dual-output modules (345.6V+28.8V and 345.6V+18V) and paired 533mm propulsion/hotel packs isolate high-current thruster PWM transients from sonar, DVL, INS, and guidance avionics.'],
+    ['Hull-Conformal High Fill', 'Circular disc sections (Ø455), semi-cylindrical D-hulls (Ø490), twin lobes, and axial tie-rod frames maximize kWh inside Ø180–Ø533 mm hulls while preserving vehicle roll/pitch trim.'],
+    ['Redundant Marine Smart BMS', 'Dual hardware + firmware protection (OV/UV, over-current, over-power, multi-point NTC thermal & active balancing) with fault logging, remote firmware upgrade, and CAN/RS485/RS232/UART interfaces.'],
+  ],
+  lineup: {
+    'subsea-md-sub1493': ['compact', 'Wet Hull'],
+    'subsea-md-sub5740': ['compact', '217 Wh/kg'],
+    'subsea-md-sub324-345d': ['324', '324 Dual'],
+    'subsea-md-sub324-58': ['324', '324 Twin'],
+    'subsea-md-sub533-295s': ['533', '533 Disc'],
+    'subsea-md-sub533-346d': ['533', '533 D-Hull'],
+    'subsea-md-sub295': ['533', '533 Drive'],
+    'subsea-md-sub533-25c': ['533', '533 Hotel'],
+  } as Record<string, ['compact' | '324' | '533', string]>,
+  integration: [
+    ['Self-Pressure-Bearing Wet Canister', 'MD-SUB1493 (14.4 V · 1.35 kWh)', 'Hermetically machined stainless-steel cylinder deployed directly in seawater; proof-pressure depth rating, O-ring seal grade, and wet-mate / subsea bulkhead connectors matched to project RFQ.'],
+    ['Dry-Hull Internal Conformal Sections', 'MD-SUB5740 / 324 Series / MD-SUB533-295S & 346D', 'High specific-energy modules (173–217 Wh/kg) engineered to slide into customer Ø180 mm, Ø324 mm, or Ø533 mm dry pressure hulls via stainless axial tie-rods and vibration-damped bulkheads.'],
+    ['Heavy 533mm Split Drive + Control', 'MD-SUB295 (55.37 kWh) + MD-SUB533-25C (18.90 kWh)', '74.27 kWh coordinated two-pack system for long-endurance extra-large UUVs: 297.66 V high-voltage propulsion keel pack paired with dedicated 25.41 V hotel/avionics pack for fail-safe recovery.'],
+    ['Custom 12 V–520 V Special Builds', '12V / 24V / 48V / 110V / 330V / 520V Custom', 'Bespoke cell + structure + BMS co-design including low-temperature self-heating (-H) polar packs, multi-branch outputs, and pressure-compensated enclosure engineering review upon CAD submission.'],
+  ],
+  platforms: [
+    ['Untethered AUV / UUV & Ocean Gliders', 'For autonomous survey AUVs, subsea pipeline inspection UUVs, ocean gliders and portable observation vehicles. Surface-umbilical tethered work ROVs without onboard battery storage are outside scope.'],
+    ['Seabed Landers, Sonar & Ocean Buoys', 'For benthic landers, acoustic hydrophone arrays, oceanographic data buoys and unmanned port vessels requiring ultra-low standby self-discharge and pulsed telemetry power.'],
+  ],
+} satisfies Hub & {
+  metrics: string[][];
+  architecture: string[][];
+  lineup: Record<string, ['compact' | '324' | '533', string]>;
+  integration: string[][];
+  platforms: string[][];
+};
+
 export const categoryHubs = {
   'low-voltage-ess': {
     title: '48V & 51.2V Residential Battery Storage',
@@ -56,34 +127,7 @@ export const categoryHubs = {
     cases: ['residential-solar-backup'],
     tool: 'Estimate nominal capacity for evening loads or backup, then compare the suggested bank with the inverter limits.',
   },
-  'marine-subsea': {
-    title: 'Marine & Subsea Battery Packs',
-    featured: 'subsea-md-sub295',
-    overview: 'MIDUI ENERGY supplies MD-SUB battery packs from 14.4 to 297.66 V and 1.35 to 55.37 kWh for subsea instruments, survey vehicles and propulsion. Our supply chain engineers coordinate joint smart manufacturing reviews of pressure housings, conformal packs and rigid frames against your mission depth, hull envelope and telemetry requirements.',
-    comparison: 'Select the pressure boundary and hull geometry',
-    columns: ['Model', 'Structure / duty', 'Voltage / energy', 'Cell layout', 'BMS interface', 'Dimensions', 'Mass'],
-    rows: p => [[
-      requiredParam(p, /^Model/),
-      p.slug === 'subsea-md-sub5740' ? 'Lightweight conformal pair · ~217 Wh/kg' : requiredParam(p, /^(Enclosure|Housing)/),
-      requiredParam(p, /^Nominal Voltage/), requiredParam(p, /^Cell Configuration/), requiredParam(p, /^Communication/),
-      requiredParam(p, /^Dimensions/), requiredParam(p, /^(Total )?Weight/),
-    ]],
-    note: 'MD-SUB5740 mass and energy cover both halves together. The 533 mm figure describes the target hull for MD-SUB295. Check the pack dimensions and clearance against the vehicle drawing.',
-    standard: 'The MD-SUB1493 encloses instrumentation power in a stainless pressure hull. MD-SUB5740 distributes mass in two conformal sections. MD-SUB295 uses a rigid frame for propulsion duty.',
-    rfq: [
-      'Specify operating depth, proof pressure, dwell time, pressure cycles and the vehicle pressure boundary.',
-      'Supply hull CAD, buoyancy target, connector drawing, wet-mate requirements and cable exits.',
-      'Send the mission power trace, peak duration, reserve, telemetry messages and acceptance test plan.',
-    ],
-    faqs: [
-      { question: 'What depth can the stainless housing withstand?', answer: 'The catalog gives no universal depth rating. Request the pressure test record for the exact housing, seals, feedthroughs, proof pressure and hold time.' },
-      { question: 'How is the MD-SUB5740 figure of about 217 Wh/kg calculated?', answer: 'Divide 2,320 Wh by the 10.7 kg total mass of the pair. Include any additional pressure vessel, mounting hardware and external cables in the installed mass budget.' },
-      { question: 'Can the pack voltage be tailored to the vehicle?', answer: 'The marine OEM platform covers 12–520 V DC for engineering review. Supply the motor drive and charger windows, isolation requirements and current limits at low state of charge.' },
-    ],
-    guides: ['subsea-auv-rov-pressure-tolerant-battery-guide', 'lithium-bess-export-compliance-un38-3-msds-guide', 'subsea-battery-bms-rs485-can-penetrator-integration-guide'],
-    cases: ['subsea-marine-exploration'],
-    tool: 'Use the calculator for shore-side stationary storage only. Size subsea mission energy and pressure containment with the marine guide.',
-  },
+  'marine-subsea': subseaHub,
   supercapacitors: {
     title: '48V 165F Supercapacitor Modules',
     featured: 'supercapacitor-48v-165f',

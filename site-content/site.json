@@ -66,9 +66,9 @@
     },
     {
       "slug": "marine-subsea",
-      "name": "Marine & Subsea ESS",
-      "shortName": "Marine & Subsea",
-      "description": "Compare the MD-SUB1493 stainless pressure housing, MD-SUB5740 conformal pair and MD-SUB295 533 mm pack. Confirm depth, connectors and mission duty for each build."
+      "name": "Deep-Sea & Subsea Batteries",
+      "shortName": "Subsea Batteries",
+      "description": "Compare 8 MD-SUB subsea battery systems from 14.4 to 345.6 V and 1.35 to 55.37 kWh across Ø128 wet canisters, 217 Wh/kg conformal UUV twins, and 324 mm / 533 mm hull packs."
     },
     {
       "slug": "supercapacitors",
@@ -116,7 +116,7 @@
     "copyright": "Copyright © 2026 Midui Energy Technology Co., Ltd. All Rights Reserved."
   },
   "geo": {
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-29",
     "foundingLocation": "Tianjin, China",
     "areaServed": [
       "Europe",
@@ -143,7 +143,7 @@
       },
       {
         "question": "What products does MIDUI ENERGY supply?",
-        "answer": "Our 25 product lines cover 48V and 51.2V home storage, three MD-SUB marine packs, the MD-SC48165 supercapacitor, MD-HS stacks, MD-HR racks, MD-CA and MD-CL cabinets, three LFP and UAV cells, 12V and 24V batteries and portable stations up to MD-P5000."
+        "answer": "Our 30 product lines cover 48V and 51.2V home storage, eight MD-SUB deep-sea and subsea vehicle battery packs, the MD-SC48165 supercapacitor, MD-HS stacks, MD-HR racks, MD-CA and MD-CL cabinets, three LFP and UAV cells, 12V and 24V batteries and portable stations up to MD-P5000."
       },
       {
         "question": "Can a battery charge and discharge at the same low temperature?",

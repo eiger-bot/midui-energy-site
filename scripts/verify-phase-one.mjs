@@ -12,13 +12,13 @@ const home = JSON.parse(read('site-content/home.json'));
 const { products, cases, insights, categories, comparisonMatrix } = catalog;
 const base = new URL(catalog.organization.website).origin;
 const order = ['low-voltage-ess', 'marine-subsea', 'supercapacitors', 'high-voltage-ci-ess', 'core-cells', '12v-24v-lifepo4', 'portable-power'];
-assert.deepEqual([products.length, cases.length, insights.length], [25, 6, 16]);
+assert.deepEqual([products.length, cases.length, insights.length], [30, 6, 16]);
 assert.deepEqual(categories.map((c) => c.slug), order);
 assert.deepEqual(home.featuredSection.cards.map((c) => c.link), order.map((slug) => '/products/' + slug + '/'));
 assert.deepEqual(categories.map(c => c.url), order.map(slug => base + '/products/' + slug + '/'));
 assert.deepEqual([...new Set(comparisonMatrix.map((r) => r.categorySlug))], order);
 assert.deepEqual(products.map((p) => p.category), order.flatMap((slug) => products.filter((p) => p.category === slug).map((p) => p.category)));
-assert.deepEqual(order.map(slug => products.filter(p => p.category === slug).length), [8, 3, 1, 4, 3, 4, 2]);
+assert.deepEqual(order.map(slug => products.filter(p => p.category === slug).length), [8, 8, 1, 4, 3, 4, 2]);
 assert.equal(products.filter(p => p.slug.startsWith('md-')).length, 18);
 assert.equal(products.filter(p => p.slug.startsWith('md-')).reduce((sum, p) => sum + p.variants.rows.length, 0), 55);
 assert.deepEqual(catalog.organization.sameAs, []);
@@ -55,7 +55,7 @@ for (const [, entry] of entries) {
   }
   pages.set(pathname, { url, html, main, lastmod, simulated });
 }
-assert.equal(pages.size, 58);
+assert.equal(pages.size, 63);
 assert.equal(pages.get('/privacy-policy/').simulated.slice(0, 10), '2026-12-09');
 for (const route of ['/', '/contact/', '/manufacturer/']) assert.equal(pages.get(route).main['@id'], base + '/#organization');
 for (const route of ['/products/', '/cases/', '/insights/']) assert.equal(pages.get(route).main['@id'], base + route + '#itemlist');
@@ -160,7 +160,7 @@ for (const p of products) {
     faqs++;
   }
 }
-assert.deepEqual([...sheets.values()].sort(), [1, 3, 3, 4, 6, 8]);
+assert.deepEqual([...sheets.values()].sort(), [1, 3, 4, 6, 8, 8]);
 assert.ok(products.find((p) => p.slug === 'md-cl-liquid-ci').quickFacts.some((f) => f.value === '100 kW AC – 125 kW AC'));
 const search = JSON.parse(dist('search-index.json'));
 assert.equal(search.length, products.length + cases.length + insights.length + additions.length);
@@ -180,7 +180,8 @@ for (const [slug, queries] of Object.entries(expected)) {
   for (const query of queries) assert.equal(searchItems(search, query)[0]?.url, '/products/' + slug + '/', query);
 }
 assert.deepEqual(searchItems(search, 'LiFePO₄'), searchItems(search, 'LiFePO4'));
-assert.deepEqual(new Set(searchItems(search, 'subsea').slice(0, 3).map((r) => r.url)), new Set(products.filter((p) => p.category === 'marine-subsea').map((p) => new URL(p.url).pathname)));
+const subseaUrls = products.filter(p => p.category === 'marine-subsea').map(p => new URL(p.url).pathname);
+assert.deepEqual(new Set(searchItems(search, 'MD-SUB').filter(r => r.type === 'Product').map(r => r.url)), new Set(subseaUrls));
 assert.match(dist('robots.txt'), /^User-agent: Applebot$/m);
 for (const file of ['_headers', '_routes.json']) assert.equal(dist(file), read('public/' + file));
 export { pages, base, catalog, additions, sheets };

@@ -1220,6 +1220,101 @@
       }
     ]
   },
+  "/images/products/subsea-md-sub324-345d.png": {
+    "width": 960,
+    "height": 640,
+    "webp": "/images/optimized/products/subsea-md-sub324-345d.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/subsea-md-sub324-345d-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/subsea-md-sub324-345d-800w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/optimized/products/subsea-md-sub324-345d.webp"
+      }
+    ]
+  },
+  "/images/products/subsea-md-sub324-58.png": {
+    "width": 960,
+    "height": 640,
+    "webp": "/images/optimized/products/subsea-md-sub324-58.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/subsea-md-sub324-58-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/subsea-md-sub324-58-800w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/optimized/products/subsea-md-sub324-58.webp"
+      }
+    ]
+  },
+  "/images/products/subsea-md-sub533-25c.png": {
+    "width": 960,
+    "height": 540,
+    "webp": "/images/optimized/products/subsea-md-sub533-25c.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/subsea-md-sub533-25c-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/subsea-md-sub533-25c-800w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/optimized/products/subsea-md-sub533-25c.webp"
+      }
+    ]
+  },
+  "/images/products/subsea-md-sub533-295s.png": {
+    "width": 960,
+    "height": 720,
+    "webp": "/images/optimized/products/subsea-md-sub533-295s.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/subsea-md-sub533-295s-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/subsea-md-sub533-295s-800w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/optimized/products/subsea-md-sub533-295s.webp"
+      }
+    ]
+  },
+  "/images/products/subsea-md-sub533-346d.png": {
+    "width": 960,
+    "height": 640,
+    "webp": "/images/optimized/products/subsea-md-sub533-346d.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/subsea-md-sub533-346d-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/subsea-md-sub533-346d-800w.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/optimized/products/subsea-md-sub533-346d.webp"
+      }
+    ]
+  },
   "/images/products/subsea-md-sub5740.png": {
     "width": 1264,
     "height": 848,

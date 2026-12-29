@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageBanner from '@/components/PageBanner.astro';
 import OptimizedImage from '@/components/OptimizedImage.astro';
+import { subseaHub } from '@/data/category-hubs';
 import { getAllProducts, getSiteConfig } from '@/lib/content';
 import { CATEGORY_COMPARISON_MATRIX, buildProductCatalogSchema } from '@/lib/geo';
 
@@ -9,6 +10,14 @@ const site = getSiteConfig();
 const products = getAllProducts();
 const categories = site.productCategories;
 const catalogJsonLd = buildProductCatalogSchema(products, site);
+const subseaProducts = products.filter(product => product.category === 'marine-subsea');
+const subseaDatasheet = subseaProducts[0].datasheetUrl;
+const subseaMetrics = [
+  '14.4–345.6 V (Custom 12–520 V DC)',
+  '1.35–55.37 kWh (74.27 kWh 533mm Pair)',
+  subseaHub.metrics[2][1],
+  'Ø128 Wet Hull / 324mm / 533mm',
+];
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
@@ -46,6 +55,22 @@ const breadcrumbs = [
       </div>
     </div>
   </nav>
+
+  <section class="bg-surface-alt pb-8" aria-labelledby="subsea-section-title">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="rounded-2xl bg-glacier-navy px-5 py-7 text-white shadow-surface sm:p-8 lg:p-10">
+        <p class="text-xs font-bold uppercase tracking-wider text-sky-200">Dedicated Subsea &amp; UUV Power Section · DS-MD-SUB-SERIES-EN (Rev 4.0)</p>
+        <h2 id="subsea-section-title" class="mt-3 max-w-4xl text-2xl font-extrabold tracking-tight sm:text-3xl">{subseaHub.title}</h2>
+        <ul class="mt-5 grid gap-2 text-sm font-semibold text-slate-100 sm:grid-cols-2 lg:grid-cols-4">
+          {subseaMetrics.map(metric => <li class="rounded-xl bg-white/10 px-4 py-3">{metric}</li>)}
+        </ul>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a class="button-secondary" href="/products/marine-subsea/">Open Subsea Battery Hub ({subseaProducts.length} Models) <span aria-hidden="true">→</span></a>
+          <a class="inline-flex min-h-11 items-center rounded-xl px-5 py-2.5 text-sm font-bold text-white ring-1 ring-inset ring-white/40 hover:bg-white/10" href={subseaDatasheet} download>Download Rev 4.0 PDF</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Keep in-page filtering, including links bookmarked before the category pages existed. -->
   <section class="bg-white/95 shadow-xs backdrop-blur-xl md:sticky md:top-20 z-30">

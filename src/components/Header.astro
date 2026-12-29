@@ -22,8 +22,12 @@ const productGroups: [string, [string, string, string][]][] = [
     ["/products/md-hs-hv-stack/","MD-HS High-Voltage Stacks","153.6–512 V · 3–10 modules per stack"],
     ["/products/md-cl125-261/","MD-CL125-261 Engineering Guide","125 kW AC · 261.25 kWh liquid-cooled BESS"],
   ]],
-  ["Specialty Power & Core Cells", [
-    ["/products/marine-subsea/","Marine & Subsea ESS","MD-SUB pressure housings & 533 mm packs"],
+  ["Subsea & UUV Batteries", [
+    ["/products/marine-subsea/", "Deep-Sea & Subsea Batteries", "Complete 8-model MD-SUB matrix · 14.4–345.6 V"],
+    ["/products/marine-subsea/#lineup", "Wet Canister & 324mm UUV Packs", "Ø128 SS canister, 217 Wh/kg twin & 324 mm packs"],
+    ["/products/marine-subsea/#integration", "533mm UUV & 12–520V Custom", "Disc, D-hull & 74.27 kWh drive + hotel pair"],
+  ]],
+  ["Supercapacitors & Core Cells", [
     ["/products/supercapacitors/","Supercapacitors","48V 165F EDLC · 1,990 A peak module"],
     ["/products/core-cells/","Core LFP & UAV Pouch Cells","100/314Ah LFP & −40°C UAV pouch cell"],
   ]],
@@ -79,9 +83,9 @@ const isActive = (prefix: string) => {
             class="group inline-flex min-h-11 w-7 xl:w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl transition-colors hover:bg-slate-400/15">
             <svg aria-hidden="true" class="size-3.5 transition-transform group-aria-expanded:rotate-180" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m5 8 5 5 5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
           </button>
-          <div id="product-menu" class="nav-panel absolute top-full z-10 left-1/2 w-[54rem] max-w-[calc(100vw-2rem)] -translate-x-1/2 whitespace-normal" inert>
+          <div id="product-menu" class="nav-panel absolute top-full z-10 left-1/2 w-[68rem] max-w-[calc(100vw-2rem)] -translate-x-1/2 whitespace-normal" inert>
             <div class="max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-2xl border border-slate-200/70 bg-white/98 text-ink shadow-[0_20px_50px_rgba(11,31,51,0.14)] backdrop-blur-xl p-5">
-              <div class="grid grid-cols-3 gap-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
                 {productGroups.map(([heading, items]) => (
                   <div class="rounded-2xl bg-surface-alt p-2">
                     <p class="px-3 py-2 text-xs font-bold text-ink-muted">{heading}</p>
@@ -185,7 +189,7 @@ const isActive = (prefix: string) => {
           id="site-search-input"
           type="text"
           aria-label="Search products and articles"
-          placeholder="Search models (e.g. MD-CL125-261, 314Ah cell, 48V supercapacitor, subsea, MD-LS15P)..."
+          placeholder="Search models (e.g. MD-CL125-261, 314Ah cell, 48V supercapacitor, MD-SUB324-345D, subsea, MD-LS15P)..."
           class="w-full min-h-11 pl-4 pr-12 py-3 rounded-xl border border-slate-300 focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none text-sm"
           autocomplete="off"
         />

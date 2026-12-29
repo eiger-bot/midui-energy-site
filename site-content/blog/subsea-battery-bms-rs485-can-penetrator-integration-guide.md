@@ -3,16 +3,21 @@ title: "Subsea Battery BMS Telemetry and Penetrator Integration Guide"
 seoTitle: "Subsea Battery BMS & Penetrator Wiring Guide | MIDUI ENERGY"
 slug: "subsea-battery-bms-rs485-can-penetrator-integration-guide"
 date: "2026-12-24"
-updatedDate: "2026-12-24"
+updatedDate: "2026-12-29"
 category: "Marine & Subsea"
 author: "MIDUI Engineering Team"
 image: "/images/products/subsea-md-sub1493.png"
 imageAlt: "MIDUI ENERGY MD-SUB1493 cylindrical stainless-steel subsea battery pressure housing"
-excerpt: "Integrate 14.4 V, 57.6 V or 297.66 V subsea batteries with an electronics module, isolated RS485 or CAN, pressure penetrators and reserve power."
+excerpt: "Integrate MD-SUB wet canisters, dry-hull dual-rail packs or a 533 mm drive and hotel pair with RS485, CAN and pressure penetrators."
 relatedProductSlugs:
   - "subsea-md-sub1493"
   - "subsea-md-sub5740"
+  - "subsea-md-sub324-345d"
+  - "subsea-md-sub324-58"
+  - "subsea-md-sub533-295s"
+  - "subsea-md-sub533-346d"
   - "subsea-md-sub295"
+  - "subsea-md-sub533-25c"
 takeaways:
   - "MD-SUB1493 uses a 14.4 V, 1.35 kWh pack in a sealed pressure hull with RS485 telemetry."
   - "MD-SUB5740 combines two 1.16 kWh modules for 2.32 kWh nominal total. Confirm the approved 57.6 V power and RS485 supervision topology."
@@ -26,11 +31,18 @@ Define the DC power path, data interface and pressure boundary between the batte
 
 | Model | Nominal voltage and energy | Cell layout | Catalog BMS interface | Integration envelope |
 | --- | --- | --- | --- | --- |
-| [MD-SUB1493](/products/subsea-md-sub1493/) | 14.4 V · 1.35 kWh | 4S19P | RS485 Smart BMS | Sealed stainless-steel pressure hull, Ø128 × 523 mm, 18 kg |
-| [MD-SUB5740](/products/subsea-md-sub5740/) | 57.6 V · 1.16 kWh × 2, 2.32 kWh total | 16S6P × 2 | RS485 Smart BMS | Conformal pair, Ø180 × 123 × 415 mm, 10.7 kg total, ~217 Wh/kg |
-| [MD-SUB295](/products/subsea-md-sub295/) | 297.66 V · 55.37 kWh | 82S3P | CAN + RS485 Smart BMS | Rigid frame for a 533 mm host hull, 1,480 × 417 × 320 mm, 305.9 kg, ~181 Wh/kg |
+| [MD-SUB1493](/products/subsea-md-sub1493/) | 14.4 V · 1.35 kWh | 4S19P | RS485 Smart BMS | Wet Hull · Self-pressure-bearing SS canister, Ø128 × 523 mm, 18.0 kg |
+| [MD-SUB5740](/products/subsea-md-sub5740/) | 57.6 V · 1.16 kWh × 2 (2.32 kWh) | 16S6P × 2 | RS485 Smart BMS | Compact UUV · Lightweight conformal twin, 180 × 123 × 415 mm, 10.7 kg |
+| [MD-SUB324-345D](/products/subsea-md-sub324-345d/) | 345.6 V + 28.8 V · 6.9 + 0.4 kWh (7.30 kWh) | 96S4P + 8S3P | RS485 Smart BMS | 324mm Dual · Integrated drive + control section, 235 × 205 × 505 mm, 38.0 kg |
+| [MD-SUB324-58](/products/subsea-md-sub324-58/) | 58.08 V · 5.57 kWh | 16S19P × 2 | CAN Smart BMS | 324mm Class · Twin cylindrical parallel pack, Ø235 × 623 mm, 49.0 kg |
+| [MD-SUB533-295S](/products/subsea-md-sub533-295s/) | 295.2 V · 7.10 kWh | 82S5P | CAN + RS485 Smart BMS | 533mm Class · High-density circular disc section, Ø455 × 210 mm, 36.3 kg |
+| [MD-SUB533-346D](/products/subsea-md-sub533-346d/) | 345.6 V + 18.0 V · 12.44 + 0.96 kWh (13.40 kWh) | 96S12P + 5S16P | RS485 + CAN Smart BMS | 533mm Dual · Semi-cylindrical D-hull + top box, Ø490 × 530 mm, 77.5 kg |
+| [MD-SUB295](/products/subsea-md-sub295/) | 297.66 V · 55.37 kWh | 82S3P | CAN + RS485 Smart BMS | 533mm Drive · Heavy-duty keel propulsion pack, 1,480 × 417 × 320 mm, 305.9 kg |
+| [MD-SUB533-25C](/products/subsea-md-sub533-25c/) | 25.41 V · 18.90 kWh | 7S12P | CAN Smart BMS | 533mm Hotel · Companion control & sensor pack, 520 × 370 × 331 mm, 98.6 kg |
 
 MD-SUB1493 suits instrumentation loads such as a seabed observatory, lander or low-power SEM. MD-SUB5740 distributes energy and mass across two conformal modules. MD-SUB295 serves a higher-voltage propulsion application, with the vehicle integrator defining the actual pressure boundary around the frame.
+
+For integrated dual rails, MD-SUB324-345D separates 345.6 V propulsion from 28.8 V avionics, and MD-SUB533-346D uses an isolated 18.0 V control box. In the 74.27 kWh split system, MD-SUB533-25C powers hotel loads from a dedicated 25.41 V bus paired with MD-SUB295 propulsion. Confirm pinout, grounding and fault response for each rail or pack.
 
 ## Design the telemetry path through the pressure boundary
 
@@ -78,9 +90,9 @@ Review enclosure selection in the [subsea pressure boundary guide](/insights/sub
 
 ## Frequently Asked Questions
 
-### Do all three models provide CAN telemetry?
+### Which MD-SUB models provide CAN telemetry?
 
-MD-SUB295 lists CAN and RS485. MD-SUB1493 and MD-SUB5740 list RS485, so an SEM with a CAN-only interface needs an approved gateway or custom interface.
+MD-SUB324-58 and MD-SUB533-25C list CAN. MD-SUB533-295S, MD-SUB533-346D and MD-SUB295 list both CAN and RS485. MD-SUB1493, MD-SUB5740 and MD-SUB324-345D list RS485. For those three models, a CAN-only SEM needs an approved gateway or custom interface.
 
 ### Does RS485 determine the BMS register map?
 

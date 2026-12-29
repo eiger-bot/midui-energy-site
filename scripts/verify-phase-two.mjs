@@ -41,6 +41,11 @@ const hrefs = node => all(node, 'a').map(a => attr(a, 'href')).filter(Boolean);
 const section = (node, id) => one(node, el => attr(el, 'id') === id, id);
 const productUrl = slug => '/products/' + slug + '/';
 const pdfLinks = node => hrefs(node).filter(url => url.startsWith('/datasheets/'));
+const officialSubsea = '/datasheets/midui-md-sub-marine-subsea-battery-datasheet.pdf';
+const subseaModels = [
+  'MD-SUB1493', 'MD-SUB5740', 'MD-SUB324-345D', 'MD-SUB324-58',
+  'MD-SUB533-295S', 'MD-SUB533-346D', 'MD-SUB295', 'MD-SUB533-25C',
+];
 const products = catalog.products.map(p => JSON.parse(read('site-content/products/' + p.slug + '.json')));
 const files = list('dist');
 const paths = new Set(files.map(path => path.slice(4)));
@@ -131,7 +136,7 @@ for (const [path, { dom }] of documents) {
     }
   }
 }
-assert.equal(publicPaths.length, 58);
+assert.equal(publicPaths.length, 63);
 assert.deepEqual(new Set(publicPaths), new Set(pages.keys()), 'sitemap must match the actual HTML tree');
 const mains = new Map(), graphs = new Map();
 for (const [path, {dom}] of documents) {
@@ -190,7 +195,8 @@ for (const {slug} of catalog.categories) {
   assert.equal(list.numberOfItems, members.length);
   assert.deepEqual(list.itemListElement.map(item => item.url), members.map(p => base + productUrl(p.slug)));
   const wordCount = text(one(main, has('data-overview'), path)).split(/\s+/).length;
-  assert.ok(wordCount >= 40 && wordCount <= 70, path + ' · ' + wordCount + ' words');
+  const [minWords, maxWords] = slug === 'marine-subsea' ? [45, 65] : [40, 70];
+  assert.ok(wordCount >= minWords && wordCount <= maxWords, path + ' · ' + wordCount + ' words');
   const table = one(main, has('data-engineering-table'), path);
   const rows = all(one(table, 'tbody', path), 'tr');
   assert.ok(rows.length >= 3, path);
@@ -204,6 +210,13 @@ for (const {slug} of catalog.categories) {
     assert.ok(text(table).includes('6.40 kW (125 A breaker)'));
   }
   if (slug === 'core-cells') assert.ok(text(table).includes('≥320 Wh/kg') && text(table).includes('−40°C'));
+  if (slug === 'marine-subsea') {
+    assert.deepEqual(rows.map(row => text(one(row, 'th', path))), subseaModels);
+    assert.deepEqual(hrefs(table), members.map(p => productUrl(p.slug)));
+    for (const id of ['compare', 'architecture', 'lineup', 'integration', 'platforms-rfq']) section(main, id);
+    assert.equal(all(main, has('data-subsea-filter')).length, 4);
+    assert.ok(hrefs(main).includes('/contact/?product=MD-SUB%20Series%20Subsea%20Battery%20Systems'));
+  }
   const cards = one(main, has('data-product-cards'), path);
   assert.deepEqual(hrefs(cards), members.map(p => productUrl(p.slug)));
   assert.ok(pdfLinks(main).includes(members[0].datasheetUrl), path);
@@ -265,34 +278,64 @@ for (const dir of ['public', 'dist']) {
 for (const url of pdfUrls) {
   const doc = pdfDocs[pdfUrls.indexOf(url)];
   const members = products.filter(p => p.datasheetUrl === url);
-  assert.equal(doc.pages.length, sheets.get(url), url);
+  const official = url === officialSubsea;
+  assert.equal(doc.pages.length, official ? 2 : sheets.get(url), url);
   checkPublicText(doc.metadata, url);
   for (const [i, page] of doc.pages.entries()) {
     const member = members[i];
     assert.ok(page.images >= 2 && page.text.length > 500, url + ' page ' + (i + 1));
     const normalized = page.text.replace(/\s+/g, ' ');
     checkPublicText(normalized + ' ' + page.links.join(' '), url + ' page ' + (i + 1));
-    assert.ok(page.links.includes(base + productUrl(member.slug)), member.slug);
-    const compact = normalized.replace(/\s+/g, '');
-    const values = [...member.parameters.map(p => p.value), ...(member.variants?.rows.flat() ?? [])];
-    for (const value of values) assert.ok(compact.includes(value.replace(/\s+/g, '')), member.slug + ' → ' + value);
+    if (!official) {
+      assert.ok(page.links.includes(base + productUrl(member.slug)), member.slug);
+      const compact = normalized.replace(/\s+/g, '');
+      const values = [...member.parameters.map(p => p.value), ...(member.variants?.rows.flat() ?? [])];
+      for (const value of values) assert.ok(compact.includes(value.replace(/\s+/g, '')), member.slug + ' → ' + value);
+    }
     pdfPages++;
   }
   const pdf = bytes('public' + url);
   assert.ok(pdf.length > 10000 && pdf.subarray(0, 5).toString() === '%PDF-' && pdf.subarray(-64).includes('%%EOF'), url);
   assert.ok(bytes('dist' + url).equals(pdf), 'Published PDF differs ' + url);
   pdfBytes += pdf.length;
+  if (official) {
+    assert.equal(pdf.length, 562619, url);
+    const combined = doc.pages.map(page => page.text).join(' ').replace(/\s+/g, ' ');
+    for (const value of ['DS-MD-SUB-SERIES-EN', 'Rev 4.0 · 2026-12', '74.27 kWh', '217 Wh/kg', '520 V DC']) {
+      assert.ok(combined.includes(value), url + ' → ' + value);
+    }
+    const matrixStart = doc.pages[0].text.split('Complete 8-Model Technical Specification Matrix')[1];
+    assert.ok(matrixStart, url + ' · missing technical specification matrix');
+    const matrixText = matrixStart.split('*Note on Mass & Geometry')[0];
+    const matrixRows = matrixText.split(/\b(MD-SUB[\dA-Z-]+)\b/).slice(1);
+    assert.deepEqual(matrixRows.filter((_, i) => i % 2 === 0), subseaModels);
+    assert.equal(members.length, subseaModels.length);
+    for (const [i, member] of members.entries()) {
+      const parameters = new Map(member.parameters.map(({ label, value }) => [label, value]));
+      assert.equal(parameters.get('Model'), subseaModels[i]);
+      assert.ok(combined.includes(subseaModels[i]), url + ' → ' + subseaModels[i]);
+      const values = [
+        parameters.get('Nominal Voltage'), parameters.get('Rated Energy'), parameters.get('Cell Configuration'),
+        parameters.get('Dimensions').replace(/ mm$/, ''), parameters.get('Communication Interface').replace(/ Smart BMS$/, ''),
+        parameters.get('Mass & Specific Energy').replace(/ Wh\/kg.*\)/, ')'),
+      ];
+      const compact = matrixRows[i * 2 + 1].replace(/\s+/g, '');
+      for (const value of values) assert.ok(compact.includes(value.replace(/\s+/g, '')), member.slug + ' → ' + value);
+    }
+  }
   // Source sheets are ignored by Git, so a fresh checkout can still verify the public PDFs.
   const source = '.datasheet-build/' + url.split('/').at(-1).replace(/\.pdf$/, '.html');
   if (!existsSync(file(source))) continue;
   const html = read(source);
   assert.match(html, /@page\s*\{\s*size:\s*A4;\s*margin:\s*10mm 12mm;/);
   assert.doesNotMatch(html, /verdant|<img\b[^>]*src="(?!data:)/i);
-  assert.equal(html.match(/src="data:image\/svg\+xml;base64,/g)?.length, sheets.get(url));
-  assert.equal(html.match(/src="data:image\/png;base64,/g)?.length, sheets.get(url));
+  // An existing offline preview of the old three-model sheet can be retained locally.
+  const htmlModels = official ? 3 : sheets.get(url);
+  assert.equal(html.match(/src="data:image\/svg\+xml;base64,/g)?.length, htmlModels);
+  assert.equal(html.match(/src="data:image\/png;base64,/g)?.length, htmlModels);
   htmlSheets++;
 }
-assert.ok(htmlSheets === 0 || htmlSheets === 6);
+assert.ok([0, 5, 6].includes(htmlSheets));
 const flagship = mains.get('/products/md-cl125-261/');
 const series = pages.get('/products/md-cl-liquid-ci/').main;
 assert.equal(series.hasVariant.find(v => v.mpn === 'MD-CL125-261')['@id'], pages.get('/products/md-cl125-261/').main['@id']);

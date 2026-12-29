@@ -1,41 +1,77 @@
 {
   "slug": "subsea-md-sub295",
-  "order": 22,
-  "updatedDate": "2026-12-15",
+  "order": 26,
+  "updatedDate": "2026-12-29",
   "category": "marine-subsea",
-  "categoryLabel": "Marine & Subsea ESS",
-  "model": "MD-SUB295 · 533mm Subsea Power Pack",
+  "categoryLabel": "Deep-Sea & Subsea Batteries",
+  "model": "MD-SUB295 · 533mm Heavy Keel Propulsion Pack",
   "chemistry": "Lithium-based (exact cell chemistry unspecified)",
-  "productTypeLabel": "marine/subsea lithium battery pack",
-  "shortTagline": "High-Voltage Flagship 533mm Hull Propulsion Pack (297.66V · 55.37 kWh · ~181 Wh/kg · 82S3P · CAN + RS485) for Large Offshore Underwater Platforms.",
+  "productTypeLabel": "subsea lithium battery pack",
+  "shortTagline": "A 297.66 V, 55.37 kWh keel pack for 533 mm UUV propulsion and the 74.27 kWh split system.",
   "image": "/images/products/subsea-md-sub295.png",
-  "imageAlt": "MIDUI ENERGY MD-SUB295 533mm High-Voltage 55.37kWh Subsea Propulsion Power Pack",
-  "imageCaption": "Flagship 533mm hull high-voltage subsea power pack delivering 55.37 kWh with dual CAN + RS485 BMS.",
-  "seoTitle": "MD-SUB295 297.66V 55.37 kWh Subsea Power Pack | MIDUI ENERGY",
-  "seoDescription": "MD-SUB295 is a 297.66V 55.37 kWh propulsion battery for 533 mm subsea hulls, with 82S3P cells, CAN and RS485 BMS, and about 181 Wh/kg pack energy density.",
+  "imageAlt": "MIDUI ENERGY MD-SUB295 533mm Heavy Keel Propulsion Pack",
+  "imageCaption": "MD-SUB295 in a 533 mm propulsion keel pack.",
+  "seoTitle": "MD-SUB295 55.37 kWh Subsea Propulsion Pack | MIDUI ENERGY",
+  "seoDescription": "MD-SUB295: 297.66 V, 55.37 kWh and 181 Wh/kg in a 533 mm propulsion keel pack with CAN + RS485 Smart BMS.",
   "highlights": [
-    "Flagship 55.37 kWh high-voltage propulsion battery pack (297.66V nominal, 82S3P) tailored for standard 533mm underwater hulls.",
-    "High pack-level energy density (~181 Wh/kg at 305.9 kg) engineered for long-range offshore underwater vehicles and subsea stations.",
-    "Dual-protocol industrial smart BMS (CAN + RS485) providing real-time insulation monitoring, thermal telemetry, and fault protection.",
-    "Rigid structural marine frame (1,480 × 417 × 320 mm) designed for shock, vibration, and rapid module maintenance.",
-    "Review interface drawings, pressure protection and test evidence for the intended vehicle with MIDUI ENERGY and its joint manufacturing partners."
+    "Heavy-duty 533 mm keel propulsion pack (pairs with MD-SUB533-25C for a 74.27 kWh split UUV system).",
+    "297.66 V nominal and 55.37 kWh rated in a 82S3P cell configuration.",
+    "1,480 × 417 × 320 mm envelope, 305.9 kg and 181 Wh/kg at pack level.",
+    "CAN + RS485 Smart BMS for vehicle telemetry."
   ],
   "parameters": [
-    { "label": "Model", "value": "MD-SUB295" },
-    { "label": "Application Tier", "value": "533mm Hull Flagship Subsea Propulsion Pack (~181 Wh/kg)" },
-    { "label": "Nominal Voltage / Energy", "value": "297.66 V · 55.37 kWh" },
-    { "label": "Cell Configuration", "value": "82S3P" },
-    { "label": "Communication Interface", "value": "CAN + RS485 Smart BMS" },
-    { "label": "Housing & Integration", "value": "Rigid marine frame for a 533 mm hull. Confirm the vehicle pressure boundary separately." },
-    { "label": "Dimensions (L × W × H)", "value": "1,480 × 417 × 320 mm" },
-    { "label": "Weight", "value": "305.9 kg" },
-    { "label": "Target Platforms", "value": "Large Offshore UUV / AUV Hulls, Subsea Work-Class Platforms & Underwater Power Modules" }
+    {
+      "label": "Model",
+      "value": "MD-SUB295"
+    },
+    {
+      "label": "Hull Class & Structural Form",
+      "value": "533mm Drive · Heavy-duty keel propulsion pack"
+    },
+    {
+      "label": "Nominal Voltage",
+      "value": "297.66 V"
+    },
+    {
+      "label": "Rated Energy",
+      "value": "55.37 kWh"
+    },
+    {
+      "label": "Cell Configuration",
+      "value": "82S3P"
+    },
+    {
+      "label": "Mass & Specific Energy",
+      "value": "305.9 kg (181 Wh/kg)"
+    },
+    {
+      "label": "Dimensions",
+      "value": "1,480 × 417 × 320 mm"
+    },
+    {
+      "label": "Communication Interface",
+      "value": "CAN + RS485 Smart BMS"
+    },
+    {
+      "label": "Integration Mode",
+      "value": "Heavy-duty 533 mm keel propulsion pack (pairs with MD-SUB533-25C for a 74.27 kWh split UUV system)"
+    }
   ],
-  "notes": "Custom strings up to 520 V DC and pressure-compensated oil-filled enclosures require separate engineering review. Confirm the pressure boundary, test plan, connectors and certification scope in the project RFQ.",
+  "notes": "Review keel supports, center of gravity and the vehicle pressure boundary. Budget the propulsion loads separately from the MD-SUB533-25C hotel and avionics loads.",
   "datasheetUrl": "/datasheets/midui-md-sub-marine-subsea-battery-datasheet.pdf",
-  "datasheetLabel": "MD-SUB Marine & Subsea Battery Datasheet (PDF)",
-  "relatedProductSlugs": ["subsea-md-sub5740", "subsea-md-sub1493", "cell-35-5ah-md-uav35-5"],
-  "relatedArticleSlugs": ["subsea-auv-rov-pressure-tolerant-battery-guide", "lithium-bess-export-compliance-un38-3-msds-guide", "subsea-battery-bms-rs485-can-penetrator-integration-guide"],
-  "relatedCaseSlugs": ["subsea-marine-exploration"],
+  "datasheetLabel": "MD-SUB Series Deep-Sea & Subsea Battery Datasheet (PDF)",
+  "relatedProductSlugs": [
+    "subsea-md-sub533-25c",
+    "subsea-md-sub533-346d",
+    "subsea-md-sub533-295s"
+  ],
+  "relatedArticleSlugs": [
+    "subsea-auv-rov-pressure-tolerant-battery-guide",
+    "subsea-battery-bms-rs485-can-penetrator-integration-guide",
+    "lithium-bess-export-compliance-un38-3-msds-guide"
+  ],
+  "relatedCaseSlugs": [
+    "subsea-marine-exploration"
+  ],
   "showCalculatorLink": false
 }

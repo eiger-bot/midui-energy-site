@@ -106,7 +106,7 @@ export interface HomeContent {
       image: string;
       imageAlt: string;
       link: string;
-      group: 'core-bess' | 'specialty';
+      group: 'core-bess' | 'subsea' | 'specialty';
       badge: string;
       ctaText: string;
     }>;

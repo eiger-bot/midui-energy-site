@@ -12,12 +12,15 @@ const output = path.join(root, 'public/datasheets');
 const read = file => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
 const site = read('site-content/site.json');
 const categories = site.productCategories.map(c => c.slug);
+// The approved two-page Rev 4.0 series sheet is supplied as a release asset.
+const officialSubsea = '/datasheets/midui-md-sub-marine-subsea-battery-datasheet.pdf';
 const products = fs.readdirSync(path.join(root, 'site-content/products'))
   .filter(f => f.endsWith('.json')).map(f => read('site-content/products/' + f))
   .sort((a, b) => categories.indexOf(a.category) - categories.indexOf(b.category) || a.order - b.order);
 const groups = new Map();
 for (const product of products) {
   if (!/^\/datasheets\/midui-[a-z0-9-]+\.pdf$/.test(product.datasheetUrl)) throw Error('Unexpected datasheet path for ' + product.slug);
+  if (product.datasheetUrl === officialSubsea) continue;
   if (!groups.has(product.datasheetUrl)) groups.set(product.datasheetUrl, []);
   groups.get(product.datasheetUrl).push(product);
 }
@@ -31,10 +34,6 @@ const guidance = {
   'low-voltage-ess': [
     'For solar self-consumption and backup loads, check both usable energy and the inverter’s continuous and starting currents.',
     'Send the inverter model, firmware, pinout and intended parallel count. Confirm the BMS protocol, cable protection and applicable test reports for the selected model.',
-  ],
-  'marine-subsea': [
-    'Match the hull envelope and payload budget to mission energy. Include sensors, propulsion, standby time and return reserve in the duty profile.',
-    'The marine custom platform spans 12–520 V DC. Specify the pressure boundary, operating depth, connector drawings and acceptance tests for each build.',
   ],
   supercapacitors: [
     'For regenerative braking, wind pitch control or a hybrid storage system, assign short power pulses to the EDLC and sustained energy delivery to the battery.',
@@ -78,9 +77,6 @@ const applications = {
   'md-r48-rack': 'The MD-R48100 supplies 4.8 kWh nominal and 4.4 kWh usable energy for 48 V telecom racks and hybrid inverters. Check the 54.75 V charge limit.',
   'md-r51-lv-rack': 'Compare 5.12 and 10.24 kWh IP54 rack batteries for 51.2 V inverter banks. Both deliver up to 100 A, with different charge currents and rack depths.',
   'md-wb-ip65-wall': 'Compare MD-WB IP65 batteries from 5.12 to 16.08 kWh for outdoor wall or floor mounting. Specify optional heating and verify the inverter protocol.',
-  'subsea-md-sub1493': 'For subsea instrumentation, allow for sensor standby and data transmission between service visits. Match the cylindrical housing and feedthroughs to the instrument frame.',
-  'subsea-md-sub5740': 'For a weight-sensitive underwater vehicle, allocate space for both conformal packs. Use their combined mass and energy when checking trim and mission endurance.',
-  'subsea-md-sub295': 'For large underwater platforms, check propulsion demand and reserve energy across the mission. Verify the mounting frame and vehicle pressure boundary separately.',
   'cell-100ah-md-lfp100': 'For a high-current pack, separate the sustained load from starting pulses. Verify heat rejection, interconnect losses and the recovery interval between pulses.',
   'cell-314ah-md-lfp314': 'For stationary storage, compare usable energy per string at the intended power rate. Check cell matching and cycle test conditions before projecting pack service life.',
   'cell-35-5ah-md-uav35-5': 'For cold-weather UAV projects, verify retained capacity at the mission current. Include interconnects, protection and enclosure mass in the flight battery budget.',
@@ -93,10 +89,6 @@ function comparison(product, group) {
     const item = p.parameters.find(v => pattern.test(v.label));
     if (!item) throw Error('Missing comparison field ' + pattern + ' for ' + p.slug);
     return item.value;
-  };
-  if (product.category === 'marine-subsea') return {
-    title: 'Marine series comparison', headers: ['Model', 'Nominal voltage / energy', 'Configuration', 'Mass'],
-    rows: group.map(p => [/^Model$/, /^Nominal Voltage/, /^Cell Configuration/, /Weight$/].map(k => parameter(p, k))),
   };
   if (product.category === 'core-cells') return {
     title: 'Cell series comparison', headers: ['Model', 'Nominal voltage / capacity / energy', 'Mass', 'Cycle life'],
@@ -184,7 +176,8 @@ function html({series, pages}) {
 fs.mkdirSync(build, { recursive: true });
 const fileFor = doc => path.join(build, doc.file.replace(/\.pdf$/, '.html'));
 for (const doc of documents) fs.writeFileSync(fileFor(doc), html(doc));
-console.log('Offline HTML:', documents.length, 'files covering', products.length, 'product lines.');
+console.log('Offline HTML:', documents.length, 'files covering', documents.reduce((count, doc) => count + doc.pages.length, 0), 'product lines.');
+console.log('Preserved official PDF:', path.basename(officialSubsea));
 
 // Keep an unsuccessful print run separate from the current public files.
 const staging = fs.mkdtempSync(path.join(build, 'print-'));

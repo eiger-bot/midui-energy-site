@@ -35,6 +35,7 @@ const container = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
   solidHeader pageType="CollectionPage" breadcrumbs={breadcrumbs} dateModified={dateModified}
   jsonLd={[itemList, buildFaqSchema(hub.faqs, url)]} ogImage={featured.image} ogImageAlt={featured.imageAlt}
   speakableSelectors={['h1', '[data-overview]']}>
+  <slot name="hub-content">
   <SelectionHero breadcrumbs={breadcrumbs} title={hub.title} overview={hub.overview} product={featured} eyebrow="Engineering selection guide" />
   <div class={container}>
     {slug === 'high-voltage-ci-ess' && (
@@ -82,6 +83,7 @@ const container = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
       </div>
     </div>
   </section>
+  </slot>
   <div class={container + ' pb-14'}>
     <EngineeringResources guides={guides} applications={applications} showCalculatorLink calculatorNote={hub.tool} />
   </div>

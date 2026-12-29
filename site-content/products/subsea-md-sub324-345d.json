@@ -1,0 +1,77 @@
+{
+  "slug": "subsea-md-sub324-345d",
+  "order": 22,
+  "updatedDate": "2026-12-29",
+  "category": "marine-subsea",
+  "categoryLabel": "Deep-Sea & Subsea Batteries",
+  "model": "MD-SUB324-345D · 324mm Dual-Rail UUV Battery",
+  "chemistry": "Lithium-based (exact cell chemistry unspecified)",
+  "productTypeLabel": "subsea lithium battery pack",
+  "shortTagline": "A 7.30 kWh dual-rail pack with separate 345.6 V propulsion and 28.8 V avionics outputs for 324 mm UUV hulls.",
+  "image": "/images/products/subsea-md-sub324-345d.png",
+  "imageAlt": "MIDUI ENERGY MD-SUB324-345D 324mm Dual-Rail UUV Battery",
+  "imageCaption": "MD-SUB324-345D in an integrated 324 mm dual-rail pack.",
+  "seoTitle": "MD-SUB324-345D 324mm Dual-Rail UUV Battery | MIDUI ENERGY",
+  "seoDescription": "MD-SUB324-345D: 345.6 V + 28.8 V, 7.30 kWh and 192 Wh/kg in an integrated 324 mm dual-rail pack with RS485 Smart BMS.",
+  "highlights": [
+    "Dry-hull conformal dual-rail pack for Ø324 mm UUV hulls (isolated propulsion & 28.8 V avionics).",
+    "345.6 V + 28.8 V nominal and 6.9 + 0.4 kWh (7.30 kWh) rated in a 96S4P + 8S3P cell configuration.",
+    "235 × 205 × 505 mm envelope, 38.0 kg and 192 Wh/kg at pack level.",
+    "RS485 Smart BMS for vehicle telemetry."
+  ],
+  "parameters": [
+    {
+      "label": "Model",
+      "value": "MD-SUB324-345D"
+    },
+    {
+      "label": "Hull Class & Structural Form",
+      "value": "324mm Dual · Integrated drive + control section"
+    },
+    {
+      "label": "Nominal Voltage",
+      "value": "345.6 V + 28.8 V"
+    },
+    {
+      "label": "Rated Energy",
+      "value": "6.9 + 0.4 kWh (7.30 kWh)"
+    },
+    {
+      "label": "Cell Configuration",
+      "value": "96S4P + 8S3P"
+    },
+    {
+      "label": "Mass & Specific Energy",
+      "value": "38.0 kg (192 Wh/kg)"
+    },
+    {
+      "label": "Dimensions",
+      "value": "235 × 205 × 505 mm"
+    },
+    {
+      "label": "Communication Interface",
+      "value": "RS485 Smart BMS"
+    },
+    {
+      "label": "Integration Mode",
+      "value": "Dry-hull conformal dual-rail pack for Ø324 mm UUV hulls (isolated propulsion & 28.8 V avionics)"
+    }
+  ],
+  "notes": "Provide the hull drawing, propulsion load and 28.8 V avionics load. Review rail isolation, grounding and RS485 telemetry for the vehicle.",
+  "datasheetUrl": "/datasheets/midui-md-sub-marine-subsea-battery-datasheet.pdf",
+  "datasheetLabel": "MD-SUB Series Deep-Sea & Subsea Battery Datasheet (PDF)",
+  "relatedProductSlugs": [
+    "subsea-md-sub324-58",
+    "subsea-md-sub533-346d",
+    "subsea-md-sub5740"
+  ],
+  "relatedArticleSlugs": [
+    "subsea-auv-rov-pressure-tolerant-battery-guide",
+    "subsea-battery-bms-rs485-can-penetrator-integration-guide",
+    "lithium-bess-export-compliance-un38-3-msds-guide"
+  ],
+  "relatedCaseSlugs": [
+    "subsea-marine-exploration"
+  ],
+  "showCalculatorLink": false
+}

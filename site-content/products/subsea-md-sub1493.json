@@ -1,40 +1,77 @@
 {
   "slug": "subsea-md-sub1493",
   "order": 20,
-  "updatedDate": "2026-12-15",
+  "updatedDate": "2026-12-29",
   "category": "marine-subsea",
-  "categoryLabel": "Marine & Subsea ESS",
-  "model": "MD-SUB1493 · Deep-Sea Pressure-Hull Battery",
+  "categoryLabel": "Deep-Sea & Subsea Batteries",
+  "model": "MD-SUB1493 · Wet-Hull Subsea Pressure Canister",
   "chemistry": "Lithium-based (exact cell chemistry unspecified)",
-  "productTypeLabel": "marine/subsea lithium battery pack",
-  "shortTagline": "Hermetically Sealed Stainless-Steel Pressure-Hull Subsea Battery Pack (14.4V · 1.35 kWh · 4S19P · RS485 · Ø128 × 523 mm).",
+  "productTypeLabel": "subsea lithium battery pack",
+  "shortTagline": "A 14.4 V, 1.35 kWh RS485 battery in a sealed stainless-steel pressure canister for seawater deployment.",
   "image": "/images/products/subsea-md-sub1493.png",
-  "imageAlt": "MIDUI ENERGY MD-SUB1493 subsea battery in a cylindrical stainless-steel pressure hull",
-  "imageCaption": "Hermetically sealed cylindrical stainless-steel pressure hull engineered for deep-sea exploration and subsea sensors.",
-  "seoTitle": "MD-SUB1493 14.4V 1.35 kWh Sealed Subsea Battery | MIDUI ENERGY",
-  "seoDescription": "The 14.4V 1.35 kWh MD-SUB1493 subsea battery uses a sealed stainless-steel pressure hull, 4S19P cell configuration, and RS485 BMS for sensors and exploration.",
+  "imageAlt": "MIDUI ENERGY MD-SUB1493 Wet-Hull Subsea Pressure Canister",
+  "imageCaption": "MD-SUB1493 in a stainless-steel wet canister.",
+  "seoTitle": "MD-SUB1493 14.4 V Wet-Hull Subsea Battery | MIDUI ENERGY",
+  "seoDescription": "MD-SUB1493: 14.4 V, 1.35 kWh and 75 Wh/kg including the canister in a stainless-steel wet canister with RS485 Smart BMS.",
   "highlights": [
-    "A sealed stainless-steel pressure hull encloses the battery assembly. Confirm the pressure test and depth rating for the selected configuration.",
-    "Integrated cell assembly + intelligent BMS with RS485 telemetry and real-time subsea health diagnostics.",
-    "Cylindrical enclosure (Ø128 × 523 mm, 18 kg) with 1.35 kWh at 14.4V nominal (4S19P).",
-    "Engineered for deep-sea oceanography, subsea observatories, seabed sensors, and autonomous benthic landers.",
-    "For custom marine systems, review the voltage, pressure housing and mechanical interfaces with the engineering team."
+    "Self-pressure-bearing stainless-steel cylinder deployed directly in seawater.",
+    "14.4 V nominal and 1.35 kWh rated in a 4S19P cell configuration.",
+    "Ø128 × 523 mm envelope, 18.0 kg and 75 Wh/kg including the canister at pack level.",
+    "RS485 Smart BMS for vehicle telemetry."
   ],
   "parameters": [
-    { "label": "Model", "value": "MD-SUB1493" },
-    { "label": "Application Tier", "value": "Subsea instrumentation in a sealed stainless-steel pressure hull" },
-    { "label": "Nominal Voltage / Energy", "value": "14.4 V · 1.35 kWh" },
-    { "label": "Cell Configuration", "value": "4S19P" },
-    { "label": "Communication Interface", "value": "RS485 Smart BMS" },
-    { "label": "Dimensions (Dia × Length)", "value": "Ø128 × 523 mm" },
-    { "label": "Weight", "value": "18 kg" },
-    { "label": "Enclosure & Platform", "value": "Hermetically sealed stainless-steel pressure hull" }
+    {
+      "label": "Model",
+      "value": "MD-SUB1493"
+    },
+    {
+      "label": "Hull Class & Structural Form",
+      "value": "Wet Hull · Self-pressure-bearing SS canister"
+    },
+    {
+      "label": "Nominal Voltage",
+      "value": "14.4 V"
+    },
+    {
+      "label": "Rated Energy",
+      "value": "1.35 kWh"
+    },
+    {
+      "label": "Cell Configuration",
+      "value": "4S19P"
+    },
+    {
+      "label": "Mass & Specific Energy",
+      "value": "18.0 kg (75* Wh/kg incl. sealed SS pressure canister)"
+    },
+    {
+      "label": "Dimensions",
+      "value": "Ø128 × 523 mm"
+    },
+    {
+      "label": "Communication Interface",
+      "value": "RS485 Smart BMS"
+    },
+    {
+      "label": "Integration Mode",
+      "value": "Self-pressure-bearing stainless-steel cylinder deployed directly in seawater"
+    }
   ],
-  "notes": "Specify operating depth, proof pressure, deployment duration and connector type in the RFQ. Evaluate wet-mate connectors or alternative housing materials separately. No specific depth rating is implied by the housing material.",
+  "notes": "Confirm operating depth, proof pressure, seal grade and connector type for the quoted assembly. The listed mass and specific energy include the sealed stainless-steel pressure canister.",
   "datasheetUrl": "/datasheets/midui-md-sub-marine-subsea-battery-datasheet.pdf",
-  "datasheetLabel": "MD-SUB Marine & Subsea Battery Datasheet (PDF)",
-  "relatedProductSlugs": ["subsea-md-sub5740", "subsea-md-sub295", "cell-35-5ah-md-uav35-5"],
-  "relatedArticleSlugs": ["subsea-auv-rov-pressure-tolerant-battery-guide", "lithium-bess-export-compliance-un38-3-msds-guide", "subsea-battery-bms-rs485-can-penetrator-integration-guide"],
-  "relatedCaseSlugs": ["subsea-marine-exploration"],
+  "datasheetLabel": "MD-SUB Series Deep-Sea & Subsea Battery Datasheet (PDF)",
+  "relatedProductSlugs": [
+    "subsea-md-sub5740",
+    "subsea-md-sub324-58",
+    "subsea-md-sub324-345d"
+  ],
+  "relatedArticleSlugs": [
+    "subsea-auv-rov-pressure-tolerant-battery-guide",
+    "subsea-battery-bms-rs485-can-penetrator-integration-guide",
+    "lithium-bess-export-compliance-un38-3-msds-guide"
+  ],
+  "relatedCaseSlugs": [
+    "subsea-marine-exploration"
+  ],
   "showCalculatorLink": false
 }

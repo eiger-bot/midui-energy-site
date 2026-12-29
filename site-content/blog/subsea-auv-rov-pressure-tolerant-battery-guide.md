@@ -3,12 +3,21 @@ title: "Pressure-Tolerant Subsea Battery Selection for AUVs and ROVs"
 seoTitle: "Subsea Battery Selection for AUVs and ROVs | MIDUI ENERGY"
 slug: "subsea-auv-rov-pressure-tolerant-battery-guide"
 date: "2026-12-11"
-updatedDate: "2026-12-11"
+updatedDate: "2026-12-29"
 category: "Marine & Subsea"
 author: "MIDUI Engineering Team"
 image: "/images/insights/insight-08-auv-sub295-integration.jpg"
 imageAlt: "Marine robotics engineer connecting an MD-SUB295 stepped battery pack inside an open 533 mm torpedo AUV hull"
 excerpt: "Compare pressure-compensated and sealed subsea batteries for AUVs and ROVs. Specify the DC bus, hull envelope, BMS telemetry, connectors, and depth tests."
+relatedProductSlugs:
+  - "subsea-md-sub1493"
+  - "subsea-md-sub5740"
+  - "subsea-md-sub324-345d"
+  - "subsea-md-sub324-58"
+  - "subsea-md-sub533-295s"
+  - "subsea-md-sub533-346d"
+  - "subsea-md-sub295"
+  - "subsea-md-sub533-25c"
 takeaways:
   - "MD-SUB1493 combines a sealed stainless-steel pressure hull with 14.4 V nominal, 1.35 kWh, and RS485 in a 128 mm diameter by 523 mm package."
   - "MD-SUB5740 lists two 1.16 kWh conformal modules at 57.6 V nominal and 10.7 kg total, or about 217 Wh/kg at pack level."
@@ -32,20 +41,22 @@ A compensated pack can use a flexible bladder or piston and a dielectric fluid t
 
 In the quote, identify the dry, compensated, and seawater-exposed compartments, then mark every interface crossing those boundaries on the mechanical drawing. A conformal shape can be implemented with different pressure architectures and needs independent depth qualification for the assembly offered.
 
-## Compare three published subsea battery packages
+## Compare three reference packs from the eight-model MD-SUB series
 
 | Published parameter | MD-SUB1493 | MD-SUB5740 | MD-SUB295 |
 | --- | --- | --- | --- |
 | Nominal voltage and energy | 14.4 V, 1.35 kWh | 57.6 V, 1.16 kWh × 2, 2.32 kWh total | 297.66 V, 55.37 kWh |
 | Cell arrangement | 4S19P | 16S6P × 2 | 82S3P |
-| Dimensions | Ø128 × 523 mm | Ø180 × 123 × 415 mm | 1,480 × 417 × 320 mm |
+| Dimensions | Ø128 × 523 mm | 180 × 123 × 415 mm | 1,480 × 417 × 320 mm |
 | Catalog mass | 18 kg | 10.7 kg total | 305.9 kg |
 | BMS communication | RS485 | RS485 | CAN and RS485 |
 | Catalog packaging | Hermetically sealed stainless-steel pressure hull | Lightweight conformal marine housing | Structural marine frame for a 533 mm host hull |
 
 The [MD-SUB1493 sealed 14.4 V subsea battery](/products/subsea-md-sub1493/) is a starting point for benthic sensors and smaller observatories. The [MD-SUB5740 conformal AUV battery](/products/subsea-md-sub5740/) suits a curved bay where mounting and mass distribution constrain the layout. Request drawings for both modules and a wiring diagram showing the approved bus arrangement.
 
-The catalog positions the [MD-SUB295 55.37 kWh subsea propulsion battery](/products/subsea-md-sub295/) for a 533 mm host hull. Check the actual internal bore, insertion path, withdrawal clearance, and frame supports. Request the pressure-boundary drawing separately, because the listed dimensions describe the battery frame. The three product entries leave cell chemistry unspecified and publish no numerical depth rating. Obtain the chemistry, operating depth, and qualification report for the quoted build.
+The catalog positions the [MD-SUB295 55.37 kWh subsea propulsion battery](/products/subsea-md-sub295/) for a 533 mm host hull. Check the actual internal bore, insertion path, withdrawal clearance, and frame supports. Request the pressure-boundary drawing separately, because the listed dimensions describe the battery frame. The Rev 4.0 series sheet leaves exact cell chemistries unspecified and publishes no numerical depth ratings. Obtain the chemistry, operating depth, and qualification report for the quoted build.
+
+For a 324 mm dry hull, compare the [MD-SUB324-345D dual-rail pack](/products/subsea-md-sub324-345d/) with the [MD-SUB324-58 cylindrical twin](/products/subsea-md-sub324-58/). The 533 mm series includes the [MD-SUB533-295S disc](/products/subsea-md-sub533-295s/) and the [MD-SUB533-346D D-hull](/products/subsea-md-sub533-346d/) with an isolated 18.0 V control box. For separate packs, pair MD-SUB295 with the [MD-SUB533-25C hotel and avionics pack](/products/subsea-md-sub533-25c/) for 74.27 kWh total nominal energy. Review both electrical buses and the installation envelope in the [full MD-SUB matrix](/products/marine-subsea/#compare).
 
 ## Match the DC bus to the mission and vessel
 

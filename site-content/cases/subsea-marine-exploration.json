@@ -6,17 +6,17 @@
   "location": "Oceanographic surveys and underwater instruments",
   "image": "/images/cases/case-subsea-exploration.jpg",
   "imageAlt": "Autonomous underwater survey vehicle operating in deep-sea marine exploration",
-  "summary": "Three MD-SUB designs illustrate different ways to package energy for instruments and underwater vehicles. The pressure boundary and mission depth need separate verification.",
+  "summary": "Eight MD-SUB designs cover wet instrumentation canisters, a 217 Wh/kg compact twin and dry-hull packs for 324 mm and 533 mm vehicles. Review the pressure boundary, hull fit and mission loads for each installation.",
   "challenge": "The vehicle team must balance energy, buoyancy, available hull space and telemetry. A capacity figure or housing material alone cannot establish a depth rating.",
-  "solution": "Compare an MD-SUB1493 stainless pressure hull with a conformal MD-SUB5740 pair or an MD-SUB295 rigid frame. Review hull drawings, cable penetrations and the agreed pressure test with the integrator.",
+  "solution": "Use MD-SUB1493 for wet instrumentation or MD-SUB5740 for a lightweight conformal twin. Compare the MD-SUB324-345D dual rail with the MD-SUB324-58 cylindrical pair in 324 mm hulls. For 533 mm hulls, compare the MD-SUB533-295S disc, MD-SUB533-346D D-hull and the MD-SUB295 plus MD-SUB533-25C propulsion and hotel pair.",
   "results": [
-    "MD-SUB1493 offers 14.4 V, 1.35 kWh and RS485 for compact instrument designs.",
-    "The 57.6 V MD-SUB5740 pair provides 2.32 kWh in two conformal modules with RS485.",
-    "MD-SUB295 provides 55.37 kWh at 297.66 V with CAN and RS485 for a 533 mm hull envelope.",
-    "Verify connector sealing, pressure cycling, fault isolation and reserve energy against the mission profile."
+    "MD-SUB1493 offers 14.4 V and 1.35 kWh in a sealed stainless-steel pressure canister. MD-SUB5740 offers 2.32 kWh at 217 Wh/kg across two dry-hull modules.",
+    "MD-SUB324-345D supplies isolated 345.6 V and 28.8 V rails for 7.30 kWh total. MD-SUB324-58 supplies 5.57 kWh in a 58.08 V cylindrical pair.",
+    "MD-SUB533-295S provides 7.10 kWh in a circular disc. MD-SUB533-346D provides 13.40 kWh across a D-hull propulsion section and isolated 18.0 V control box.",
+    "MD-SUB295 and MD-SUB533-25C form a 74.27 kWh split system for propulsion and hotel loads. Confirm pressure qualification, fault isolation, reserve energy and vehicle trim against the mission."
   ],
   "relatedProductSlug": "subsea-md-sub295",
-  "updatedDate": "2026-12-15",
+  "updatedDate": "2026-12-29",
   "evidenceType": "representative-application",
   "resultsHeading": "Model Selection and Verification"
 }

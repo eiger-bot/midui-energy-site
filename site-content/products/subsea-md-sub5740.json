@@ -1,40 +1,77 @@
 {
   "slug": "subsea-md-sub5740",
   "order": 21,
-  "updatedDate": "2026-12-15",
+  "updatedDate": "2026-12-29",
   "category": "marine-subsea",
-  "categoryLabel": "Marine & Subsea ESS",
-  "model": "MD-SUB5740 · Lightweight Conformal UUV Pack",
+  "categoryLabel": "Deep-Sea & Subsea Batteries",
+  "model": "MD-SUB5740 · 217 Wh/kg Conformal Twin UUV Pack",
   "chemistry": "Lithium-based (exact cell chemistry unspecified)",
-  "productTypeLabel": "marine/subsea lithium battery pack",
-  "shortTagline": "Ultra-Light High-Energy-Density (~217 Wh/kg) Conformal Subsea Pack for AUV / ROV / UUV Endurance (57.6V · 2.32 kWh · 10.7 kg).",
+  "productTypeLabel": "subsea lithium battery pack",
+  "shortTagline": "Two 57.6 V conformal modules supply 2.32 kWh at 217 Wh/kg for compact dry-hull UUVs.",
   "image": "/images/products/subsea-md-sub5740.png",
-  "imageAlt": "MIDUI ENERGY MD-SUB5740 Lightweight Conformal UUV/AUV Battery Pack",
-  "imageCaption": "Conformal lightweight twin-module architecture (~217 Wh/kg) maximizing underwater vehicle endurance.",
-  "seoTitle": "MD-SUB5740 57.6V 2.32 kWh Conformal AUV Pack | MIDUI ENERGY",
-  "seoDescription": "The 57.6V MD-SUB5740 conformal AUV battery combines two modules for 2.32 kWh at 10.7 kg, with about 217 Wh/kg pack energy density and RS485 monitoring.",
+  "imageAlt": "MIDUI ENERGY MD-SUB5740 217 Wh/kg Conformal Twin UUV Pack",
+  "imageCaption": "MD-SUB5740 in a compact conformal twin.",
+  "seoTitle": "MD-SUB5740 217 Wh/kg Conformal UUV Battery | MIDUI ENERGY",
+  "seoDescription": "MD-SUB5740: 57.6 V, 2.32 kWh and 217 Wh/kg in a compact conformal twin with RS485 Smart BMS.",
   "highlights": [
-    "Ultra-light ~217 Wh/kg pack-level energy density (10.7 kg total) engineered to maximize AUV/ROV/UUV mission endurance.",
-    "Dual conformal 57.6V module architecture (1.16 kWh × 2 = 2.32 kWh total, 16S6P × 2) fitting curved hull geometries.",
-    "Integrated marine-grade smart BMS with RS485 communication for cell balancing, SOC reporting, and fault protection.",
-    "Compact conformal geometry (Ø180 × 123 × 415 mm) optimized for streamlined autonomous underwater vehicles.",
-    "Confirm the vehicle pressure boundary, module mounting points and connector arrangement for each hull design."
+    "Dry-hull internal conformal twin modules for Ø180 mm class UUVs.",
+    "57.6 V nominal and 1.16 kWh × 2 (2.32 kWh) rated in a 16S6P × 2 cell configuration.",
+    "180 × 123 × 415 mm envelope, 10.7 kg and 217 Wh/kg at pack level.",
+    "RS485 Smart BMS for vehicle telemetry."
   ],
   "parameters": [
-    { "label": "Model", "value": "MD-SUB5740" },
-    { "label": "Application Tier", "value": "Ultra-Light Conformal UUV / AUV / ROV Pack (~217 Wh/kg)" },
-    { "label": "Nominal Voltage / Energy", "value": "57.6 V · 1.16 kWh × 2 (2.32 kWh Total)" },
-    { "label": "Cell Configuration", "value": "16S6P × 2" },
-    { "label": "Communication Interface", "value": "RS485 Smart BMS" },
-    { "label": "Dimensions", "value": "Ø180 × 123 × 415 mm" },
-    { "label": "Total Weight", "value": "10.7 kg" },
-    { "label": "Housing & Integration", "value": "Conformal Lightweight Marine Housing · Integrated Cell + BMS" }
+    {
+      "label": "Model",
+      "value": "MD-SUB5740"
+    },
+    {
+      "label": "Hull Class & Structural Form",
+      "value": "Compact UUV · Lightweight conformal twin"
+    },
+    {
+      "label": "Nominal Voltage",
+      "value": "57.6 V"
+    },
+    {
+      "label": "Rated Energy",
+      "value": "1.16 kWh × 2 (2.32 kWh)"
+    },
+    {
+      "label": "Cell Configuration",
+      "value": "16S6P × 2"
+    },
+    {
+      "label": "Mass & Specific Energy",
+      "value": "10.7 kg (217 Wh/kg)"
+    },
+    {
+      "label": "Dimensions",
+      "value": "180 × 123 × 415 mm"
+    },
+    {
+      "label": "Communication Interface",
+      "value": "RS485 Smart BMS"
+    },
+    {
+      "label": "Integration Mode",
+      "value": "Dry-hull internal conformal twin modules for Ø180 mm class UUVs"
+    }
   ],
-  "notes": "Submit hull CAD, target buoyancy, external pressure and required telemetry redundancy for engineering review. Confirm whether a separate pressure vessel is required before deployment.",
+  "notes": "Use both modules when budgeting mass and energy. Confirm the wiring arrangement, module insertion and service clearance against the dry-hull drawing.",
   "datasheetUrl": "/datasheets/midui-md-sub-marine-subsea-battery-datasheet.pdf",
-  "datasheetLabel": "MD-SUB Marine & Subsea Battery Datasheet (PDF)",
-  "relatedProductSlugs": ["subsea-md-sub1493", "subsea-md-sub295", "cell-35-5ah-md-uav35-5"],
-  "relatedArticleSlugs": ["subsea-auv-rov-pressure-tolerant-battery-guide", "lithium-bess-export-compliance-un38-3-msds-guide", "subsea-battery-bms-rs485-can-penetrator-integration-guide"],
-  "relatedCaseSlugs": ["subsea-marine-exploration"],
+  "datasheetLabel": "MD-SUB Series Deep-Sea & Subsea Battery Datasheet (PDF)",
+  "relatedProductSlugs": [
+    "subsea-md-sub1493",
+    "subsea-md-sub324-58",
+    "subsea-md-sub324-345d"
+  ],
+  "relatedArticleSlugs": [
+    "subsea-auv-rov-pressure-tolerant-battery-guide",
+    "subsea-battery-bms-rs485-can-penetrator-integration-guide",
+    "lithium-bess-export-compliance-un38-3-msds-guide"
+  ],
+  "relatedCaseSlugs": [
+    "subsea-marine-exploration"
+  ],
   "showCalculatorLink": false
 }

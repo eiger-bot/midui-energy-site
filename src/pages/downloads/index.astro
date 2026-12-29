@@ -24,7 +24,7 @@ const documents = Array.from(groups, ([url, members]) => {
     url, members, hero, categories,
     title: first.datasheetLabel!.replace(/ Datasheet \(PDF\)$/, ''),
     summary: categories.map(c => {
-      if (c.slug === 'marine-subsea') return 'Compare 14.4 V / 1.35 kWh, 57.6 V / 2.32 kWh and 297.66 V / 55.37 kWh packs. Check hull geometry, mass, BMS ports and pressure boundaries.';
+      if (c.slug === 'marine-subsea') return 'Compare all 8 MD-SUB models (14.4–345.6 V, 1.35–55.37 kWh, up to 217 Wh/kg) across Ø128 wet canisters, 324 mm and 533 mm UUV hulls, dual-rail isolation and CAN/RS485 BMS.';
       if (c.slug === 'core-cells') return 'Compare 3.2 V prismatic LFP cells at 100 and 314 Ah with the 3.57 V, 35.5 Ah UAV pouch cell. Check pulse duty, AC resistance and −40°C discharge test conditions.';
       return c.description;
     }).join(' '),

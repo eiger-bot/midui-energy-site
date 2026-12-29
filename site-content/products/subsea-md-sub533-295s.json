@@ -1,0 +1,77 @@
+{
+  "slug": "subsea-md-sub533-295s",
+  "order": 24,
+  "updatedDate": "2026-12-29",
+  "category": "marine-subsea",
+  "categoryLabel": "Deep-Sea & Subsea Batteries",
+  "model": "MD-SUB533-295S · 533mm Circular Disc UUV Pack",
+  "chemistry": "Lithium-based (exact cell chemistry unspecified)",
+  "productTypeLabel": "subsea lithium battery pack",
+  "shortTagline": "A 295.2 V, 7.10 kWh circular disc pack with CAN and RS485 for modular 533 mm dry hulls.",
+  "image": "/images/products/subsea-md-sub533-295s.png",
+  "imageAlt": "MIDUI ENERGY MD-SUB533-295S 533mm Circular Disc UUV Pack",
+  "imageCaption": "MD-SUB533-295S in a 533 mm circular disc.",
+  "seoTitle": "MD-SUB533-295S 533mm Circular Disc Battery | MIDUI ENERGY",
+  "seoDescription": "MD-SUB533-295S: 295.2 V, 7.10 kWh and 196 Wh/kg in a 533 mm circular disc with CAN + RS485 Smart BMS.",
+  "highlights": [
+    "High-fill Ø455 mm circular disc section for modular Ø533 mm dry UUV hulls.",
+    "295.2 V nominal and 7.10 kWh rated in a 82S5P cell configuration.",
+    "Ø455 × 210 mm envelope, 36.3 kg and 196 Wh/kg at pack level.",
+    "CAN + RS485 Smart BMS for vehicle telemetry."
+  ],
+  "parameters": [
+    {
+      "label": "Model",
+      "value": "MD-SUB533-295S"
+    },
+    {
+      "label": "Hull Class & Structural Form",
+      "value": "533mm Class · High-density circular disc section"
+    },
+    {
+      "label": "Nominal Voltage",
+      "value": "295.2 V"
+    },
+    {
+      "label": "Rated Energy",
+      "value": "7.10 kWh"
+    },
+    {
+      "label": "Cell Configuration",
+      "value": "82S5P"
+    },
+    {
+      "label": "Mass & Specific Energy",
+      "value": "36.3 kg (196 Wh/kg)"
+    },
+    {
+      "label": "Dimensions",
+      "value": "Ø455 × 210 mm"
+    },
+    {
+      "label": "Communication Interface",
+      "value": "CAN + RS485 Smart BMS"
+    },
+    {
+      "label": "Integration Mode",
+      "value": "High-fill Ø455 mm circular disc section for modular Ø533 mm dry UUV hulls"
+    }
+  ],
+  "notes": "Check the clear bore, disc insertion path, mounting loads and harness space inside the customer pressure hull.",
+  "datasheetUrl": "/datasheets/midui-md-sub-marine-subsea-battery-datasheet.pdf",
+  "datasheetLabel": "MD-SUB Series Deep-Sea & Subsea Battery Datasheet (PDF)",
+  "relatedProductSlugs": [
+    "subsea-md-sub533-346d",
+    "subsea-md-sub295",
+    "subsea-md-sub533-25c"
+  ],
+  "relatedArticleSlugs": [
+    "subsea-auv-rov-pressure-tolerant-battery-guide",
+    "subsea-battery-bms-rs485-can-penetrator-integration-guide",
+    "lithium-bess-export-compliance-un38-3-msds-guide"
+  ],
+  "relatedCaseSlugs": [
+    "subsea-marine-exploration"
+  ],
+  "showCalculatorLink": false
+}

@@ -35,14 +35,14 @@ export const CATEGORY_COMPARISON_MATRIX: CategoryComparisonRow[] = [
     idealUse: 'Home solar, telecom racks and three-phase backup',
   },
   {
-    series: 'MD-SUB Series · Marine & Deep-Sea Packs',
+    series: 'MD-SUB Series · Deep-Sea & Subsea Packs',
     categorySlug: 'marine-subsea',
-    voltage: '14.4 V – 297.66 Vdc (12–520 V custom)',
-    capacityRange: '1.35 – 55.37 kWh / pack',
-    scalability: 'Pressure-Hull & Conformal OEM Systems',
+    voltage: '14.4 – 345.6 Vdc (12–520 V custom)',
+    capacityRange: '1.35 – 55.37 kWh (74.27 kWh pair)',
+    scalability: 'Single canister, dual-rail or 533mm split pair',
     cycleLife: 'Confirm for the mission profile',
-    protection: 'Stainless pressure hull, conformal housing or rigid frame',
-    idealUse: 'AUV/ROV/UUV propulsion, deep-sea exploration & offshore subsea sensors',
+    protection: 'SS wet pressure canister or dry-hull conformal pack',
+    idealUse: 'Untethered AUV/UUVs, 324/533mm hulls, ocean gliders & seabed landers',
   },
   {
     series: 'MD-SC48165 · 48V 165F Supercapacitor',
@@ -184,16 +184,14 @@ export function extractProductQuickFacts(product: ProductItem): ProductQuickFact
         ['Cycle Life', cycleLife],
       );
       break;
-    case 'marine-subsea': {
-      const [voltage, capacity] = param(VOLTAGE_AND_ENERGY)?.split(/\s*·\s*/) ?? [];
+    case 'marine-subsea':
       facts.push(
-        ['Nominal Voltage', voltage],
-        ['Energy', capacity],
-        ['Communication', param(/^communication/i)],
-        ['Enclosure', param(/^(enclosure|housing)/i)],
+        ['Nominal Voltage', param(/^Nominal Voltage$/i)],
+        ['Rated Energy', param(/^Rated Energy$/i)],
+        ['Mass / Specific Energy', param(/^Mass & Specific Energy$/i)],
+        ['Communication', param(/^Communication Interface$/i)],
       );
       break;
-    }
     case 'portable-power':
       facts.push(
         ['Battery Energy', energy?.replace(/ \([^)]*\)/g, '')],
