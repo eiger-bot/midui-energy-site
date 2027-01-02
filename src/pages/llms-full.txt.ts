@@ -126,7 +126,7 @@ export const GET: APIRoute = () => {
     const { chemistry, productTypeLabel } = getProductClassification(p);
     const certifications = getProductCertifications(p);
     const parts: string[] = [
-      `### ${p.model}`,
+      `### ${p.h1 || p.model}`,
       `- **Category**: [${p.categoryLabel}](${baseUrl}/products/${p.category}/)`,
       ...(p.datasheetUrl ? [`- [Series datasheet (PDF)](${baseUrl}${p.datasheetUrl}) · [Datasheets & Docs](${baseUrl}/downloads/)`] : []),
       ...(p.slug === 'md-cl-liquid-ci' ? [`- [MD-CL125-261 engineering guide](${baseUrl}/products/md-cl125-261/). At 157 A, the battery supplies 130.62 kW DC at 832 V and 114.30 kW DC at 728 V before conversion and auxiliary losses. Verify low-SOC dispatch against the 125 kW AC rating.`] : []),

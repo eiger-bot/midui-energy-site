@@ -1,10 +1,11 @@
 {
   "slug": "subsea-md-sub5740",
   "order": 21,
-  "updatedDate": "2026-12-29",
+  "updatedDate": "2027-01-02",
   "category": "marine-subsea",
   "categoryLabel": "Deep-Sea & Subsea Batteries",
   "model": "MD-SUB5740 · 217 Wh/kg Conformal Twin UUV Pack",
+  "h1": "57.6V 2.32 kWh 217 Wh/kg Conformal AUV & ROV Subsea Battery – MD-SUB5740",
   "chemistry": "Lithium-based (exact cell chemistry unspecified)",
   "productTypeLabel": "subsea lithium battery pack",
   "shortTagline": "Two 57.6 V conformal modules supply 2.32 kWh at 217 Wh/kg for compact dry-hull UUVs.",
@@ -12,7 +13,7 @@
   "imageAlt": "MIDUI ENERGY MD-SUB5740 217 Wh/kg Conformal Twin UUV Pack",
   "imageCaption": "MD-SUB5740 in a compact conformal twin.",
   "seoTitle": "MD-SUB5740 217 Wh/kg Conformal UUV Battery | MIDUI ENERGY",
-  "seoDescription": "MD-SUB5740: 57.6 V, 2.32 kWh and 217 Wh/kg in a compact conformal twin with RS485 Smart BMS.",
+  "seoDescription": "For compact dry-hull UUVs, the MD-SUB5740 pairs two 57.6 V conformal modules. Check the 2.32 kWh pack’s 10.7 kg mass, 217 Wh/kg rating and RS485 interface.",
   "highlights": [
     "Dry-hull internal conformal twin modules for Ø180 mm class UUVs.",
     "57.6 V nominal and 1.16 kWh × 2 (2.32 kWh) rated in a 16S6P × 2 cell configuration.",

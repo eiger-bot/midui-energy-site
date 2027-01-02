@@ -1,10 +1,11 @@
 {
   "slug": "subsea-md-sub533-346d",
   "order": 25,
-  "updatedDate": "2026-12-29",
+  "updatedDate": "2027-01-02",
   "category": "marine-subsea",
   "categoryLabel": "Deep-Sea & Subsea Batteries",
   "model": "MD-SUB533-346D · 533mm Dual-Rail D-Hull Pack",
+  "h1": "13.40 kWh D-Hull Battery with 18V Control Supply for 533 mm UUVs – MD-SUB533-346D",
   "chemistry": "Lithium-based (exact cell chemistry unspecified)",
   "productTypeLabel": "subsea lithium battery pack",
   "shortTagline": "A 13.40 kWh D-hull battery with a 345.6 V propulsion rail and a dedicated 18.0 V control box for 533 mm UUVs.",
@@ -12,7 +13,7 @@
   "imageAlt": "MIDUI ENERGY MD-SUB533-346D 533mm Dual-Rail D-Hull Pack",
   "imageCaption": "MD-SUB533-346D in a 533 mm dual-rail D-hull.",
   "seoTitle": "MD-SUB533-346D 533mm Dual-Rail D-Hull Pack | MIDUI ENERGY",
-  "seoDescription": "MD-SUB533-346D: 345.6 V + 18.0 V, 13.40 kWh and 173 Wh/kg in a 533 mm dual-rail D-hull with RS485 + CAN Smart BMS.",
+  "seoDescription": "The MD-SUB533-346D combines a 345.6 V propulsion battery and an isolated 18 V control box for a 533 mm UUV. Review the 13.40 kWh split and D-hull layout.",
   "highlights": [
     "Semi-cylindrical Ø490 mm D-hull propulsion section + isolated 18.0 V top control box for Ø533 mm UUVs.",
     "345.6 V + 18.0 V nominal and 12.44 + 0.96 kWh (13.40 kWh) rated in a 96S12P + 5S16P cell configuration.",

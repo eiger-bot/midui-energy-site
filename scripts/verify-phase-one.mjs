@@ -1,6 +1,7 @@
 // Run after npm run build. Only local source files and dist/ are read.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
+import { parseFragment } from 'parse5';
 import { createSitemapSerializer } from '../astro.config.mjs';
 import { searchItems } from '../src/lib/search.mjs';
 import { isContentDate, parseFrontmatter } from '../src/lib/content-source.mjs';
@@ -21,12 +22,17 @@ assert.deepEqual(categories.map(c => c.url), order.map(slug => base + '/products
 assert.deepEqual(comparisonMatrix.map((r) => r.categorySlug), order);
 assert.deepEqual(products.map((p) => p.category), order.flatMap((slug) => products.filter((p) => p.category === slug).map((p) => p.category)));
 assert.deepEqual(order.map(slug => products.filter(p => p.category === slug).length), [8, 5, 9, 8, 4, 3, 4, 2]);
+assert.equal(home.heroSlides.length, 4);
+assert.equal(home.heroSlides[0].ctaLink, '/products/');
+assert.equal(home.heroSlides[0].secondaryCtaLink, factoriesPath);
 assert.ok(home.heroSlides.some(slide => slide.ctaLink === '/products/lto-batteries/' && slide.secondaryCtaLink === '/products/supercapacitors/'));
 for (const [category, firstOrder, count] of [['lto-batteries', 31, 5], ['supercapacitors', 40, 9]]) {
   const members = products.filter(p => p.category === category);
   assert.deepEqual(members.map(p => JSON.parse(read('site-content/products/' + p.slug + '.json')).order),
     Array.from({length: count}, (_, i) => firstOrder + i));
-  assert.ok(members.every(p => p.updatedDate === '2027-01-01' && p.slug.startsWith(category === 'lto-batteries' ? 'lto-' : 'supercapacitor-')));
+  const isLto = category === 'lto-batteries';
+  assert.ok(members.every(p => p.slug.startsWith(isLto ? 'lto-' : 'supercapacitor-')
+    && isContentDate(p.updatedDate) && (isLto ? p.updatedDate === '2027-01-01' : p.updatedDate >= '2027-01-01')));
 }
 assert.equal(products.filter(p => p.slug.startsWith('md-')).length, 18);
 assert.equal(products.filter(p => p.slug.startsWith('md-')).reduce((sum, p) => sum + p.variants.rows.length, 0), 55);
@@ -109,11 +115,25 @@ for (const { url, html } of pages.values()) {
   }
 }
 
-const titleOf = (html) => html.match(/<title>([^<]+)<\/title>/)[1].replaceAll('&amp;', '&').replaceAll('&#39;', "'");
+const textOf = node => node.nodeName === '#text' ? node.value : node.childNodes.map(textOf).join('');
+const titleOf = html => textOf(parseFragment(html.match(/<title>[^<]+<\/title>/)[0])).trim();
+function headingOf(html) {
+  const headings = [...html.matchAll(/<h1\b[^>]*>[\s\S]*?<\/h1>/g)];
+  assert.equal(headings.length, 1, titleOf(html));
+  return textOf(parseFragment(headings[0][0])).trim();
+}
+assert.equal(headingOf(pages.get('/').html), home.heroSlides[0].title);
+for (const { url, html } of pages.values()) {
+  const title = titleOf(html);
+  const tag = html.match(/<meta name="description"[^>]*>/)?.[0];
+  assert.ok(tag, 'Missing description ' + url);
+  const description = parseFragment(tag).childNodes[0].attrs.find(a => a.name === 'content')?.value.trim();
+  assert.ok(title.length >= 52 && title.length <= 66, url + ' title length ' + title.length);
+  assert.ok(description && description.length >= 145 && description.length <= 160, url + ' description length ' + description?.length);
+}
 const factoryPage = pages.get(factoriesPath);
 const factoryTitle = titleOf(factoryPage.html);
 assert.match(factoryTitle, / \| MIDUI ENERGY$/);
-assert.ok(factoryTitle.length >= 52 && factoryTitle.length <= 66, factoryTitle);
 const siteUpdated = JSON.parse(read('site-content/site.json')).geo.lastUpdated;
 assert.equal(factoryPage.simulated.slice(0, 10), [factories.updatedDate, siteUpdated].sort().at(-1));
 assert.ok(factoryPage.lastmod.slice(0, 10) >= factories.updatedDate);
@@ -125,7 +145,6 @@ function checkDetail(item, fragment, date) {
   assert.equal(simulated.slice(0, 10), date);
   const title = titleOf(html);
   assert.match(title, / \| MIDUI ENERGY$/);
-  assert.ok(title.length >= 52 && title.length <= 66, title);
   return { html, main };
 }
 for (const post of insights) {
@@ -148,16 +167,37 @@ for (const item of cases) {
 }
 let variants = 0, faqs = 0, guides = 0, applications = 0;
 const sheets = new Map();
+const productSlugs = new Set(products.map(p => p.slug));
+const descriptiveHeadings = new Set();
+const modelCodes = value => value.match(/\bMD-[A-Z0-9]+(?:[.-][A-Z0-9]+)*/g) ?? [];
 for (const p of products) {
   const source = JSON.parse(read('site-content/products/' + p.slug + '.json'));
   if (p.slug.startsWith('md-')) {
-    assert.equal(source.updatedDate, '2026-12-20');
+    assert.ok(isContentDate(source.updatedDate) && source.updatedDate >= '2026-12-20', p.slug);
     assert.ok(source.model.startsWith('MD-') && source.image.startsWith('/images/products/md-'));
     assert.ok(source.variants.rows.every(row => row.length === source.variants.headers.length && row[0].startsWith('MD-')));
     assert.equal(new Set(source.relatedArticleSlugs).size, source.relatedArticleSlugs.length);
     assert.deepEqual(source.relatedCaseSlugs.slice().sort(), cases.filter(c => c.relatedProductSlugs.includes(p.slug)).map(c => c.slug).sort());
   }
   const { html, main } = checkDetail(p, 'product', source.updatedDate);
+  assert.equal(p.updatedDate, source.updatedDate, p.slug);
+  const heading = headingOf(html);
+  assert.equal(heading, source.h1 || source.model, p.slug);
+  assert.equal(p.model, source.model, p.slug);
+  assert.ok(brief.includes('[' + heading + '](' + p.url + ')') && full.includes('### ' + heading + '\n'), p.slug + ' GEO heading');
+  if (/^(md|cell|subsea)-/.test(p.slug)) {
+    const models = modelCodes(source.model);
+    assert.ok(source.h1 && models.length, 'Missing descriptive heading or model for ' + p.slug);
+    assert.deepEqual(modelCodes(heading), models, p.slug + ' H1 model mismatch');
+    const categoryWord = p.category === 'core-cells' ? /\bcell\b/i
+      : p.category === 'portable-power' ? /\bpower stations?\b/i
+      : /\b(?:batter(?:y|ies)|PV-BESS cabinets?)\b/i;
+    assert.match(heading, categoryWord, p.slug + ' H1 category missing');
+    if (p.category === 'marine-subsea') assert.match(heading, /\b(?:subsea|AUVs?|ROVs?|UUVs?)\b/i, p.slug);
+    const description = heading.split(' – ')[0];
+    assert.ok(!descriptiveHeadings.has(description), 'Duplicate product heading: ' + description);
+    descriptiveHeadings.add(description);
+  }
   assert.ok(['Product', 'ProductGroup'].includes(main['@type']));
   for (const node of [main, ...(main.hasVariant ?? [])]) {
     assert.equal(node.manufacturer, undefined, p.slug);
@@ -176,7 +216,7 @@ for (const p of products) {
   for (const slug of p.relatedProductSlugs) {
     assert.notEqual(slug, p.slug);
     assert.ok(body.includes('href="/products/' + slug + '/"'), p.slug + ' → ' + slug);
-    if (['supercapacitors', 'marine-subsea'].includes(p.category)) assert.ok(!slug.startsWith('lar-'));
+    assert.ok(productSlugs.has(slug), p.slug + ' → unknown product ' + slug);
   }
   for (const slug of p.relatedArticleSlugs) {
     assert.ok(body.includes('href="/insights/' + slug + '/"') && insights.find((i) => i.slug === slug)?.relatedProductSlugs.includes(p.slug));
@@ -251,7 +291,7 @@ assert.match(dist('robots.txt'), /^User-agent: Applebot$/m);
 for (const file of ['_headers', '_routes.json']) assert.equal(dist(file), read('public/' + file));
 export { pages, base, catalog, additions, sheets };
 console.log({ publicPages: pages.size, shallowDates: entries.length, newRoutes: additions.length, internalReferences: links,
-  products: products.length, groupedVariants: variants,
+  products: products.length, descriptiveHeadings: descriptiveHeadings.size, groupedVariants: variants,
   newConfigurations: products.filter(p => p.slug.startsWith('md-')).reduce((sum, p) => sum + p.variants.rows.length, 0),
   articles: insights.length, cases: cases.length, faqs, guides, applications,
   productLinks: products.length * 3, pdfGroups: sheets.size, searchItems: search.length,

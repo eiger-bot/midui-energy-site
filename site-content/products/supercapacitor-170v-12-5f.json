@@ -1,7 +1,7 @@
 {
   "slug": "supercapacitor-170v-12-5f",
   "order": 48,
-  "updatedDate": "2027-01-01",
+  "updatedDate": "2027-01-02",
   "category": "supercapacitors",
   "categoryLabel": "Supercapacitors",
   "model": "MD-SC170-12R5 · 170V 12.5F High-Voltage Supercapacitor Module",
@@ -12,7 +12,7 @@
   "imageAlt": "MIDUI ENERGY MD-SC170-12R5 170V 12.5F High-Voltage Supercapacitor Module",
   "imageCaption": "1P64S cell configuration in a 528 × 270 × 90 mm enclosure rated IP20.",
   "seoTitle": "MD-SC170-12R5 170V 12.5F IP20 Supercapacitor Module | MIDUI ENERGY",
-  "seoDescription": "Review the MD-SC170-12R5 170 V 12.5 F module for industrial DC links and voltage-sag compensation. Check 200 mΩ maximum DC ESR, 276 A peak current and IP20 protection.",
+  "seoDescription": "Review the MD-SC170-12R5 170 V 12.5 F module for DC links and voltage-sag compensation. Check 200 mΩ maximum DC ESR, 276 A peak current and IP20 protection.",
   "highlights": [
     "For industrial DC links and voltage-sag compensation, size the pulse path for up to 276 A over one second. Check the minimum voltage at the converter under load.",
     "The 40 A maximum continuous rating assumes a 40°C temperature rise. Review available cooling and the +65°C operating limit together.",

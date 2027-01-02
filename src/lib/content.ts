@@ -245,6 +245,7 @@ export interface ProductItem {
   category: string;
   categoryLabel: string;
   model: string;
+  h1?: string;
   chemistry?: string;
   productTypeLabel?: string;
   // Strings declare standards. Object entries must come from verified certificates.

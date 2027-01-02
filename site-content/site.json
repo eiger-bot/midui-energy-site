@@ -2,16 +2,16 @@
   "siteUrl": "https://www.midui-energy.com",
   "brandName": "MIDUI ENERGY",
   "companyFullName": "Midui Energy Technology Co., Ltd.",
-  "tagline": "Energy Storage Product Supply Chain Service Provider & Joint Smart Manufacturing Partner",
+  "tagline": "Clean Energy Battery Supply Chain Service Provider & Joint Smart Manufacturing Partner",
   "logoLight": "/images/brand/logo-light.svg",
   "logoDark": "/images/brand/logo-dark.svg",
   "favicon": "/images/brand/favicon.svg",
   "defaultSeo": {
-    "title": "MIDUI ENERGY | LTO Batteries, Supercapacitors & LiFePO4 BESS",
-    "description": "Compare 43 product lines across eight categories, from −50°C LTO cells and dry-electrode supercapacitors to home ESS, C&I storage and subsea batteries.",
+    "title": "MIDUI ENERGY | Clean Energy Batteries, LTO, Supercap & BESS",
+    "description": "Supplying 43 clean energy battery lines across 5 China joint bases (23.12 GWh): −50°C LTO, supercapacitors, subsea packs, UAV cells, and 51.2V–261 kWh BESS.",
     "keywords": "MIDUI ENERGY, LiFePO4 BESS supply chain, 51.2V home ESS, high-voltage stackable ESS, 261kWh C&I BESS, MD-R51100, MD-LS30P, MD-CL125-261, MD-LFP100, MD-LFP314, MD-UAV35.5, 35.5Ah UAV pouch cell, 320 Wh/kg, −40°C discharge, MD-LTO24-40, −50°C LTO, dry electrodes, 3400F supercapacitor, EDLC engine starters, MD-SC48165, 48V 165F supercapacitor, subsea battery",
-    "ogImage": "/images/hero/hero-home-ess.jpg",
-    "ogImageAlt": "Modern residence with rooftop solar PV panels and MIDUI 51.2V stackable and wall-mounted home battery storage"
+    "ogImage": "/images/hero/hero-2.jpg",
+    "ogImageAlt": "Solar panels and battery storage containers at a snow-covered mountain site"
   },
   "contact": {
     "email": "vincent@midui-energy.com",
@@ -80,25 +80,25 @@
       "slug": "marine-subsea",
       "name": "Deep-Sea & Subsea Batteries",
       "shortName": "Subsea Batteries",
-      "description": "Compare 8 MD-SUB subsea battery systems from 14.4 to 345.6 V and 1.35 to 55.37 kWh across Ø128 wet canisters, 217 Wh/kg conformal UUV twins, and 324 mm / 533 mm hull packs."
+      "description": "Compare eight AUV and ROV subsea batteries from 1.35 to 55.37 kWh, including a Ø128 pressure canister, 217 Wh/kg conformal packs and 324 or 533 mm hull designs."
     },
     {
       "slug": "high-voltage-ci-ess",
       "name": "HV & C&I BESS",
       "shortName": "HV & C&I BESS",
-      "description": "MD-HS and MD-HR battery systems cover 15.36–51.20 kWh. Outdoor MD-CA and MD-CL cabinets combine 50–125 kW AC with 105.47–261.25 kWh storage."
+      "description": "Compare MD-HS and MD-HR high-voltage batteries from 15.36 to 51.20 kWh with outdoor MD-CA and MD-CL PV-BESS cabinets rated 50–125 kW AC and 105.47–261.25 kWh."
     },
     {
       "slug": "core-cells",
       "name": "Core LFP & UAV Pouch Cells",
       "shortName": "ESS & UAV Core Cells",
-      "description": "Compare MD-LFP100 and MD-LFP314 prismatic cells with the MD-UAV35.5 pouch cell. Its ≥320 Wh/kg class and −40°C discharge specification apply at cell level under specified conditions."
+      "description": "Compare 100Ah and 314Ah prismatic LiFePO₄ cells with the 35.5Ah UAV pouch cell. Check the test conditions for its ≥320 Wh/kg rating and −40°C discharge limit."
     },
     {
       "slug": "12v-24v-lifepo4",
       "name": "12V / 24V LiFePO₄",
       "shortName": "12V / 24V Series",
-      "description": "Choose compact or deep-cycle MD-D12 packs from 8 to 300 Ah, a 25.6 V MD-LW24-100 touchscreen battery or IP65 MD-D24 packs up to 280 Ah."
+      "description": "Choose compact or deep-cycle MD-D12 LiFePO₄ packs from 8 to 300 Ah, a 25.6 V MD-LW24-100 touchscreen battery or IP65 MD-D24 packs for 24 V systems up to 280 Ah."
     },
     {
       "slug": "portable-power",
@@ -108,7 +108,7 @@
     }
   ],
   "footer": {
-    "aboutText": "MIDUI ENERGY is an Energy Storage Product Supply Chain Service Provider & Joint Smart Manufacturing Partner. We coordinate product selection, engineering reviews and supply for distributors, EPCs and OEM teams.",
+    "aboutText": "MIDUI ENERGY coordinates the full supply chain for eight clean energy battery categories. Our five joint production bases in Tianjin, Guangdong, Shandong, Anhui and Henan, China, have a combined annual capacity of 23.12 GWh. Joint manufacturing partners produce and test each order to the agreed specification.",
     "certifications": [
       "CE",
       "UN38.3",
@@ -146,7 +146,7 @@
     "faqs": [
       {
         "question": "What role does MIDUI ENERGY play in manufacturing and supply?",
-        "answer": "Midui Energy Technology Co., Ltd. operates as an Energy Storage Product Supply Chain Service Provider & Joint Smart Manufacturing Partner. MIDUI coordinates model selection, engineering reviews and supply. Manufacturing partners carry out the agreed production and testing work. Confirm the production site, responsible parties and acceptance documents for each order."
+        "answer": "Midui Energy Technology Co., Ltd. coordinates the clean energy battery supply chain across eight categories, from model selection and engineering review through sourcing and delivery. Five joint production bases in Tianjin, Guangdong, Shandong, Anhui and Henan, China, have a combined annual capacity of 23.12 GWh. Joint manufacturing partners carry out production and testing as agreed for each order. Confirm the assigned site, available production slot and acceptance documents in writing."
       },
       {
         "question": "What products does MIDUI ENERGY supply?",

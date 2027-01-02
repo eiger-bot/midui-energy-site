@@ -1,6 +1,17 @@
 {
   "heroSlides": [
     {
+      "eyebrow": "5 JOINT BASES · 23.12 GWH ANNUAL CAPACITY",
+      "title": "CLEAN ENERGY BATTERIES & BESS SUPPLY CHAIN",
+      "subtitle": "Compare 43 clean energy battery lines across eight categories, from 51.2V rack and 261 kWh C&I BESS to −50°C LTO, dry-electrode supercapacitors, subsea packs and UAV cells.",
+      "image": "/images/hero/hero-2.jpg",
+      "imageAlt": "Solar panels and battery storage containers at a snow-covered mountain site",
+      "ctaText": "Explore 43 Battery Lines",
+      "ctaLink": "/products/",
+      "secondaryCtaText": "5 Joint Factories (23.12 GWh)",
+      "secondaryCtaLink": "/joint-factories/"
+    },
+    {
       "eyebrow": "RESIDENTIAL SOLAR ESS",
       "title": "48V AND 51.2V HOME BATTERY STORAGE",
       "subtitle": "Compare 4.8–30.7 kWh LiFePO₄ rack, wall-mounted, rolling, stackable and all-in-one systems for home solar and backup.",
@@ -140,9 +151,9 @@
     ]
   },
   "companyOverview": {
-    "titlePrefix": "Energy Storage Product Supply Chain Service Provider &",
+    "titlePrefix": "Clean Energy Battery Supply Chain &",
     "titleHighlight": "Joint Smart Manufacturing Partner",
-    "leftParagraph": "MIDUI ENERGY helps distributors, EPCs and OEM teams select battery systems and components. We coordinate technical reviews, sampling and order requirements with joint smart manufacturing partners.",
+    "leftParagraph": "MIDUI ENERGY coordinates sourcing, engineering reviews, sampling and delivery for 43 product lines across eight clean energy battery categories. Our five joint production bases in China have a combined annual capacity of 23.12 GWh. The partner assigned to each order handles production and testing to the agreed specification.",
     "rightParagraph": "Start with your load profile, inverter or PCS and installation conditions. Our team can compare suitable models, document open compatibility questions and agree on acceptance tests with the production partner.",
     "stats": [
       {

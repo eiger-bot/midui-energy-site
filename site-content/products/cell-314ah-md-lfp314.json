@@ -1,10 +1,11 @@
 {
   "slug": "cell-314ah-md-lfp314",
   "order": 17,
-  "updatedDate": "2026-12-09",
+  "updatedDate": "2027-01-02",
   "category": "core-cells",
   "categoryLabel": "Grade-A Core Cells",
   "model": "314Ah Utility LFP Cell (MD-LFP314)",
+  "h1": "314Ah 3.2V Prismatic LiFePO₄ Cell – MD-LFP314",
   "chemistry": "LiFePO₄ (Lithium Iron Phosphate)",
   "productTypeLabel": "prismatic LiFePO₄ core cell",
   "shortTagline": "Grade-A 3.2V 314Ah Utility-Scale Prismatic LiFePO₄ Cell (1,004.8 Wh · ≥8,000 Cycles · 0.17±0.05 mΩ ACR · High-Altitude ≤5,000 m).",

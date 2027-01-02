@@ -1,10 +1,11 @@
 {
   "slug": "subsea-md-sub533-25c",
   "order": 27,
-  "updatedDate": "2026-12-29",
+  "updatedDate": "2027-01-02",
   "category": "marine-subsea",
   "categoryLabel": "Deep-Sea & Subsea Batteries",
   "model": "MD-SUB533-25C · 533mm Hotel & Avionics Pack",
+  "h1": "25.41V 18.90 kWh Sonar and Avionics Battery for 533 mm UUVs – MD-SUB533-25C",
   "chemistry": "Lithium-based (exact cell chemistry unspecified)",
   "productTypeLabel": "subsea lithium battery pack",
   "shortTagline": "A 25.41 V, 18.90 kWh CAN battery for hotel loads, sonar and avionics in the 533 mm split system.",
@@ -12,7 +13,7 @@
   "imageAlt": "MIDUI ENERGY MD-SUB533-25C 533mm Hotel & Avionics Pack",
   "imageCaption": "MD-SUB533-25C in a 533 mm hotel and avionics pack.",
   "seoTitle": "MD-SUB533-25C 533mm Hotel & Avionics Pack | MIDUI ENERGY",
-  "seoDescription": "MD-SUB533-25C: 25.41 V, 18.90 kWh and 192 Wh/kg in a 533 mm hotel and avionics pack with CAN Smart BMS.",
+  "seoDescription": "Power sonar and avionics separately from propulsion in a 533 mm UUV. The MD-SUB533-25C provides 18.90 kWh at 25.41 V with CAN battery monitoring.",
   "highlights": [
     "Dedicated 25.41 V hotel, sonar & fail-safe recovery pack paired with MD-SUB295 (74.27 kWh total pair).",
     "25.41 V nominal and 18.90 kWh rated in a 7S12P cell configuration.",

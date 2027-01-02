@@ -29,7 +29,7 @@ function field(p: ProductItem, row: string[], name: string) {
 
 
 export const subseaHub = {
-  title: 'MD-SUB Series Deep-Sea & Subsea Vehicle Battery Systems',
+  title: 'MD-SUB Subsea Battery Packs for AUVs and ROVs',
   featured: 'subsea-md-sub295',
   overview: 'MD-SUB batteries serve untethered AUV/UUV platforms, 324 mm and 533 mm hull sections, ocean gliders and seabed instrumentation. Eight models cover 14.4–345.6 V (12–520 V custom) and 1.35–55.37 kWh (74.27 kWh for the 533 mm pair). Conformal packs reach up to 217 Wh/kg, with dual-rail isolation and CAN / RS485 smart BMS options.',
   comparison: '01 Complete 8-Model Technical Specification Matrix (MD-SUB Series)',

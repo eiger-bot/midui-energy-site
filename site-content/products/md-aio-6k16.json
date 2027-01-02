@@ -1,10 +1,11 @@
 {
   "slug": "md-aio-6k16",
   "order": 14,
-  "updatedDate": "2026-12-20",
+  "updatedDate": "2027-01-02",
   "category": "low-voltage-ess",
   "categoryLabel": "48V / 51.2V Home ESS",
   "model": "MD-AIO-6K16",
+  "h1": "6 kW Three-Phase All-in-One Solar Battery System – MD-AIO-6K16",
   "shortTagline": "Pair 16.0 kWh of low-voltage storage with a 6 kW three-phase inverter.",
   "image": "/images/products/md-aio-6k16.png",
   "imageAlt": "MIDUI ENERGY MD-AIO-6K16 6 kW Three-Phase Solar Storage",

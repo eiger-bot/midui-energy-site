@@ -1,7 +1,7 @@
 {
   "slug": "supercapacitor-3v-cells",
   "order": 41,
-  "updatedDate": "2027-01-01",
+  "updatedDate": "2027-01-02",
   "category": "supercapacitors",
   "categoryLabel": "Supercapacitors",
   "model": "MD-SC3R0 Series · 3.0V Dry-Electrode Supercapacitor Cells",
@@ -12,7 +12,7 @@
   "imageAlt": "MIDUI ENERGY MD-SC3R0 Series 3.0V Dry-Electrode Supercapacitor Cells",
   "imageCaption": "Five 3.0 V cylindrical cell ratings for pulse banks and regenerative power systems.",
   "seoTitle": "MD-SC3R0 3.0V 370–3,400F Dry-Electrode EDLC Cells | MIDUI ENERGY",
-  "seoDescription": "Compare five 3.0 V dry-electrode EDLC cells from 370 to 3,400 F by DC resistance, leakage, energy, mass and current at two temperature rises.",
+  "seoDescription": "Compare five 3.0 V dry-electrode EDLC cells from 370 to 3,400 F by DC resistance, leakage, energy, mass and current at 15°C and 40°C temperature rises.",
   "highlights": [
     "Check both current columns when sizing cooling. For example, the 1,650 F cell lists 140 A at a 15°C rise and 228 A at a 40°C rise.",
     "The 3,400 F cell stores at least 4.25 Wh at rated voltage. Calculate usable energy over the converter’s actual input range.",

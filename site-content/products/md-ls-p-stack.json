@@ -1,10 +1,11 @@
 {
   "slug": "md-ls-p-stack",
   "order": 13,
-  "updatedDate": "2026-12-20",
+  "updatedDate": "2027-01-02",
   "category": "low-voltage-ess",
   "categoryLabel": "48V / 51.2V Home ESS",
   "model": "MD-LS10P to MD-LS30P Pro Series",
+  "h1": "51.2V Battery Stacks with Active Balancing – MD-LS10P to MD-LS30P Pro Series",
   "shortTagline": "Compare 10.24–30.72 kWh Pro towers with active balancing and a touchscreen.",
   "image": "/images/products/md-ls-p-stack.png",
   "imageAlt": "MIDUI ENERGY MD-LS Pro 51.2V Active Balancing Battery Stacks",

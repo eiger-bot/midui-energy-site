@@ -1,10 +1,11 @@
 {
   "slug": "subsea-md-sub324-58",
   "order": 23,
-  "updatedDate": "2026-12-29",
+  "updatedDate": "2027-01-02",
   "category": "marine-subsea",
   "categoryLabel": "Deep-Sea & Subsea Batteries",
   "model": "MD-SUB324-58 · 324mm Twin Cylindrical UUV Pack",
+  "h1": "58.08V 5.57 kWh Twin-Cylinder Subsea Battery for 324 mm Dry Hulls – MD-SUB324-58",
   "chemistry": "Lithium-based (exact cell chemistry unspecified)",
   "productTypeLabel": "subsea lithium battery pack",
   "shortTagline": "A 58.08 V, 5.57 kWh twin cylindrical parallel pack with CAN telemetry for 324 mm dry hulls.",
@@ -12,7 +13,7 @@
   "imageAlt": "MIDUI ENERGY MD-SUB324-58 324mm Twin Cylindrical UUV Pack",
   "imageCaption": "MD-SUB324-58 in a 324 mm twin cylindrical assembly.",
   "seoTitle": "MD-SUB324-58 324mm Twin Cylindrical Battery | MIDUI ENERGY",
-  "seoDescription": "MD-SUB324-58: 58.08 V, 5.57 kWh and 114 Wh/kg in a 324 mm twin cylindrical assembly with CAN Smart BMS.",
+  "seoDescription": "Fit the 58.08 V MD-SUB324-58 twin-cylinder battery into a 324 mm dry hull. Check its 5.57 kWh rating, 49 kg mass and CAN interface for UUV integration.",
   "highlights": [
     "Twin cylindrical parallel battery assembly for Ø324 mm class dry pressure hulls.",
     "58.08 V nominal and 5.57 kWh rated in a 16S19P × 2 cell configuration.",

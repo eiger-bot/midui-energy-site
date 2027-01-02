@@ -64,7 +64,7 @@ export const GET: APIRoute = () => {
         p.variants && p.variants.rows.length > 1
           ? ` Models: ${p.variants.rows.map((r) => r[0]).join(', ')}.`
           : '';
-      return `- [${p.model}](${baseUrl}/products/${p.slug}/): [${p.categoryLabel}] ${p.shortTagline}${models}`;
+      return `- [${p.h1 || p.model}](${baseUrl}/products/${p.slug}/): [${p.categoryLabel}] ${p.shortTagline}${models}`;
     }),
     '',
     '## Global Application Cases',

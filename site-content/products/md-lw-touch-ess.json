@@ -1,10 +1,11 @@
 {
   "slug": "md-lw-touch-ess",
   "order": 9,
-  "updatedDate": "2026-12-20",
+  "updatedDate": "2027-01-02",
   "category": "low-voltage-ess",
   "categoryLabel": "48V / 51.2V Home ESS",
   "model": "MD-LW05, MD-LW12 & MD-LW16",
+  "h1": "51.2V Touchscreen Home Batteries – MD-LW05, MD-LW12 & MD-LW16",
   "shortTagline": "Choose a 5.12, 11.78 or 16.08 kWh metal-clad home battery with a 4.3-inch touchscreen.",
   "image": "/images/products/md-lw-touch.png",
   "imageAlt": "MIDUI ENERGY MD-LW Series 51.2V Touchscreen Home Batteries",

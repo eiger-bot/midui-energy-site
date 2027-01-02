@@ -3,7 +3,7 @@ title: "How to Select Lithium Batteries for Winter and −40°C Discharge"
 seoTitle: "Winter Lithium Battery Selection and Cold Charging | MIDUI ENERGY"
 slug: "low-temperature-lithium-battery-winter-guide"
 date: "2026-07-14"
-updatedDate: "2027-01-01"
+updatedDate: "2027-01-02"
 category: "Cold Climate"
 author: "MIDUI Engineering Team"
 image: "/images/insights/insight-12-winter-low-temp-battery.jpg"
@@ -38,8 +38,11 @@ Start with the minimum **cell temperature** expected during each part of the day
 | [MD-CA outdoor cabinet](/products/md-ca-air-ci/) | Charge 0–55°C, discharge −25°C to +55°C | Low-temperature interlocks, auxiliary demand and derating above 45°C |
 | [MD-LFP100 prismatic cell](/products/cell-100ah-md-lfp100/) | Discharge −30°C to +60°C | Permitted charging map and cold pulse duration |
 | [MD-UAV35.5 pouch cell](/products/cell-35-5ah-md-uav35-5/) | ≥70% discharge capacity retention at −40°C | Reference capacity, cold-soak time, load and cutoff voltage |
+| [MD-LTO −50°C lithium titanate series](/products/lto-batteries/) | Ø60 mm cells charge directly at −40°C without preheating and discharge down to −50°C. The MD-LTO48-80 48V telecom rack charges and discharges down to −40°C. | For the MD-LTOC-100E cabinet, verify both limits separately. The −30°C charge and −40°C discharge limits are references for the 24, 54 and 56 kWh builds. |
 
-The first two entries describe complete battery products. The last two describe individual cells. A cold-rated cell still needs compatible electronics, connectors, sensors and mechanical support. Likewise, the IP65 enclosure on an MD-WB wall battery describes ingress protection. It gives no assurance that the cells will stay warm overnight.
+If a winter site has no reliable power for preheating and must accept a charge below freezing, compare lithium titanate (LTO) options. Ask how much current the complete system can accept at the coldest cell temperature during the available charging window.
+
+The MD-LFP100 and MD-UAV35.5 figures apply to individual cells. A cold-rated cell still needs compatible electronics, connectors, sensors and mechanical support. Likewise, the IP65 enclosure on an MD-WB wall battery describes ingress protection. It gives no assurance that the cells will stay warm overnight.
 
 ## Why charging and discharging need separate limits
 

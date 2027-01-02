@@ -1,10 +1,11 @@
 {
   "slug": "subsea-md-sub533-295s",
   "order": 24,
-  "updatedDate": "2026-12-29",
+  "updatedDate": "2027-01-02",
   "category": "marine-subsea",
   "categoryLabel": "Deep-Sea & Subsea Batteries",
   "model": "MD-SUB533-295S · 533mm Circular Disc UUV Pack",
+  "h1": "295.2V 7.10 kWh Disc Battery for 533 mm UUV Dry Hulls – MD-SUB533-295S",
   "chemistry": "Lithium-based (exact cell chemistry unspecified)",
   "productTypeLabel": "subsea lithium battery pack",
   "shortTagline": "A 295.2 V, 7.10 kWh circular disc pack with CAN and RS485 for modular 533 mm dry hulls.",
@@ -12,7 +13,7 @@
   "imageAlt": "MIDUI ENERGY MD-SUB533-295S 533mm Circular Disc UUV Pack",
   "imageCaption": "MD-SUB533-295S in a 533 mm circular disc.",
   "seoTitle": "MD-SUB533-295S 533mm Circular Disc Battery | MIDUI ENERGY",
-  "seoDescription": "MD-SUB533-295S: 295.2 V, 7.10 kWh and 196 Wh/kg in a 533 mm circular disc with CAN + RS485 Smart BMS.",
+  "seoDescription": "The 295.2 V MD-SUB533-295S disc battery stores 7.10 kWh in a 210 mm long section for 533 mm dry hulls. Check the 455 mm diameter and CAN and RS485 interfaces.",
   "highlights": [
     "High-fill Ø455 mm circular disc section for modular Ø533 mm dry UUV hulls.",
     "295.2 V nominal and 7.10 kWh rated in a 82S5P cell configuration.",

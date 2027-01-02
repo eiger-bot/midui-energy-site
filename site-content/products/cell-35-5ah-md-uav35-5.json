@@ -1,10 +1,11 @@
 {
   "slug": "cell-35-5ah-md-uav35-5",
   "order": 18,
-  "updatedDate": "2026-12-15",
+  "updatedDate": "2027-01-02",
   "category": "core-cells",
   "categoryLabel": "Grade-A Core Cells",
   "model": "35.5Ah UAV Pouch Cell (MD-UAV35.5)",
+  "h1": "−40°C High-Energy 35.5Ah UAV Pouch Cell – MD-UAV35.5",
   "chemistry": "Lithium-based (exact cell chemistry unspecified)",
   "productTypeLabel": "high-energy-density lithium pouch cell for industrial UAVs",
   "shortTagline": "Industrial UAV pouch cell with 35.5 Ah, 126.7 Wh nominal energy and a ≥320 Wh/kg gravimetric class. The −40°C rating applies to discharge only.",

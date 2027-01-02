@@ -1,10 +1,11 @@
 {
   "slug": "md-r51-lv-rack",
   "order": 7,
-  "updatedDate": "2026-12-20",
+  "updatedDate": "2027-01-02",
   "category": "low-voltage-ess",
   "categoryLabel": "48V / 51.2V Home ESS",
   "model": "MD-R51100 & MD-R51200",
+  "h1": "51.2V LiFePO₄ Rack Batteries – MD-R51100 & MD-R51200",
   "shortTagline": "Compare 5.12 and 10.24 kWh IP54 rack batteries for 51.2 V inverter banks.",
   "image": "/images/products/md-r51-lv-rack.png",
   "imageAlt": "MIDUI ENERGY MD-R51100 & MD-R51200 51.2V Rack Batteries",

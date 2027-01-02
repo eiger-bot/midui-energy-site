@@ -1,10 +1,11 @@
 {
   "slug": "subsea-md-sub295",
   "order": 26,
-  "updatedDate": "2026-12-29",
+  "updatedDate": "2027-01-02",
   "category": "marine-subsea",
   "categoryLabel": "Deep-Sea & Subsea Batteries",
   "model": "MD-SUB295 · 533mm Heavy Keel Propulsion Pack",
+  "h1": "297.66V 55.37 kWh High-Voltage AUV Propulsion Battery for 533 mm Hulls – MD-SUB295",
   "chemistry": "Lithium-based (exact cell chemistry unspecified)",
   "productTypeLabel": "subsea lithium battery pack",
   "shortTagline": "A 297.66 V, 55.37 kWh keel pack for 533 mm UUV propulsion and the 74.27 kWh split system.",
@@ -12,7 +13,7 @@
   "imageAlt": "MIDUI ENERGY MD-SUB295 533mm Heavy Keel Propulsion Pack",
   "imageCaption": "MD-SUB295 in a 533 mm propulsion keel pack.",
   "seoTitle": "MD-SUB295 55.37 kWh Subsea Propulsion Pack | MIDUI ENERGY",
-  "seoDescription": "MD-SUB295: 297.66 V, 55.37 kWh and 181 Wh/kg in a 533 mm propulsion keel pack with CAN + RS485 Smart BMS.",
+  "seoDescription": "For 533 mm UUV propulsion, the MD-SUB295 keel pack stores 55.37 kWh at 297.66 V. Check its 305.9 kg mass, 181 Wh/kg rating and CAN and RS485 interfaces.",
   "highlights": [
     "Heavy-duty 533 mm keel propulsion pack (pairs with MD-SUB533-25C for a 74.27 kWh split UUV system).",
     "297.66 V nominal and 55.37 kWh rated in a 82S3P cell configuration.",

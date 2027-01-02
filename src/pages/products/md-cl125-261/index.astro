@@ -33,7 +33,7 @@ if (volts !== 832 || low !== 728 || high !== 936 || discharge !== 157 ||
   throw new Error('Review ' + model + ' engineering guide against the selected variant');
 }
 const title = `${model} · 125 kW / ${energy} Liquid-Cooled PV-BESS Cabinet`;
-const description = 'Check the MD-CL125-261 cabinet’s 125 kW AC rating against low-SOC battery power, 250 kW PV input, cooling loads and local grid requirements.';
+const description = 'Check the MD-CL125-261 cabinet’s 125 kW AC rating against low-SOC battery power, 250 kW PV input, cooling loads and grid requirements for a 261 kWh C&I project.';
 const overview = 'For peak shaving, the key question is how much AC power the cabinet can deliver at the end of a discharge. Use the battery voltage and current below to check your last demand interval, then review PV string limits and grid requirements with the project engineer.';
 const path = '/products/md-cl125-261/';
 const pageUrl = getBaseUrl(site) + path;

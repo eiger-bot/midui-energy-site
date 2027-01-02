@@ -46,6 +46,8 @@ Ask for the seller, cell source, assembly site, system integrator and warranty p
 
 MIDUI ENERGY is an [energy storage product supply chain service provider and joint smart manufacturing partner](/manufacturer/). For a MIDUI quotation, request the joint manufacturing specification and the exact production and service scope. Ask the supplier to trace a sample serial number back to the cell lot, incoming inspection record, matching criteria, assembly checks and final test. Make approval of substitutions part of the purchase order.
 
+To qualify a new BESS supplier, ask which line can build your cabinet and when it can run the acceptance test. For example, when reviewing [MIDUI ENERGY’s five joint production bases in China (23.12 GWh combined annual capacity)](/joint-factories/), request a dated production slot and ask whether a second line at another base is qualified for the same design. A preapproved backup line can reduce peak-season delays if components, test equipment and staff are available. Confirm the change approval process and revised delivery date before transferring an order.
+
 ## 4. Review the proposed site layout and safety provisions
 
 The MD-CL125-261 measures 1,200 × 1,400 × 2,200 mm and weighs up to 2,800 kg. Show lifting access, anchoring, drainage, cable entry and service clearances on the drawing. Check the proposed equipment against flood exposure, corrosion, altitude and seasonal temperature. The IP54 enclosure rating covers only part of that review.

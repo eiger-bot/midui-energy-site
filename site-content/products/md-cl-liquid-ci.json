@@ -1,10 +1,11 @@
 {
   "slug": "md-cl-liquid-ci",
   "order": 18,
-  "updatedDate": "2026-12-20",
+  "updatedDate": "2027-01-02",
   "category": "high-voltage-ci-ess",
   "categoryLabel": "HV & C&I BESS",
   "model": "MD-CL100-215 & MD-CL125-261",
+  "h1": "215 & 261 kWh Liquid-Cooled C&I PV-BESS Cabinets – MD-CL100-215 & MD-CL125-261",
   "shortTagline": "Compare 215.04 and 261.25 kWh liquid-cooled PV-BESS cabinets.",
   "image": "/images/products/md-cl-liquid-ci.png",
   "imageAlt": "MIDUI ENERGY MD-CL 100–125 kW Liquid-Cooled PV-BESS Cabinets",

@@ -1,7 +1,7 @@
 {
   "slug": "supercapacitor-160v-5-8f",
   "order": 47,
-  "updatedDate": "2027-01-01",
+  "updatedDate": "2027-01-02",
   "category": "supercapacitors",
   "categoryLabel": "Supercapacitors",
   "model": "MD-SC160-5R8 · 160V 5.8F High-Voltage Supercapacitor Module",
@@ -12,7 +12,7 @@
   "imageAlt": "MIDUI ENERGY MD-SC160-5R8 160V 5.8F High-Voltage Supercapacitor Module",
   "imageCaption": "1P60S cell configuration in a 367 × 235 × 80 mm enclosure rated IP30.",
   "seoTitle": "MD-SC160-5R8 160V 5.8F IP30 Supercapacitor Module | MIDUI ENERGY",
-  "seoDescription": "Review the MD-SC160-5R8 160 V 5.8 F module for dynamic voltage restorers and UPS ride-through. Check 200 mΩ maximum DC ESR, 214 A peak current and IP30 protection.",
+  "seoDescription": "Check the MD-SC160-5R8 160 V 5.8 F module for dynamic voltage restorers and UPS ride-through. Review its 200 mΩ max DC ESR, 214 A peak and IP30 enclosure.",
   "highlights": [
     "For dynamic voltage restorers and UPS ride-through, size the pulse path for up to 214 A over one second. Check the minimum voltage at the converter under load.",
     "The 13 A maximum continuous rating assumes a 40°C temperature rise. Review available cooling and the +65°C operating limit together.",

@@ -1,7 +1,7 @@
 {
   "slug": "supercapacitor-16v-500f",
   "order": 44,
-  "updatedDate": "2027-01-01",
+  "updatedDate": "2027-01-02",
   "category": "supercapacitors",
   "categoryLabel": "Supercapacitors",
   "model": "MD-SC16500 · 16V 500F IP65 Supercapacitor Module",
@@ -12,7 +12,7 @@
   "imageAlt": "MIDUI ENERGY MD-SC16500 16V 500F IP65 Supercapacitor Module",
   "imageCaption": "1P6S cell configuration in a 419 × 70 × 180 mm enclosure rated IP65.",
   "seoTitle": "MD-SC16500 16V 500F IP65 Supercapacitor Module | MIDUI ENERGY",
-  "seoDescription": "Review the MD-SC16500 16 V 500 F module for low-voltage actuator drives and regenerative braking. Check 2.1 mΩ maximum DC ESR, 1,951 A peak current and IP65 protection.",
+  "seoDescription": "Review the MD-SC16500 16 V 500 F module for actuator drives and regenerative braking. Check 2.1 mΩ maximum DC ESR, 1,951 A peak current and IP65 protection.",
   "highlights": [
     "For low-voltage actuator drives and regenerative braking, size the pulse path for up to 1,951 A over one second. Check the minimum voltage at the converter under load.",
     "The 199 A maximum continuous rating assumes a 40°C temperature rise. Review available cooling and the +65°C operating limit together.",
