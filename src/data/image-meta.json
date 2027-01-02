@@ -1124,6 +1124,98 @@
       }
     ]
   },
+  "/images/insights/insight-13-48v-51v-rack-integration.jpg": {
+    "width": 1344,
+    "height": 756,
+    "webp": "/images/optimized/insights/insight-13-48v-51v-rack-integration.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/insights/insight-13-48v-51v-rack-integration-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/insights/insight-13-48v-51v-rack-integration-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/insights/insight-13-48v-51v-rack-integration-1200w.webp"
+      },
+      {
+        "width": 1344,
+        "src": "/images/optimized/insights/insight-13-48v-51v-rack-integration.webp"
+      }
+    ]
+  },
+  "/images/insights/insight-14-800v-supercapacitor-string.jpg": {
+    "width": 1344,
+    "height": 756,
+    "webp": "/images/optimized/insights/insight-14-800v-supercapacitor-string.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/insights/insight-14-800v-supercapacitor-string-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/insights/insight-14-800v-supercapacitor-string-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/insights/insight-14-800v-supercapacitor-string-1200w.webp"
+      },
+      {
+        "width": 1344,
+        "src": "/images/optimized/insights/insight-14-800v-supercapacitor-string.webp"
+      }
+    ]
+  },
+  "/images/insights/insight-15-hv-rack-pcs-sizing.jpg": {
+    "width": 1344,
+    "height": 756,
+    "webp": "/images/optimized/insights/insight-15-hv-rack-pcs-sizing.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/insights/insight-15-hv-rack-pcs-sizing-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/insights/insight-15-hv-rack-pcs-sizing-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/insights/insight-15-hv-rack-pcs-sizing-1200w.webp"
+      },
+      {
+        "width": 1344,
+        "src": "/images/optimized/insights/insight-15-hv-rack-pcs-sizing.webp"
+      }
+    ]
+  },
+  "/images/insights/insight-16-subsea-bms-penetrator.jpg": {
+    "width": 1344,
+    "height": 756,
+    "webp": "/images/optimized/insights/insight-16-subsea-bms-penetrator.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/insights/insight-16-subsea-bms-penetrator-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/insights/insight-16-subsea-bms-penetrator-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/insights/insight-16-subsea-bms-penetrator-1200w.webp"
+      },
+      {
+        "width": 1344,
+        "src": "/images/optimized/insights/insight-16-subsea-bms-penetrator.webp"
+      }
+    ]
+  },
   "/images/products/cell-100ah-md-lfp100.png": {
     "width": 1536,
     "height": 1024,
