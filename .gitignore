@@ -6,3 +6,6 @@ dist/
 .DS_Store
 Thumbs.db
 .datasheet-build/
+
+# Private internal working ledgers (not for version control)
+SEO_GEO_策略与GSC基线台账_*.md
