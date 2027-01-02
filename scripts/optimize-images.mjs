@@ -59,12 +59,16 @@ function outputPlan(imagePath, width) {
   const mainWidth = Math.min(width, 1600);
   const stem = imagePath.slice(0, -extname(imagePath).length);
   const targets = wideImageFolders.has(imagePath.split('/')[0]) ? [640, 1024, 1440] : [480, 800, 1200];
+  // The new catalog photos are 1152px wide. Keep the native fallback and
+  // supply the requested 1200w candidate only for these near-target originals.
+  const catalog1200 = /^products\/(?:lto-|supercap-)/.test(imagePath) && width === 1152;
   return [
     ...targets.filter(target => target < mainWidth).map(target => ({
       width: target,
       file: `${stem}-${target}w.webp`,
     })),
     { width: mainWidth, file: `${stem}.webp` },
+    ...(catalog1200 ? [{ width: 1200, file: `${stem}-1200w.webp`, enlarge: true }] : []),
   ];
 }
 
@@ -128,7 +132,7 @@ export async function optimizeImages(root = projectRoot) {
     }
 
     const webpPath = (output) => `/images/optimized/${output.file}`;
-    imageMeta[source].webp = webpPath(outputs.at(-1));
+    imageMeta[source].webp = webpPath(outputs.find(output => output.width === Math.min(dimensions.width, 1600)));
     imageMeta[source].variants = outputs.map(output => ({ width: output.width, src: webpPath(output) }));
     const pending = outputs.filter(output => !unchanged || !existingOutputs.has(outputKey(output.file)));
     rasterImages.push({ file, input, pending, quality: extension === '.png' ? 82 : 80 });
@@ -143,7 +147,7 @@ export async function optimizeImages(root = projectRoot) {
       const destination = join(optimizedDir, output.file);
       const data = await sharp(pixels)
         .autoOrient()
-        .resize({ width: output.width, withoutEnlargement: true })
+        .resize({ width: output.width, withoutEnlargement: !output.enlarge })
         .webp({ quality, effort: 5 })
         .toBuffer();
       if (!readIfPresent(destination)?.equals(data)) writeAtomically(destination, data);

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import JointFactoriesSection from '@/components/JointFactoriesSection.astro';
 import SystemTopologySection from '@/components/SystemTopologySection.astro';
 import FaqSection from '@/components/FaqSection.astro';
 import OptimizedImage from '@/components/OptimizedImage.astro';
@@ -19,12 +20,12 @@ const trustItems = [
   ['CAN / RS485 / RS232 BMS', 'Deye & Growatt system experience'],
 ] as const;
 const categoryGroups = [
-  { id: 'core-bess', filter: 'Solar & BESS Systems', title: 'Core Solar & Energy Storage Systems', columns: 'md:grid-cols-2' },
-  { id: 'subsea', filter: 'Subsea & UUV Batteries', title: 'Deep-Sea & Subsea Vehicle Battery Systems', columns: 'md:grid-cols-1' },
-  { id: 'specialty', filter: 'Supercapacitors & Core Cells', title: 'High-Rate Supercapacitors & Core Cells', columns: 'md:grid-cols-2' },
+  { id: 'core-bess', filter: 'Solar & BESS', title: 'Core Solar & Energy Storage Systems', wide: false },
+  { id: 'lto-cold', filter: 'LTO Batteries', title: 'LTO Ultra-Low-Temperature Battery Systems (−50°C to +60°C)', wide: true },
+  { id: 'supercap', filter: 'Supercapacitors', title: 'Dry-Electrode Supercapacitors & High-Pulse Modules', wide: true },
+  { id: 'subsea-cells', filter: 'Subsea & Core Cells', title: 'Subsea Vehicle Batteries, Core LFP & UAV Cells', wide: true },
 ] as const;
 const categoryControls = categoryGroups.map(group => group.id).join(' ');
-const subseaMetrics = ['14.4–345.6 V', '1.35–55.37 kWh', 'Up to 217 Wh/kg', 'Ø128 · 324 · 533 mm'];
 const caseMetrics: Record<string, string> = {
   'residential-solar-backup': 'MD-LS15P combines three 5.12 kWh modules for 15.36 kWh nominal storage.',
   'commercial-industrial-ess': 'Four MD-CL125-261 cabinets total 1,045 kWh and 500 kW rated AC in this example.',
@@ -61,7 +62,10 @@ const caseMetrics: Record<string, string> = {
             <div class="relative col-start-1 row-start-1 mx-auto w-full min-w-0 max-w-7xl px-5 pt-31 pb-21 sm:px-8 sm:pt-36 sm:pb-23 lg:px-10">
               <div class="max-w-2xl">
                 <p class="mb-4 text-xs font-bold tracking-[0.16em] text-sky-200">{slide.eyebrow}</p>
-                <Heading class="max-w-[16ch] text-[clamp(2rem,5.8vw,4.5rem)] font-extrabold leading-[1.05] tracking-tight">
+                <Heading class:list={['font-extrabold leading-[1.05] tracking-tight break-words',
+                  slide.ctaLink === '/products/lto-batteries/'
+                    ? 'text-[clamp(1.375rem,7.3vw,3.625rem)]'
+                    : 'max-w-[16ch] text-[clamp(2rem,5.8vw,4.5rem)]']}>
                   {slide.title}
                 </Heading>
                 <p class="mt-4 max-w-[34rem] text-sm leading-relaxed text-slate-100 sm:mt-5 sm:text-lg">{slide.subtitle}</p>
@@ -129,7 +133,7 @@ const caseMetrics: Record<string, string> = {
         <p class="max-w-2xl leading-relaxed text-ink-muted">{home.featuredSection.intro}</p>
       </div>
 
-      <div data-category-filters hidden role="group" aria-label="Filter product categories" class="mb-9 w-fit max-w-full flex-wrap gap-1 rounded-[1.5rem] bg-surface-alt p-1.5 sm:rounded-full">
+      <div data-category-filters hidden role="group" aria-label="Filter product categories" class="mb-9 w-fit max-w-full flex-wrap gap-1 rounded-[1.5rem] bg-surface-alt p-1.5 lg:rounded-full">
         <button type="button" data-category-filter="all" aria-pressed="true" aria-controls={categoryControls} class="category-filter">
           All Categories ({home.featuredSection.cards.length})
         </button>
@@ -141,28 +145,28 @@ const caseMetrics: Record<string, string> = {
       </div>
 
       <div class="space-y-10">
-        {categoryGroups.map(({ id, title, columns }) => (
+        {categoryGroups.map(({ id, title, wide }) => (
           <section id={id} data-category-group aria-labelledby={id + '-title'} class="category-group">
             <h3 id={id + '-title'} class="mb-4 text-xl font-bold tracking-tight text-ink sm:text-2xl">{title}</h3>
-            <div class:list={['grid grid-cols-1 gap-6', columns]}>
+            <div class:list={['grid grid-cols-1 gap-6', !wide && 'md:grid-cols-2']}>
               {home.featuredSection.cards.filter(card => card.group === id).map((card) => (
-                <article class:list={['group min-w-0 overflow-hidden rounded-2xl border border-slate-200/60 bg-white shadow-surface transition-shadow hover:shadow-lg', id === 'subsea' ? 'grid items-stretch md:grid-cols-[20rem_1fr] lg:grid-cols-[24rem_1fr]' : 'flex flex-col']}>
-                  <div class:list={['overflow-hidden bg-white p-5', id === 'subsea' ? 'h-56 md:h-full md:min-h-64' : id === 'core-bess' ? 'aspect-[16/8]' : 'aspect-[16/10]']}>
+                <article class:list={['group min-w-0 overflow-hidden rounded-2xl border border-slate-200/60 bg-white shadow-surface transition-shadow hover:shadow-lg', wide ? 'grid items-stretch md:grid-cols-[18rem_minmax(0,1fr)] lg:grid-cols-[24rem_minmax(0,1fr)]' : 'flex flex-col']}>
+                  <div class:list={['overflow-hidden bg-white p-5', wide ? 'h-56 md:h-full md:min-h-64' : 'aspect-[16/8]']}>
                     <OptimizedImage src={card.image} alt={card.imageAlt}
                       class="size-full object-contain transition-transform group-hover:scale-[1.035]"
-                      sizes={id === 'subsea' ? '(min-width: 1024px) 344px, (min-width: 768px) 280px, 90vw' : '(min-width: 1280px) 558px, (min-width: 768px) 50vw, 100vw'}
+                      sizes={wide ? '(min-width: 1024px) 344px, (min-width: 768px) 248px, 90vw' : '(min-width: 1280px) 558px, (min-width: 768px) 50vw, 100vw'}
                       loading="lazy" />
                   </div>
-                  <div class:list={['flex flex-1 flex-col items-start px-5 pb-4 sm:px-6', id === 'subsea' && 'justify-center bg-surface-alt/60 pt-5 md:py-8 lg:px-8']}>
+                  <div class:list={['flex flex-1 flex-col items-start px-5 pb-4 sm:px-6', wide && 'justify-center bg-surface-alt/60 pt-5 md:py-8 lg:px-8']}>
                     <span class="rounded-full bg-brand-light px-3 py-1 text-xs font-bold text-brand-dark">{card.badge}</span>
                     <h4 class="mt-3 text-lg font-extrabold tracking-tight text-ink sm:text-xl">{card.title}</h4>
-                    <p class:list={['mt-2 text-sm leading-relaxed text-ink-muted', id !== 'subsea' && 'flex-1']}>{card.description}</p>
-                    {id === 'subsea' && (
-                      <ul class="mt-4 flex flex-wrap gap-2" aria-label="Subsea battery specifications">
-                        {subseaMetrics.map(metric => <li class="rounded-full bg-white px-3 py-1 text-xs font-semibold text-glacier-navy">{metric}</li>)}
+                    <p class:list={['mt-2 text-sm leading-relaxed text-ink-muted', !wide && 'flex-1']}>{card.description}</p>
+                    {card.metrics && (
+                      <ul class="mt-4 flex flex-wrap gap-2" aria-label={card.title + ' specifications'}>
+                        {card.metrics.map(metric => <li class="rounded-full bg-white px-3 py-1 text-xs font-semibold text-glacier-navy">{metric}</li>)}
                       </ul>
                     )}
-                    <a href={card.link} class={id === 'subsea' ? 'button-primary mt-5' : 'mt-2 inline-flex min-h-11 items-center gap-2 rounded-xl text-sm font-bold text-brand-dark hover:underline'}>
+                    <a href={card.link} class={wide ? 'button-primary mt-5' : 'mt-2 inline-flex min-h-11 items-center gap-2 rounded-xl text-sm font-bold text-brand-dark hover:underline'}>
                       {card.ctaText} <span aria-hidden="true">→</span>
                     </a>
                   </div>
@@ -212,12 +216,14 @@ const caseMetrics: Record<string, string> = {
           <p class="text-xs font-bold tracking-wider text-brand-dark uppercase">Brand Origin · Midui Glacier, Tibet</p>
           <h3 class="mt-1.5 text-lg font-extrabold tracking-tight text-ink sm:text-xl">Inspired by the Midui Glacier in Tibet</h3>
           <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink-muted">
-            The Midui Glacier gave our company its name. We supply long-cycle LiFePO₄ for solar storage and review the conditions each system will face, from winter temperatures to underwater pressure.
+            The Midui Glacier gave our company its name. We supply a wide range of clean energy battery products and full supply chain services.
           </p>
         </div>
       </div>
     </div>
   </section>
+
+  <JointFactoriesSection mode="section" />
 
   <SystemTopologySection />
 

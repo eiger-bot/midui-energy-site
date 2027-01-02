@@ -1,0 +1,149 @@
+{
+  "slug": "supercapacitor-3v-cells",
+  "order": 41,
+  "updatedDate": "2027-01-01",
+  "category": "supercapacitors",
+  "categoryLabel": "Supercapacitors",
+  "model": "MD-SC3R0 Series · 3.0V Dry-Electrode Supercapacitor Cells",
+  "chemistry": "3.0V Dry-Electrode Electric Double-Layer Capacitor (EDLC)",
+  "productTypeLabel": "3.0V cylindrical supercapacitor cell",
+  "shortTagline": "Compare five 3.0 V dry-electrode EDLC cells from 370 to 3,400 F by DC resistance, leakage, energy, mass and current at two temperature rises.",
+  "image": "/images/products/supercap-3v-cells.png",
+  "imageAlt": "MIDUI ENERGY MD-SC3R0 Series 3.0V Dry-Electrode Supercapacitor Cells",
+  "imageCaption": "Five 3.0 V cylindrical cell ratings for pulse banks and regenerative power systems.",
+  "seoTitle": "MD-SC3R0 3.0V 370–3,400F Dry-Electrode EDLC Cells | MIDUI ENERGY",
+  "seoDescription": "Compare five 3.0 V dry-electrode EDLC cells from 370 to 3,400 F by DC resistance, leakage, energy, mass and current at two temperature rises.",
+  "highlights": [
+    "Check both current columns when sizing cooling. For example, the 1,650 F cell lists 140 A at a 15°C rise and 228 A at a 40°C rise.",
+    "The 3,400 F cell stores at least 4.25 Wh at rated voltage. Calculate usable energy over the converter’s actual input range.",
+    "Specify cell matching and balancing for series strings. Review leakage after conditioning and allow voltage margin for individual cells."
+  ],
+  "variants": {
+    "headers": [
+      "Model",
+      "Capacitance (Tol.)",
+      "Cont. Current (ΔT=15/40°C)",
+      "Max DC ESR",
+      "Leakage",
+      "Min Energy",
+      "Specific Power (Usable / Matched)",
+      "Mass"
+    ],
+    "rows": [
+      [
+        "MD-SC3R0-370",
+        "370 F (0~+10%)",
+        "47.9 A / 78.2 A",
+        "0.60 mΩ",
+        "0.9 mA",
+        "0.46 Wh",
+        "23.1 / 48.1 kW/kg",
+        "78 g"
+      ],
+      [
+        "MD-SC3R0-400",
+        "400 F (0~+10%)",
+        "41.5 A / 67.7 A",
+        "0.80 mΩ",
+        "0.9 mA",
+        "0.50 Wh",
+        "17.76 / 37.01 kW/kg",
+        "76 g"
+      ],
+      [
+        "MD-SC3R0-1500",
+        "1,500 F (0~+20%)",
+        "103 A / 169 A",
+        "0.31 mΩ",
+        "8 mA",
+        "1.88 Wh",
+        "10.89 / 25.11 kW/kg",
+        "320 g"
+      ],
+      [
+        "MD-SC3R0-1650",
+        "1,650 F (0~+10%)",
+        "140 A / 228 A",
+        "0.24 mΩ",
+        "8 mA",
+        "2.06 Wh",
+        "14.1 / 23.9 kW/kg",
+        "320 g"
+      ],
+      [
+        "MD-SC3R0-3400",
+        "3,400 F (0~+10%)",
+        "153 A / 250 A",
+        "0.20 mΩ",
+        "12 mA",
+        "4.25 Wh",
+        "10.38 / 25.45 kW/kg",
+        "520 g"
+      ]
+    ]
+  },
+  "parameters": [
+    {
+      "label": "Model",
+      "value": "MD-SC3R0 Series"
+    },
+    {
+      "label": "Rated Voltage",
+      "value": "3.0 V DC"
+    },
+    {
+      "label": "Rated Capacitance",
+      "value": "370 F / 400 F / 1,500 F / 1,650 F / 3,400 F"
+    },
+    {
+      "label": "Electrode Technology",
+      "value": "Dry electrodes produced in-house at the cell production site"
+    },
+    {
+      "label": "DC ESR (Internal Resistance)",
+      "value": "0.20–0.80 mΩ (model-specific maximum)"
+    },
+    {
+      "label": "Energy Density",
+      "value": "+10% vs. conventional capacitor reference design"
+    },
+    {
+      "label": "Cycle Life",
+      "value": "> 1,000,000 cycles"
+    },
+    {
+      "label": "DC Life",
+      "value": "> 1,500 h under high temperature and humidity"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Which 3.0 V EDLC cell fits a 1P32S, 51.56 F module?",
+      "answer": "The MD-SC3R0-1650 provides 1,650 F. In an ideal series string, 1,650 F divided by 32 gives approximately 51.56 F. Confirm the module voltage rating independently."
+    },
+    {
+      "question": "Why are two continuous currents shown for each cell?",
+      "answer": "The first value allows a 15°C rise and the second allows a 40°C rise. Use the permissible rise for the enclosure, ambient conditions and cooling arrangement."
+    },
+    {
+      "question": "How should I compare usable and matched specific power?",
+      "answer": "Matched power assumes a load resistance equal to the cell resistance. For converter sizing, use the allowable voltage drop, measured DC resistance and required pulse length."
+    }
+  ],
+  "notes": "Confirm the comparison baseline and the voltage, humidity, temperature and end-of-life criteria for endurance tests. Allow for cooling and balancing losses in a finished bank.",
+  "datasheetUrl": "/datasheets/midui-md-sc-supercapacitor-series-datasheet.pdf",
+  "datasheetLabel": "MD-SC Dry-Electrode Supercapacitor Series Datasheet (PDF)",
+  "relatedProductSlugs": [
+    "supercapacitor-dry-electrodes",
+    "supercapacitor-89v-51f",
+    "supercapacitor-48v-165f"
+  ],
+  "relatedArticleSlugs": [
+    "supercapacitor-vs-lifepo4-hybrid-bess-guide",
+    "48v-165f-supercapacitor-800v-series-string-sizing-guide"
+  ],
+  "relatedCaseSlugs": [
+    "commercial-industrial-ess"
+  ],
+  "showCalculatorLink": false
+}

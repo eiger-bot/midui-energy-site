@@ -12,6 +12,17 @@
       "secondaryCtaLink": "/contact/?product=48V%20%2F%2051.2V%20Home%20ESS"
     },
     {
+      "eyebrow": "COLD-CLIMATE STORAGE & PULSE POWER",
+      "title": "−50°C LTO BATTERIES & SUPERCAPACITORS",
+      "subtitle": "Compare LTO cells rated for −40°C charging and −50°C discharge with dry-electrode supercapacitors for cold starts and grid support.",
+      "image": "/images/hero/hero-lto-extreme-cold.jpg",
+      "imageAlt": "Frost-covered outdoor cold-climate BESS battery cabinets, steep-tilt solar PV panels and a polar telecom relay mast operating in deep snow",
+      "ctaText": "Explore LTO Batteries",
+      "ctaLink": "/products/lto-batteries/",
+      "secondaryCtaText": "Explore Supercapacitors",
+      "secondaryCtaLink": "/products/supercapacitors/"
+    },
+    {
       "eyebrow": "SPECIALTY ENERGY STORAGE",
       "title": "SUBSEA PACKS AND PULSE POWER",
       "subtitle": "Explore MD-SUB batteries for underwater missions and 48V 165F supercapacitors for short power peaks.",
@@ -26,7 +37,7 @@
   "featuredSection": {
     "titlePrefix": "Explore Our",
     "titleHighlight": "Energy Storage Portfolio",
-    "intro": "Compare 30 product lines across seven categories. Start with the load, voltage window and operating environment, then check the model specifications.",
+    "intro": "Compare 43 product lines across eight categories. Start with the load, voltage window and operating environment, then check the model specifications.",
     "cards": [
       {
         "title": "48V & 51.2V Home Battery Systems",
@@ -39,24 +50,52 @@
         "ctaText": "Compare 8 Home Series"
       },
       {
+        "title": "MD-LTO Cells, Telecom Racks & Cold-Climate BESS",
+        "description": "Compare three full-tab lithium titanate cells for unheated charging at −40°C. For a remote site, check the separate operating limits of each 48V rack or 24–100 kWh system against the local winter temperatures.",
+        "image": "/images/products/lto-cell-24v-40ah.png",
+        "imageAlt": "MIDUI ENERGY MD-LTO24-40 cylindrical 2.4V 40Ah lithium titanate cell",
+        "link": "/products/lto-batteries/",
+        "group": "lto-cold",
+        "badge": "5 LTO lines · Cell ratings",
+        "metrics": [
+          "−40°C Charge · −50°C Discharge",
+          "15,000–30,000 Cycles",
+          "6-Min 10C–12C Rate",
+          "Ø60 Cells, 48V Racks & Cold BESS"
+        ],
+        "ctaText": "Compare 5 LTO Lines"
+      },
+      {
+        "title": "MD-SC Dry Foils, EDLC Cells & Pulse Modules",
+        "description": "Size a starter for cold cranking or compare industrial modules for voltage sag protection and frequency support. Check the one-second peak current separately from the continuous limit.",
+        "image": "/images/products/supercap-48v-165f.png",
+        "imageAlt": "MIDUI ENERGY MD-SC48165 48V 165F High-Power Supercapacitor Module",
+        "link": "/products/supercapacitors/",
+        "group": "supercap",
+        "badge": "9 supercapacitor lines · 16V–170V industrial modules",
+        "metrics": [
+          "3.0V 370–3,400F Cells",
+          "12V/24V −40°C Starters",
+          "16V–170V Grid & DVR Modules",
+          "1,000,000+ Cycles · Up to 3,829 A"
+        ],
+        "ctaText": "Compare 9 Supercapacitor Lines"
+      },
+      {
         "title": "MD-SUB Deep-Sea & Subsea Vehicle Battery Systems",
         "description": "Compare a Ø128 wet pressure canister, a lightweight 217 Wh/kg conformal twin, and 324 mm and 533 mm hull packs with dual-rail or split propulsion and hotel power.",
         "image": "/images/products/subsea-md-sub295.png",
         "imageAlt": "MIDUI ENERGY MD-SUB295 533mm Deep-Sea Subsea Power Pack",
         "link": "/products/marine-subsea/",
-        "group": "subsea",
+        "group": "subsea-cells",
+        "metrics": [
+          "14.4–345.6 V",
+          "1.35–55.37 kWh",
+          "Up to 217 Wh/kg",
+          "Ø128 · 324 · 533 mm"
+        ],
         "badge": "8 subsea models · up to 217 Wh/kg",
         "ctaText": "Explore Subsea Battery Section (8 Models)"
-      },
-      {
-        "title": "48V 165F High-Power Supercapacitors",
-        "description": "The MD-SC48165 48V 165F EDLC module is rated for a 1,990 A one-second peak for semiconductor and automotive line voltage-sag ride-through, wind pitch and pulse loads.",
-        "image": "/images/products/supercap-48v-165f.png",
-        "imageAlt": "MIDUI ENERGY MD-SC48165 48V 165F High-Power Supercapacitor Module",
-        "link": "/products/supercapacitors/",
-        "group": "specialty",
-        "badge": "1,990 A one-second peak",
-        "ctaText": "View 48V 165F Module Specs"
       },
       {
         "title": "High-Voltage Storage & PV-BESS Cabinets",
@@ -74,7 +113,7 @@
         "link": "/products/core-cells/",
         "title": "Core LFP & Cold-Weather UAV Pouch Cells",
         "description": "Compare MD-LFP100 and MD-LFP314 prismatic cells with the MD-UAV35.5 pouch cell. Its ≥320 Wh/kg class and −40°C discharge specification apply at cell level under specified conditions.",
-        "group": "specialty",
+        "group": "subsea-cells",
         "badge": "−40°C UAV cell discharge",
         "ctaText": "Compare LFP & −40°C UAV Cells"
       },
@@ -107,11 +146,11 @@
     "rightParagraph": "Start with your load profile, inverter or PCS and installation conditions. Our team can compare suitable models, document open compatibility questions and agree on acceptance tests with the production partner.",
     "stats": [
       {
-        "value": "30",
+        "value": "43",
         "label": "Product Lines"
       },
       {
-        "value": "7",
+        "value": "8",
         "label": "Product Categories"
       },
       {
@@ -134,5 +173,5 @@
     "titleHighlight": "Insights",
     "subtitle": "Technical guides, cold-climate BESS engineering notes, and B2B procurement resources."
   },
-  "updatedDate": "2026-12-29"
+  "updatedDate": "2027-01-02"
 }

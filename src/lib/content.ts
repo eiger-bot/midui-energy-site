@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { marked } from 'marked';
 import { contentSlug, isContentDate, parseFrontmatter } from './content-source.mjs';
+import type { FactoryCity } from '@/data/china-map';
 
 const CONTENT_ROOT = path.resolve('./site-content');
 
@@ -106,7 +107,8 @@ export interface HomeContent {
       image: string;
       imageAlt: string;
       link: string;
-      group: 'core-bess' | 'subsea' | 'specialty';
+      group: 'core-bess' | 'lto-cold' | 'supercap' | 'subsea-cells';
+      metrics?: string[];
       badge: string;
       ctaText: string;
     }>;
@@ -143,12 +145,84 @@ export interface AboutContent {
     factoryImage: string;
     factoryImageAlt: string;
   };
+  workshopGallery?: {
+    titlePrefix: string;
+    titleHighlight: string;
+    subtitle: string;
+    photos: Array<{
+      src: string;
+      alt: string;
+      title: string;
+      caption: string;
+    }>;
+  };
   whatWeDo: {
     titlePrefix: string;
     titleHighlight: string;
     pillars: Array<{ title: string; description: string }>;
   };
   certifications: Array<{ code: string; desc: string }>;
+}
+
+interface FactoryPhoto {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+type FactoryCardId = 'tianjin' | 'guangdong' | 'shandong';
+
+type FactoryMapNode<Id extends FactoryCity> = {
+  id: Id;
+  name: string;
+  markerType: Id extends 'tianjin' ? 'red-star' : 'blue-node';
+  mapLabel: Capitalize<Id>;
+} & (Id extends FactoryCardId ? { cardId: Id } : { cardId?: never });
+
+interface JointBase<Id extends FactoryCardId> {
+  id: Id;
+  name: string;
+  regionBadge: string;
+  location: string;
+  capacity: string;
+  introduction: string;
+  summary: string;
+  images: [FactoryPhoto, FactoryPhoto];
+  products: { title: string; href: `/products/${string}/`; models: string }[];
+}
+
+export interface JointFactoriesContent {
+  updatedDate: string;
+  seoTitle: string;
+  seoDescription: string;
+  title: string;
+  subtitle: string;
+  networkTitle: string;
+  networkIntro: string;
+  metrics: { value: string; label: string }[];
+  map: {
+    title: string;
+    description: string;
+    inset: string;
+    legend: { hub: string; nodes: string; routes: string };
+  };
+  mapNodes: [
+    FactoryMapNode<'tianjin'>,
+    FactoryMapNode<'shandong'>,
+    FactoryMapNode<'henan'>,
+    FactoryMapNode<'anhui'>,
+    FactoryMapNode<'guangdong'>,
+  ];
+  productsTitle: string;
+  detailsLink: string;
+  bases: [JointBase<'tianjin'>, JointBase<'guangdong'>, JointBase<'shandong'>];
+  coordination: {
+    title: string;
+    steps: { title: string; text: string }[];
+    prompt: string;
+    contact: string;
+    downloads: string;
+  };
 }
 
 export interface ProductCertification {
@@ -240,6 +314,10 @@ export function getHomeContent(): HomeContent {
 
 export function getAboutContent(): AboutContent {
   return readJson<AboutContent>('about.json');
+}
+
+export function getJointFactoriesContent(): JointFactoriesContent {
+  return readJson<JointFactoriesContent>('joint-factories.json');
 }
 
 export function getAllProducts(): ProductItem[] {

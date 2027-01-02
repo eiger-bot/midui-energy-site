@@ -1,0 +1,153 @@
+---
+import { chinaPath, cities, islandGroups, viewBox } from '@/data/china-map';
+import type { JointFactoriesContent } from '@/lib/content';
+
+interface Props {
+  content: JointFactoriesContent;
+}
+
+const { map, mapNodes } = Astro.props.content;
+const labels = {
+  tianjin:   { x: 483, y: 201, line: 'M541 234 L500 193 H493', anchor: 'end' },
+  shandong:  { x: 616, y: 296, line: 'M589 287.6 H607', anchor: 'start' },
+  henan:     { x: 475, y: 336, line: 'M506 327.8 H484', anchor: 'end' },
+  anhui:     { x: 616, y: 361, line: 'M588 352.2 H607', anchor: 'start' },
+  guangdong: { x: 445, y: 521, line: 'M521 490 L498 513 H454', anchor: 'end' },
+} as const;
+// The outer curve skirts the Henan label, even at the larger mobile type size.
+const controls = {
+  shandong: 'C606 224 612 265',
+  henan: 'Q493 274',
+  anhui: 'C540 280 545 317',
+  guangdong: 'C260 247 250 423',
+};
+const routes = mapNodes.flatMap(({ id }) => id === 'tianjin' ? [] : [{
+  id, d: `M${cities.tianjin.join(' ')} ${controls[id]} ${cities[id].join(' ')}`,
+}]);
+const [insetLine1, insetLine2] = map.inset.split(/ (?=Sea )/);
+---
+
+<div class="network-map self-center lg:col-start-2 lg:row-span-3 lg:row-start-1">
+  <svg data-factory-map translate="no" viewBox={viewBox} class="notranslate mx-auto block w-full max-w-[42rem]" role="group"
+    aria-labelledby="factory-map-title" aria-describedby="factory-map-description">
+    <title id="factory-map-title">{map.title}</title>
+    <desc id="factory-map-description">{map.description} {map.inset}.</desc>
+    <defs>
+      <linearGradient id="factory-land-fill" x1="0" x2="1" y1="0" y2="0.5">
+        <stop stop-color="#123754" />
+        <stop offset="1" stop-color="#14557b" />
+      </linearGradient>
+      <pattern id="factory-dots" width="7" height="7" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="0.95" fill="#7dd3fc" fill-opacity=".29" />
+      </pattern>
+      <linearGradient id="factory-flow" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#fecaca" />
+        <stop offset=".26" stop-color="#f0f9ff" />
+        <stop offset="1" stop-color="#38BDF8" />
+      </linearGradient>
+      <marker id="factory-arrow" markerUnits="userSpaceOnUse" orient="auto" overflow="visible"
+        markerWidth="12" markerHeight="12" refX="29" refY="6">
+        <path d="M0 0 L12 6 0 12 3 6Z" fill="#bae6fd" />
+      </marker>
+      <path id="factory-land" d={chinaPath} />
+    </defs>
+    <g aria-hidden="true">
+      <g fill="none" stroke="#7dd3fc" stroke-opacity=".105" stroke-width="1">
+        {Array.from({ length: 11 }, (_, i) => (
+          <path d={`M${(i - 5) * 70 + 400} 0 l${(i - 5) * 42} 600`} />
+        ))}
+        {Array.from({ length: 8 }, (_, i) => (
+          <path d={`M0 ${i * 82 - 35} q400 95 800 0`} />
+        ))}
+      </g>
+      <use href="#factory-land" fill="url(#factory-land-fill)" stroke="#38bdf8" stroke-opacity=".15" stroke-width="7" />
+      <use href="#factory-land" fill="url(#factory-dots)" stroke="#7dd3fc" stroke-width="1.55" stroke-linejoin="round" />
+      <path d="M659 427l2 -3m11 -2h.5" stroke="#7dd3fc" stroke-width="2.6" stroke-linecap="round" />
+      <g data-island-inset transform="translate(651 435)">
+        <rect width="139" height="155" rx="5" stroke="#5286a3" fill="#0B1F33" />
+        <svg x="25" y="2" width="89" height="110" viewBox="420 445 256 319" overflow="hidden">
+          <use href="#factory-land" fill="#16496a" stroke="#7dd3fc" stroke-width="2.4" />
+          {islandGroups.map(group => group.map(([x, y]) => (
+            <circle cx={x} cy={y} r="3.3" fill="#a5e1fc" />
+          )))}
+        </svg>
+        <text x="69.5" y="129" text-anchor="middle" fill="#d2e8f4" font-size="19" font-weight="600">{insetLine1}</text>
+        <text x="69.5" y="149" text-anchor="middle" fill="#d2e8f4" font-size="19" font-weight="600">{insetLine2}</text>
+      </g>
+      {routes.map(({ id, d }) => (
+        <g class="route" fill="none" stroke-linecap="round">
+          <path d={d} stroke="#0B1F33" stroke-width="7" stroke-opacity=".7" />
+          <path class="glow" d={d} stroke="#38BDF8" stroke-width="11" opacity=".35" />
+          <path d={d} data-route-to={id} stroke="url(#factory-flow)" stroke-width="3" marker-end="url(#factory-arrow)" />
+          <path d={d} class="flow" stroke="white" stroke-width="3.6" stroke-dasharray="6 32" />
+        </g>
+      ))}
+    </g>
+    {mapNodes.map(({ id, name, markerType, mapLabel, cardId }) => {
+      const [x, y] = cities[id];
+      const label = labels[id];
+      const isHub = markerType === 'red-star';
+      const NodeTag = cardId ? 'a' : 'g';
+      const attributes = cardId ? { href: `#base-${cardId}` } : { tabindex: 0, role: 'group' };
+      return (
+        <NodeTag {...attributes} aria-label={name} data-map-node={id} data-marker-type={markerType}>
+          <path d={label.line} fill="none" stroke="#bae6fd" stroke-width="1.8" />
+          <g transform={`translate(${x} ${y})`}>
+            <circle r="20" fill="transparent" />
+            <circle class="focus-ring" r={isHub ? 23 : 20} stroke="white" stroke-width="2.5" fill="none" />
+            {isHub ? (
+              <>
+                <circle r="21" fill="#EF4444" fill-opacity=".25" stroke="#f87171" stroke-width="1.5" />
+                <circle class="pulse" r="20" fill="none" stroke="#f87171" stroke-width="3" />
+                <path d="M0 -17 4.3 -5.8 16.2 -5.3 6.9 2.2 10 13.8 0 7.3 -10 13.8 -6.9 2.2 -16.2 -5.3 -4.3 -5.8Z"
+                  fill="#EF4444" stroke="white" stroke-width="1.9" stroke-linejoin="round" />
+              </>
+            ) : (
+              <>
+                <circle r="19" fill="#0284C7" opacity=".55" />
+                <circle r="14" fill="#075985" stroke="#38BDF8" stroke-width="1.6" />
+                <circle r="8" fill="#38BDF8" stroke="white" stroke-width="2.4" />
+              </>
+            )}
+          </g>
+          <text x={label.x} y={label.y} text-anchor={label.anchor}>{mapLabel}</text>
+        </NodeTag>
+      );
+    })}
+  </svg>
+</div>
+
+<style>
+  .network-map {
+    container-type: inline-size;
+    background: radial-gradient(ellipse at 56% 48%, #124261, transparent 68%);
+  }
+  [data-map-node] { cursor: pointer; pointer-events: bounding-box; outline: none; }
+  [data-map-node] text {
+    font: 700 26px Arial, sans-serif;
+    fill: white;
+    stroke: #0b1f33;
+    stroke-linejoin: round;
+    stroke-width: 6;
+    paint-order: stroke;
+  }
+  .pulse, .focus-ring { pointer-events: none; }
+  .focus-ring { opacity: 0; }
+  [data-map-node]:is(:focus-visible, :hover, [data-active]) .focus-ring { opacity: 1; }
+  [data-map-node]:is(:focus-visible, :hover, [data-active]) text { fill: #a5f3fc; }
+  .glow { filter: blur(3px); }
+  .route:has([data-active]) .glow { opacity: .9; stroke-width: 15; }
+  .route:has([data-active]) [data-route-to] { stroke-width: 4.5; }
+  @container (max-width: 490px) {
+    [data-map-node] text { font-size: 32px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .flow { animation: dispatch 1.6s linear infinite; }
+    .pulse { animation: radiate 2.5s ease-out infinite; }
+  }
+  @keyframes dispatch { to { stroke-dashoffset: -76; } }
+  @keyframes radiate {
+    from { transform: scale(.85); opacity: .95; }
+    to { transform: scale(1.95); opacity: 0; }
+  }
+</style>

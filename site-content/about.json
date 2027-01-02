@@ -11,8 +11,39 @@
       "Midui Energy Technology Co., Ltd. (MIDUI ENERGY) is an Energy Storage Product Supply Chain Service Provider & Joint Smart Manufacturing Partner based in Tianjin, China. We help distributors, installers, EPCs and OEM teams select systems and components for their operating conditions.",
       "We coordinate engineering specifications, sample evaluation and order documentation. Joint manufacturing partners handle agreed production steps such as cell grading, assembly and BMS configuration. The quotation defines the production scope, tests and records for each configuration."
     ],
-    "factoryImage": "/images/banners/supply-chain-engineering.jpg",
-    "factoryImageAlt": "Quality engineers testing modular LiFePO4 battery racks and palletized BESS cabinets before shipment"
+    "factoryImage": "/images/factory/factory-08-robotic-conveyor-rail.jpg",
+    "factoryImageAlt": "Robotic arms beside a conveyor carrying prismatic cells on a battery module assembly line"
+  },
+  "workshopGallery": {
+    "titlePrefix": "Production & Inspection",
+    "titleHighlight": "Workshop Scenes",
+    "subtitle": "Representative cleanroom, cell grading, automated assembly and pre-shipment staging lines across our manufacturing network.",
+    "photos": [
+      {
+        "src": "/images/factory/factory-14-cleanroom-top-cover-welding.jpg",
+        "alt": "Operators in blue cleanroom attire working along a stainless-steel conveyor and enclosed laser welding station",
+        "title": "Cleanroom Cell Laser Welding",
+        "caption": "Enclosed perimeter laser-welding and top-cover assembly stations in a controlled cleanroom."
+      },
+      {
+        "src": "/images/factory/factory-09-cell-ocv-sorting-fixture.jpg",
+        "alt": "Four prismatic LiFePO4 cells clamped in a pneumatic open-circuit voltage and internal-resistance sorting fixture",
+        "title": "Cell OCV & IR Grading",
+        "caption": "Incoming open-circuit voltage and internal-resistance matching before module assembly."
+      },
+      {
+        "src": "/images/factory/factory-03-prismatic-cell-stacking.jpg",
+        "alt": "Prismatic LiFePO4 battery module positioned on an automated stacking and high-voltage test station",
+        "title": "Automated Module Stacking & HV Test",
+        "caption": "Enclosed prismatic LiFePO₄ module compression, welding and dielectric verification station."
+      },
+      {
+        "src": "/images/factory/factory-05-finished-packs-warehouse.jpg",
+        "alt": "Finished black battery packs arranged on wooden pallets near export crates in a warehouse",
+        "title": "Pre-Shipment Pack Staging",
+        "caption": "Completed battery packs staged on pallets alongside wooden crates prior to dispatch."
+      }
+    ]
   },
   "whatWeDo": {
     "titlePrefix": "Joint Smart Manufacturing &",
@@ -62,5 +93,5 @@
       "desc": "Applicable substance restrictions and declarations"
     }
   ],
-  "updatedDate": "2026-12-15"
+  "updatedDate": "2027-01-02"
 }

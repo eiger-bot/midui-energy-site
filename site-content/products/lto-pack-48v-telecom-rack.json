@@ -1,0 +1,115 @@
+{
+  "slug": "lto-pack-48v-telecom-rack",
+  "order": 34,
+  "updatedDate": "2027-01-01",
+  "category": "lto-batteries",
+  "categoryLabel": "LTO Ultra-Low-Temp Batteries",
+  "model": "MD-LTO48 Series · 48V −40°C Polar Telecom LTO Rack Modules",
+  "chemistry": "Lithium Titanate Oxide (LTO, Li₄Ti₅O₁₂)",
+  "productTypeLabel": "ultra-low-temperature 48V LTO rack battery module",
+  "shortTagline": "Compare 1.92 and 3.84 kWh custom 48 V LTO racks for polar 5G and monitoring stations. Check the 30–58 V string window against the site rectifier.",
+  "image": "/images/products/lto-pack-48v-telecom-rack.png",
+  "imageAlt": "MIDUI ENERGY MD-LTO48 Series 48V −40°C Polar Telecom LTO Rack Modules",
+  "imageCaption": "The 20S rack uses MD-LTO24-40 cells in one or two parallel strings.",
+  "seoTitle": "MD-LTO48 48V −40°C Polar Telecom LTO Rack | MIDUI ENERGY",
+  "seoDescription": "Compare 1.92 and 3.84 kWh custom 48 V LTO racks for polar 5G and monitoring stations. Check the 30–58 V string window against the site rectifier.",
+  "highlights": [
+    "Use 20 cells in series to reach 48.0 V nominal. A second parallel string doubles capacity to 80 Ah within the same voltage range.",
+    "An unheated −40°C installation requires cold-rated controls, breakers and connectors. Check the charge recovery sequence after a long outage.",
+    "RS485 or CAN connects the BMS to the telecom controller. Confirm pinout, alarms and shutdown logic against the site protocol."
+  ],
+  "variants": {
+    "headers": [
+      "Model",
+      "Cell Config",
+      "Nominal Voltage",
+      "Operating Vdc",
+      "Capacity",
+      "Energy",
+      "Cold Window"
+    ],
+    "rows": [
+      [
+        "MD-LTO48-40",
+        "20S1P (MD-LTO24-40)",
+        "48.0 V",
+        "30.0–58.0 V",
+        "40 Ah",
+        "1.92 kWh",
+        "−40°C unheated charge/discharge"
+      ],
+      [
+        "MD-LTO48-80",
+        "20S2P (MD-LTO24-40)",
+        "48.0 V",
+        "30.0–58.0 V",
+        "80 Ah",
+        "3.84 kWh",
+        "−40°C unheated charge/discharge"
+      ]
+    ]
+  },
+  "parameters": [
+    {
+      "label": "Model",
+      "value": "MD-LTO48-40 / MD-LTO48-80"
+    },
+    {
+      "label": "Format & Series",
+      "value": "19-Inch / Outdoor Telecom Cabinet LTO Rack Module"
+    },
+    {
+      "label": "Nominal Voltage & Energy",
+      "value": "48.0 V · 1.92 kWh / 3.84 kWh modular blocks"
+    },
+    {
+      "label": "Cell Basis",
+      "value": "Ø60 mm 2.4V 40Ah Full-Tab LTO Cells, ≥25,000 cell cycles"
+    },
+    {
+      "label": "Operating Temperature",
+      "value": "System charge/discharge down to −40°C without auxiliary heating pads; confirm BMS cutoffs"
+    },
+    {
+      "label": "High-Rate Capability",
+      "value": "Up to 6C–10C pulse capability subject to BMS breaker & busbar sizing"
+    },
+    {
+      "label": "Communication Interface",
+      "value": "RS485 / CAN telecom BMS"
+    },
+    {
+      "label": "Scalability",
+      "value": "Parallel rack strings scalable to multi-hundred-kWh and 2 MWh off-grid polar telecom banks"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How do the two MD-LTO48 rack options differ?",
+      "answer": "Both use 20 cells in series. The 20S1P build provides 40 Ah or 1.92 kWh. The 20S2P build provides 80 Ah or 3.84 kWh."
+    },
+    {
+      "question": "Can I connect the rack directly to a 48 V telecom rectifier?",
+      "answer": "Check the actual charge setpoint, low-voltage disconnect and recovery thresholds against the 30.0–58.0 V string limits. Agree on BMS margins before wiring."
+    },
+    {
+      "question": "What is needed to size a polar monitoring station?",
+      "answer": "Provide the hourly load, winter generation profile, required backup hours, lowest enclosure temperature and maximum recharge current. Include rack drawings and cable routes."
+    }
+  ],
+  "notes": "Custom MD-LTO24-40 rack design for off-grid 5G and polar monitoring stations. Confirm enclosure depth and width, breaker current limit and rectifier voltage window for each project.",
+  "datasheetUrl": "/datasheets/midui-md-lto-ultra-low-temp-battery-datasheet.pdf",
+  "datasheetLabel": "MD-LTO Ultra-Low-Temperature LTO Battery Datasheet (PDF)",
+  "relatedProductSlugs": [
+    "lto-cell-24v-40ah",
+    "lto-bess-cold-cabinet",
+    "lto-cell-24v-20ah"
+  ],
+  "relatedArticleSlugs": [
+    "low-temperature-lithium-battery-winter-guide"
+  ],
+  "relatedCaseSlugs": [
+    "alpine-offgrid-storage"
+  ],
+  "showCalculatorLink": false
+}

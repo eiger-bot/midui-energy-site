@@ -1,0 +1,133 @@
+{
+  "slug": "supercapacitor-dry-electrodes",
+  "order": 40,
+  "updatedDate": "2027-01-01",
+  "category": "supercapacitors",
+  "categoryLabel": "Supercapacitors",
+  "model": "MD-SCE Series · Dry-Process Supercapacitor Electrode Foil",
+  "chemistry": "Solvent-Free Dry-Process Activated Carbon Electrode",
+  "productTypeLabel": "dry-process supercapacitor electrode roll",
+  "shortTagline": "Choose among four solvent-free activated carbon foils with 57–234 mm coated widths and up to 18,080 F/m² reference double-sided areal capacitance.",
+  "image": "/images/products/supercap-dry-electrodes.png",
+  "imageAlt": "MIDUI ENERGY MD-SCE Series Dry-Process Supercapacitor Electrode Foil",
+  "imageCaption": "Dry electrode rolls for high-cycle and high-capacitance EDLC cell designs.",
+  "seoTitle": "MD-SCE Dry-Process Supercapacitor Electrode Foil | MIDUI ENERGY",
+  "seoDescription": "Choose among four solvent-free activated carbon foils with 57–234 mm coated widths and up to 18,080 F/m² reference double-sided areal capacitance.",
+  "highlights": [
+    "Compare the 229 mm AA and AB foils at the same coated width. AB125 offers the highest reference capacitance per square metre in this series.",
+    "The narrow PM250 web includes a 15 mm bare margin for collector contact. Verify slitting width and winding direction against the production drawing.",
+    "The dry process avoids solvent evaporation and supports low residual moisture and high compaction. Request the test conditions behind comparative performance figures."
+  ],
+  "variants": {
+    "headers": [
+      "Model",
+      "Series Code",
+      "Electrode Class",
+      "Coated Width",
+      "Bare Margin",
+      "Median Thickness",
+      "Reference Areal Capacitance"
+    ],
+    "rows": [
+      [
+        "MD-SCE-AA135",
+        "AA Series",
+        "High-Cycle",
+        "229 mm",
+        "0 mm",
+        "135 μm",
+        "Single: 7,685 F/m² · Double: 15,370 F/m²"
+      ],
+      [
+        "MD-SCE-AE250",
+        "AE Series",
+        "Value High-Cycle",
+        "234 mm",
+        "0 mm",
+        "250 μm",
+        "Double: 15,330 F/m²"
+      ],
+      [
+        "MD-SCE-PM250",
+        "PM Series",
+        "Narrow-Web Value",
+        "57 mm",
+        "15 mm",
+        "250 μm",
+        "Single: 6,940 F/m² · Double: 13,880 F/m²"
+      ],
+      [
+        "MD-SCE-AB125",
+        "AB Series",
+        "High-Capacitance",
+        "229 mm",
+        "0 mm",
+        "125 μm",
+        "Single: 9,040 F/m² · Double: 18,080 F/m²"
+      ]
+    ]
+  },
+  "parameters": [
+    {
+      "label": "Model",
+      "value": "MD-SCE-AA135 / AE250 / PM250 / AB125"
+    },
+    {
+      "label": "Manufacturing Process",
+      "value": "Solvent-free dry coating · zero VOC emissions from solvent evaporation"
+    },
+    {
+      "label": "Electrode Structure",
+      "value": "Activated carbon · low moisture · high compaction density"
+    },
+    {
+      "label": "Coated Width",
+      "value": "57 mm / 229 mm / 234 mm"
+    },
+    {
+      "label": "Median Thickness",
+      "value": "125 μm / 135 μm / 250 μm"
+    },
+    {
+      "label": "Reference Areal Capacitance",
+      "value": "13,880–18,080 F/m² (double-sided)"
+    },
+    {
+      "label": "Environmental Window",
+      "value": "Extended range −55°C ~ +85°C · up to 85% RH, subject to cell design"
+    },
+    {
+      "label": "Wet-Process Benchmark",
+      "value": "Cycle life +100% · power density +35% · energy density +30% (reference comparison)"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Which dry electrode has the highest reference areal capacitance?",
+      "answer": "MD-SCE-AB125 is rated at 9,040 F/m² on one side and 18,080 F/m² on two sides. The median thickness is 125 μm."
+    },
+    {
+      "question": "How do I specify a narrow electrode roll?",
+      "answer": "MD-SCE-PM250 has a 57 mm coated width and a 15 mm bare margin. Provide the required roll length, edge position, winding direction and collector specification."
+    },
+    {
+      "question": "Does the electrode window set the finished cell temperature rating?",
+      "answer": "The extended window is a material design reference. Qualify the sealed cell with its electrolyte, separator and terminal design at the intended voltage, humidity and temperature."
+    }
+  ],
+  "notes": "Benchmark gains depend on the wet-process baseline, cell format and test protocol. Confirm electrode loading, conditioning and measurement method before comparing samples.",
+  "datasheetUrl": "/datasheets/midui-md-sc-supercapacitor-series-datasheet.pdf",
+  "datasheetLabel": "MD-SC Dry-Electrode Supercapacitor Series Datasheet (PDF)",
+  "relatedProductSlugs": [
+    "supercapacitor-3v-cells",
+    "supercapacitor-89v-51f",
+    "supercapacitor-48v-165f"
+  ],
+  "relatedArticleSlugs": [
+    "supercapacitor-vs-lifepo4-hybrid-bess-guide"
+  ],
+  "relatedCaseSlugs": [
+    "commercial-industrial-ess"
+  ],
+  "showCalculatorLink": false
+}

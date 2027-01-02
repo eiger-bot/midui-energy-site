@@ -1,0 +1,183 @@
+---
+import ChinaJointFactoryMap from '@/components/ChinaJointFactoryMap.astro';
+import OptimizedImage from '@/components/OptimizedImage.astro';
+import { getJointFactoriesContent, type JointFactoriesContent } from '@/lib/content';
+
+interface Props {
+  mode?: 'page' | 'section';
+  content?: JointFactoriesContent;
+}
+
+const { mode = 'section', content = getJointFactoriesContent() } = Astro.props;
+const detailed = mode === 'page';
+const { coordination, bases } = content;
+---
+
+<section id="joint-factories" aria-labelledby="joint-factories-heading"
+  class:list={['scroll-mt-20', detailed ? 'bg-surface-alt py-10 lg:py-14' : 'bg-white py-14 lg:py-18']}>
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-18 min-[84rem]:px-10">
+    <figure class:list={['grid overflow-hidden rounded-3xl bg-glacier-navy text-white shadow-surface lg:grid-cols-[43%_57%]',
+      !detailed && 'lg:grid-rows-[1fr_auto_1fr]']}>
+      <div class="self-end px-6 pt-7 sm:px-10 lg:pr-3 xl:pl-12">
+        <h2 id="joint-factories-heading" class="text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">
+          {detailed ? content.networkTitle : content.title}
+        </h2>
+        <p id="joint-factories-intro" class="mt-4 text-pretty leading-relaxed text-slate-200">{content.networkIntro}</p>
+      </div>
+      <ChinaJointFactoryMap content={content} />
+      <div class="order-last px-6 pb-7 sm:px-10 lg:order-none lg:py-5 lg:pr-3 xl:pl-12">
+        {detailed ? (
+          <dl class="grid gap-x-4 sm:grid-cols-3 lg:grid-cols-1">
+            {content.metrics.map(({ value, label }) => (
+              <div class="flex flex-row-reverse items-center justify-end gap-3 border-t border-sky-200/20 py-3 sm:flex-col-reverse sm:items-start sm:gap-1 lg:flex-row-reverse lg:items-center lg:gap-5">
+                <dt class="text-sm leading-snug text-slate-200">{label}</dt>
+                <dd class="min-w-26 shrink-0 text-xl font-bold tracking-tight text-sky-300 tabular-nums sm:text-2xl lg:min-w-32 xl:min-w-38 xl:text-3xl">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : (
+          <a class="button-secondary" href="/joint-factories/">
+            {content.detailsLink}<span aria-hidden="true">→</span>
+          </a>
+        )}
+      </div>
+      <figcaption class="grid content-start gap-2 px-6 pt-3 pb-6 text-xs leading-5 text-slate-200 sm:px-10 lg:pt-0 lg:pr-3 lg:pb-7 xl:pl-12 xl:text-sm">
+        <span><b class="text-xl text-red-400" aria-hidden="true">★</b>{content.map.legend.hub}</span>
+        <span><b class="text-base text-glacier-sky" aria-hidden="true">●</b>{content.map.legend.nodes}</span>
+        <span><b class="text-lg text-sky-200" aria-hidden="true">⟶</b>{content.map.legend.routes}</span>
+      </figcaption>
+    </figure>
+
+    <div class:list={['mt-7 grid gap-6', detailed ? 'lg:mt-10 lg:gap-9' : 'lg:grid-cols-3']}>
+      {bases.map(base => (
+        <article id={`base-${base.id}`} tabindex="-1" data-factory-card={base.id} aria-labelledby={`heading-${base.id}`}
+          class:list={['factory-card min-w-0 scroll-mt-24 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-surface transition-shadow',
+            detailed ? 'grid lg:grid-cols-[42%_58%]' : 'flex flex-col sm:grid sm:grid-cols-[36%_64%] lg:flex']}>
+          <div class:list={['grid gap-1 bg-slate-100', detailed && 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 lg:grid-rows-2']}>
+            {base.images.slice(0, detailed ? 2 : 1).map(({src, alt, caption}) => (
+              <figure class:list={['relative overflow-hidden', detailed ? 'aspect-video lg:aspect-auto lg:min-h-64' : 'aspect-[16/9] sm:aspect-auto lg:aspect-[16/9]']}>
+                <OptimizedImage src={src} alt={alt} loading="lazy"
+                  sizes={detailed
+                    ? '(min-width: 1280px) 505px, (min-width: 1024px) 41vw, (min-width: 640px) 48vw, 100vw'
+                    : '(min-width: 1280px) 384px, (min-width: 640px) 34vw, 100vw'}
+                  class="absolute inset-0 size-full object-cover" />
+                {detailed && (
+                  <figcaption class="absolute inset-x-0 bottom-0 bg-linear-to-t from-footer/95 to-transparent px-5 pt-12 pb-4 text-sm font-semibold text-white">
+                    {caption}
+                  </figcaption>
+                )}
+              </figure>
+            ))}
+          </div>
+          <div class:list={['flex min-w-0 flex-1 flex-col p-5 sm:p-6', detailed && 'lg:p-8 xl:p-10']}>
+            <p class="text-xs font-bold tracking-wide text-brand-dark">{base.regionBadge}</p>
+            <h3 id={`heading-${base.id}`} class:list={['mt-2 text-xl leading-tight font-extrabold tracking-tight text-balance text-ink', detailed && 'sm:text-3xl']}>
+              {base.name}
+            </h3>
+            <p class="mt-2 flex items-center gap-1.5 text-sm text-ink-muted">
+              <svg aria-hidden="true" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.6" />
+              </svg>
+              {base.location}
+            </p>
+            <p class="mt-5 border-l-2 border-glacier-sky pl-3 text-sm leading-relaxed font-bold text-glacier-navy">{base.capacity}</p>
+            <p class:list={['mt-4 text-sm leading-relaxed text-ink-muted', detailed && 'sm:text-base']}>
+              {detailed ? base.introduction : base.summary}
+            </p>
+            <h4 class="mt-6 mb-2 text-xs font-bold tracking-widest text-ink-muted uppercase">{content.productsTitle}</h4>
+            <ul class="divide-y divide-slate-200 border-t border-slate-200">
+              {base.products.map(({title, href, models}) => (
+                <li class:list={[detailed && 'pb-3 last:pb-0']}>
+                  <a class="flex min-h-11 items-center justify-between gap-3 py-2 text-sm font-bold text-brand-dark hover:underline" href={href}>
+                    {title}<span aria-hidden="true">→</span>
+                  </a>
+                  {detailed && <p class="text-sm leading-relaxed text-ink-muted">{models}</p>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    {detailed && (
+      <section class="mt-12 pt-3 pb-6 lg:mt-16">
+        <h2 class="max-w-3xl text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{coordination.title}</h2>
+        <ol class="my-8 grid gap-6 md:grid-cols-3 lg:gap-10">
+          {coordination.steps.map(({title, text}, i) => (
+            <li class="border-t border-slate-300 pt-5">
+              <h3 class="flex gap-3 text-lg font-bold"><span aria-hidden="true" class="text-brand-dark">0{i + 1}</span>{title}</h3>
+              <p class="mt-3 leading-relaxed text-ink-muted">{text}</p>
+            </li>
+          ))}
+        </ol>
+        <div class="engineering-backdrop flex flex-wrap items-center justify-between gap-6 rounded-2xl p-6 sm:p-9">
+          <p class="max-w-lg text-lg leading-relaxed font-semibold">{coordination.prompt}</p>
+          <div class="flex flex-wrap gap-3">
+            <a class="button-secondary" href="/contact/">{coordination.contact} <span aria-hidden="true">→</span></a>
+            <a class="button-secondary bg-transparent text-white hover:bg-white/10" href="/downloads/">{coordination.downloads}</a>
+          </div>
+        </div>
+      </section>
+    )}
+  </div>
+</section>
+
+<style>
+  figcaption span { display: flex; align-items: center; gap: .55rem; }
+  figcaption b { width: 1.2rem; flex: none; text-align: center; }
+  .factory-card:is([data-active], :focus-visible) {
+    border-color: var(--color-brand);
+    box-shadow: 0 0 0 3px var(--color-brand-light), var(--shadow-surface);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #joint-factories :global(*) { transition-property: none; }
+  }
+</style>
+
+<script>
+  const section = document.querySelector('#joint-factories');
+  if (section) {
+    const controls = section.querySelectorAll<HTMLElement | SVGElement>('[data-map-node], [data-factory-card]');
+    const routes = section.querySelectorAll<SVGPathElement>('[data-route-to]');
+    const baseId = (el: HTMLElement | SVGElement) => el.dataset.mapNode ?? el.dataset.factoryCard;
+    let active: string | undefined;
+    function highlight(id?: string) {
+      if (id === active) return;
+      active = id;
+      for (const control of controls) control.toggleAttribute('data-active', baseId(control) === id);
+      for (const path of routes) path.toggleAttribute('data-active', id === 'tianjin' || path.dataset.routeTo === id);
+    }
+
+    // Let native fragment links handle focus, history, scroll margins and reduced motion.
+    let selected: string | undefined;
+    let focused: string | undefined;
+    for (const control of controls) {
+      const id = baseId(control);
+      // Scrolling can move other cards under a stationary pointer during a jump.
+      control.addEventListener('pointermove', () => highlight(id));
+      control.addEventListener('pointerleave', () => highlight(focused ?? selected));
+      control.addEventListener('focusin', () => {
+        focused = id;
+        highlight(id);
+      });
+      control.addEventListener('focusout', () => {
+        focused = undefined;
+        highlight(selected);
+      });
+      const select = () => {
+        selected = id;
+        highlight(id);
+      };
+      control.addEventListener('click', select);
+      if (control instanceof SVGGElement) {
+        control.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            select();
+          }
+        });
+      }
+    }
+  }
+</script>

@@ -22,6 +22,7 @@ const documents = Array.from(groups, ([url, members]) => {
   const hero = members.find(p => p.slug === categoryHubs[first.category as HubSlug].featured)!;
   return {
     url, members, hero, categories,
+    date: first.category === 'marine-subsea' ? members.map(p => p.updatedDate).sort().at(-1) : site.geo?.lastUpdated,
     title: first.datasheetLabel!.replace(/ Datasheet \(PDF\)$/, ''),
     summary: categories.map(c => {
       if (c.slug === 'marine-subsea') return 'Compare all 8 MD-SUB models (14.4–345.6 V, 1.35–55.37 kWh, up to 217 Wh/kg) across Ø128 wet canisters, 324 mm and 533 mm UUV hulls, dual-rail isolation and CAN/RS485 BMS.';
@@ -38,7 +39,7 @@ const jsonLd = {
   itemListElement: documents.map((doc, index) => ({
     '@type': 'ListItem', position: index + 1,
     item: { '@type': 'DigitalDocument', name: doc.title + ' Datasheet', url: base + doc.url,
-      encodingFormat: 'application/pdf', dateModified: date, inLanguage: 'en', publisher: { '@id': base + '/#organization' },
+      encodingFormat: 'application/pdf', dateModified: doc.date, inLanguage: 'en', publisher: { '@id': base + '/#organization' },
       about: doc.members.map(p => ({ '@id': base + '/products/' + p.slug + '/#product' })),
     },
   })),
@@ -46,14 +47,20 @@ const jsonLd = {
 const matrix = products.map(p => {
   const port = findParamValue(p, [/^Communication/]);
   const standards = getProductCertifications(p);
-  const interfaces = port ?? (p.category === 'core-cells' ? 'Cell only. Specify a pack BMS.'
-    : p.category === 'supercapacitors' ? 'NTC + OVP. No data bus listed.' : 'No port listed. Confirm by RFQ.');
+  const interfaces = port ?? (
+    p.category === 'core-cells' || p.category === 'lto-batteries' ? 'Cell only. Specify a pack BMS.'
+    : p.slug === 'supercapacitor-48v-165f' ? 'NTC + OVP. No data bus listed.'
+    : p.slug === 'supercapacitor-dry-electrodes' ? 'Electrode material. No electrical interface.'
+    : p.slug === 'supercapacitor-3v-cells' ? 'Cell terminals. Specify string balancing and monitoring.'
+    : p.slug.endsWith('-starter') ? 'Check charging input and starter terminals against the vehicle bus.'
+    : p.category === 'supercapacitors' ? 'Confirm balancing, sensing and protection for this module.'
+    : 'No port listed. Confirm by RFQ.');
   return { cells: [p.model, interfaces, standards.join(', ') || 'Request model-specific evidence.'], href: '/products/' + p.slug + '/' };
 });
 const container = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
 ---
 <BaseLayout title="Battery Datasheets & BMS Interface Matrix | MIDUI ENERGY"
-  description="Download MIDUI ENERGY PDF specifications for home ESS, subsea packs, supercapacitors, PV-BESS cabinets, cells and portable power. Check interfaces and OEM scope."
+  description={`Download ${documents.length} English PDF datasheets for home ESS, LTO batteries, EDLC supercapacitors, subsea packs, C&I systems, cells and portable power. Check BMS interfaces.`}
   pageType="CollectionPage" solidHeader {breadcrumbs} {jsonLd} dateModified={date}>
   <section class="bg-glacier-navy text-white">
     <div class={container + ' py-9 md:py-12'}>
@@ -73,7 +80,7 @@ const container = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
   <section id="datasheets" class={container + ' scroll-mt-20 py-12'}>
     <h2 class="sr-only">Product datasheets</h2>
     <div class="grid md:grid-cols-2 gap-6">
-      {documents.map(({ url, title, summary, members, hero, categories }, i) => (
+      {documents.map(({ url, title, summary, members, hero, categories, date }, i) => (
         <article class="flex flex-col rounded-xl overflow-hidden border border-slate-200 shadow-sm" data-datasheet>
           <div class="bg-surface-alt border-b border-slate-200 px-5 py-5 sm:px-7 flex items-center justify-between gap-3">
             <div>

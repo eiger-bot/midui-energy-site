@@ -7,9 +7,9 @@
   "logoDark": "/images/brand/logo-dark.svg",
   "favicon": "/images/brand/favicon.svg",
   "defaultSeo": {
-    "title": "MIDUI ENERGY | LiFePO4 BESS, Supercapacitors & Subsea Power",
-    "description": "Compare MD-R51100 racks, MD-LS30P home storage, MD-CL125-261 liquid-cooled 261 kWh C&I systems, supercapacitors, subsea packs and core cells.",
-    "keywords": "MIDUI ENERGY, LiFePO4 BESS supply chain, 51.2V home ESS, high-voltage stackable ESS, 261kWh C&I BESS, MD-R51100, MD-LS30P, MD-CL125-261, MD-LFP100, MD-LFP314, MD-UAV35.5, 35.5Ah UAV pouch cell, 320 Wh/kg, −40°C discharge, MD-SC48165, 48V 165F supercapacitor, subsea battery",
+    "title": "MIDUI ENERGY | LTO Batteries, Supercapacitors & LiFePO4 BESS",
+    "description": "Compare 43 product lines across eight categories, from −50°C LTO cells and dry-electrode supercapacitors to home ESS, C&I storage and subsea batteries.",
+    "keywords": "MIDUI ENERGY, LiFePO4 BESS supply chain, 51.2V home ESS, high-voltage stackable ESS, 261kWh C&I BESS, MD-R51100, MD-LS30P, MD-CL125-261, MD-LFP100, MD-LFP314, MD-UAV35.5, 35.5Ah UAV pouch cell, 320 Wh/kg, −40°C discharge, MD-LTO24-40, −50°C LTO, dry electrodes, 3400F supercapacitor, EDLC engine starters, MD-SC48165, 48V 165F supercapacitor, subsea battery",
     "ogImage": "/images/hero/hero-home-ess.jpg",
     "ogImageAlt": "Modern residence with rooftop solar PV panels and MIDUI 51.2V stackable and wall-mounted home battery storage"
   },
@@ -65,16 +65,22 @@
       "description": "Compare MD-R48100 and MD-R51100 racks, touchscreen and IP65 wall batteries, rolling units, stacks up to MD-LS30P and a 6 kW three-phase all-in-one."
     },
     {
-      "slug": "marine-subsea",
-      "name": "Deep-Sea & Subsea Batteries",
-      "shortName": "Subsea Batteries",
-      "description": "Compare 8 MD-SUB subsea battery systems from 14.4 to 345.6 V and 1.35 to 55.37 kWh across Ø128 wet canisters, 217 Wh/kg conformal UUV twins, and 324 mm / 533 mm hull packs."
+      "slug": "lto-batteries",
+      "name": "LTO Ultra-Low-Temp Batteries",
+      "shortName": "LTO −50°C Batteries",
+      "description": "Compare Ø60 full-tab 2.3V and 2.4V LTO cells (15,000–30,000 cycles, −40°C charge and −50°C discharge), 48V polar telecom racks and 24–100 kWh cold-climate BESS."
     },
     {
       "slug": "supercapacitors",
       "name": "Supercapacitors",
       "shortName": "Supercapacitors",
-      "description": "The MD-SC48165 48V 165F EDLC module is rated for a 1,990 A one-second peak. Check current, temperature, voltage limits and the DC-DC interface for each application."
+      "description": "Compare solvent-free dry-electrode foils, 3.0V 370–3,400F EDLC cells, 12V/24V −40°C engine-starting modules and 16V–170V high-power grid and industrial modules."
+    },
+    {
+      "slug": "marine-subsea",
+      "name": "Deep-Sea & Subsea Batteries",
+      "shortName": "Subsea Batteries",
+      "description": "Compare 8 MD-SUB subsea battery systems from 14.4 to 345.6 V and 1.35 to 55.37 kWh across Ø128 wet canisters, 217 Wh/kg conformal UUV twins, and 324 mm / 533 mm hull packs."
     },
     {
       "slug": "high-voltage-ci-ess",
@@ -113,10 +119,10 @@
       "RoHS",
       "ISO 9001"
     ],
-    "copyright": "Copyright © 2026 Midui Energy Technology Co., Ltd. All Rights Reserved."
+    "copyright": "Copyright © 2026–2027 Midui Energy Technology Co., Ltd. All Rights Reserved."
   },
   "geo": {
-    "lastUpdated": "2026-12-29",
+    "lastUpdated": "2027-01-02",
     "foundingLocation": "Tianjin, China",
     "areaServed": [
       "Europe",
@@ -128,8 +134,9 @@
     ],
     "knowsAbout": [
       "48V and 51.2V residential storage including MD-R51100 and MD-LS30P",
+      "Lithium titanate (LTO) cells for −40°C charging and −50°C discharge, 48V telecom racks and cold-climate BESS",
+      "Dry electrodes, 3.0V EDLC cells, 12V and 24V engine starters and 16–170V supercapacitor modules including MD-SC48165",
       "Marine and subsea battery packs (MD-SUB series)",
-      "48V 165F EDLC supercapacitors (MD-SC48165)",
       "MD-HS and MD-HR high-voltage storage, MD-CA and MD-CL commercial PV-BESS cabinets",
       "Prismatic LiFePO₄ cells and cold-weather UAV pouch cells",
       "12V and 24V LiFePO₄ systems",
@@ -143,7 +150,15 @@
       },
       {
         "question": "What products does MIDUI ENERGY supply?",
-        "answer": "Our 30 product lines cover 48V and 51.2V home storage, eight MD-SUB deep-sea and subsea vehicle battery packs, the MD-SC48165 supercapacitor, MD-HS stacks, MD-HR racks, MD-CA and MD-CL cabinets, three LFP and UAV cells, 12V and 24V batteries and portable stations up to MD-P5000."
+        "answer": "MIDUI ENERGY offers 43 product lines across eight categories. Compare eight home ESS lines, five cold-climate LTO lines, nine supercapacitor lines, eight subsea packs, four high-voltage and C&I systems, three LFP and UAV cells, four 12V and 24V battery lines and two portable power lines."
+      },
+      {
+        "question": "Can I charge LTO batteries at −40°C without preheating?",
+        "answer": "The three Ø60 mm LTO cells support direct charging down to −40°C and discharge down to −50°C. Confirm the permitted current at the site temperature. The 48V telecom rack design targets −40°C in both directions. Reference cold-climate cabinets specify −30°C charging and −40°C discharge where rated. Check BMS limits for the selected build."
+      },
+      {
+        "question": "Which supercapacitor line suits my load?",
+        "answer": "The nine lines cover dry electrode foil, 3.0V EDLC cells, two engine starters and five industrial modules. For cold cranking, match the 12V or 24V input and cranking current. For 16V–170V modules, specify pulse duration, voltage drop, repetition rate and cooling. The 3,829 A one-second peak applies to the 12V starter."
       },
       {
         "question": "Can a battery charge and discharge at the same low temperature?",

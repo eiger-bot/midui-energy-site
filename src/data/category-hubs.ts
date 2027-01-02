@@ -1,7 +1,8 @@
+import { powerHubs } from './power-hubs';
 import type { FaqItem, ProductItem } from '@/lib/content';
 import { findParamValue, requiredParam } from '@/lib/geo';
 
-interface Hub {
+export interface Hub {
   title: string;
   featured: string;
   overview: string;
@@ -127,34 +128,8 @@ export const categoryHubs = {
     cases: ['residential-solar-backup'],
     tool: 'Estimate nominal capacity for evening loads or backup, then compare the suggested bank with the inverter limits.',
   },
+  ...powerHubs,
   'marine-subsea': subseaHub,
-  supercapacitors: {
-    title: '48V 165F Supercapacitor Modules',
-    featured: 'supercapacitor-48v-165f',
-    overview: 'The MD-SC48165 is a 48 V, 165 F electric double-layer capacitor for short power pulses and regenerative loads. MIDUI ENERGY coordinates supply chain services and joint smart manufacturing for individual modules and engineered series strings up to 800 V DC. Size the pulse window and power converter separately from sustained battery energy.',
-    comparison: 'Compare a module, a series string and a hybrid system',
-    columns: ['Configuration', 'Electrical basis', 'Power duty', 'Engineering check'],
-    rows: p => [
-      [requiredParam(p, /^Model/), requiredParam(p, /^Nominal \/ Surge/) + ' · ' + requiredParam(p, /^Rated Capacitance/), requiredParam(p, /^Continuous/), requiredParam(p, /^DC ESR/) + ' DC ESR. Verify temperature rise and recovery time.'],
-      ['Series string', requiredParam(p, /^Max System Series/), 'The same current passes through every module. Equivalent capacitance for N matched units is 165/N F.', 'Review individual voltage limits, balancing, isolation and the complete converter window.'],
-      ['Hybrid BESS (HESS)', 'EDLC bank with a bidirectional DC-DC converter and lithium battery', 'The EDLC buffers brief peaks or regeneration. The battery carries the sustained load.', 'Compare the pulse trace with the converter rating and reserve recharge time between events.'],
-    ],
-    note: 'At 165 F, the ideal energy released from 48 to 24 V is 165 × (48² − 24²) ÷ 7,200 = 39.6 Wh before losses. The C&I application below illustrates the sustained battery load only. It makes no claim of an installed EDLC bank.',
-    standard: 'The IP65 module includes passive balancing, NTC temperature sensing and overvoltage protection. The 1,990 A peak rating applies for one second. Both continuous current figures require review of the thermal conditions.',
-    rfq: [
-      'Send peak power, pulse duration, repetition, regeneration and time for recharge.',
-      'Define the DC bus range, converter current limit, cooling and allowable voltage sag.',
-      'Confirm the series layout, branch protection, insulation and module monitoring with the integrator.',
-    ],
-    faqs: [
-      { question: 'How much energy does one module store at 48 V?', answer: 'The ideal stored energy is 52.8 Wh at 48 V. A converter that stops at 24 V leaves 13.2 Wh in the module. Allow for resistance and conversion losses.' },
-      { question: 'Can a one-second rating be used for a five-second pulse?', answer: 'Request the permitted current curve at the starting voltage and temperature for the full five seconds. Check repetition rate and recovery before selecting a module count.' },
-      { question: 'Is an 800 V string ready to connect to a high-voltage bus?', answer: '800 V DC is the maximum system series voltage. Verify the operating window, surge headroom, precharge, monitoring and bidirectional DC-DC stage for the project.' },
-    ],
-    guides: ['supercapacitor-vs-lifepo4-hybrid-bess-guide', 'ci-bess-peak-shaving-sizing-roi-guide', '48v-165f-supercapacitor-800v-series-string-sizing-guide'],
-    cases: ['commercial-industrial-ess'],
-    tool: 'Estimate the sustained battery portion of a hybrid BESS here. Use the hybrid guide for EDLC pulse energy and converter current.',
-  },
   'high-voltage-ci-ess': {
     title: 'High-Voltage & Commercial Battery Storage',
     featured: 'md-cl-liquid-ci',

@@ -42,8 +42,9 @@ for (const source of posts) {
 }
 
 const pageSources = new Map([
-  ['/', ['src/pages/index.astro', 'site-content/site.json', 'site-content/home.json', ...cases, ...posts]],
-  ['/manufacturer', ['src/pages/manufacturer/index.astro', 'site-content/about.json', 'site-content/home.json']],
+  ['/', ['src/pages/index.astro', 'site-content/site.json', 'site-content/home.json', 'site-content/joint-factories.json', ...cases, ...posts]],
+  ['/manufacturer', ['src/pages/manufacturer/index.astro', 'site-content/about.json', 'site-content/home.json', 'site-content/joint-factories.json']],
+  ['/joint-factories', ['src/pages/joint-factories/index.astro', 'site-content/joint-factories.json', 'site-content/site.json']],
   ['/products', ['src/pages/products/index.astro', 'site-content/site.json', ...products]],
   ['/bess-calculator', ['src/pages/bess-calculator/index.astro', 'site-content/site.json', ...products]],
   ['/cases', ['src/pages/cases/index.astro', ...cases]],

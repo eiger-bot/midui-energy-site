@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageBanner from '@/components/PageBanner.astro';
+import OptimizedImage from '@/components/OptimizedImage.astro';
 import { getAllProducts, getSiteConfig, type TeamContactItem } from '@/lib/content';
 
 const site = getSiteConfig();
@@ -269,16 +270,40 @@ const breadcrumbs = [
         </div>
       </div>
 
-      <!-- Embedded Google Map -->
-      <div class="mt-14 rounded-2xl overflow-hidden border border-slate-200 shadow-sm h-[360px] bg-slate-100">
-        <iframe
-          title="Company Location Map"
-          src={site.contact.googleMapsEmbedUrl}
-          class="w-full h-full border-0"
+      <!-- Headquarters & Port Hub Location Banner -->
+      <figure class="relative mt-14 overflow-hidden rounded-2xl border border-slate-200 shadow-sm min-h-[280px] sm:h-[380px] bg-[#0B1F33]">
+        <OptimizedImage
+          src="/images/banners/tianjin-teda-headquarters.jpg"
+          alt="Aerial view of the modern TEDA business district and coastal port corridor in Tianjin, China"
+          class="absolute inset-0 w-full h-full object-cover object-center"
+          sizes="(min-width: 1152px) 1104px, 100vw"
           loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-        ></iframe>
-      </div>
+        />
+        <div class="absolute inset-0 bg-linear-to-t from-[#071626]/90 via-[#071626]/35 to-transparent"></div>
+        <figcaption class="relative z-10 flex h-full min-h-[280px] sm:min-h-[380px] flex-col justify-end p-6 sm:p-8 text-white">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div class="max-w-2xl">
+              <p class="text-xs font-bold uppercase tracking-widest text-[#7DD3FC]">
+                Tianjin TEDA Headquarters &amp; Export Dispatch Hub
+              </p>
+              <p class="mt-1.5 text-base sm:text-lg font-bold text-white leading-snug">
+                {site.contact.address}
+              </p>
+              <p class="mt-1 text-xs sm:text-sm text-slate-200">
+                Adjacent to Tianjin Port for coordinated factory inspection, container consolidation and global sea/air shipment.
+              </p>
+            </div>
+            <a
+              href={site.contact.googleMapsEmbedUrl.replace('&output=embed', '')}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-white/25 bg-[#0B1F33]/75 px-4 py-2.5 text-xs sm:text-sm font-bold text-white backdrop-blur-md transition-colors hover:bg-brand"
+            >
+              Open in Google Maps <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </figcaption>
+      </figure>
     </div>
   </section>
 </BaseLayout>

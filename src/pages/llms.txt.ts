@@ -4,6 +4,7 @@ import {
   getAllBlogPosts,
   getAllCases,
   getAllProducts,
+  getJointFactoriesContent,
   getSiteConfig,
 } from '@/lib/content';
 import { PRODUCT_PORTFOLIO, caseEvidenceLabel, getBaseUrl, getContentLastUpdated } from '@/lib/geo';
@@ -11,6 +12,7 @@ import { PRODUCT_PORTFOLIO, caseEvidenceLabel, getBaseUrl, getContentLastUpdated
 export const GET: APIRoute = () => {
   const site = getSiteConfig();
   const about = getAboutContent();
+  const factories = getJointFactoriesContent();
   const products = getAllProducts();
   const cases = getAllCases();
   const posts = getAllBlogPosts();
@@ -44,6 +46,7 @@ export const GET: APIRoute = () => {
     `- [All Battery & Energy Storage Products](${baseUrl}/products/): Complete catalog of ${products.length} product lines across ${site.productCategories.length} categories with a comparison matrix.`,
     `- [BESS Sizing & ROI Calculator](${baseUrl}/bess-calculator/): Estimate home battery capacity, C&I peak-shaving configurations, tariff savings, and indicative payback using MIDUI product specifications.`,
     `- [Supply Chain & Joint Manufacturing](${baseUrl}/manufacturer/): ${about.seoDescription}`,
+    `- [Joint Factories & China Production Network](${baseUrl}/joint-factories/): ${factories.seoDescription}`,
     `- [Global Application Cases](${baseUrl}/cases/): ${cases.length} engineering examples and design targets for residential, subsea, commercial, remote, mobile and UAV applications.`,
     `- [Industry Insights & Engineering Guides](${baseUrl}/insights/): Technical guides on commercial BESS procurement, solid-state vs. LiFePO4 chemistry, and -40°C cold-climate batteries.`,
     `- [Contact & Request a Quote](${baseUrl}/contact/): Model datasheets, project quotations, sample requests and OEM/ODM inquiries.`,

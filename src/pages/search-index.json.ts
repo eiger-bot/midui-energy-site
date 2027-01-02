@@ -1,17 +1,22 @@
 import type { APIRoute } from 'astro';
-import { getAllBlogPosts, getAllCases, getAllProducts, getSiteConfig } from '@/lib/content';
+import { getAllBlogPosts, getAllCases, getAllProducts, getJointFactoriesContent, getSiteConfig } from '@/lib/content';
 import { categoryHubs, type HubSlug } from '@/data/category-hubs';
 
 export const GET: APIRoute = () => {
   const { productCategories } = getSiteConfig();
+  const products = getAllProducts();
+  const factories = getJointFactoriesContent();
+  const pdfCount = new Set(products.map(p => p.datasheetUrl).filter(Boolean)).size;
   const categories = new Map(productCategories.map((category) => [category.slug, category.name]));
   const items = [
-    ...getAllProducts().map((p) => ({
+    ...products.map((p) => ({
       type: 'Product',
       title: p.model,
       summary: `${p.categoryLabel} — ${p.shortTagline}${p.variants?.rows?.length ? ' · Models: ' + p.variants.rows.map((r) => r[0]).join(', ') : ''}`,
       keywords: [...new Set([
         p.slug, p.category, p.categoryLabel, categories.get(p.category), p.chemistry, p.productTypeLabel,
+        ...(p.slug === 'supercapacitor-3v-cells' ? ['3400F supercapacitor', '3.0V EDLC cells'] : []),
+        ...(p.slug === 'lto-cell-24v-40ah' ? ['−50°C LTO', '−40°C LTO charging'] : []),
         ...(p.variants?.rows.flat() ?? []),
         ...p.parameters.flatMap(({ label, value }) => [label, value]),
       ].filter(Boolean))],
@@ -30,9 +35,21 @@ export const GET: APIRoute = () => {
     },
     {
       type: 'Downloads', title: 'Datasheets & Docs',
-      summary: 'Download six PDF datasheets and check BMS interfaces, listed standards and OEM / ODM scope.',
+      summary: `Download ${pdfCount} English PDF datasheets and check BMS interfaces, listed standards and OEM / ODM scope.`,
       keywords: ['datasheet', 'PDF', 'technical documentation', 'downloads', 'CAN', 'RS485', 'RS232'],
       url: '/downloads/',
+    },
+    {
+      type: 'Manufacturing', title: 'Joint Factories & China Production Network',
+      summary: factories.seoDescription,
+      keywords: [
+        'joint factories', 'manufacturing base', 'joint production base', 'supply chain',
+        `${factories.mapNodes.length} joint production bases`,
+        ...factories.mapNodes.map(({ mapLabel }) => mapLabel),
+        ...factories.metrics.flatMap(({ value, label }) => [value, label]),
+        ...factories.bases.flatMap((factory) => [factory.location, factory.capacity, factory.regionBadge]),
+      ],
+      url: '/joint-factories/',
     },
     ...getAllCases().map((c) => ({
       type: 'Case',

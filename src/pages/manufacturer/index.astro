@@ -65,6 +65,44 @@ const breadcrumbs = [
     </div>
   </section>
 
+  <!-- Production & Inspection Workshop Gallery -->
+  {about.workshopGallery && (
+    <section id="workshop-gallery" class="scroll-mt-24 pb-20 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-ink">
+            {about.workshopGallery.titlePrefix}{' '}
+            <span class="text-brand">{about.workshopGallery.titleHighlight}</span>
+          </h2>
+          <div class="w-16 h-1 bg-brand mt-4 rounded-full"></div>
+          <p class="mt-4 text-ink-muted leading-relaxed text-sm sm:text-base">
+            {about.workshopGallery.subtitle}
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {about.workshopGallery.photos.map((photo) => (
+            <figure class="group overflow-hidden rounded-2xl border border-slate-200/80 bg-surface-alt shadow-sm">
+              <div class="aspect-[16/10] overflow-hidden bg-slate-100">
+                <OptimizedImage
+                  src={photo.src}
+                  alt={photo.alt}
+                  class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  sizes="(min-width: 1152px) 548px, (min-width: 640px) 48vw, 100vw"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption class="p-5 bg-white">
+                <div class="text-base font-bold text-ink">{photo.title}</div>
+                <p class="mt-1 text-sm text-ink-muted leading-relaxed">{photo.caption}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
   <!-- What We Do -->
   <section id="what-we-do" class="scroll-mt-24 py-20 bg-surface-alt border-y border-slate-100">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">

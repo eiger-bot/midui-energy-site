@@ -1,11 +1,13 @@
 // Read-only release check. Run after npm run build. The baseline also simulates a shallow checkout.
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'parse5';
+import sharp from 'sharp';
 import { base, catalog, pages, sheets } from './verify-phase-one.mjs';
 
 const file = name => new URL('../' + name, import.meta.url);
@@ -47,22 +49,78 @@ const subseaModels = [
   'MD-SUB533-295S', 'MD-SUB533-346D', 'MD-SUB295', 'MD-SUB533-25C',
 ];
 const products = catalog.products.map(p => JSON.parse(read('site-content/products/' + p.slug + '.json')));
+const imageMeta = JSON.parse(read('src/data/image-meta.json'));
+let responsiveChecks = 0;
+async function checkWebp(image, widths) {
+  const { variants } = imageMeta[image] ?? {};
+  assert.ok(variants?.length, 'Missing image metadata ' + image);
+  for (const width of widths) {
+    const variant = variants.find(v => v.width === width);
+    assert.ok(variant, image + ' missing ' + width + 'w');
+    const data = bytes('dist' + variant.src);
+    assert.ok(bytes('public' + variant.src).equals(data), variant.src);
+    const metadata = await sharp(data).metadata();
+    assert.equal(metadata.format, 'webp');
+    assert.equal(metadata.width, width, variant.src);
+    responsiveChecks++;
+  }
+}
+for (const p of products.filter(p => ['lto-batteries', 'supercapacitors'].includes(p.category))) {
+  await checkWebp(p.image, [480, 800, 1200]);
+}
+const factoryImages = list('public/images/factory').filter(path => /\.jpe?g$/i.test(path));
+assert.ok(factoryImages.length >= 17, 'Incomplete production photo archive');
+for (const path of factoryImages) {
+  const src = path.slice('public'.length);
+  const width = Math.min(imageMeta[src]?.width, 1600);
+  await checkWebp(src, [...[480, 800, 1200].filter(w => w < width), width]);
+}
 const files = list('dist');
 const paths = new Set(files.map(path => path.slice(4)));
-// Inspect the markup and decoded text, including the machine-readable feeds.
+// Keep restricted identifiers out of source, public assets and diagnostic messages.
+const factoryIdentifiers = [
+  /\u67a3\u5e84|\u4e1c\u839e/,
+  /\x5a\x61\x6f\x7a\x68\x75\x61\x6e\x67|\x44\x6f\x6e\x67\x67\x75\x61\x6e/i,
+  /\u666e\u5170|\u666e\u84dd|\u8d5b\u7f8e|\u5357\u5f00/i,
+  /\u9648\u6c38\u80dc|\u89e3\u654f\u96e8|\u5317\u95f8\u53e3|\u54b8\u6c34\u6cbd/i,
+  /\x50\x75\x6c\x61\x6e|\x70\x6c\x61\x6e[\s-]*\x6e\x61\x6e\x6f|\x53\x61\x69\x6d\x65\x69/i,
+  /\x50\x4c\x4d\x43|\x50\x4c\x55\x43|\x50\x4c\x2d(?:AAD|AES|PMS|ABD)/i,
+  /\x36\x30\x31\x30\x30\x43\x57\x4c\x41|\x36\x30\x31\x36\x35\x43\x53\x54\x42|\x36\x30\x31\x33\x38\x58\x57\x4c\x42/i,
+  /\u8fea\u675c|\u8fea\u5ea6|\u957f\u4e45|\u957f\u5b89\u9547/i,
+  /\u6c99\u5934|\u4e1c\u5927\u5317\u8857|\u6ec1\u5dde|\u5149\u4eab\u798f|\u6c47\u9f0e/i,
+  /\x44\x69\x64\x75|\x44\x69\x70\x6f\x77\x65\x72|\x43\x68\x61\x6e\x67\x6a\x69\x75/i,
+  /\x43\x68\x75\x7a\x68\x6f\x75|\x36\x30\x33\x35\x36\x39|\x47\x75\x61\x6e\x67\x78\x69\x61\x6e\x67\x66\x75|\x42\x6c\x75\x65\x73\x65\x61/i,
+  /\x44\x44\x42\x47\x53\x47|\x44\x44\x54\x53\x53\x47|\x44\x44\x41\x42\x53\x53\x47|\x44\x5a\x30\x36\x30|\x44\x5a\x31\x32\x35/i,
+  /\u65ed\u5c0a|\u6c49\u82af|\u5cc4\u57ce|\u79d1\u8fbe\u897f\u8def/i,
+  /\x58\x75\x7a\x75\x6e|\x48\x75\x69\x73\x6f\x6e|\x48\x61\x6e\x78\x69\x6e|\x59\x69\x63\x68\x65\x6e\x67/i,
+  /\x48\x53\x2d(?:LW|LS|HS|P-|12F|C(?:50|75|100|125))|\x50\x43\x2d(?:5|10|30|40|50)KWH/i,
+];
 const prohibited = [
+  ...factoryIdentifiers,
+  /中国石化|南瑞继保|漠河|鄂木斯克|\b(?:Sinopec|Mohe|Omsk|NARI[- ]?Relays?)\b/i,
   /verdant/i,
   /\b(?:lite|lar|cies|pps)\b|\bAIR[\s-]*\d|IP66|IEC\s*62040|Level\s*3\s*Parallel\s*Box|63\s*(?:units?\s+)?(?:in\s+)?parallel/i,
   /\b(?:102|205)\s*Ah\b|\b(?:1,?002\.24|241|62\.64|32\.1|15\.66|5\.22)\s*kWh\b|3\.856\s*MWh|16\s+(?:stacks|cabinets)\s+in\s+parallel/i,
   /(?:short[- ]circuit.{0,60}\b(?:350|540|1,?000|2,?000)\s*A\b|\b(?:350|540|1,?000|2,?000)\s*A\b.{0,60}short[- ]circuit)/i,
   ...(process.env.EXTRA_PROHIBITED_REGEX ? [new RegExp(process.env.EXTRA_PROHIBITED_REGEX, 'i')] : []),
 ];
-function checkPublicText(value, path) {
+function checkPublicText(value, path, patterns = prohibited) {
   const normal = value.normalize('NFKC').replace(/[\u2010\u2011\u2012\u2013\u2014]/g, '-')
     .replaceAll('midui-hv-and-cies-ci-bess-datasheet.pdf', '');
-  for (const pattern of prohibited) {
+  for (const pattern of patterns) {
     const hit = pattern.exec(normal);
-    assert.ok(!hit, path + ' · prohibited content ' + hit?.[0] + ' at ' + hit?.index);
+    assert.ok(!hit, path + ' · prohibited content at ' + hit?.index);
+  }
+}
+const sourceText = /(?:\.(?:astro|css|html|[cm]?[jt]sx?|json|mdx?|py|svg|txt|xml|sql|ya?ml|bat|toml(?:\.example)?)|\/_(?:headers|redirects))$/i;
+const rootDocs = readdirSync(file(''), { withFileTypes: true })
+  .filter(entry => entry.isFile() && sourceText.test(entry.name))
+  .map(entry => entry.name);
+const sourceDirs = ['src', 'scripts', 'site-content', 'public', 'functions', 'db', '.github'];
+for (const path of [...rootDocs, ...sourceDirs.flatMap(list)]) {
+  checkPublicText(path, 'Source path', factoryIdentifiers);
+  if (sourceText.test(path)) {
+    checkPublicText(read(path), path, path.startsWith('site-content/') ? prohibited : factoryIdentifiers);
   }
 }
 const headers = bytes('public/_headers');
@@ -83,6 +141,7 @@ for (const host of mirrorHosts) {
 }
 
 const redirects = read('public/_redirects');
+assert.ok(redirects.trim().endsWith('/datasheets/midui-md-sc48165-48v-165f-supercapacitor-datasheet.pdf /datasheets/midui-md-sc-supercapacitor-series-datasheet.pdf 301'));
 assert.equal(read('dist/_redirects'), redirects);
 const moved = redirects.trim().split(/\r?\n/).map(line => line.trim().split(/\s+/)).filter(([, to]) => to.startsWith('/products/md-'));
 assert.equal(moved.length, 32);
@@ -97,14 +156,21 @@ const documents = new Map();
 const titles = new Set(), descriptions = new Set();
 let jsonLdBlocks = 0, anchorCount = 0, internal = 0, publicInternal = 0, fragments = 0, pdfAnchors = 0;
 for (const path of files) {
+  checkPublicText(path, 'Published path', factoryIdentifiers);
   const data = bytes(path);
   // Include machine-readable feeds, bundled scripts, PDF metadata and asset files.
   assert.doesNotMatch(data.toString('latin1'), /verdant|[?&]category=/i, path);
-  if (/\.(?:html|txt|json|js|xml)$/i.test(path)) checkPublicText(data.toString('utf8'), path);
+  // Redirects intentionally contain historical slugs, but no partner identifiers.
+  if (sourceText.test(path)) {
+    checkPublicText(data.toString('utf8'), path, /\/_(?:headers|redirects)$/.test(path) ? factoryIdentifiers : prohibited);
+  }
   if (!path.endsWith('.html')) continue;
   const route = path.slice(4).replace(/index\.html$/, '');
   const dom = parse(data.toString('utf8'));
   checkPublicText(text(dom), path + ' decoded');
+  for (const el of all(dom, node => node.attrs?.length)) {
+    for (const {value} of el.attrs) checkPublicText(value, path + ' attribute', factoryIdentifiers);
+  }
   const ids = new Set(all(dom, has('id')).map(node => attr(node, 'id')));
   documents.set(route, { dom, ids });
 }
@@ -136,7 +202,7 @@ for (const [path, { dom }] of documents) {
     }
   }
 }
-assert.equal(publicPaths.length, 63);
+assert.equal(publicPaths.length, 78);
 assert.deepEqual(new Set(publicPaths), new Set(pages.keys()), 'sitemap must match the actual HTML tree');
 const mains = new Map(), graphs = new Map();
 for (const [path, {dom}] of documents) {
@@ -161,7 +227,7 @@ for (const [path, {dom}] of documents) {
   const main = one(dom, 'main', path);
   mains.set(path, main);
   assert.ok(text(one(dom, 'h1', path)), path);
-  const title = text(one(dom, 'title', path));
+  const title = text(one(one(dom, 'head', path), 'title', path));
   const description = attr(one(dom, el => el.tagName === 'meta' && attr(el, 'name') === 'description', path), 'content')?.trim();
   assert.ok(title && !titles.has(title), 'Missing or duplicate title ' + path);
   assert.ok(description && !descriptions.has(description), 'Missing or duplicate description ' + path);
@@ -180,9 +246,128 @@ for (const [path, {dom}] of documents) {
   assert.ok(nav.filter(url => url === '/downloads/').length >= 3, path);
   const footer = hrefs(one(dom, 'footer', path));
   assert.ok(footer.includes('/downloads/'), path);
+  assert.ok(nav.filter(url => url === '/joint-factories/').length >= 2, path + ' · Joint Factories navigation');
+  assert.ok(!hrefs(section(header, 'supply-menu')).includes('/joint-factories/'), path + ' · supply-menu must not link to /joint-factories/');
+  assert.ok(hrefs(section(header, 'mobile-menu')).includes('/joint-factories/'), path + ' · mobile-menu');
+  assert.ok(footer.includes('/joint-factories/'), path + ' · Joint Factories footer');
   for (const {slug} of catalog.categories) {
     assert.ok(nav.filter(href => href === productUrl(slug)).length >= 2 && footer.includes(productUrl(slug)), path + ' ' + slug);
   }
+}
+const factoryRoutes = ['/', '/joint-factories/'];
+assert.equal(all(mains.get('/manufacturer/'), el => attr(el, 'id') === 'joint-factories').length, 0, '/manufacturer/ must not duplicate #joint-factories');
+const workshopPhotos = all(section(mains.get('/manufacturer/'), 'workshop-gallery'), el => el.tagName === 'img' && attr(el, 'src')?.startsWith('/images/factory/'));
+assert.equal(workshopPhotos.length, 4, '/manufacturer/ · workshop gallery photos');
+assert.ok(workshopPhotos.every(img => attr(img, 'alt')?.trim()), '/manufacturer/ · workshop gallery alt text');
+const glacier = section(mains.get('/'), 'midui-glacier');
+assert.ok(text(glacier).includes('Brand Origin · Midui Glacier, Tibet'));
+assert.equal(text(one(glacier, 'h3', 'Brand origin')), 'Inspired by the Midui Glacier in Tibet');
+assert.ok(text(glacier).includes('The Midui Glacier gave our company its name. We supply a wide range of clean energy battery products and full supply chain services.'));
+assert.doesNotMatch(text(glacier), /long-cycle LiFePO/i);
+const factoryPoints = {
+  tianjin: [555.5, 248.7], shandong: [570.6, 287.6], henan: [524.7, 327.8],
+  anhui: [569.5, 352.2], guangdong: [534.4, 476.4],
+};
+const factoryProducts = {
+  tianjin: ['lto-batteries', 'supercapacitors', 'md-cl125-261'],
+  guangdong: ['low-voltage-ess', 'high-voltage-ci-ess', '12v-24v-lifepo4'],
+  shandong: ['low-voltage-ess', 'high-voltage-ci-ess', '12v-24v-lifepo4', 'portable-power'],
+};
+const {bases, mapNodes, map: mapCopy, metrics, networkIntro, seoDescription} = JSON.parse(read('site-content/joint-factories.json'));
+assert.deepEqual(bases.map(b => b.id), Object.keys(factoryProducts));
+assert.deepEqual(mapNodes.map(node => node.id), Object.keys(factoryPoints));
+assert.deepEqual(metrics, [
+  { value: '5', label: 'Joint production bases' },
+  { value: '70,000 m²', label: 'Tianjin plant area' },
+  { value: '23.12 GWh', label: 'Total annual production capacity' },
+]);
+assert.equal(bases[1].capacity, '50,000+ m² Production Area · Automated MES PACK & BESS Integration Lines');
+for (const term of [...mapNodes.map(node => node.mapLabel), '23.12 GWh']) {
+  assert.ok(networkIntro.includes(term) && seoDescription.includes(term), 'Missing factory network detail: ' + term);
+}
+for (const route of factoryRoutes) {
+  const detailed = route === '/joint-factories/';
+  const block = section(mains.get(route), 'joint-factories');
+  assert.equal(text(section(block, 'joint-factories-intro')), networkIntro, route + ' · network overview');
+  assert.doesNotMatch(text(block), /\b4\s*GWh\b/i);
+  if (detailed) {
+    const scale = one(block, 'dl', route);
+    assert.deepEqual(all(scale, 'dt').map(text), metrics.map(m => m.label), route + ' · metric labels');
+    assert.deepEqual(all(scale, 'dd').map(text), metrics.map(m => m.value), route + ' · metric values');
+  }
+  const map = one(block, el => el.tagName === 'svg' && has('data-factory-map')(el), route);
+  assert.equal(attr(map, 'viewBox'), '0 0 800 600', route);
+  const inset = one(map, has('data-island-inset'), route);
+  assert.equal(text(inset).replace(/\s/g, ''), 'SouthChinaSeaIslands', route + ' · missing map inset');
+  for (const label of Object.values(mapCopy.legend)) assert.ok(text(block).includes(label), route + ' · missing legend');
+  const nodes = all(map, has('data-map-node'));
+  const arcs = all(map, el => el.tagName === 'path' && has('data-route-to')(el));
+  assert.equal(nodes.length, 5, route);
+  for (const {id, name, markerType, mapLabel, cardId} of mapNodes) {
+    const context = route + ' · ' + id;
+    const node = one(map, el => attr(el, 'data-map-node') === id, context);
+    const linked = Object.hasOwn(factoryProducts, id);
+    assert.equal(cardId, linked ? id : undefined, context);
+    assert.equal(node.tagName, linked ? 'a' : 'g', context);
+    assert.equal(attr(node, 'href'), linked ? '#base-' + id : undefined, context);
+    if (!linked) {
+      assert.equal(attr(node, 'role'), 'group', context);
+      assert.equal(attr(node, 'tabindex'), '0', context);
+      assert.equal(all(node, 'a').length, 0, context);
+      assert.ok(!hrefs(block).includes('#base-' + id), context);
+    }
+    assert.equal(name, mapLabel + ' Joint Production Base', context);
+    assert.equal(attr(node, 'aria-label'), name, context + ' · accessible name');
+    assert.equal(mapLabel, id[0].toUpperCase() + id.slice(1), context);
+    assert.equal(text(one(node, 'text', context)), mapLabel, context);
+    assert.equal(markerType, id === 'tianjin' ? 'red-star' : 'blue-node', context);
+    assert.equal(attr(node, 'data-marker-type'), markerType, context);
+    const marker = one(node, el => attr(el, 'transform') === 'translate(' + factoryPoints[id].join(' ') + ')', context);
+    const [shape, fill] = id === 'tianjin' ? ['path', '#ef4444'] : ['circle', '#38bdf8'];
+    one(marker, el => el.tagName === shape && attr(el, 'fill')?.toLowerCase() === fill, context);
+  }
+  one(map, el => el.tagName === 'marker' && attr(el, 'id') === 'factory-arrow', route);
+  assert.deepEqual(arcs.map(arc => attr(arc, 'data-route-to')).sort(), ['anhui', 'guangdong', 'henan', 'shandong'], route);
+  for (const arc of arcs) {
+    const d = attr(arc, 'd'), to = attr(arc, 'data-route-to');
+    assert.match(d, /^M[\d.,\s]+[QC]/, route + ' · dispatch curve');
+    const coordinates = d.match(/-?\d+(?:\.\d+)?/g).map(Number);
+    assert.deepEqual(coordinates.slice(0, 2), factoryPoints.tianjin, route + ' · dispatch origin');
+    assert.deepEqual(coordinates.slice(-2), factoryPoints[to], route + ' · dispatch to ' + to);
+    assert.equal(attr(arc, 'marker-end'), 'url(#factory-arrow)', route + ' · dispatch arrow');
+  }
+  const cards = all(block, el => el.tagName === 'article' && has('data-factory-card')(el));
+  assert.deepEqual(cards.map(card => attr(card, 'data-factory-card')), Object.keys(factoryProducts), route);
+  for (const [i, {id, location, capacity}] of bases.entries()) {
+    const card = cards[i], context = route + ' · ' + id;
+    const {name, summary, introduction, images, products} = bases[i];
+    const province = mapNodes.find(node => node.id === id).mapLabel;
+    assert.equal(name, province + ' Joint Production Base', context);
+    assert.equal(location, province + ', China', context);
+    assert.equal(attr(card, 'id'), 'base-' + id, context);
+    assert.ok(text(card).includes(location) && text(card).includes(capacity), context + ' · location and scale');
+    assert.ok(text(card).includes(name) && text(card).includes(detailed ? introduction : summary), context + ' · introduction');
+    if (detailed) for (const product of products) {
+      assert.ok(product.models.includes('MD-') && text(card).includes(product.models), context + ' · model details');
+    }
+    const links = hrefs(card).filter(url => url.startsWith('/products/'));
+    assert.deepEqual(new Set(links), new Set(factoryProducts[id].map(productUrl)), context);
+    const photos = all(card, el => el.tagName === 'img' && attr(el, 'src')?.startsWith('/images/factory/'));
+    assert.deepEqual(photos.map(img => attr(img, 'src')), images.slice(0, detailed ? 2 : 1).map(img => img.src), context + ' · production photos');
+    assert.ok(photos.every(img => attr(img, 'alt')?.includes(province)), context + ' · production photo descriptions');
+  }
+  for (const target of route === '/joint-factories/' ? ['/contact/', '/downloads/'] : ['/joint-factories/']) {
+    assert.ok(hrefs(block).includes(target), route + ' → ' + target);
+  }
+}
+for (const [route, name] of [
+  ['/', 'factory-03-prismatic-cell-stacking.jpg'],
+  ['/manufacturer/', 'factory-08-robotic-conveyor-rail.jpg'],
+  ['/insights/how-to-choose-commercial-bess-supplier/', 'factory-04-battery-module-fpc-assembly.jpg'],
+  ['/insights/lithium-bess-export-compliance-un38-3-msds-guide/', 'factory-05-finished-packs-warehouse.jpg'],
+]) {
+  const image = one(mains.get(route), el => el.tagName === 'img' && attr(el, 'src') === '/images/factory/' + name, route);
+  assert.ok(attr(image, 'alt')?.trim(), route + ' · missing production image description');
 }
 const hubFacts = [];
 for (const {slug} of catalog.categories) {
@@ -195,7 +380,7 @@ for (const {slug} of catalog.categories) {
   assert.equal(list.numberOfItems, members.length);
   assert.deepEqual(list.itemListElement.map(item => item.url), members.map(p => base + productUrl(p.slug)));
   const wordCount = text(one(main, has('data-overview'), path)).split(/\s+/).length;
-  const [minWords, maxWords] = slug === 'marine-subsea' ? [45, 65] : [40, 70];
+  const [minWords, maxWords] = ['marine-subsea', 'lto-batteries', 'supercapacitors'].includes(slug) ? [45, 65] : [40, 70];
   assert.ok(wordCount >= minWords && wordCount <= maxWords, path + ' · ' + wordCount + ' words');
   const table = one(main, has('data-engineering-table'), path);
   const rows = all(one(table, 'tbody', path), 'tr');
@@ -218,6 +403,22 @@ for (const {slug} of catalog.categories) {
     assert.ok(hrefs(main).includes('/contact/?product=MD-SUB%20Series%20Subsea%20Battery%20Systems'));
   }
   const cards = one(main, has('data-product-cards'), path);
+  if (slug === 'lto-batteries' || slug === 'supercapacitors') {
+    const lto = slug === 'lto-batteries';
+    for (const id of ['compare', 'architecture', 'lineup', 'integration', 'platforms-rfq']) section(main, id);
+    assert.ok(text(main).includes(lto ? 'DS-MD-LTO-SERIES-EN · Rev 2.0' : 'DS-MD-SC-SERIES-EN · Rev 3.0'));
+    assert.deepEqual(hrefs(table), members.map(p => productUrl(p.slug)));
+    assert.equal(rows.length, members.length);
+    assert.equal(all(section(main, 'architecture'), 'article').length, 3);
+    assert.equal(all(one(section(main, 'integration'), 'tbody', path), 'tr').length, 4);
+    const filters = all(main, has('data-line-filter')).map(el => attr(el, 'data-line-filter'));
+    const groups = all(cards, has('data-line-card')).map(el => attr(el, 'data-line-card'));
+    assert.equal(filters[0], 'all');
+    assert.deepEqual(filters.slice(1).map(group => groups.filter(g => g === group).length), lto ? [3, 2] : [2, 2, 5]);
+    assert.ok(hrefs(section(main, 'platforms-rfq')).some(link => link.startsWith('/contact/?product=MD-')));
+    assert.ok(pdfLinks(mains.get('/products/')).includes(members[0].datasheetUrl));
+    assert.ok(hrefs(mains.get('/')).includes(path));
+  }
   assert.deepEqual(hrefs(cards), members.map(p => productUrl(p.slug)));
   assert.ok(pdfLinks(main).includes(members[0].datasheetUrl), path);
   const faqs = all(main, 'details').length;
@@ -260,7 +461,7 @@ for (const p of products) {
 const library = mains.get('/downloads/');
 const pdfUrls = [...sheets.keys()];
 assert.deepEqual(pdfLinks(library), pdfUrls);
-assert.equal(all(library, has('data-datasheet')).length, 6);
+assert.equal(all(library, has('data-datasheet')).length, 7);
 assert.equal(all(one(section(library, 'interfaces'), 'tbody', 'interface matrix'), 'tr').length, products.length);
 assert.ok(hrefs(mains.get('/manufacturer/')).includes('/downloads/'));
 for (const {slug} of products) assert.ok(hrefs(library).includes(productUrl(slug)), slug);
@@ -300,6 +501,7 @@ for (const url of pdfUrls) {
   pdfBytes += pdf.length;
   if (official) {
     assert.equal(pdf.length, 562619, url);
+    assert.equal(createHash('sha256').update(pdf).digest('hex'), 'badaa2f052f4ace69fbf6ea1e2762f74d23dfe5babdac065ba27ba45b5607800');
     const combined = doc.pages.map(page => page.text).join(' ').replace(/\s+/g, ' ');
     for (const value of ['DS-MD-SUB-SERIES-EN', 'Rev 4.0 · 2026-12', '74.27 kWh', '217 Wh/kg', '520 V DC']) {
       assert.ok(combined.includes(value), url + ' → ' + value);
@@ -335,7 +537,8 @@ for (const url of pdfUrls) {
   assert.equal(html.match(/src="data:image\/png;base64,/g)?.length, htmlModels);
   htmlSheets++;
 }
-assert.ok([0, 5, 6].includes(htmlSheets));
+assert.ok([0, 6, 7].includes(htmlSheets));
+assert.equal(pdfPages, 37);
 const flagship = mains.get('/products/md-cl125-261/');
 const series = pages.get('/products/md-cl-liquid-ci/').main;
 assert.equal(series.hasVariant.find(v => v.mpn === 'MD-CL125-261')['@id'], pages.get('/products/md-cl125-261/').main['@id']);
@@ -359,7 +562,8 @@ for (const term of ['92%', '85%', 'one-way', 'PCS']) assert.ok(text(benchmarks).
 
 console.table(hubFacts);
 console.log({
-  html: documents.size, publicHtml: publicPaths.length, validLastmod: pages.size, jsonLdBlocks,
+  html: documents.size, publicHtml: publicPaths.length, validLastmod: pages.size, jsonLdBlocks, responsiveChecks,
+  factoryMaps: factoryRoutes.length, factoryCards: factoryRoutes.length * bases.length, factoryImages: factoryImages.length,
   singleH1: mains.size, uniqueTitles: titles.size, uniqueDescriptions: descriptions.size,
   allAnchors: anchorCount, internalAnchors: internal, publicInternalAnchors: publicInternal, fragments, pdfAnchors,
   pdfPages, feedReferences, imageReferences, movedRoutes: moved.length / 2, prohibitedContentHits: 0, brokenLinks: 0, categoryQueryLinks: 0, legacyBrandHits: 0, scannedFiles: files.length,

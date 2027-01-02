@@ -132,7 +132,7 @@ def render(doc, page, number):
     pdf.drawImage(logo, left, height - top - 37, width=153, height=32, preserveAspectRatio=True, mask="auto")
     label(head["company"], right, top + 10, 10.5, True, navy, True)
     label(head["title"], right, top + 23, 8.3, align_right=True)
-    label(f'{head["site"]}    ·    Rev {head["version"]}    ·    {head["date"]}',
+    label(f'{head["site"]}    ·    Rev {doc["version"]}    ·    {head["date"]}',
           right, top + 36, 8.5, False, sea, True, head["site"])
     box(left, top + 43, span, 1.6, sea)
     label(doc["series"].upper(), left, top + 58, 8.6, True, sea)

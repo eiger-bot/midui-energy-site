@@ -1,0 +1,27 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageBanner from '@/components/PageBanner.astro';
+import JointFactoriesSection from '@/components/JointFactoriesSection.astro';
+import { getJointFactoriesContent } from '@/lib/content';
+
+const content = getJointFactoriesContent();
+const hero = content.bases[2].images[0];
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: content.title, url: '/joint-factories/' },
+];
+---
+
+<BaseLayout
+  title={content.seoTitle}
+  description={content.seoDescription}
+  pageType="AboutPage"
+  dateModified={content.updatedDate}
+  ogImage={hero.src}
+  ogImageAlt={hero.alt}
+  speakableSelectors={['h1', '#joint-factories-intro']}
+  breadcrumbs={breadcrumbs}
+>
+  <PageBanner title={content.title} subtitle={content.subtitle} image={hero.src} breadcrumbs={breadcrumbs} />
+  <JointFactoriesSection mode="page" content={content} />
+</BaseLayout>

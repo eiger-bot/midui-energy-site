@@ -51,7 +51,7 @@ const entityId = ['product', 'article', 'webapp', 'itemlist']
   .map((fragment) => `${canonicalUrl}#${fragment}`)
   .find((id) => rawExtraSchemas.some((node) => node['@id'] === id));
 const organizationId = `${baseUrl}/#organization`;
-const mainEntityId = entityId ?? (['/', '/manufacturer/', '/contact/'].includes(canonicalPath) ? organizationId : undefined);
+const mainEntityId = entityId ?? (['/', '/manufacturer/', '/joint-factories/', '/contact/'].includes(canonicalPath) ? organizationId : undefined);
 const articleImage = article?.image as { caption?: string } | undefined;
 const socialImageAlt = ogImageAlt || articleImage?.caption || site.defaultSeo.ogImageAlt || site.brandName;
 

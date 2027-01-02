@@ -1,0 +1,130 @@
+{
+  "slug": "lto-bess-cold-cabinet",
+  "order": 35,
+  "updatedDate": "2027-01-01",
+  "category": "lto-batteries",
+  "categoryLabel": "LTO Ultra-Low-Temp Batteries",
+  "model": "MD-LTOC Series · High-Rate Cold-Climate LTO Cabinet & Microgrid BESS",
+  "chemistry": "Lithium Titanate Oxide (LTO, Li₄Ti₅O₁₂)",
+  "productTypeLabel": "ultra-low-temperature LTO battery energy storage system",
+  "shortTagline": "Compare four MD-LTOC reference builds for cold microgrids, industrial backup and EV charging. Review 24–100 kWh storage and power ratings up to 150 kW.",
+  "image": "/images/products/lto-bess-cold-cabinet.png",
+  "imageAlt": "MIDUI ENERGY MD-LTOC Series High-Rate Cold-Climate LTO Cabinet & Microgrid BESS",
+  "imageCaption": "Outdoor LTO storage system with coordinated battery, converter and energy controls.",
+  "seoTitle": "MD-LTOC 24–100 kWh Cold-Climate LTO Cabinet BESS | MIDUI ENERGY",
+  "seoDescription": "Compare four MD-LTOC reference builds for cold microgrids, industrial backup and EV charging. Review 24–100 kWh storage and power ratings up to 150 kW.",
+  "highlights": [
+    "Match the 60 kW / 24 kWh or 150 kW / 56 kWh options to short deficits in wind and solar generation. Check reserve energy for black start.",
+    "For station backup, the 100 kW / 54 kWh configuration provides a defined power rating. Specify the converter separately for the 100 kWh cabinet.",
+    "Coordinate grid-connected power control, island voltage and frequency control, and reactive support through the EMS. Confirm site switchgear and protection logic."
+  ],
+  "variants": {
+    "headers": [
+      "Model",
+      "Rated Power / Energy",
+      "C-Rate Class",
+      "Enclosure",
+      "System Temp Window",
+      "Target Application"
+    ],
+    "rows": [
+      [
+        "MD-LTOC-60-24",
+        "60 kW / 24 kWh",
+        "2.5P High-Rate",
+        "Outdoor Cabinet / Skid",
+        "Charge −30~+60°C · Discharge −40~+60°C",
+        "Alpine PV-wind-storage off-grid microgrid"
+      ],
+      [
+        "MD-LTOC-100-54",
+        "100 kW / 54 kWh",
+        "1.85P High-Rate",
+        "Containerized Cold BESS",
+        "Charge −30~+60°C · Discharge −40~+60°C",
+        "High-altitude gas station & industrial backup"
+      ],
+      [
+        "MD-LTOC-100E",
+        "100 kWh Class",
+        "1P–2P Configurable",
+        "IP54 Outdoor Cabinet",
+        "Wide-temp intrinsic-safety LTO",
+        "Petrochemical & EV fast-charger grid capacity boost"
+      ],
+      [
+        "MD-LTOC-150-56",
+        "150 kW / 56 kWh",
+        "2.68P High-Rate",
+        "Microgrid Container BESS",
+        "Charge −30~+60°C · Discharge −40~+60°C",
+        "Remote microgrid stabilization & frequency support"
+      ]
+    ]
+  },
+  "parameters": [
+    {
+      "label": "Model",
+      "value": "MD-LTOC Series (24–100 kWh Reference Builds)"
+    },
+    {
+      "label": "Format & Series",
+      "value": "Integrated 3S (BMS + PCS + EMS) Cold-Climate LTO BESS"
+    },
+    {
+      "label": "Nominal Voltage & Energy",
+      "value": "24 kWh to 100 kWh modular cabinets; multi-unit parallel to MWh scale"
+    },
+    {
+      "label": "Grid & Microgrid Modes",
+      "value": "PQ, VF, SVG reactive support & black-start off-grid islanding"
+    },
+    {
+      "label": "Operating Temperature",
+      "value": "System charge −30°C ~ +60°C | Discharge −40°C ~ +60°C (cells rated to −50°C)"
+    },
+    {
+      "label": "Cycle Life",
+      "value": "Built on 15,000–30,000-cycle LTO cells for >15–20 year high-cycle duty"
+    },
+    {
+      "label": "Ingress Protection",
+      "value": "IP54 outdoor enclosure"
+    },
+    {
+      "label": "Communication Interface",
+      "value": "RS485, CAN, Ethernet (EMS unified dispatch)"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Do the MD-LTOC cabinets discharge down to −50°C?",
+      "answer": "The −50°C limit applies to individual cells. The specified 24, 54 and 56 kWh system builds discharge to −40°C and charge to −30°C. Confirm the 100 kWh build separately."
+    },
+    {
+      "question": "How should I specify a grid booster for an EV charging site?",
+      "answer": "Send the grid import limit, simultaneous charging load and typical session length. Include the recovery interval so the PCS rating and usable storage can be checked."
+    },
+    {
+      "question": "Can the MD-LTOC support an islanded microgrid?",
+      "answer": "The reference architecture includes voltage and frequency control and black start. Confirm motor inrush, generation controls, protection coordination and the transfer sequence for the site."
+    }
+  ],
+  "notes": "Reference configurations only. Confirm operating limits, altitude derating and site approvals per build. IP54 alone does not establish suitability for a hazardous area.",
+  "datasheetUrl": "/datasheets/midui-md-lto-ultra-low-temp-battery-datasheet.pdf",
+  "datasheetLabel": "MD-LTO Ultra-Low-Temperature LTO Battery Datasheet (PDF)",
+  "relatedProductSlugs": [
+    "lto-pack-48v-telecom-rack",
+    "lto-cell-24v-40ah",
+    "supercapacitor-48v-165f"
+  ],
+  "relatedArticleSlugs": [
+    "low-temperature-lithium-battery-winter-guide",
+    "supercapacitor-vs-lifepo4-hybrid-bess-guide"
+  ],
+  "relatedCaseSlugs": [
+    "alpine-offgrid-storage",
+    "commercial-industrial-ess"
+  ],
+  "showCalculatorLink": false
+}

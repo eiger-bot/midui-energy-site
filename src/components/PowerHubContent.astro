@@ -1,0 +1,189 @@
+---
+import EngineeringTable from '@/components/EngineeringTable.astro';
+import OptimizedImage from '@/components/OptimizedImage.astro';
+import { powerHubs } from '@/data/power-hubs';
+import { getAllProducts } from '@/lib/content';
+
+interface Props { slug: keyof typeof powerHubs }
+const { slug } = Astro.props;
+const hub = powerHubs[slug];
+const products = getAllProducts().filter(p => p.category === slug);
+const featured = products.find(p => p.slug === hub.featured)!;
+const cards = products.map(product => {
+  const [group, badge] = hub.lineup[product.slug];
+  return { product, group, badge, href: '/products/' + product.slug + '/', cells: hub.rows(product)[0] };
+});
+const inquiry = '/contact/?product=' + encodeURIComponent(hub.inquiry);
+const container = 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8';
+const section = 'scroll-mt-24 py-12 lg:py-16';
+const heading = 'text-2xl font-extrabold tracking-tight text-glacier-navy sm:text-3xl';
+const panel = 'rounded-2xl border border-slate-200/70 bg-white p-5 shadow-surface';
+const body = 'mt-2 text-sm leading-relaxed text-ink-muted';
+---
+<section class="border-b border-slate-200/70 bg-surface-alt">
+  <div class:list={[container, 'pb-10 pt-4 lg:pb-14']}>
+    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-x-3 text-sm text-ink-muted">
+      <a class="inline-flex min-h-11 items-center hover:text-brand-dark hover:underline" href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a class="inline-flex min-h-11 items-center hover:text-brand-dark hover:underline" href="/products/">Products</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page" class="font-semibold text-ink">{featured.categoryLabel}</span>
+    </nav>
+    <div class="mt-5 grid items-center gap-8 md:grid-cols-[1.4fr_1fr] lg:gap-12">
+      <div class="min-w-0">
+        <p class="text-xs font-bold uppercase tracking-wider text-brand-dark">{hub.revision}</p>
+        <h1 class="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-balance text-glacier-navy sm:text-4xl lg:text-5xl">{hub.title}</h1>
+        <p data-overview class="mt-4 max-w-2xl leading-relaxed text-ink-muted">{hub.overview}</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a class="button-primary" href="#compare">{hub.compareLabel} <span aria-hidden="true">↓</span></a>
+          <a class="button-secondary" href={featured.datasheetUrl} download>{hub.download}</a>
+        </div>
+      </div>
+      <a href={'/products/' + featured.slug + '/'} class:list={[panel, 'group block min-w-0 hover:border-brand']}>
+        <OptimizedImage src={featured.image} alt={featured.imageAlt}
+          class="h-52 w-full object-contain sm:h-64 lg:h-72" sizes="(min-width: 1280px) 440px, (min-width: 768px) 40vw, 90vw"
+          loading="eager" fetchpriority="high" />
+        <span class="mt-3 flex items-center justify-between border-t border-slate-100 pt-4 text-sm font-bold text-brand-dark">
+          {featured.model.split(' · ')[0]} <span class="group-hover:underline">Specifications →</span>
+        </span>
+      </a>
+    </div>
+    <dl class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {hub.metrics.map(([label, value, note]) => (
+        <div class={panel}>
+          <dt class="text-xs font-bold uppercase tracking-wide text-ink-muted">{label}</dt>
+          <dd class="mt-2 text-xl font-extrabold tabular-nums tracking-tight text-glacier-navy">{value}</dd>
+          <dd class="mt-1 text-sm text-ink-muted">{note}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<section id="compare" class:list={[container, section]} aria-labelledby="power-comparison">
+  <h2 id="power-comparison" class={heading}>{hub.comparison}</h2>
+  <p class="mb-5 mt-3 text-sm text-ink-muted">Select a row for detailed specifications. <span class="lg:hidden">Scroll sideways for all columns.</span></p>
+  <EngineeringTable caption={hub.comparison} columns={hub.columns} rows={cards} />
+  <p class="mt-4 text-sm leading-relaxed text-ink-muted">{hub.note}</p>
+</section>
+
+<section id="architecture" class:list={[section, 'bg-surface-alt']} aria-labelledby="power-architecture">
+  <div class={container}>
+    <h2 id="power-architecture" class={heading}>{hub.architectureTitle}</h2>
+    <div class="mt-6 grid gap-5 md:grid-cols-3">
+      {hub.architecture.map(([title, detail]) => (
+        <article class={panel}>
+          <h3 class="font-bold text-glacier-navy">{title}</h3>
+          <p class={body}>{detail}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section id="lineup" class:list={[container, section]} aria-labelledby="power-models">
+  <h2 id="power-models" class={heading}>{hub.lineupTitle}</h2>
+  <div hidden data-line-filters class="mt-5 flex-wrap gap-2" role="group" aria-label="Filter by product type">
+    {hub.filters.map(([id, label]) => (
+      <button type="button" class="inline-flex min-h-11 cursor-pointer items-center rounded-full bg-surface-alt px-4 py-2 text-sm font-bold text-ink-muted transition-colors hover:text-brand-dark aria-pressed:bg-brand-dark aria-pressed:text-white"
+        data-line-filter={id} aria-pressed={id === 'all' ? 'true' : 'false'} aria-controls="power-cards">{label}</button>
+    ))}
+  </div>
+  <p class="sr-only" data-lineup-status role="status"></p>
+  <div id="power-cards" data-product-cards class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {cards.map(({ product, href, group, badge }) => (
+      <a href={href} data-line-card={group} class:list={[panel, 'group flex min-w-0 flex-col transition-colors hover:border-brand']}>
+        <span class="self-end rounded-full bg-brand-light px-3 py-1 text-xs font-bold text-brand-dark">{badge}</span>
+        <OptimizedImage src={product.image} alt={product.imageAlt} class="mt-2 h-44 w-full object-contain" loading="lazy"
+          sizes="(min-width: 1280px) 350px, (min-width: 1024px) 29vw, (min-width: 640px) 43vw, 85vw" />
+        <h3 class="mt-4 text-lg font-extrabold text-glacier-navy group-hover:text-brand-dark">{product.model}</h3>
+        <p class={body}>{product.shortTagline}</p>
+        <span class="mt-auto pt-4 text-sm font-bold text-brand-dark">View specifications <span aria-hidden="true">→</span></span>
+      </a>
+    ))}
+  </div>
+</section>
+
+<section id="integration" class:list={[section, 'bg-surface-alt']} aria-labelledby="power-integration">
+  <div class={container}>
+    <h2 id="power-integration" class={heading}>{hub.integrationTitle}</h2>
+    <p class={body}>Use these reference designs for preliminary selection. Confirm the operating limits and equipment ratings for each site.</p>
+    <div class="table-scroll mt-6" tabindex="0" role="region" aria-labelledby="power-integration">
+      <table class="w-full min-w-[42rem] text-left text-sm">
+        <thead class="bg-glacier-navy text-white">
+          <tr>
+            <th scope="col" class="w-1/4 p-4">Application</th>
+            <th scope="col" class="w-1/4 p-4">Reference configuration</th>
+            <th scope="col" class="p-4">Engineering checks</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200/70">
+          {hub.integration.map(([mode, models, scope]) => (
+            <tr class="align-top even:bg-surface-alt">
+              <th scope="row" class="p-4 text-ink">{mode}</th>
+              <td class="p-4 font-semibold text-ink">{models}</td>
+              <td class="p-4 leading-relaxed text-ink-muted">{scope}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="platforms-rfq" class:list={[container, 'scroll-mt-24 pt-12 lg:pt-16']} aria-labelledby="power-platforms">
+  <h2 id="power-platforms" class={heading}>05 Applications, Quality &amp; Project Requirements</h2>
+  <div class="mt-6 grid gap-5 md:grid-cols-2">
+    <article class={panel}>
+      <h3 class="text-lg font-bold text-glacier-navy">Target applications</h3>
+      <p class={body}>{hub.applications}</p>
+      <h3 class="mt-5 text-lg font-bold text-glacier-navy">Quality &amp; shipment documents</h3>
+      <p class={body}>{hub.standard}</p>
+    </article>
+    <article class={panel}>
+      <h3 class="text-lg font-bold text-glacier-navy">{hub.checklist}</h3>
+      <ul class="mt-3 list-disc space-y-3 pl-5 text-sm leading-relaxed text-ink-muted marker:text-brand">
+        {hub.rfq.map(detail => <li>{detail}</li>)}
+      </ul>
+    </article>
+  </div>
+  <div class="mt-6 flex flex-wrap items-center justify-between gap-5 rounded-2xl bg-glacier-navy p-6 text-white sm:p-8">
+    <p class="max-w-lg leading-relaxed">{hub.request}</p>
+    <div class="flex flex-wrap gap-3">
+      <a class="button-secondary" href={inquiry}>Request an engineering review <span aria-hidden="true">→</span></a>
+      <a class="button-secondary" href={featured.datasheetUrl} download>{hub.download}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  [data-line-card][hidden] { display: none; }
+  #compare :global(tbody tr) { cursor: pointer; }
+  #compare :global(tbody th a) { display: inline-flex; min-height: 44px; align-items: center; }
+</style>
+
+<script>
+  const filters = document.querySelector<HTMLElement>('[data-line-filters]');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-line-card]'));
+  const status = document.querySelector('[data-lineup-status]');
+  if (filters) {
+    const buttons = filters.querySelectorAll<HTMLButtonElement>('[data-line-filter]');
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+        const active = button.dataset.lineFilter;
+        for (const card of cards) card.hidden = active !== 'all' && card.dataset.lineCard !== active;
+        if (status) status.textContent = cards.filter(card => !card.hidden).length + ' product lines shown';
+      });
+    }
+    filters.hidden = false;
+    filters.classList.add('flex');
+  }
+
+  // The model link also works with a keyboard and without JavaScript.
+  document.querySelector('#compare tbody')?.addEventListener('click', event => {
+    if (!(event instanceof MouseEvent) || !(event.target instanceof Element) ||
+        event.target.closest('a') || window.getSelection()?.toString()) return;
+    event.target.closest('tr')?.querySelector<HTMLAnchorElement>('a')?.click();
+  });
+</script>

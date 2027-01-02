@@ -11,25 +11,33 @@ const site = getSiteConfig();
 const cases = getAllCases();
 const calculatorPath = '/bess-calculator/';
 const calculatorActive = currentPath === calculatorPath;
+const factoriesPath = '/joint-factories/';
+const factoriesActive = currentPath === factoriesPath;
 const productGroups: [string, [string, string, string][]][] = [
   ["Residential & Off-Grid ESS", [
     ["/products/low-voltage-ess/","48V / 51.2V Home ESS","4.8–30.72 kWh batteries & integrated systems"],
     ["/products/12v-24v-lifepo4/","12V / 24V LiFePO₄","102.4 Wh–7.17 kWh packs for 12 V and 24 V"],
     ["/products/portable-power/","Portable Power","MD-P series · 500–3,500 W AC"],
   ]],
-  ["HV & Commercial BESS", [
+  ["HV, C&I & Core Cells", [
     ["/products/high-voltage-ci-ess/","HV & C&I BESS","15.36–51.20 kWh HV & up to 261.25 kWh C&I"],
-    ["/products/md-hs-hv-stack/","MD-HS High-Voltage Stacks","153.6–512 V · 3–10 modules per stack"],
-    ["/products/md-cl125-261/","MD-CL125-261 Engineering Guide","125 kW AC · 261.25 kWh liquid-cooled BESS"],
+    ["/products/md-cl125-261/","MD-CL125-261 Guide","125 kW AC · 261.25 kWh liquid-cooled BESS"],
+    ["/products/core-cells/","Core LFP & UAV Cells","100/314Ah LFP & −40°C UAV pouch cell"],
+  ]],
+  ["LTO −50°C Cold Batteries", [
+    ["/products/lto-batteries/","LTO Ultra-Low-Temp Hub","5 lines for polar telecom and alpine microgrids"],
+    ["/products/lto-batteries/#lineup","Ø60 2.3V/2.4V LTO Cells","20–40 Ah · 15,000–30,000 cycles"],
+    ["/products/lto-batteries/#integration","−40°C Telecom & Cold BESS","48V racks and 24–100 kWh reference systems"],
+  ]],
+  ["Supercapacitors", [
+    ["/products/supercapacitors/","Supercapacitor Hub (9 Lines)","Compare dry electrodes, cells and pulse modules"],
+    ["/products/supercapacitors/#lineup","Dry Foils, 3.0V Cells & Starters","370–3,400 F cells · 12V/24V cold cranking"],
+    ["/products/supercapacitors/#integration","16V–170V Grid & DVR Modules","Voltage sag protection and frequency support"],
   ]],
   ["Subsea & UUV Batteries", [
     ["/products/marine-subsea/", "Deep-Sea & Subsea Batteries", "Complete 8-model MD-SUB matrix · 14.4–345.6 V"],
     ["/products/marine-subsea/#lineup", "Wet Canister & 324mm UUV Packs", "Ø128 SS canister, 217 Wh/kg twin & 324 mm packs"],
     ["/products/marine-subsea/#integration", "533mm UUV & 12–520V Custom", "Disc, D-hull & 74.27 kWh drive + hotel pair"],
-  ]],
-  ["Supercapacitors & Core Cells", [
-    ["/products/supercapacitors/","Supercapacitors","48V 165F EDLC · 1,990 A peak module"],
-    ["/products/core-cells/","Core LFP & UAV Pouch Cells","100/314Ah LFP & −40°C UAV pouch cell"],
   ]],
 ];
 const casePositions: Record<string, string> = {
@@ -41,7 +49,8 @@ const casePositions: Record<string, string> = {
   "industrial-uav-drones": "Industrial mapping & cold-weather flight"
 };
 const menuItem = 'flex min-h-11 flex-col justify-center rounded-xl px-3 py-2 text-sm font-semibold text-ink transition-colors hover:bg-surface-alt hover:text-brand-dark';
-const navLink = 'inline-flex min-h-11 items-center px-1 xl:px-3 text-[13px] xl:text-sm font-semibold transition-colors nav-link';
+const navLink = 'inline-flex min-h-11 items-center px-1 min-[70rem]:px-2 text-[13px] tracking-[-0.012em] xl:text-sm xl:tracking-normal font-semibold transition-colors nav-link';
+const menuToggle = 'group inline-flex min-h-11 w-6 min-[70rem]:w-7 shrink-0 cursor-pointer items-center justify-center rounded-xl transition-colors hover:bg-slate-400/15';
 
 const isActive = (prefix: string) => {
   if (prefix === '/') return currentPath === '/';
@@ -55,8 +64,8 @@ const isActive = (prefix: string) => {
   data-solid={solidHeader ? 'true' : undefined}
   data-scrolled="false"
 >
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-4 xl:px-8">
-    <div class="flex items-center justify-between h-20 lg:gap-2">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-3 xl:px-6">
+    <div class="flex items-center justify-between h-20 lg:gap-1 xl:gap-2">
       <!-- Brand Logo -->
       <a href="/" class="flex min-h-11 items-center shrink-0 rounded-xl" aria-label={site.brandName}>
         <img
@@ -78,14 +87,14 @@ const isActive = (prefix: string) => {
       <nav class="hidden lg:flex shrink-0 items-center gap-px xl:gap-0.5 whitespace-nowrap" aria-label="Main navigation">
         <a href="/" class:list={[navLink, { "nav-active": isActive("/") }]}>Home</a>
         <div class="flex h-20 items-center" data-nav-dropdown>
-          <a href="/products/" class:list={[navLink, 'pr-1!', { 'nav-active': isActive("/products/") || isActive("/downloads/") }]}>Products</a>
+          <a href="/products/" class:list={[navLink, 'pr-0.5!', { 'nav-active': isActive("/products/") || isActive("/downloads/") }]}>Products</a>
           <button type="button" aria-label="Toggle Products menu" aria-expanded="false" aria-controls="product-menu"
-            class="group inline-flex min-h-11 w-7 xl:w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl transition-colors hover:bg-slate-400/15">
+            class={menuToggle}>
             <svg aria-hidden="true" class="size-3.5 transition-transform group-aria-expanded:rotate-180" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m5 8 5 5 5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
           </button>
-          <div id="product-menu" class="nav-panel absolute top-full z-10 left-1/2 w-[68rem] max-w-[calc(100vw-2rem)] -translate-x-1/2 whitespace-normal" inert>
+          <div id="product-menu" class="nav-panel absolute top-full z-10 left-1/2 w-[78rem] max-w-[calc(100vw-2rem)] -translate-x-1/2 whitespace-normal" inert>
             <div class="max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-2xl border border-slate-200/70 bg-white/98 text-ink shadow-[0_20px_50px_rgba(11,31,51,0.14)] backdrop-blur-xl p-5">
-              <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
                 {productGroups.map(([heading, items]) => (
                   <div class="rounded-2xl bg-surface-alt p-2">
                     <p class="px-3 py-2 text-xs font-bold text-ink-muted">{heading}</p>
@@ -106,9 +115,9 @@ const isActive = (prefix: string) => {
           </div>
         </div>
         <div class="relative flex h-20 items-center" data-nav-dropdown>
-          <a href="/cases/" class:list={[navLink, 'pr-1!', { 'nav-active': isActive("/cases/") }]}>Solutions</a>
+          <a href="/cases/" class:list={[navLink, 'pr-0.5!', { 'nav-active': isActive("/cases/") }]}>Solutions</a>
           <button type="button" aria-label="Toggle Solutions menu" aria-expanded="false" aria-controls="solutions-menu"
-            class="group inline-flex min-h-11 w-7 xl:w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl transition-colors hover:bg-slate-400/15">
+            class={menuToggle}>
             <svg aria-hidden="true" class="size-3.5 transition-transform group-aria-expanded:rotate-180" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m5 8 5 5 5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
           </button>
           <div id="solutions-menu" class="nav-panel absolute top-full z-10 left-0 w-64 whitespace-normal" inert>
@@ -123,20 +132,23 @@ const isActive = (prefix: string) => {
           </div>
         </div>
         <div class="relative flex h-20 items-center" data-nav-dropdown>
-          <a href="/manufacturer/" class:list={[navLink, 'pr-1!', { 'nav-active': isActive("/manufacturer/") }]}>Supply Chain</a>
+          <a href="/manufacturer/" class:list={[navLink, 'pr-0.5!', { 'nav-active': isActive("/manufacturer/") }]}>Supply Chain</a>
           <button type="button" aria-label="Toggle Supply Chain menu" aria-expanded="false" aria-controls="supply-menu"
-            class="group inline-flex min-h-11 w-7 xl:w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl transition-colors hover:bg-slate-400/15">
+            class={menuToggle}>
             <svg aria-hidden="true" class="size-3.5 transition-transform group-aria-expanded:rotate-180" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m5 8 5 5 5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
           </button>
           <div id="supply-menu" class="nav-panel absolute top-full z-10 left-0 w-64 whitespace-normal" inert>
             <div class="max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-2xl border border-slate-200/70 bg-white/98 text-ink shadow-[0_20px_50px_rgba(11,31,51,0.14)] backdrop-blur-xl p-2">
               <a href="/manufacturer/#who-we-are" class={menuItem}>Who We Are</a>
+              <a href="/manufacturer/#workshop-gallery" class={menuItem}>Workshop Scenes</a>
               <a href="/manufacturer/#what-we-do" class={menuItem}>What We Do</a>
               <a href="/manufacturer/#certifications" class={menuItem}>Standards &amp; Documentation</a>
               <a href="/downloads/" class={menuItem}>Datasheets &amp; Docs</a>
             </div>
           </div>
         </div>
+        <a href={factoriesPath} aria-current={factoriesActive ? 'page' : undefined}
+          class:list={[navLink, { 'nav-active': factoriesActive }]}>Joint Factories</a>
         <a href="/insights/" class:list={[navLink, { "nav-active": isActive("/insights/") }]}>Insights</a>
         <a href={calculatorPath} aria-current={calculatorActive ? "page" : undefined}
           class:list={[navLink, { "nav-active": calculatorActive }]}>BESS Calculator</a>
@@ -144,7 +156,7 @@ const isActive = (prefix: string) => {
       </nav>
 
       <!-- Right Controls: Search + Quote CTA + Mobile Toggle -->
-      <div class="flex items-center gap-1 sm:gap-2 lg:shrink-0">
+      <div class="flex items-center gap-1 sm:gap-2 lg:gap-1 xl:gap-2 lg:shrink-0">
         <button
           id="search-toggle-btn"
           type="button"
@@ -189,7 +201,7 @@ const isActive = (prefix: string) => {
           id="site-search-input"
           type="text"
           aria-label="Search products and articles"
-          placeholder="Search models (e.g. MD-CL125-261, 314Ah cell, 48V supercapacitor, MD-SUB324-345D, subsea, MD-LS15P)..."
+          placeholder="Search MD-LTO24-40, −50°C LTO, 3400F supercapacitor, MD-CL125-261, subsea…"
           class="w-full min-h-11 pl-4 pr-12 py-3 rounded-xl border border-slate-300 focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none text-sm"
           autocomplete="off"
         />
@@ -222,6 +234,7 @@ const isActive = (prefix: string) => {
       </div>
       <a href="/cases/" class="flex min-h-11 items-center py-2.5 text-base font-semibold border-b border-slate-100 hover:text-brand">Solutions &amp; Cases</a>
       <a href="/manufacturer/" class="flex min-h-11 items-center py-2.5 text-base font-semibold border-b border-slate-100 hover:text-brand">Supply Chain</a>
+      <a href={factoriesPath} aria-current={factoriesActive ? 'page' : undefined} class="flex min-h-11 items-center py-2.5 text-base font-semibold border-b border-slate-100 hover:text-brand aria-[current=page]:text-brand-dark">Joint Factories</a>
       <a href="/downloads/" class="flex min-h-11 items-center py-2.5 text-base font-semibold border-b border-slate-100 text-brand-dark">Datasheets &amp; Docs</a>
       <a href="/insights/" class="flex min-h-11 items-center py-2.5 text-base font-semibold border-b border-slate-100 hover:text-brand">Industry Insights</a>
       <a href={calculatorPath} aria-current={calculatorActive ? 'page' : undefined} class="flex min-h-11 items-center py-2.5 text-base font-semibold border-b border-slate-100 hover:text-brand aria-[current=page]:text-brand-dark">BESS Calculator</a>
@@ -238,8 +251,8 @@ const isActive = (prefix: string) => {
   }
   [data-nav-dropdown][data-open] > .nav-panel { visibility: visible; opacity: 1; }
   .nav-link:hover, .nav-active { color: #bae6fd; }
-  #site-header:is([data-solid="true"], [data-scrolled="true"]) .nav-link { color: var(--color-ink); }
-  #site-header:is([data-solid="true"], [data-scrolled="true"]) :is(.nav-link:hover, .nav-active) { color: var(--color-brand-dark); }
+  #site-header:is([data-solid="true"], [data-scrolled="true"]) .nav-link { color: var(--color-ink, #0F172A); }
+  #site-header:is([data-solid="true"], [data-scrolled="true"]) :is(.nav-link:hover, .nav-active) { color: var(--color-brand-dark, #0369A1); }
   #site-header:not([data-solid="true"], [data-scrolled="true"]) :is(.nav-link, button):focus-visible { outline-color: #bae6fd; }
   #site-header:is([data-solid="true"], [data-scrolled="true"]) {
     background-color: rgba(255, 255, 255, 0.97);

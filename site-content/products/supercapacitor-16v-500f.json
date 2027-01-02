@@ -1,0 +1,114 @@
+{
+  "slug": "supercapacitor-16v-500f",
+  "order": 44,
+  "updatedDate": "2027-01-01",
+  "category": "supercapacitors",
+  "categoryLabel": "Supercapacitors",
+  "model": "MD-SC16500 · 16V 500F IP65 Supercapacitor Module",
+  "chemistry": "Electric Double-Layer Capacitor (EDLC)",
+  "productTypeLabel": "industrial supercapacitor module",
+  "shortTagline": "Review the MD-SC16500 16 V 500 F module for low-voltage actuator drives and regenerative braking. Check 2.1 mΩ maximum DC ESR, 1,951 A peak current and IP65 protection.",
+  "image": "/images/products/supercap-16v-500f.png",
+  "imageAlt": "MIDUI ENERGY MD-SC16500 16V 500F IP65 Supercapacitor Module",
+  "imageCaption": "1P6S cell configuration in a 419 × 70 × 180 mm enclosure rated IP65.",
+  "seoTitle": "MD-SC16500 16V 500F IP65 Supercapacitor Module | MIDUI ENERGY",
+  "seoDescription": "Review the MD-SC16500 16 V 500 F module for low-voltage actuator drives and regenerative braking. Check 2.1 mΩ maximum DC ESR, 1,951 A peak current and IP65 protection.",
+  "highlights": [
+    "For low-voltage actuator drives and regenerative braking, size the pulse path for up to 1,951 A over one second. Check the minimum voltage at the converter under load.",
+    "The 199 A maximum continuous rating assumes a 40°C temperature rise. Review available cooling and the +65°C operating limit together.",
+    "At 16 V, stored energy is 17.8 Wh. Only part of that energy is available before the converter reaches its minimum input voltage.",
+    "The IP65 enclosure requires correctly sealed cable entries in service. Confirm cable clearance and service access."
+  ],
+  "parameters": [
+    {
+      "label": "Model",
+      "value": "MD-SC16500"
+    },
+    {
+      "label": "Cell Architecture",
+      "value": "1P6S (2.7V 3,000F Cells)"
+    },
+    {
+      "label": "Rated Capacitance",
+      "value": "500 F (0% ~ +10%)"
+    },
+    {
+      "label": "Nominal / Surge Voltage",
+      "value": "16 V DC (Surge 17.1 V DC)"
+    },
+    {
+      "label": "DC ESR (Internal Resistance)",
+      "value": "≤ 2.1 mΩ"
+    },
+    {
+      "label": "Continuous / 1s Peak Current",
+      "value": "Max 199 A (ΔT=40°C) | 1s Peak 1,951 A"
+    },
+    {
+      "label": "Leakage Current",
+      "value": "5.2 mA"
+    },
+    {
+      "label": "Max Stored Energy",
+      "value": "17.8 Wh"
+    },
+    {
+      "label": "Specific Energy",
+      "value": "2.97 Wh/kg"
+    },
+    {
+      "label": "Cycle Life",
+      "value": "1,000,000 cycles"
+    },
+    {
+      "label": "Ingress Protection",
+      "value": "IP65"
+    },
+    {
+      "label": "Operating Temperature",
+      "value": "−40°C ~ +65°C"
+    },
+    {
+      "label": "Storage Temperature",
+      "value": "−40°C ~ +70°C"
+    },
+    {
+      "label": "Dimensions & Weight",
+      "value": "419 × 70 × 180 mm · ≤ 6.0 kg"
+    },
+    {
+      "label": "Compliance References",
+      "value": "UN38.3, MSDS, RoHS, REACH"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can the MD-SC16500 operate continuously at 17.1 V?",
+      "answer": "Use 16 V DC as the nominal rating. The 17.1 V figure is a surge limit. Review transient duration and voltage sharing during charging and regeneration."
+    },
+    {
+      "question": "How much energy can I draw from the 500 F module?",
+      "answer": "The 17.8 Wh figure represents stored energy at 16 V. Use the difference between the squared upper and lower voltages, multiplied by 500 F and divided by 7,200, to estimate usable Wh before losses."
+    },
+    {
+      "question": "What limits repeated 1,951 A pulses on the MD-SC16500?",
+      "answer": "The peak rating applies for one second. Check the actual waveform, RMS current, ESR at the operating temperature and time between pulses against the thermal design."
+    }
+  ],
+  "notes": "Confirm the scope of UN38.3, MSDS, RoHS and REACH documentation for the selected revision and shipping route. Check terminal sealing and the installed enclosure.",
+  "datasheetUrl": "/datasheets/midui-md-sc-supercapacitor-series-datasheet.pdf",
+  "datasheetLabel": "MD-SC Dry-Electrode Supercapacitor Series Datasheet (PDF)",
+  "relatedProductSlugs": [
+    "supercapacitor-48v-165f",
+    "supercapacitor-12v-1360f-starter",
+    "supercapacitor-24v-340f-starter"
+  ],
+  "relatedArticleSlugs": [
+    "supercapacitor-vs-lifepo4-hybrid-bess-guide",
+    "48v-165f-supercapacitor-800v-series-string-sizing-guide"
+  ],
+  "relatedCaseSlugs": [
+    "commercial-industrial-ess"
+  ],
+  "showCalculatorLink": false
+}

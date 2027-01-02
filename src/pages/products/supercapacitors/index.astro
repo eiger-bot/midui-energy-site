@@ -1,4 +1,9 @@
 ---
 import CategoryHubPage from '@/components/CategoryHubPage.astro';
+import PowerHubContent from '@/components/PowerHubContent.astro';
 ---
-<CategoryHubPage slug="supercapacitors" />
+<CategoryHubPage slug="supercapacitors">
+  <Fragment slot="hub-content">
+    <PowerHubContent slug="supercapacitors" />
+  </Fragment>
+</CategoryHubPage>

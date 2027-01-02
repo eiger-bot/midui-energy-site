@@ -5,6 +5,7 @@ import {
   getAllCases,
   getAllProducts,
   getHomeContent,
+  getJointFactoriesContent,
   productsForCase,
   getSiteConfig,
 } from '@/lib/content';
@@ -33,6 +34,7 @@ export const GET: APIRoute = () => {
   const site = getSiteConfig();
   const home = getHomeContent();
   const about = getAboutContent();
+  const factories = getJointFactoriesContent();
   const products = getAllProducts();
   const cases = getAllCases();
   const posts = getAllBlogPosts();
@@ -70,6 +72,23 @@ export const GET: APIRoute = () => {
       '',
       ...about.whoWeAre.paragraphs,
       '',
+      `### [Joint Factories & China Production Network](${baseUrl}/joint-factories/)`,
+      '',
+      factories.networkIntro,
+      '',
+      ...factories.metrics.map(({ label, value }) => `- **${label}**: ${value}`),
+      '',
+      ...factories.bases.flatMap((factory) => [
+        `#### [${factory.name}](${baseUrl}/joint-factories/#base-${factory.id})`,
+        '',
+        `- **Location**: ${factory.location}`,
+        `- **Capacity / Scale**: ${factory.capacity}`,
+        '',
+        factory.introduction,
+        '',
+        ...factory.products.map((product) => `- [${product.title}](${baseUrl}${product.href}) — ${product.models}`),
+        '',
+      ]),
       '### Key Metrics',
       ...home.companyOverview.stats.map((s) => `- **${s.label}**: ${s.value}`),
       '',

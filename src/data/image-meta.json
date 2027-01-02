@@ -152,6 +152,25 @@
       }
     ]
   },
+  "/images/banners/tianjin-teda-headquarters.jpg": {
+    "width": 1344,
+    "height": 756,
+    "webp": "/images/optimized/banners/tianjin-teda-headquarters.webp",
+    "variants": [
+      {
+        "width": 640,
+        "src": "/images/optimized/banners/tianjin-teda-headquarters-640w.webp"
+      },
+      {
+        "width": 1024,
+        "src": "/images/optimized/banners/tianjin-teda-headquarters-1024w.webp"
+      },
+      {
+        "width": 1344,
+        "src": "/images/optimized/banners/tianjin-teda-headquarters.webp"
+      }
+    ]
+  },
   "/images/brand/favicon.svg": {
     "width": 48,
     "height": 48
@@ -343,6 +362,393 @@
       }
     ]
   },
+  "/images/factory/brochure-guangdong-automated-pack-line.jpg": {
+    "width": 1248,
+    "height": 832,
+    "webp": "/images/optimized/factory/brochure-guangdong-automated-pack-line.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/factory/brochure-guangdong-automated-pack-line-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/factory/brochure-guangdong-automated-pack-line-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/factory/brochure-guangdong-automated-pack-line-1200w.webp"
+      },
+      {
+        "width": 1248,
+        "src": "/images/optimized/factory/brochure-guangdong-automated-pack-line.webp"
+      }
+    ]
+  },
+  "/images/factory/brochure-guangdong-ess-assembly-line.jpg": {
+    "width": 1248,
+    "height": 832,
+    "webp": "/images/optimized/factory/brochure-guangdong-ess-assembly-line.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/factory/brochure-guangdong-ess-assembly-line-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/factory/brochure-guangdong-ess-assembly-line-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/factory/brochure-guangdong-ess-assembly-line-1200w.webp"
+      },
+      {
+        "width": 1248,
+        "src": "/images/optimized/factory/brochure-guangdong-ess-assembly-line.webp"
+      }
+    ]
+  },
+  "/images/factory/factory-01-robotic-pack-line-vertical.jpg": {
+    "width": 1080,
+    "height": 1440,
+    "webp": "/images/optimized/factory/factory-01-robotic-pack-line-vertical.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/factory/factory-01-robotic-pack-line-vertical-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/factory/factory-01-robotic-pack-line-vertical-800w.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/images/optimized/factory/factory-01-robotic-pack-line-vertical.webp"
+      }
+    ]
+  },
+  "/images/factory/factory-02-eol-pack-assembly-line.jpg": {
+    "width": 1248,
+    "height": 832,
+    "webp": "/images/optimized/factory/factory-02-eol-pack-assembly-line.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/factory/factory-02-eol-pack-assembly-line-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/factory/factory-02-eol-pack-assembly-line-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/factory/factory-02-eol-pack-assembly-line-1200w.webp"
+      },
+      {
+        "width": 1248,
+        "src": "/images/optimized/factory/factory-02-eol-pack-assembly-line.webp"
+      }
+    ]
+  },
+  "/images/factory/factory-03-prismatic-cell-stacking.jpg": {
+    "width": 1920,
+    "height": 1080,
+    "webp": "/images/optimized/factory/factory-03-prismatic-cell-stacking.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/factory/factory-03-prismatic-cell-stacking-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/factory/factory-03-prismatic-cell-stacking-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/factory/factory-03-prismatic-cell-stacking-1200w.webp"
+      },
+      {
+        "width": 1600,
+        "src": "/images/optimized/factory/factory-03-prismatic-cell-stacking.webp"
+      }
+    ]
+  },
+  "/images/factory/factory-04-battery-module-fpc-assembly.jpg": {
+    "width": 1707,
+    "height": 1280,
+    "webp": "/images/optimized/factory/factory-04-battery-module-fpc-assembly.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/factory/factory-04-battery-module-fpc-assembly-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/factory/factory-04-battery-module-fpc-assembly-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/factory/factory-04-battery-module-fpc-assembly-1200w.webp"
+      },
+      {
+        "width": 1600,
+        "src": "/images/optimized/factory/factory-04-battery-module-fpc-assembly.webp"
+      }
+    ]
+  },
+  "/images/factory/factory-05-finished-packs-warehouse.jpg": {
+    "width": 1707,
+    "height": 1280,
+    "webp": "/images/optimized/factory/factory-05-finished-packs-warehouse.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/factory/factory-05-finished-packs-warehouse-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/factory/factory-05-finished-packs-warehouse-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/factory/factory-05-finished-packs-warehouse-1200w.webp"
+      },
+      {
+        "width": 1600,
+        "src": "/images/optimized/factory/factory-05-finished-packs-warehouse.webp"
+      }
+    ]
+  },
+  "/images/factory/factory-06-cell-feeding-automation.jpg": {
+    "width": 1704,
+    "height": 1280,
+    "webp": "/images/optimized/factory/factory-06-cell-feeding-automation.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/factory/factory-06-cell-feeding-automation-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/factory/factory-06-cell-feeding-automation-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/factory/factory-06-cell-feeding-automation-1200w.webp"
+      },
+      {
+        "width": 1600,
+        "src": "/images/optimized/factory/factory-06-cell-feeding-automation.webp"
+      }
+    ]
+  },
+  "/images/factory/factory-07-dual-robot-module-line.jpg": {
+    "width": 1248,
+    "height": 832,
+    "webp": "/images/optimized/factory/factory-07-dual-robot-module-line.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/factory/factory-07-dual-robot-module-line-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/factory/factory-07-dual-robot-module-line-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/factory/factory-07-dual-robot-module-line-1200w.webp"
+      },
+      {
+        "width": 1248,
+        "src": "/images/optimized/factory/factory-07-dual-robot-module-line.webp"
+      }
+    ]
+  },
+  "/images/factory/factory-08-robotic-conveyor-rail.jpg": {
+    "width": 1704,
+    "height": 1280,
+    "webp": "/images/optimized/factory/factory-08-robotic-conveyor-rail.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/factory/factory-08-robotic-conveyor-rail-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/factory/factory-08-robotic-conveyor-rail-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/factory/factory-08-robotic-conveyor-rail-1200w.webp"
+      },
+      {
+        "width": 1600,
+        "src": "/images/optimized/factory/factory-08-robotic-conveyor-rail.webp"
+      }
+    ]
+  },
+  "/images/factory/factory-09-cell-ocv-sorting-fixture.jpg": {
+    "width": 1704,
+    "height": 1280,
+    "webp": "/images/optimized/factory/factory-09-cell-ocv-sorting-fixture.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/factory/factory-09-cell-ocv-sorting-fixture-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/factory/factory-09-cell-ocv-sorting-fixture-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/factory/factory-09-cell-ocv-sorting-fixture-1200w.webp"
+      },
+      {
+        "width": 1600,
+        "src": "/images/optimized/factory/factory-09-cell-ocv-sorting-fixture.webp"
+      }
+    ]
+  },
+  "/images/factory/factory-10-cleanroom-electrode-line.jpg": {
+    "width": 2000,
+    "height": 1125,
+    "webp": "/images/optimized/factory/factory-10-cleanroom-electrode-line.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/factory/factory-10-cleanroom-electrode-line-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/factory/factory-10-cleanroom-electrode-line-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/factory/factory-10-cleanroom-electrode-line-1200w.webp"
+      },
+      {
+        "width": 1600,
+        "src": "/images/optimized/factory/factory-10-cleanroom-electrode-line.webp"
+      }
+    ]
+  },
+  "/images/factory/factory-11-cleanroom-electrode-rolls.jpg": {
+    "width": 2000,
+    "height": 1125,
+    "webp": "/images/optimized/factory/factory-11-cleanroom-electrode-rolls.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/factory/factory-11-cleanroom-electrode-rolls-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/factory/factory-11-cleanroom-electrode-rolls-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/factory/factory-11-cleanroom-electrode-rolls-1200w.webp"
+      },
+      {
+        "width": 1600,
+        "src": "/images/optimized/factory/factory-11-cleanroom-electrode-rolls.webp"
+      }
+    ]
+  },
+  "/images/factory/factory-12-cleanroom-cell-assembly.jpg": {
+    "width": 1248,
+    "height": 832,
+    "webp": "/images/optimized/factory/factory-12-cleanroom-cell-assembly.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/factory/factory-12-cleanroom-cell-assembly-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/factory/factory-12-cleanroom-cell-assembly-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/factory/factory-12-cleanroom-cell-assembly-1200w.webp"
+      },
+      {
+        "width": 1248,
+        "src": "/images/optimized/factory/factory-12-cleanroom-cell-assembly.webp"
+      }
+    ]
+  },
+  "/images/factory/factory-13-automated-welding-stations.jpg": {
+    "width": 2000,
+    "height": 1333,
+    "webp": "/images/optimized/factory/factory-13-automated-welding-stations.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/factory/factory-13-automated-welding-stations-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/factory/factory-13-automated-welding-stations-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/factory/factory-13-automated-welding-stations-1200w.webp"
+      },
+      {
+        "width": 1600,
+        "src": "/images/optimized/factory/factory-13-automated-welding-stations.webp"
+      }
+    ]
+  },
+  "/images/factory/factory-14-cleanroom-top-cover-welding.jpg": {
+    "width": 2000,
+    "height": 1333,
+    "webp": "/images/optimized/factory/factory-14-cleanroom-top-cover-welding.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/factory/factory-14-cleanroom-top-cover-welding-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/factory/factory-14-cleanroom-top-cover-welding-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/factory/factory-14-cleanroom-top-cover-welding-1200w.webp"
+      },
+      {
+        "width": 1600,
+        "src": "/images/optimized/factory/factory-14-cleanroom-top-cover-welding.webp"
+      }
+    ]
+  },
+  "/images/factory/factory-15-cleanroom-winding-pressing.jpg": {
+    "width": 1248,
+    "height": 832,
+    "webp": "/images/optimized/factory/factory-15-cleanroom-winding-pressing.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/factory/factory-15-cleanroom-winding-pressing-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/factory/factory-15-cleanroom-winding-pressing-800w.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/factory/factory-15-cleanroom-winding-pressing-1200w.webp"
+      },
+      {
+        "width": 1248,
+        "src": "/images/optimized/factory/factory-15-cleanroom-winding-pressing.webp"
+      }
+    ]
+  },
   "/images/hero/hero-1.jpg": {
     "width": 1376,
     "height": 768,
@@ -401,6 +807,25 @@
       {
         "width": 1344,
         "src": "/images/optimized/hero/hero-home-ess.webp"
+      }
+    ]
+  },
+  "/images/hero/hero-lto-extreme-cold.jpg": {
+    "width": 1344,
+    "height": 756,
+    "webp": "/images/optimized/hero/hero-lto-extreme-cold.webp",
+    "variants": [
+      {
+        "width": 640,
+        "src": "/images/optimized/hero/hero-lto-extreme-cold-640w.webp"
+      },
+      {
+        "width": 1024,
+        "src": "/images/optimized/hero/hero-lto-extreme-cold-1024w.webp"
+      },
+      {
+        "width": 1344,
+        "src": "/images/optimized/hero/hero-lto-extreme-cold.webp"
       }
     ]
   },
@@ -761,6 +1186,121 @@
       {
         "width": 896,
         "src": "/images/optimized/products/cell-35-5ah-md-uav35-5.webp"
+      }
+    ]
+  },
+  "/images/products/lto-bess-cold-cabinet.png": {
+    "width": 1152,
+    "height": 864,
+    "webp": "/images/optimized/products/lto-bess-cold-cabinet.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/lto-bess-cold-cabinet-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/lto-bess-cold-cabinet-800w.webp"
+      },
+      {
+        "width": 1152,
+        "src": "/images/optimized/products/lto-bess-cold-cabinet.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/lto-bess-cold-cabinet-1200w.webp"
+      }
+    ]
+  },
+  "/images/products/lto-cell-23v-24ah.png": {
+    "width": 1152,
+    "height": 864,
+    "webp": "/images/optimized/products/lto-cell-23v-24ah.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/lto-cell-23v-24ah-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/lto-cell-23v-24ah-800w.webp"
+      },
+      {
+        "width": 1152,
+        "src": "/images/optimized/products/lto-cell-23v-24ah.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/lto-cell-23v-24ah-1200w.webp"
+      }
+    ]
+  },
+  "/images/products/lto-cell-24v-20ah.png": {
+    "width": 1152,
+    "height": 864,
+    "webp": "/images/optimized/products/lto-cell-24v-20ah.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/lto-cell-24v-20ah-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/lto-cell-24v-20ah-800w.webp"
+      },
+      {
+        "width": 1152,
+        "src": "/images/optimized/products/lto-cell-24v-20ah.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/lto-cell-24v-20ah-1200w.webp"
+      }
+    ]
+  },
+  "/images/products/lto-cell-24v-40ah.png": {
+    "width": 1152,
+    "height": 864,
+    "webp": "/images/optimized/products/lto-cell-24v-40ah.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/lto-cell-24v-40ah-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/lto-cell-24v-40ah-800w.webp"
+      },
+      {
+        "width": 1152,
+        "src": "/images/optimized/products/lto-cell-24v-40ah.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/lto-cell-24v-40ah-1200w.webp"
+      }
+    ]
+  },
+  "/images/products/lto-pack-48v-telecom-rack.png": {
+    "width": 1152,
+    "height": 864,
+    "webp": "/images/optimized/products/lto-pack-48v-telecom-rack.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/lto-pack-48v-telecom-rack-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/lto-pack-48v-telecom-rack-800w.webp"
+      },
+      {
+        "width": 1152,
+        "src": "/images/optimized/products/lto-pack-48v-telecom-rack.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/lto-pack-48v-telecom-rack-1200w.webp"
       }
     ]
   },
@@ -1338,6 +1878,144 @@
       }
     ]
   },
+  "/images/products/supercap-12v-1360f-starter.png": {
+    "width": 1152,
+    "height": 864,
+    "webp": "/images/optimized/products/supercap-12v-1360f-starter.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/supercap-12v-1360f-starter-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/supercap-12v-1360f-starter-800w.webp"
+      },
+      {
+        "width": 1152,
+        "src": "/images/optimized/products/supercap-12v-1360f-starter.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/supercap-12v-1360f-starter-1200w.webp"
+      }
+    ]
+  },
+  "/images/products/supercap-160v-5-8f.png": {
+    "width": 1152,
+    "height": 864,
+    "webp": "/images/optimized/products/supercap-160v-5-8f.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/supercap-160v-5-8f-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/supercap-160v-5-8f-800w.webp"
+      },
+      {
+        "width": 1152,
+        "src": "/images/optimized/products/supercap-160v-5-8f.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/supercap-160v-5-8f-1200w.webp"
+      }
+    ]
+  },
+  "/images/products/supercap-16v-500f.png": {
+    "width": 1152,
+    "height": 864,
+    "webp": "/images/optimized/products/supercap-16v-500f.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/supercap-16v-500f-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/supercap-16v-500f-800w.webp"
+      },
+      {
+        "width": 1152,
+        "src": "/images/optimized/products/supercap-16v-500f.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/supercap-16v-500f-1200w.webp"
+      }
+    ]
+  },
+  "/images/products/supercap-170v-12-5f.png": {
+    "width": 1152,
+    "height": 864,
+    "webp": "/images/optimized/products/supercap-170v-12-5f.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/supercap-170v-12-5f-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/supercap-170v-12-5f-800w.webp"
+      },
+      {
+        "width": 1152,
+        "src": "/images/optimized/products/supercap-170v-12-5f.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/supercap-170v-12-5f-1200w.webp"
+      }
+    ]
+  },
+  "/images/products/supercap-24v-340f-starter.png": {
+    "width": 1152,
+    "height": 864,
+    "webp": "/images/optimized/products/supercap-24v-340f-starter.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/supercap-24v-340f-starter-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/supercap-24v-340f-starter-800w.webp"
+      },
+      {
+        "width": 1152,
+        "src": "/images/optimized/products/supercap-24v-340f-starter.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/supercap-24v-340f-starter-1200w.webp"
+      }
+    ]
+  },
+  "/images/products/supercap-3v-cells.png": {
+    "width": 1152,
+    "height": 864,
+    "webp": "/images/optimized/products/supercap-3v-cells.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/supercap-3v-cells-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/supercap-3v-cells-800w.webp"
+      },
+      {
+        "width": 1152,
+        "src": "/images/optimized/products/supercap-3v-cells.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/supercap-3v-cells-1200w.webp"
+      }
+    ]
+  },
   "/images/products/supercap-48v-165f.png": {
     "width": 1536,
     "height": 1024,
@@ -1358,6 +2036,52 @@
       {
         "width": 1536,
         "src": "/images/optimized/products/supercap-48v-165f.webp"
+      }
+    ]
+  },
+  "/images/products/supercap-89v-51f.png": {
+    "width": 1152,
+    "height": 864,
+    "webp": "/images/optimized/products/supercap-89v-51f.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/supercap-89v-51f-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/supercap-89v-51f-800w.webp"
+      },
+      {
+        "width": 1152,
+        "src": "/images/optimized/products/supercap-89v-51f.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/supercap-89v-51f-1200w.webp"
+      }
+    ]
+  },
+  "/images/products/supercap-dry-electrodes.png": {
+    "width": 1152,
+    "height": 864,
+    "webp": "/images/optimized/products/supercap-dry-electrodes.webp",
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/optimized/products/supercap-dry-electrodes-480w.webp"
+      },
+      {
+        "width": 800,
+        "src": "/images/optimized/products/supercap-dry-electrodes-800w.webp"
+      },
+      {
+        "width": 1152,
+        "src": "/images/optimized/products/supercap-dry-electrodes.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/images/optimized/products/supercap-dry-electrodes-1200w.webp"
       }
     ]
   }

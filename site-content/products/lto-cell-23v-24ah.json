@@ -1,0 +1,101 @@
+{
+  "slug": "lto-cell-23v-24ah",
+  "order": 33,
+  "updatedDate": "2027-01-01",
+  "category": "lto-batteries",
+  "categoryLabel": "LTO Ultra-Low-Temp Batteries",
+  "model": "MD-LTO23-24 · 2.3V 24Ah 30,000-Cycle Long-Life LTO Cell",
+  "chemistry": "Lithium Titanate Oxide (LTO, Li₄Ti₅O₁₂)",
+  "productTypeLabel": "ultra-long-life cylindrical LTO battery cell",
+  "shortTagline": "Compare the 2.3 V MD-LTO23-24 cell for repeated pulse duty. It stores 55.2 Wh and is rated for 30,000 cycles to 80% retention at room temperature.",
+  "image": "/images/products/lto-cell-23v-24ah.png",
+  "imageAlt": "MIDUI ENERGY MD-LTO23-24 2.3V 24Ah 30,000-Cycle Long-Life LTO Cell",
+  "imageCaption": "Ø60 mm full-tab cell with a 2.3 V nominal voltage and 55.2 Wh of energy.",
+  "seoTitle": "MD-LTO23-24 2.3V 24Ah 30,000-Cycle LTO Cell | MIDUI ENERGY",
+  "seoDescription": "Compare the 2.3 V MD-LTO23-24 cell for repeated pulse duty. It stores 55.2 Wh and is rated for 30,000 cycles to 80% retention at room temperature.",
+  "highlights": [
+    "For high-cycle buffer banks, use 192 A as the continuous 8C discharge rating. The 720 A ceiling applies to short pulses.",
+    "At 1C, discharge efficiency is at least 45% at −40°C and 60% at −20°C. Use the actual load curve to estimate winter runtime.",
+    "The 30,000-cycle rating uses an 80% retention endpoint at room temperature. Calendar life also depends on voltage, heat and cycling depth."
+  ],
+  "parameters": [
+    {
+      "label": "Model",
+      "value": "MD-LTO23-24"
+    },
+    {
+      "label": "Format & Series",
+      "value": "2.3V Series · Ø60 mm Full-Tab Cylindrical LTO Cell"
+    },
+    {
+      "label": "Nominal Voltage & Energy",
+      "value": "2.3 V · 24 Ah · 55.2 Wh"
+    },
+    {
+      "label": "Operating Voltage Range",
+      "value": "1.5 ~ 2.7 V"
+    },
+    {
+      "label": "Gravimetric Energy Density",
+      "value": "65 Wh/kg"
+    },
+    {
+      "label": "AC Internal Resistance (1 kHz)",
+      "value": "≤ 0.3 mΩ"
+    },
+    {
+      "label": "Continuous / Max Current",
+      "value": "192 A cont. discharge (8C, ≥95%) | 480 A max charge (20C) | 720 A max discharge (30C)"
+    },
+    {
+      "label": "Low-Temp Discharge Efficiency (1C)",
+      "value": "−40°C ≥ 45% · −20°C ≥ 60%"
+    },
+    {
+      "label": "Operating Temperature",
+      "value": "Charge: −40°C ~ +60°C | Discharge: −50°C ~ +60°C"
+    },
+    {
+      "label": "Cycle Life",
+      "value": "≥ 30,000 cycles (@80% retention, room temp) · >20-year design life"
+    },
+    {
+      "label": "Dimensions & Mass",
+      "value": "Ø60.0 ± 0.2 × 110.5 ± 0.5 mm (verify drawing height per lot) · 830 ± 10 g"
+    },
+    {
+      "label": "Safety & Recyclability",
+      "value": "Zero lithium-plating spinel anode · gas-suppressed design · >97% cell material reutilization"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can the MD-LTO23-24 charge at −50°C?",
+      "answer": "The lower charge limit is −40°C. Discharge extends to −50°C. Confirm the permitted current at the measured cell temperature before enabling charge."
+    },
+    {
+      "question": "How much energy does the MD-LTO23-24 store?",
+      "answer": "2.3 V × 24 Ah gives 55.2 Wh nominal. Available energy depends on the load, temperature and cutoff within the 1.5–2.7 V cell window."
+    },
+    {
+      "question": "Can a pack sustain the 720 A maximum discharge current?",
+      "answer": "The cell continuous rating is 192 A. Specify pulse length, cooling and recovery time so the BMS, interconnects and protection can be sized for the pack."
+    }
+  ],
+  "notes": "The 24 Ah / 55.2 Wh rating uses 2.3 V nominal (2.3 V × 24 Ah). Confirm overall height and tolerance on the order drawing for each lot before tooling.",
+  "datasheetUrl": "/datasheets/midui-md-lto-ultra-low-temp-battery-datasheet.pdf",
+  "datasheetLabel": "MD-LTO Ultra-Low-Temperature LTO Battery Datasheet (PDF)",
+  "relatedProductSlugs": [
+    "lto-cell-24v-20ah",
+    "lto-cell-24v-40ah",
+    "lto-bess-cold-cabinet"
+  ],
+  "relatedArticleSlugs": [
+    "low-temperature-lithium-battery-winter-guide",
+    "supercapacitor-vs-lifepo4-hybrid-bess-guide"
+  ],
+  "relatedCaseSlugs": [
+    "alpine-offgrid-storage"
+  ],
+  "showCalculatorLink": false
+}

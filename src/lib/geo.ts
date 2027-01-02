@@ -5,6 +5,7 @@ import type {
   ProductItem,
   SiteConfig,
 } from './content';
+import { getJointFactoriesContent } from './content';
 import { isContentDate } from './content-source.mjs';
 
 export interface ProductQuickFact {
@@ -35,6 +36,26 @@ export const CATEGORY_COMPARISON_MATRIX: CategoryComparisonRow[] = [
     idealUse: 'Home solar, telecom racks and three-phase backup',
   },
   {
+    series: 'MD-LTO Series · Ultra-Low-Temp LTO Batteries',
+    categorySlug: 'lto-batteries',
+    voltage: '2.3–2.4 V cells / 48 V racks / up to 150 kW BESS',
+    capacityRange: '20–40 Ah cells · 1.92–100 kWh systems',
+    scalability: '20S telecom strings to MWh polar banks',
+    cycleLife: '15,000 – 30,000 cycles (cell ratings)',
+    protection: 'Unheated −40°C charge / −50°C discharge (cells)',
+    idealUse: 'Polar telecom base stations, alpine microgrids, EV charger grid boosters & hybrid AGC',
+  },
+  {
+    series: 'MD-SC Series · Dry Electrodes, EDLC Cells & Modules',
+    categorySlug: 'supercapacitors',
+    voltage: '3.0 V cells & 12–170 Vdc modules',
+    capacityRange: '5.8 – 3,400 F · Peak up to 3,829 A',
+    scalability: 'Dry foils to balanced strings (MD-SC48165 ceiling 800 V DC)',
+    cycleLife: '1,000,000+ cycles by model and duty',
+    protection: 'IP20 – IP65 industrial modules · −40°C to +65°C',
+    idealUse: 'Engine starting, grid frequency response, DVR ride-through, wind pitch and rail regeneration',
+  },
+  {
     series: 'MD-SUB Series · Deep-Sea & Subsea Packs',
     categorySlug: 'marine-subsea',
     voltage: '14.4 – 345.6 Vdc (12–520 V custom)',
@@ -45,34 +66,14 @@ export const CATEGORY_COMPARISON_MATRIX: CategoryComparisonRow[] = [
     idealUse: 'Untethered AUV/UUVs, 324/533mm hulls, ocean gliders & seabed landers',
   },
   {
-    series: 'MD-SC48165 · 48V 165F Supercapacitor',
-    categorySlug: 'supercapacitors',
-    voltage: '48 Vdc (Surge 51.3 V)',
-    capacityRange: '165 F · 1s Peak 1,990 A',
-    scalability: 'Series String up to 800 Vdc',
-    cycleLife: '1,000,000 cycles (design target)',
-    protection: 'IP65 · −40~+65°C',
-    idealUse: 'Grid frequency regulation, wind pitch control, rail & heavy-duty peak power',
-  },
-  {
-    series: 'MD-HS towers & MD-HR racks',
+    series: 'MD-HS / MD-HR HV systems & MD-CA / MD-CL PV-BESS cabinets',
     categorySlug: 'high-voltage-ci-ess',
-    voltage: '153.6 – 512 Vdc',
-    capacityRange: '15.36 – 51.20 kWh',
-    scalability: 'One stack or rack per string, review parallel designs',
-    cycleLife: '6,000 cycles or more by model',
-    protection: 'Indoor tower (verify IP20) or IP54 rack',
-    idealUse: 'High-voltage inverters and commercial DC storage',
-  },
-  {
-    series: 'MD-CA & MD-CL PV-BESS cabinets',
-    categorySlug: 'high-voltage-ci-ess',
-    voltage: '512 – 832 Vdc',
-    capacityRange: '105.47 – 261.25 kWh',
-    scalability: 'Up to 4 air-cooled or 5 liquid-cooled cabinets with EMS approval',
-    cycleLife: '6,000 – 8,000 cycle references, verify test scope',
-    protection: 'IP54 outdoor',
-    idealUse: '50 – 125 kW AC for commercial solar and peak shaving',
+    voltage: '153.6–512 Vdc HV / 512–832 Vdc cabinets',
+    capacityRange: '15.36–51.20 kWh HV / 105.47–261.25 kWh cabinets',
+    scalability: 'One tower or rack per string · up to 4 air-cooled or 5 liquid-cooled cabinets with EMS approval',
+    cycleLife: '6,000+ HV · 6,000–8,000 cabinet cycles by model',
+    protection: 'Indoor tower (verify IP20), IP54 rack or outdoor IP54 cabinet',
+    idealUse: 'High-voltage inverters, commercial DC storage and 50–125 kW AC peak shaving',
   },
   {
     series: '100Ah / 314Ah Prismatic & 35.5Ah UAV Pouch',
@@ -113,6 +114,7 @@ export function getBaseUrl(site: SiteConfig): string {
 export function getContentLastUpdated(site: SiteConfig, products: ProductItem[], cases: CaseItem[], posts: BlogPost[]) {
   const dates = [
     site.geo?.lastUpdated,
+    getJointFactoriesContent().updatedDate,
     ...products.map((product) => product.updatedDate),
     ...cases.map((item) => item.updatedDate),
     ...posts.map((post) => post.updatedDate || post.date),
@@ -176,13 +178,41 @@ export function extractProductQuickFacts(product: ProductItem): ProductQuickFact
         ['Cycle Life', cycleLife],
       );
       break;
-    case 'supercapacitors':
+    case 'lto-batteries':
       facts.push(
-        ['Rated Capacitance', param(/^rated capacitance/i)],
-        ['Nominal / Surge Voltage', param(VOLTAGE_AND_SURGE)],
-        ['Peak Current', param(/peak current/i)?.split('|').at(-1)?.trim()],
-        ['Cycle Life', cycleLife],
+        ['Nominal Rating', param(/^Nominal Voltage & Energy$/)],
+        ['Voltage Range', param(/^Operating Voltage Range$/) ?? getVariantRange(product, /^Operating Vdc$/)],
+        ['Temperature', param(/^Operating Temperature$/)],
+        ['Cell Cycle Life', cycleLife],
+        ['Interface', param(/^Communication Interface$/)],
+        ['Enclosure', protection],
       );
+      break;
+    case 'supercapacitors':
+      if (product.slug === 'supercapacitor-dry-electrodes') {
+        facts.push(
+          ['Coated Width', param(/^Coated Width/)],
+          ['Median Thickness', param(/^Median Thickness/)],
+          ['Areal Capacitance', param(/^Reference Areal Capacitance/)],
+          ['Environment', param(/^Environmental Window/)],
+        );
+      } else if (product.slug === 'supercapacitor-3v-cells') {
+        facts.push(
+          ['Rated Voltage', param(/^Rated Voltage/)],
+          ['Rated Capacitance', param(/^Rated Capacitance/)],
+          ['DC ESR', param(/^DC ESR/)],
+          ['Cycle Life', cycleLife],
+        );
+      } else {
+        const nominal = param(VOLTAGE_AND_SURGE);
+        facts.push(
+          ['Rated Capacitance', param(/^Rated Capacitance/)],
+          [nominal ? 'Nominal / Surge Voltage' : 'Full Charge / Input Voltage', nominal ?? param(/^Full Charge \/ Input Voltage/)],
+          ['Peak Current', param(/peak current/i)?.split('|').at(-1)?.trim()],
+          ['Cold Cranking Current', param(/^Cold Cranking Current/)],
+          ['Cycle Life', cycleLife],
+        );
+      }
       break;
     case 'marine-subsea':
       facts.push(
@@ -224,13 +254,14 @@ export function extractProductQuickFacts(product: ProductItem): ProductQuickFact
 }
 
 const BATTERY_TYPES: Record<string, string> = {
+  'lto-batteries': 'lithium titanate ultra-low-temperature battery',
   '12v-24v-lifepo4': 'LiFePO4 battery pack',
   'low-voltage-ess': 'residential energy storage system',
   'high-voltage-ci-ess': 'battery energy storage system',
   'portable-power': 'portable power station',
 };
 
-export const PRODUCT_PORTFOLIO = 'residential ESS, marine and subsea batteries, 48V 165F supercapacitors, high-voltage and C&I storage, prismatic LFP and UAV pouch cells, 12V/24V batteries and portable power';
+export const PRODUCT_PORTFOLIO = 'residential ESS, LTO ultra-low-temperature batteries, dry-electrode supercapacitors from foils and cells to engine starters and industrial modules, marine and subsea batteries, high-voltage and C&I storage, prismatic LFP and UAV pouch cells, 12V/24V batteries and portable power';
 
 export function getProductClassification(product: ProductItem) {
   const batteryType = BATTERY_TYPES[product.category];

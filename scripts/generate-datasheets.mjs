@@ -35,9 +35,13 @@ const guidance = {
     'For solar self-consumption and backup loads, check both usable energy and the inverter’s continuous and starting currents.',
     'Send the inverter model, firmware, pinout and intended parallel count. Confirm the BMS protocol, cable protection and applicable test reports for the selected model.',
   ],
+  'lto-batteries': [
+    'Match the load profile to the available energy at the minimum cell temperature.',
+    'Verify the charge and discharge curves for the intended duty. System cutoffs can be more restrictive than cell limits.',
+  ],
   supercapacitors: [
-    'For regenerative braking, wind pitch control or a hybrid storage system, assign short power pulses to the EDLC and sustained energy delivery to the battery.',
-    'The series voltage is a system ceiling. Confirm voltage sharing and insulation. Validate cooling and allowable temperature rise for each continuous current rating.',
+    'Match the voltage window and pulse profile to the EDLC rating.',
+    'For series operation, check voltage sharing, insulation and cooling under repeated pulses.',
   ],
   'high-voltage-ci-ess': [
     'For commercial peak shaving and backup, match the full DC voltage window to the PCS and check AC demand against available power at low state of charge.',
@@ -94,25 +98,37 @@ function comparison(product, group) {
     title: 'Cell series comparison', headers: ['Model', 'Nominal voltage / capacity / energy', 'Mass', 'Cycle life'],
     rows: group.map(p => [/^Cell Model$/, /^Nominal Voltage/, /^Cell Weight$/, /^Cycle Life$/].map(k => parameter(p, k))),
   };
-  return {
-    title: 'Module and string limits', headers: ['Module', 'Capacitance', 'Nominal / surge voltage', 'Series ceiling'],
-    rows: [[/^Model$/, /^Rated Capacitance/, /^Nominal \/ Surge/, /^Max System Series/].map(k => parameter(product, k))],
+  if (product.category === 'lto-batteries') return {
+    title: 'LTO cell series comparison', headers: ['Model', 'Voltage / capacity / energy', 'Operating temperature', 'Cycle life'],
+    rows: group.filter(p => !p.variants).map(p =>
+      [/^Model$/, /^Nominal Voltage & Energy$/, /^Operating Temperature$/, /^Cycle Life$/].map(k => parameter(p, k))),
   };
+  if (product.category === 'supercapacitors') {
+    const starter = product.slug.endsWith('-starter');
+    return {
+      title: starter ? 'Engine starting limits' : 'Module ratings',
+      headers: ['Model', 'Capacitance', starter ? 'Full charge / input voltage' : 'Nominal / surge voltage', starter ? 'Peak current' : 'Continuous / 1s peak current'],
+      rows: [[/^Model$/, /^Rated Capacitance/, /^(Nominal \/ Surge|Full Charge \/ Input) Voltage/, /^(Continuous \/ 1s )?Peak Current/].map(k => parameter(product, k))],
+    };
+  }
+  throw Error('Missing comparison layout for ' + product.slug);
 }
 
 const documents = [...groups].map(([url, group]) => ({
   file: path.basename(url), series: group[0].datasheetLabel.replace(/ Datasheet \(PDF\)$/, ''),
+  version: group[0].category === 'supercapacitors' ? '3.0' : header.version,
   pages: group.map(p => {
     const [application, review] = guidance[p.category];
     const table = comparison(p, group);
-    const notes = [p.notes, review];
+    const useSummary = ['lto-batteries', 'supercapacitors'].includes(p.category);
+    const notes = [p.notes, p.category === 'supercapacitors' && (p.variants || p.slug.endsWith('-starter')) ? '' : review];
     if (p.slug === 'md-cl-liquid-ci') {
       notes[1] = 'MD-CL125-261 at 157 A delivers 130.62 kW DC at 832 V and 114.30 kW DC at 728 V, before PCS and cooling losses. Check low-SOC dispatch against the 125 kW AC rating.';
     }
     return {
       model: p.model, image: p.image, alt: p.imageAlt, url: site.siteUrl + '/products/' + p.slug + '/',
-      application: applications[p.slug] ?? application, table, specs: p.parameters.map(({label, value}) => [label, value]),
-      notes: notes.filter(Boolean).join(' '), compact: table.rows.length >= 5 || p.parameters.length >= 12 || table.headers.length >= 7,
+      application: applications[p.slug] ?? (useSummary ? p.shortTagline : application), table, specs: p.parameters.map(({label, value}) => [label, value]),
+      notes: notes.filter(Boolean).join(' '), compact: table.rows.length >= 5 || p.parameters.length >= 12 || table.headers.length >= 6,
     };
   }),
 }));
@@ -153,13 +169,13 @@ footer { margin-top: auto; flex-wrap: wrap; border-top: .4mm solid #087498; padd
 @media screen { body { background: #deeaef; } article { margin: 5mm auto; background: white; padding: 10mm 12mm; width: 210mm; min-height: 297mm; } }
 `;
 
-function html({series, pages}) {
+function html({series, pages, version}) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">
     <title>${escape(series)} | ${escape(header.brand)}</title><style>${css}</style></head><body>` +
     pages.map((p, i) => `<article class="${p.compact ? 'compact' : ''}">
       <header><img src="${logo}" alt="${escape(header.brand)}"><div><b>${escape(header.company)}</b>
-        ${escape(header.title)}<br><a href="${header.site}">${header.site}</a> &nbsp; · &nbsp; Rev ${header.version} &nbsp; · &nbsp; ${header.date}</div></header>
+        ${escape(header.title)}<br><a href="${header.site}">${header.site}</a> &nbsp; · &nbsp; Rev ${version} &nbsp; · &nbsp; ${header.date}</div></header>
       <div class="strip"><span>${escape(series)}</span><span>${i + 1} / ${pages.length}</span></div>
       <div class="hero"><div><h1>${escape(p.model)}</h1><p>${escape(p.application)}</p></div>
         <img src="${embed(p.image, 'image/png')}" alt="${escape(p.alt)}"></div>

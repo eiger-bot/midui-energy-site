@@ -1,0 +1,165 @@
+{
+  "updatedDate": "2027-01-02",
+  "seoTitle": "Joint Factories & Battery Production in China | MIDUI ENERGY",
+  "seoDescription": "MIDUI ENERGY’s five joint production bases in Tianjin, Guangdong, Shandong, Anhui and Henan have a combined annual battery production capacity of 23.12 GWh.",
+  "title": "Joint Factories",
+  "subtitle": "See where our partners make cells, assemble battery packs and test storage systems.",
+  "networkTitle": "China Production Network",
+  "networkIntro": "Our Tianjin team coordinates engineering reviews, production schedules and quality control across five joint production bases in China. The sites in Tianjin, Guangdong, Shandong, Anhui and Henan have a combined annual capacity of 23.12 GWh.",
+  "metrics": [
+    { "value": "5", "label": "Joint production bases" },
+    { "value": "70,000 m²", "label": "Tianjin plant area" },
+    { "value": "23.12 GWh", "label": "Total annual production capacity" }
+  ],
+  "map": {
+    "title": "MIDUI ENERGY’s five joint production bases in China",
+    "description": "Four routes connect our headquarters and joint base in Tianjin to Shandong, Henan, Anhui and Guangdong. Select Tianjin, Guangdong or Shandong to explore its production lines.",
+    "inset": "South China Sea Islands",
+    "legend": {
+      "hub": "Tianjin HQ & Joint Base",
+      "nodes": "Guangdong, Shandong, Anhui & Henan Joint Bases",
+      "routes": "Unified Engineering, Scheduling & QC Dispatch"
+    }
+  },
+  "mapNodes": [
+    { "id": "tianjin", "name": "Tianjin Joint Production Base", "markerType": "red-star", "mapLabel": "Tianjin", "cardId": "tianjin" },
+    { "id": "shandong", "name": "Shandong Joint Production Base", "markerType": "blue-node", "mapLabel": "Shandong", "cardId": "shandong" },
+    { "id": "henan", "name": "Henan Joint Production Base", "markerType": "blue-node", "mapLabel": "Henan" },
+    { "id": "anhui", "name": "Anhui Joint Production Base", "markerType": "blue-node", "mapLabel": "Anhui" },
+    { "id": "guangdong", "name": "Guangdong Joint Production Base", "markerType": "blue-node", "mapLabel": "Guangdong", "cardId": "guangdong" }
+  ],
+  "productsTitle": "Product lines",
+  "detailsLink": "Explore all production lines",
+  "bases": [
+    {
+      "id": "tianjin",
+      "name": "Tianjin Joint Production Base",
+      "regionBadge": "Bohai Rim · HQ & Joint Base",
+      "location": "Tianjin, China",
+      "capacity": "70,000 m² Production Plant Area · Full-Chain Electrode, Cell & BESS Lines",
+      "introduction": "Full-chain electrochemical and energy storage manufacturing base integrating solvent-free dry-electrode roll-to-roll calendering, dew-point controlled cleanroom cylindrical cell winding and laser welding, module integration, and liquid-cooled BESS assembly under ISO 9001, ISO 14001, ISO 45001, and IATF 16949 quality management.",
+      "summary": "Tianjin combines dry-electrode calendering, cylindrical cell winding and laser welding with module integration and liquid-cooled BESS assembly.",
+      "images": [
+        {
+          "src": "/images/factory/factory-15-cleanroom-winding-pressing.jpg",
+          "alt": "Electrode rolls and automated winding and pressing equipment in the Tianjin cleanroom",
+          "caption": "Dry-electrode winding and pressing"
+        },
+        {
+          "src": "/images/factory/factory-12-cleanroom-cell-assembly.jpg",
+          "alt": "Enclosed welding and assembly stations for 60 mm cylindrical cells in Tianjin",
+          "caption": "Cylindrical cell welding and assembly"
+        }
+      ],
+      "products": [
+        {
+          "title": "LTO −50°C Ultra-Low-Temp Batteries",
+          "href": "/products/lto-batteries/",
+          "models": "MD-LTO24-20, MD-LTO24-40 and MD-LTO23-24 Ø60 cells, the MD-LTO48-80 48V telecom rack and MD-LTOC-100E cold-climate BESS."
+        },
+        {
+          "title": "Dry-Electrode Supercapacitors",
+          "href": "/products/supercapacitors/",
+          "models": "MD-SCE dry-electrode foils, MD-SC3R0 3.0V cells from 370 to 3,400 F, MD-SCS12-1360 and MD-SCS24-340 −40°C starters and 16V–170V pulse modules including MD-SC48165."
+        },
+        {
+          "title": "Liquid-Cooled C&I PV-BESS Cabinets",
+          "href": "/products/md-cl125-261/",
+          "models": "MD-CL125-261 125 kW / 261.25 kWh cabinet and hybrid LFP systems with pulse modules for frequency response."
+        }
+      ]
+    },
+    {
+      "id": "guangdong",
+      "name": "Guangdong Joint Production Base",
+      "regionBadge": "Pearl River Delta · South China Base",
+      "location": "Guangdong, China",
+      "capacity": "50,000+ m² Production Area · Automated MES PACK & BESS Integration Lines",
+      "introduction": "The Guangdong base manufactures residential, commercial and industrial energy storage systems in the Pearl River Delta. Its manufacturing execution system (MES) tracks each stage from automated module and pack assembly through BMS and EMS integration, PCS assembly and full-load commissioning under ISO 9001 quality management.",
+      "summary": "Guangdong uses MES to track residential and commercial systems through pack assembly, BMS and EMS integration, PCS assembly and full-load commissioning.",
+      "images": [
+        {
+          "src": "/images/factory/brochure-guangdong-automated-pack-line.jpg",
+          "alt": "Enclosed automated module and battery pack assembly line in Guangdong",
+          "caption": "Automated module and pack assembly"
+        },
+        {
+          "src": "/images/factory/brochure-guangdong-ess-assembly-line.jpg",
+          "alt": "Assembly and inspection line for residential storage systems with integrated inverters in Guangdong",
+          "caption": "Home ESS assembly and inspection"
+        }
+      ],
+      "products": [
+        {
+          "title": "48V / 51.2V Wall & Rolling Home ESS",
+          "href": "/products/low-voltage-ess/",
+          "models": "MD-WB05, MD-WB10 and MD-WB16 wall batteries, the MD-LW series and the MD-F16R 51.2V 314Ah rolling unit."
+        },
+        {
+          "title": "HV Rack Clusters & C&I PV-BESS Cabinets",
+          "href": "/products/high-voltage-ci-ess/",
+          "models": "MD-HR high-voltage rack clusters, MD-CA outdoor air-cooled cabinets and MD-CL100-215 and MD-CL125-261 liquid-cooled C&I systems."
+        },
+        {
+          "title": "12V / 24V Deep-Cycle LiFePO₄ Packs",
+          "href": "/products/12v-24v-lifepo4/",
+          "models": "MD-D12, MD-D24 and MD-LW24-100 lead-acid replacement packs."
+        }
+      ]
+    },
+    {
+      "id": "shandong",
+      "name": "Shandong Joint Production Base",
+      "regionBadge": "East China · Modular PACK & ESS Base",
+      "location": "Shandong, China",
+      "capacity": "Multi-Line Automated PACK & Full-Load Aging Capacity · Dust-Free Purification Workshops",
+      "introduction": "The Shandong base assembles prismatic and cylindrical lithium battery packs and integrated energy storage systems in dust-free workshops. It operates automated assembly and aging test lines, develops BMS and mechanical designs in-house, and runs a cell reliability testing center under ISO 9001 quality management.",
+      "summary": "Shandong assembles prismatic and cylindrical battery packs, develops BMS and mechanical designs, and tests cell reliability and complete systems under load.",
+      "images": [
+        {
+          "src": "/images/factory/factory-07-dual-robot-module-line.jpg",
+          "alt": "Two industrial robots on the automated module stacking and open-circuit voltage sorting line in Shandong",
+          "caption": "Module stacking and cell voltage sorting"
+        },
+        {
+          "src": "/images/factory/factory-02-eol-pack-assembly-line.jpg",
+          "alt": "Battery pack final assembly and end-of-line testing stations in Shandong",
+          "caption": "Final assembly and end-of-line tests"
+        }
+      ],
+      "products": [
+        {
+          "title": "51.2V Stackable, Rack & All-in-One Home ESS",
+          "href": "/products/low-voltage-ess/",
+          "models": "MD-LS10E–30E Eco and MD-LS10P–30P Pro stacks, MD-LW05–16, MD-R51100 and MD-R51200 racks and the MD-AIO-6K16 three-phase all-in-one system."
+        },
+        {
+          "title": "HV Stack/Rack & Air/Liquid-Cooled C&I BESS",
+          "href": "/products/high-voltage-ci-ess/",
+          "models": "MD-HS15–50 high-voltage stacks, MD-HR30–50 racks, MD-CA50-105 and MD-CA75-161 air-cooled cabinets and MD-CL100-215 and MD-CL125-261 liquid-cooled C&I cabinets."
+        },
+        {
+          "title": "12.8V / 25.6V LiFePO₄ Series",
+          "href": "/products/12v-24v-lifepo4/",
+          "models": "MD-D12 8–300Ah series and MD-LW24-100."
+        },
+        {
+          "title": "Portable Solar Power Stations",
+          "href": "/products/portable-power/",
+          "models": "MD-P600, MD-P1200, MD-P3000 and MD-P5000."
+        }
+      ]
+    }
+  ],
+  "coordination": {
+    "title": "How we coordinate production and quality checks",
+    "steps": [
+      { "title": "Engineering review", "text": "We match the load, operating temperature and inverter interface to a model and agree on the configuration with the production team." },
+      { "title": "Production scheduling", "text": "We confirm the sample requirements, batch size and target delivery window with the selected base before agreeing on a production schedule." },
+      { "title": "Quality control", "text": "We agree on acceptance criteria and the records needed for your order, from cell checks and pack testing to full-load system tests where applicable." }
+    ],
+    "prompt": "Share your model, quantity and target delivery date so we can review production options with you.",
+    "contact": "Discuss your project",
+    "downloads": "Download datasheets"
+  }
+}

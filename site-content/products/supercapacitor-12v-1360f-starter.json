@@ -1,0 +1,112 @@
+{
+  "slug": "supercapacitor-12v-1360f-starter",
+  "order": 42,
+  "updatedDate": "2027-01-01",
+  "category": "supercapacitors",
+  "categoryLabel": "Supercapacitors",
+  "model": "MD-SCS12-1360 · 12V 1360F Engine Starting Supercapacitor",
+  "chemistry": "Electric Double-Layer Capacitor (EDLC)",
+  "productTypeLabel": "engine starting supercapacitor module",
+  "shortTagline": "The 12 V MD-SCS12-1360 supplies 2,130 A of cold cranking current and a 3,829 A one-second peak for engine starting down to −40°C. Check recharge requirements.",
+  "image": "/images/products/supercap-12v-1360f-starter.png",
+  "imageAlt": "MIDUI ENERGY MD-SCS12-1360 12V 1360F Engine Starting Supercapacitor",
+  "imageCaption": "12 V starter module with 1,360 F capacitance and a 14.1 V full-charge voltage.",
+  "seoTitle": "MD-SCS12-1360 12V 1360F −40°C EDLC Engine Starter | MIDUI ENERGY",
+  "seoDescription": "The 12 V MD-SCS12-1360 supplies 2,130 A of cold cranking current and a 3,829 A one-second peak for engine starting down to −40°C. Check recharge requirements.",
+  "highlights": [
+    "For 12 V engines, compare the 2,130 A cold cranking rating with the starter motor demand at the lowest expected oil temperature.",
+    "Parallel operation with a compatible battery can reduce battery stress during cranking and may extend battery life. Confirm the charging circuit and protection first.",
+    "Allow 20 minutes for a recharge from 0 V under the specified input conditions. Account for standby draw during long parking periods."
+  ],
+  "parameters": [
+    {
+      "label": "Model",
+      "value": "MD-SCS12-1360"
+    },
+    {
+      "label": "Rated Capacitance",
+      "value": "1,360 F"
+    },
+    {
+      "label": "Stored Energy",
+      "value": "35 Wh"
+    },
+    {
+      "label": "Full Charge / Input Voltage",
+      "value": "14.1 V full charge | 10~15 V continuous input"
+    },
+    {
+      "label": "Input for Specified Charge Time",
+      "value": "11~15.5 V"
+    },
+    {
+      "label": "Cold Cranking Current",
+      "value": "2,130 A"
+    },
+    {
+      "label": "Peak Current",
+      "value": "3,829 A (1 s)"
+    },
+    {
+      "label": "Peak Power",
+      "value": "44.7 kW"
+    },
+    {
+      "label": "Max Charge Current",
+      "value": "20 A"
+    },
+    {
+      "label": "Charge Time from 0 V",
+      "value": "20 min"
+    },
+    {
+      "label": "Standby Current",
+      "value": "< 12 mA"
+    },
+    {
+      "label": "Cycle Life",
+      "value": "> 1,000,000 cycles"
+    },
+    {
+      "label": "Cold Start / Operating Temperature",
+      "value": "−40°C cold start | −40°C ~ +65°C operation"
+    },
+    {
+      "label": "Storage Temperature",
+      "value": "−40°C ~ +50°C"
+    },
+    {
+      "label": "Dimensions & Weight",
+      "value": "328 × 178 × 241 mm · 8.5 kg"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How long can the MD-SCS12-1360 supply 3,829 A?",
+      "answer": "This is the one-second peak rating. Use 2,130 A as the cold cranking reference and check voltage drop across the cables and starter during a full start sequence."
+    },
+    {
+      "question": "What supply is required to recharge the 12 V starter?",
+      "answer": "The continuous input range is 10~15 V. The specified 20-minute charge from 0 V uses 11~15.5 V input. Confirm the charging profile and the 20 A current limit."
+    },
+    {
+      "question": "Can I use the MD-SCS12-1360 with an existing starting battery?",
+      "answer": "A compatible parallel circuit can share the starting pulse. Provide the 12 V system diagram, alternator settings and minimum cranking voltage for an engineering check."
+    }
+  ],
+  "notes": "Confirm cable resistance, cranking duration, repeat starts and recovery time at the minimum ambient temperature. Check battery isolation and overcurrent protection before connection.",
+  "datasheetUrl": "/datasheets/midui-md-sc-supercapacitor-series-datasheet.pdf",
+  "datasheetLabel": "MD-SC Dry-Electrode Supercapacitor Series Datasheet (PDF)",
+  "relatedProductSlugs": [
+    "supercapacitor-24v-340f-starter",
+    "supercapacitor-16v-500f",
+    "supercapacitor-3v-cells"
+  ],
+  "relatedArticleSlugs": [
+    "supercapacitor-vs-lifepo4-hybrid-bess-guide"
+  ],
+  "relatedCaseSlugs": [
+    "electric-heavy-trucks"
+  ],
+  "showCalculatorLink": false
+}

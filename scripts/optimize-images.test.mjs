@@ -6,6 +6,22 @@ import test from 'node:test';
 import sharp from 'sharp';
 import { optimizeImages } from './optimize-images.mjs';
 
+test('preserves the native catalog image and emits a measured 1200w candidate', async (t) => {
+  const root = await mkdtemp(join(tmpdir(), 'energy-catalog-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const dir = join(root, 'public/images/products');
+  await mkdir(dir, { recursive: true });
+  await sharp({ create: { width: 1152, height: 864, channels: 3, background: 'white' } })
+    .png().toFile(join(dir, 'lto-test.png'));
+  await optimizeImages(root);
+  const item = JSON.parse(await readFile(join(root, 'src/data/image-meta.json'), 'utf8'))['/images/products/lto-test.png'];
+  assert.equal(item.webp, '/images/optimized/products/lto-test.webp');
+  assert.deepEqual(item.variants.map(v => v.width), [480, 800, 1152, 1200]);
+  for (const {src, width} of item.variants) {
+    assert.equal((await sharp(await readFile(join(root, 'public', src))).metadata()).width, width);
+  }
+});
+
 test('optimizes EXIF-oriented images, skips unchanged outputs and removes stale variants', async (t) => {
   const root = await mkdtemp(join(tmpdir(), 'energy-image-optimizer-'));
   t.after(() => rm(root, { recursive: true, force: true }));
